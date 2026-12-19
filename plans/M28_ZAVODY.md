@@ -117,8 +117,10 @@ pravidla jsou v `specs/raceworld.md` v2 „Závod Spolu“ (parita F-230), zprá
    `done` jen z `RaceEnd` a výsledky v čase `end_ms` (jinak se pořadí jezdců počítače rozejde).
    `RaceHost.endAt` (volitelné) čte session při konci.
 3. Id hráče v závodě = `id` zařízení v hex (32 malých znaků), stejně jako `RaceRacer.id`.
-4. `damage` posílat jako `RaceDmg{hp}` nejvýš jednou za `race.derby.dmg_rate_s`; vlastní náraz
-   z `RaceHit` nezdvojit (shoda `k, ms, dv, by`).
+4. `damage` posílat jako `RaceDmg{hp}` nejvýš jednou za `race.derby.dmg_rate_s`. `hits` zrcadla =
+   seznam serveru v pořadí příchodu + vlastní nárazy bez ozvěny (`RaceHit{by: 1}` jako útočník);
+   bez ozvěny do `race.derby.hit_echo_ms` vlastní náraz zahodit. `RaceRow.w_cps/w_ms` přepsat i
+   u vlastního řádku (pořadí vraků). Bez toho se pořadí jezdců počítače v derby rozejde.
 5. Derby lidí: těleso soupeře z poslední přijaté polohy (`PeerTrack.latest`, čas příchodu) posunuté
    nejvýš o `extrap_ms`; starší než `stale_ms` = duch bez masky.
 6. Kontrola: dvě instance proti místnímu serveru (`go run ./cmd/coop`), stejné pořadí ve výsledcích;
