@@ -620,7 +620,7 @@ class RacePodiumPainter extends CustomPainter {
       (place: 3, x: w / 2 + stepW * 1.05, h: hh * 0.2, col: Tokens.colorRaceBronze),
     ];
     for (final st in steps) {
-      final x = st.x + sway * (st.place == 1 ? 0.6 : 1);
+      final x = st.x + sway;
       c.drawRect(Rect.fromLTWH(x - stepW / 2, base - st.h, stepW, st.h), Paint()..color = Color(st.col));
       final tp = TextPainter(
         text: TextSpan(
