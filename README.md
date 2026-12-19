@@ -22,7 +22,7 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | Památky | 567 |
 | Skity NPC | 310 |
 | Testy | 4172 / 4172 prochází (2026-12-19T03:46) |
-| Funkce (`parity.yaml`) | 190 v obou klientech, 2 jen web, 0 jen Flutter, 1 rozpracováno |
+| Funkce (`parity.yaml`) | 190 v obou klientech, 1 jen web, 0 jen Flutter, 3 rozpracováno |
 
 _Stav k 2026-12-19, generuje `metro progress`._
 <!-- /metro:status -->

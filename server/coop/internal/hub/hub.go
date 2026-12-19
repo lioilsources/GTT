@@ -629,7 +629,10 @@ func thingOK(k pb.SignalKind, t *pb.Thing, city int) bool {
 		return kind == pb.ThingKind_THING_SPOT && idx < len(c.Spots) && c.Spots[idx].Minigame >= 0
 	case pb.SignalKind_SIGNAL_INVITE_PHOTO:
 		return kind == pb.ThingKind_THING_SPOT && idx < len(c.Spots) && c.Spots[idx].Kind == "photo"
-	case pb.SignalKind_SIGNAL_INVITE_RACE, pb.SignalKind_SIGNAL_INVITE_MEET:
+	case pb.SignalKind_SIGNAL_INVITE_RACE:
+		// v9: the track (protocol 6); older clients still invite to a landmark
+		return (kind == pb.ThingKind_THING_RACE && idx < len(c.RaceKinds)) || (kind == pb.ThingKind_THING_LANDMARK && idx < len(c.Landmarks))
+	case pb.SignalKind_SIGNAL_INVITE_MEET:
 		return kind == pb.ThingKind_THING_LANDMARK && idx < len(c.Landmarks)
 	case pb.SignalKind_SIGNAL_INVITE_CONVOY:
 		return kind == pb.ThingKind_THING_DISTRICT && idx < len(c.Districts)
@@ -660,14 +663,16 @@ func (s *Session) signal(sig *pb.Signal, now time.Time) {
 	}
 	s.lastSignal = now
 	in := &pb.ServerMsg{Body: &pb.ServerMsg_Signal{Signal: &pb.SignalIn{From: s.slot, Signal: sig}}}
+	// v9: a track invitation only to clients that know tracks (protocol 6)
+	knows := func(o *Session) bool { return sig.Thing == nil || sig.Thing.Kind != pb.ThingKind_THING_RACE || o.protocol >= 6 }
 	if sig.To != 0 {
-		if o := s.room.members[sig.To]; o != nil && o != s && !s.blocks(o) {
+		if o := s.room.members[sig.To]; o != nil && o != s && !s.blocks(o) && knows(o) {
 			o.send(in)
 		}
 		return
 	}
 	for _, o := range s.room.members {
-		if _, ok := s.near(o); ok && o != s && !s.blocks(o) {
+		if _, ok := s.near(o); ok && o != s && !s.blocks(o) && knows(o) {
 			o.send(in)
 		}
 	}
