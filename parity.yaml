@@ -211,18 +211,18 @@
   spec: specs/economy.md@6
   vectors: vectors/economy.json
   lead: web
-  flutter: todo
-  web: todo
-  checks: {flutter: pending, web: pending}
+  flutter: done
+  web: done
+  checks: {flutter: pass, web: pass}
 - id: F-026
   name: Save format v6 (races, M28) and migration from v1–v5
   level: P0
   spec: specs/save.md@5
   vectors: vectors/save.json
   lead: web
-  flutter: todo
-  web: todo
-  checks: {flutter: pending, web: pending}
+  flutter: done
+  web: done
+  checks: {flutter: pass, web: pass}
 - id: F-027
   name: Taxi (engine drive, 4-minute shift, real destinations, fare stars)
   level: P0
@@ -1593,5 +1593,5 @@
   spec: specs/race.md@1
   vectors: vectors/race.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
