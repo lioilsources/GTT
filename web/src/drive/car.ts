@@ -58,6 +58,8 @@ export class Car {
   brakeScale = 1;
   /** Forest (specs/flow.md "Les"): × engine force; 1 elsewhere. */
   powerScale = 1;
+  /** Derby damage (specs/raceworld.md "Zpomalení"): × top speed; 1 elsewhere. */
+  topScale = 1;
   reversing = false;
   /** Longitudinal engine/brake acceleration of the last drive step (m/s²); 0 = no throttle. */
   accel = 0;
@@ -204,7 +206,7 @@ export class Car {
     const m = body.getMass();
     const speedF = vx * fx + vy * fy;
     const speed = Math.sqrt(vx * vx + vy * vy);
-    const topSpeed = Math.min(top, spec.top_speed);
+    const topSpeed = Math.min(top, spec.top_speed) * this.topScale;
     const px = this.x, py = this.y;
 
     // Steering: wheels turn at steer_speed, less lock at speed.

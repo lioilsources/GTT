@@ -7,6 +7,7 @@ import {
   LandmarksSchema,
   LodSchema,
   ManifestSchema,
+  RacesSchema,
   SpotsSchema,
   TramGraphSchema,
   type Chunk,
@@ -15,6 +16,7 @@ import {
   type Landmarks,
   type Lod,
   type Manifest,
+  type Races,
   type Spots,
   type TramGraph,
 } from '../gen/pb/citypack_pb';
@@ -41,6 +43,8 @@ export const decodeSpots = (gz: Uint8Array): Promise<Spots> => decode(SpotsSchem
 export const decodeTrams = (gz: Uint8Array): Promise<TramGraph> => decode(TramGraphSchema, gz);
 /** ferries.pb (citypack v7, specs/nature.md v2 "Lodě"): ferry routes for the ships. */
 export const decodeFerries = (gz: Uint8Array): Promise<FerryRoutes> => decode(FerryRoutesSchema, gz);
+/** races.pb (citypack v8): race tracks in races.yaml order; an older pack has no file. */
+export const decodeRaces = (gz: Uint8Array): Promise<Races> => decode(RacesSchema, gz);
 export const decodeChunk = (gz: Uint8Array): Promise<Chunk> => decode(ChunkSchema, gz);
 /** lod/{x}_{y}.pb (citypack v4): the far ring; the phone map takes its water and green masses. */
 export const decodeLod = (gz: Uint8Array): Promise<Lod> => decode(LodSchema, gz);

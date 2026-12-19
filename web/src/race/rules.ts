@@ -468,9 +468,19 @@ export class Race {
     if (!this.line) return null;
     const e = this.s.entries.find((x) => x.ai === k);
     if (!e) return null;
-    const l = new RaceLine(this.c.track!, this.s.laps);
-    return new RaceDriver(l, this.c.ai, this.c.derby, this.c.gridRowDm, this.s.level, this.s.seed, k, e.grid, this.s.hits);
+    // Cached per driver: the profile only changes with the grid slot, level, seed, laps and hits
+    // (hits are only appended), so a frame of the client builds no driver twice.
+    const key = `${e.grid}|${this.s.level}|${this.s.seed}|${this.s.laps}|${this.s.hits.length}`;
+    const hit = this.drivers.get(k);
+    if (hit && hit.key === key) return hit.d;
+    if (!this.lapLine || this.lapLine.laps !== this.s.laps) this.lapLine = new RaceLine(this.c.track!, this.s.laps);
+    const d = new RaceDriver(this.lapLine, this.c.ai, this.c.derby, this.c.gridRowDm, this.s.level, this.s.seed, k, e.grid, this.s.hits);
+    this.drivers.set(k, { key, d });
+    return d;
   }
+
+  private readonly drivers = new Map<number, { key: string; d: RaceDriver }>();
+  private lapLine: RaceLine | null = null;
 
   private reset(): void {
     this.s = raceInit();
