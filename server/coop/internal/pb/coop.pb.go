@@ -6686,6 +6686,8 @@ type RaceRow struct {
 	Out           RaceOut                `protobuf:"varint,7,opt,name=out,proto3,enum=coop.RaceOut" json:"out,omitempty"`
 	Hp            uint32                 `protobuf:"varint,8,opt,name=hp,proto3" json:"hp,omitempty"`
 	Td            uint32                 `protobuf:"varint,9,opt,name=td,proto3" json:"td,omitempty"`
+	WCps          uint32                 `protobuf:"varint,10,opt,name=w_cps,json=wCps,proto3" json:"w_cps,omitempty"` // wrecked: progress (cps) and race ms when it happened; the standings order wrecks by them
+	WMs           int32                  `protobuf:"zigzag32,11,opt,name=w_ms,json=wMs,proto3" json:"w_ms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6779,6 +6781,20 @@ func (x *RaceRow) GetHp() uint32 {
 func (x *RaceRow) GetTd() uint32 {
 	if x != nil {
 		return x.Td
+	}
+	return 0
+}
+
+func (x *RaceRow) GetWCps() uint32 {
+	if x != nil {
+		return x.WCps
+	}
+	return 0
+}
+
+func (x *RaceRow) GetWMs() int32 {
+	if x != nil {
+		return x.WMs
 	}
 	return 0
 }
@@ -7498,7 +7514,7 @@ const file_coop_proto_rawDesc = "" +
 	"\x05level\x18\x04 \x01(\rR\x05level\x12\x12\n" +
 	"\x04seed\x18\x05 \x01(\rR\x04seed\x12\x19\n" +
 	"\bstart_ms\x18\x06 \x01(\x04R\astartMs\x12\x12\n" +
-	"\x04laps\x18\a \x01(\rR\x04laps\"\xb3\x01\n" +
+	"\x04laps\x18\a \x01(\rR\x04laps\"\xdb\x01\n" +
 	"\aRaceRow\x12\f\n" +
 	"\x01i\x18\x01 \x01(\rR\x01i\x12\x10\n" +
 	"\x03lap\x18\x02 \x01(\rR\x03lap\x12\x0e\n" +
@@ -7508,7 +7524,10 @@ const file_coop_proto_rawDesc = "" +
 	"\x04best\x18\x06 \x01(\x11R\x04best\x12\x1f\n" +
 	"\x03out\x18\a \x01(\x0e2\r.coop.RaceOutR\x03out\x12\x0e\n" +
 	"\x02hp\x18\b \x01(\rR\x02hp\x12\x0e\n" +
-	"\x02td\x18\t \x01(\rR\x02td\"B\n" +
+	"\x02td\x18\t \x01(\rR\x02td\x12\x13\n" +
+	"\x05w_cps\x18\n" +
+	" \x01(\rR\x04wCps\x12\x11\n" +
+	"\x04w_ms\x18\v \x01(\x11R\x03wMs\"B\n" +
 	"\tRaceState\x12\x12\n" +
 	"\x04race\x18\x01 \x01(\rR\x04race\x12!\n" +
 	"\x04rows\x18\x02 \x03(\v2\r.coop.RaceRowR\x04rows\"a\n" +

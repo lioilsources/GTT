@@ -136,7 +136,7 @@ func (rr *roomRace) rows() []*pb.RaceRow {
 	var out []*pb.RaceRow
 	for i, e := range rr.humans() {
 		out = append(out, &pb.RaceRow{I: uint32(i), Lap: uint32(e.Lap), Cp: uint32(e.Cp), CpMs: uint32(max(0, e.CpMs)), Ms: int32(e.Ms),
-			Best: int32(e.Best), Out: outs[e.Out], Hp: uint32(e.Hp), Td: uint32(e.Td)})
+			Best: int32(e.Best), Out: outs[e.Out], Hp: uint32(e.Hp), Td: uint32(e.Td), WCps: uint32(max(0, e.WCps)), WMs: int32(e.WMs)})
 	}
 	return out
 }

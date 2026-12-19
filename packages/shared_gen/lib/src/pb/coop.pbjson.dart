@@ -2232,6 +2232,8 @@ const RaceRow$json = {
     {'1': 'out', '3': 7, '4': 1, '5': 14, '6': '.coop.RaceOut', '10': 'out'},
     {'1': 'hp', '3': 8, '4': 1, '5': 13, '10': 'hp'},
     {'1': 'td', '3': 9, '4': 1, '5': 13, '10': 'td'},
+    {'1': 'w_cps', '3': 10, '4': 1, '5': 13, '10': 'wCps'},
+    {'1': 'w_ms', '3': 11, '4': 1, '5': 17, '10': 'wMs'},
   ],
 };
 
@@ -2240,7 +2242,7 @@ final $typed_data.Uint8List raceRowDescriptor = $convert.base64Decode(
     'CgdSYWNlUm93EgwKAWkYASABKA1SAWkSEAoDbGFwGAIgASgNUgNsYXASDgoCY3AYAyABKA1SAm'
     'NwEhMKBWNwX21zGAQgASgNUgRjcE1zEg4KAm1zGAUgASgRUgJtcxISCgRiZXN0GAYgASgRUgRi'
     'ZXN0Eh8KA291dBgHIAEoDjINLmNvb3AuUmFjZU91dFIDb3V0Eg4KAmhwGAggASgNUgJocBIOCg'
-    'J0ZBgJIAEoDVICdGQ=');
+    'J0ZBgJIAEoDVICdGQSEwoFd19jcHMYCiABKA1SBHdDcHMSEQoEd19tcxgLIAEoEVIDd01z');
 
 @$core.Deprecated('Use raceStateDescriptor instead')
 const RaceState$json = {

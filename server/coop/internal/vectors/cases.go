@@ -210,7 +210,7 @@ func Cases() *File {
 				server(obj{"raceState": obj{"race": 9, "rows": arr{
 					obj{"lap": 1, "cp": 4, "cpMs": 70100, "ms": -1, "best": 61234, "hp": 250, "td": 1},
 					obj{"i": 1, "lap": 3, "cpMs": 190000, "ms": 190000, "best": 60000},
-					obj{"i": 2, "ms": -1, "best": -1, "out": "RACE_OUT_WRECKED", "hp": 1000},
+					obj{"i": 2, "ms": -1, "best": -1, "out": "RACE_OUT_WRECKED", "hp": 1000, "wCps": 7, "wMs": 41000},
 				}}}),
 				server(obj{"raceHit": obj{"race": 9, "k": 3, "ms": 45000, "dv": 120, "by": 2}}),
 				server(obj{"raceEnd": obj{"race": 9, "order": arr{1, 0, 2}, "endMs": "1795997003000", "record": obj{"track": 2,

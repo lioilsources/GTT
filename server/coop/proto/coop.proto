@@ -779,6 +779,8 @@ message RaceRow {
   RaceOut out = 7;
   uint32 hp = 8;
   uint32 td = 9;
+  uint32 w_cps = 10;  // wrecked: progress (cps) and race ms when it happened; the standings order wrecks by them
+  sint32 w_ms = 11;
 }
 
 // The progress of every person, at most race.state_hz times a second while it changes.

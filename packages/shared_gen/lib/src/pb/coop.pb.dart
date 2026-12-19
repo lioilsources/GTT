@@ -7732,6 +7732,8 @@ class RaceRow extends $pb.GeneratedMessage {
     RaceOut? out,
     $core.int? hp,
     $core.int? td,
+    $core.int? wCps,
+    $core.int? wMs,
   }) {
     final result = RaceRow._();
     if (i != null) result.i = i;
@@ -7743,6 +7745,8 @@ class RaceRow extends $pb.GeneratedMessage {
     if (out != null) result.out = out;
     if (hp != null) result.hp = hp;
     if (td != null) result.td = td;
+    if (wCps != null) result.wCps = wCps;
+    if (wMs != null) result.wMs = wMs;
     return result;
   }
 
@@ -7768,6 +7772,8 @@ class RaceRow extends $pb.GeneratedMessage {
     ..aE<RaceOut>(7, _omitFieldNames ? '' : 'out', enumValues: RaceOut.values)
     ..aI(8, _omitFieldNames ? '' : 'hp', fieldType: $pb.PbFieldType.OU3)
     ..aI(9, _omitFieldNames ? '' : 'td', fieldType: $pb.PbFieldType.OU3)
+    ..aI(10, _omitFieldNames ? '' : 'wCps', fieldType: $pb.PbFieldType.OU3)
+    ..aI(11, _omitFieldNames ? '' : 'wMs', fieldType: $pb.PbFieldType.OS3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7870,6 +7876,24 @@ class RaceRow extends $pb.GeneratedMessage {
   $core.bool hasTd() => $_has(8);
   @$pb.TagNumber(9)
   void clearTd() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.int get wCps => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set wCps($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasWCps() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearWCps() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.int get wMs => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set wMs($core.int value) => $_setSignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasWMs() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearWMs() => $_clearField(11);
 }
 
 /// The progress of every person, at most race.state_hz times a second while it changes.

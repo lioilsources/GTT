@@ -683,7 +683,7 @@ z `aiPos` (Z3). Čas P0 (`now`) je čas serveru v ms, závodní čas `ms = now �
 | `RaceLeave{race}` | K → S | vzdání (`raceGiveUp`, P0 `leave {why: gaveup}`); ve fázi `done` = hráč zavřel výsledky. |
 | `RaceDmg{race, hp}` | K → S | derby: vlastní poškození (P0 `hp`: jen roste, nejvýš jedno zvýšení za `race.derby.dmg_rate_s`, nejvýš `race.derby.hp`); mimo meze se zahodí. |
 | `RaceHit{race, k, ms, dv, by}` | obojí | derby: náraz do jezdce počítače `k` (P0 `hit`, nejvýš `race.derby.ai_hits_max` na jezdce). K → S bez `by`; S → K všem v poli s `by` = index závodníka + 1 (0 = nikdo). Klient ho přidá do svého stavu (`hits`), takže `aiPos` je u všech stejný. |
-| `RaceState{race, rows}` | S → K | postup všech lidí (`RaceRow{i, lap, cp, cp_ms, ms, best, out, hp, td}` podle P0 `Entry`, `ms`/`best` −1 = zatím ne), všem v poli nejvýš `race.state_hz`× za sekundu, když se něco změnilo, a hned před `RaceEnd`. |
+| `RaceState{race, rows}` | S → K | postup všech lidí (`RaceRow{i, lap, cp, cp_ms, ms, best, out, hp, td, w_cps, w_ms}` podle P0 `Entry`, `ms`/`best` −1 = zatím ne; `w_cps`, `w_ms` u zničeného, P0 `standings` podle nich řadí vraky), všem v poli nejvýš `race.state_hz`× za sekundu, když se něco změnilo, a hned před `RaceEnd`. |
 | `RaceEnd{race, order, record, end_ms}` | S → K | fáze `done`: výsledné pořadí **lidí** jako indexy závodníků (P0 `standings` bez trati); jezdce počítače si klient zařadí sám z `aiPos` v čase `end_ms` (čas serveru při `done`, u všech stejný; `specs/raceworld.md` „Hostitel Spolu“). `record` = rekord trati po tomto závodě (tvar `Board.races`). |
 
 **Průběh na serveru.** Každý krok `Tick` posune závod (P0 `tick`): přechody `open → gather → lights → run →
