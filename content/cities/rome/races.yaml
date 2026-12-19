@@ -1,0 +1,46 @@
+# Race tracks of Rome (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: rome_colosseum
+    kind: short
+    note: "Colosseum and Circus Maximus: Via di San Gregorio past the Arch of Constantine to Porta Capena, the full length of the Circus Maximus to Bocca della Verità and back along Via dei Cerchi. Piazza Venezia is off: Via dei Fori Imperiali is not a kept road."
+    start: {a: "Via dei Cerchi", b: "Via dell'Ara Massima di Ercole"}
+    via:
+      - {a: "Via del Circo Massimo", b: "Via dell'Ara Massima di Ercole"}
+      - {a: "Via del Circo Massimo", b: "Viale Aventino"}
+      - {a: "Via di San Gregorio", b: "Piazza del Colosseo"}
+      - {a: "Via dei Cerchi", b: "Via di San Gregorio"}
+  - id: rome_tiber_eight
+    kind: eight
+    note: "The Tiber: west loop over Ponte Vittorio Emanuele II along the Gianicolo bank and back over Ponte Mazzini, east loop along Lungotevere Tor di Nona opposite Castel Sant'Angelo, past Piazza Navona (Corso del Rinascimento) and down Corso Vittorio Emanuele II; crossing at the east end of Ponte Vittorio Emanuele II. St Peter's Square is off: Via della Conciliazione leads back only through the Borgo and makes more crossings."
+    start: {a: "Lungotevere dei Sangallo", b: "Via Bravaria"}
+    via:
+      - {a: "Lungotevere dei Sangallo", b: "Vicolo del Cefalo"}
+      - {a: "Lungotevere dei Fiorentini", b: "Lungotevere dei Sangallo"}
+      - {a: "Lungotevere Tor di Nona", b: "Piazza dei Tribunali"}
+      - {a: "Via Giuseppe Zanardelli", b: "Piazza di Tor Sanguigna"}
+      - {a: "Corso del Rinascimento", b: "Piazza delle Cinque Lune"}
+      - {a: "Corso Vittorio Emanuele Secondo", b: "Corso del Rinascimento"}
+      - {a: "Corso Vittorio Emanuele Secondo", b: "Via Acciaioli"}
+      - {a: "Corso Vittorio Emanuele Secondo", b: "Piazza Pasquale Paoli"}
+      - {a: "Ponte Vittorio Emanuele Secondo", b: "Lungotevere in Sassia"}
+      - {a: "Lungotevere Gianicolense", b: "Piazza della Rovere"}
+      - {a: "Ponte Giuseppe Mazzini", b: "Lungotevere Gianicolense"}
+      - {a: "Ponte Giuseppe Mazzini", b: "Lungotevere dei Sangallo"}
+  - id: rome_seven_hills_grand
+    kind: grand
+    note: "Seven hills: from the Colosseum past the Palatine and the Circus Maximus (Aventine) to the Capitoline and Piazza Venezia, up the Quirinal, across the Viminal to Santa Maria Maggiore (Esquiline), down Via Cavour, then the Celio, San Giovanni in Laterano and the Baths of Caracalla back to Porta Capena."
+    start: {a: "Via di San Gregorio", b: "Via Celio Vibenna"}
+    via:
+      - {a: "Via di San Gregorio", b: "Piazza di Porta Capena"}
+      - {a: "Via del Circo Massimo", b: "Viale Aventino"}
+      - {a: "Via della Greca", b: "Via del Circo Massimo"}
+      - {a: "Via del Teatro di Marcello", b: "Via Luigi Petroselli"}
+      - {a: "Via del Teatro di Marcello", b: "Piazza Venezia"}
+      - {a: "Via Quattro Novembre", b: "Largo Magnanapoli"}
+      - {a: "Via delle Quattro Fontane", b: "Via del Quirinale"}
+      - {a: "Via Agostino Depretis", b: "Via Nazionale"}
+      - {a: "Via Agostino Depretis", b: "Piazza dell'Esquilino"}
+      - {a: "Via Cavour", b: "Via di Santa Maria Maggiore"}
+      - {a: "Via Cavour", b: "Via degli Annibaldi"}
+      - {a: "Via degli Annibaldi", b: "Via Nicola Salvi"}

@@ -1,0 +1,32 @@
+# Race tracks of Havana (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: havana_old_town
+    kind: short
+    note: "Habana Vieja: Monserrate and Avenida de las Misiones past La Punta, down the Prado past Parque Central and the Capitolio, back along Teniente Rey. The narrow streets of the old town core have few kept roads, so Plaza de Armas and the Cathedral are off this loop."
+    start: {a: "Avenida de Bélgica (Monserrate)", b: "O'Reilly"}
+    via:
+      - {a: "Avenida de Bélgica (Avenida de las Misiones)", b: "Capdevila"}
+      - {a: "Paseo de Martí (Paseo del Prado)", b: "San Lázaro"}
+      - {a: "Paseo de Martí (Paseo del Prado)", b: "Brasil (Teniente Rey)"}
+      - {a: "Avenida de Bélgica (Monserrate)", b: "Lamparilla"}
+  - id: havana_vedado_eight
+    kind: eight
+    note: "Centro and Vedado: west loop past the University (Ronda, San Rafael, Infanta), east loop by the Malecón (Marina, San Lázaro, Belascoaín, Neptuno); crossing on San Rafael. Coppelia and the Hotel Nacional stay just off the line."
+    start: {a: "Ronda", b: "Neptuno"}
+    via:
+      - {a: "Ronda", b: "San Rafael"}
+      - {a: "Infanta", b: "San Rafael"}
+      - {a: "Infanta", b: "Humboldt"}
+      - {a: "Marina", b: "San Lázaro"}
+      - {a: "Padre Varela (Belascoaín)", b: "Neptuno"}
+  - id: havana_malecon_grand
+    kind: grand
+    note: "Big Havana loop: from the Prado down Reina and Carlos III to Ayestarán, 20 de Mayo and Avenida Independencia past the Plaza de la Revolución, up Calle G (Avenida de los Presidentes) to the Malecón and back along the sea to the Prado. Torreón de La Chorrera is left out: the loop would be longer than race.len_m.grand."
+    start: {a: "Paseo de Martí (Paseo del Prado)", b: "Brasil (Teniente Rey)"}
+    via:
+      - {a: "Ayestarán", b: "Avenida Salvador Allende (Carlos III)"}
+      - {a: "20 de Mayo", b: "Calzada de Ayestarán"}
+      - {a: "20 de Mayo", b: "Avenida Independencia"}
+      - {a: "Avenida de los Presidentes (Calle G)", b: "Rotonda Calixto García"}
+      - {a: "Paseo de Martí (Paseo del Prado)", b: "San Lázaro"}
