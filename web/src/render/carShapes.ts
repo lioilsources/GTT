@@ -1,7 +1,8 @@
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { Matrix } from '@babylonjs/core/Maths/math.vector';
+import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { BoundingInfo } from '@babylonjs/core/Culling/boundingInfo';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Scene } from '@babylonjs/core/scene';
@@ -173,6 +174,9 @@ class ShapeMesh {
   readonly mesh: Mesh;
   private readonly mat: StandardMaterial;
   private cap = 0;
+  private bounds: BoundingInfo | null = null;
+  private readonly lo = new Vector3();
+  private readonly hi = new Vector3();
 
   constructor(scene: Scene, name: string, colors: readonly string[], faded: boolean) {
     this.buf = new QuadBuffer(colors);
@@ -220,6 +224,25 @@ class ShapeMesh {
     const s = mesh.subMeshes[0]!;
     s.indexCount = b.quads * 6;
     s.verticesCount = b.quads * 4;
+    // A partly used buffer is no longer a "global" submesh, so it has no bounding info of its own
+    // (doNotSyncBoundingInfo); the transparent sort of the faded mesh reads its bounding sphere and
+    // threw (M28-R6, race ghosts in Prague). Bounds of the quads drawn this frame.
+    const p = b.pos, n = b.quads * 12;
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (let i = 0; i < n; i += 3) {
+      const x = p[i]!, y = p[i + 1]!, z = p[i + 2]!;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+      if (z < z0) z0 = z;
+      if (z > z1) z1 = z;
+    }
+    this.lo.set(x0, y0, z0);
+    this.hi.set(x1, y1, z1);
+    if (this.bounds) this.bounds.reConstruct(this.lo, this.hi);
+    else this.bounds = new BoundingInfo(this.lo, this.hi);
+    s.setBoundingInfo(this.bounds);
   }
 
   dispose(): void {

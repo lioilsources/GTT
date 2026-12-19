@@ -6,7 +6,7 @@ import { Prng } from '../rules/prng';
  * Integers only; `idiv` truncates toward zero like Go and Dart. Replays vectors/race.json, recorded
  * by the Go reference (server/coop/internal/race).
  */
-export const RACE_SPEC_VERSION = 1;
+export const RACE_SPEC_VERSION = 2;
 
 export interface RaceTrack {
   /** Closed polyline of one lap in dm: x0, y0, x1, y1, … (a closing duplicate point is dropped). */
@@ -50,6 +50,8 @@ export interface RaceConfig {
   gatherS: number;
   lightsS: number;
   finishWindowS: number;
+  /** v2: the window after the winner grows with the winner's time (missing = 0). */
+  finishWindowPm?: number;
   timeCapS: number;
   clockTolMs: number;
   maxDms: number;
@@ -400,6 +402,14 @@ export class RaceDriver {
   }
 }
 
+/**
+ * Time after the first finish (ms) the others have to finish (specs/race.md "tick", v2); it
+ * applies only with at least two people in the field.
+ */
+export function raceWindow(c: Pick<RaceConfig, 'finishWindowS' | 'finishWindowPm'>, first: number): number {
+  return Math.max(c.finishWindowS * 1000, idiv(first * (c.finishWindowPm ?? 0), 1000));
+}
+
 /** Licence class of pts: 0 = D … 4 = S (specs/race.md "award"). */
 export function raceTier(license: readonly number[], pts: number): number {
   let t = 0;
@@ -531,8 +541,10 @@ export class Race {
           const ms = now - s.t0;
           let first = -1;
           let settled = true;
+          let humans = 0;
           for (const e of s.entries) {
             let f = e.ms;
+            if (e.ai < 0) humans++;
             if (e.ai >= 0) {
               const d = this.driver(e.ai);
               if (!d) continue;
@@ -543,7 +555,7 @@ export class Race {
             if (f >= 0 && (first < 0 || f < first)) first = f;
           }
           s.first = first;
-          if (now >= s.t0 + this.c.timeCapS * 1000 || (first >= 0 && now >= s.t0 + first + this.c.finishWindowS * 1000) || settled) {
+          if (now >= s.t0 + this.c.timeCapS * 1000 || (humans >= 2 && first >= 0 && now >= s.t0 + first + raceWindow(this.c, first)) || settled) {
             s.phase = 'done';
           }
           break;

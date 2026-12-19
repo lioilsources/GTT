@@ -209,7 +209,7 @@ export function trackDef(r: RacePb, index: number, rt: TuningRace, halfWidthAt: 
 export function raceConfig(t: Tuning, track: RaceTrack | null): RaceConfig {
   const r = t.race, dm = (m: number): number => Math.round(m * 10);
   const c: RaceConfig = {
-    field: r.field, offerS: r.offerS, gatherS: r.gatherS, lightsS: r.lightsS, finishWindowS: r.finishWindowS,
+    field: r.field, offerS: r.offerS, gatherS: r.gatherS, lightsS: r.lightsS, finishWindowS: r.finishWindowS, finishWindowPm: r.finishWindowPm,
     timeCapS: r.timeCapS, clockTolMs: r.clockTolMs, maxDms: Math.round(t.coop.maxSpeedMps * 10), graceS: r.derby.graceS,
     points: [...r.points], license: [...r.license], gridRowDm: dm(r.gridRowM),
     ai: {

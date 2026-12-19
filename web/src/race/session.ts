@@ -5,7 +5,7 @@
 // where the events say and holds its input while `hold`.
 import type { TuningRace } from '../gen/tuning';
 import type { RaceHost } from './host';
-import type { RaceRow } from './rules';
+import { raceWindow, type RaceRow } from './rules';
 import { layerGroup, type Pose, type Projection, type TrackDef } from './track';
 
 export interface CarSample {
@@ -324,7 +324,9 @@ export class RaceSession {
   windowLeft(): number {
     const st = this.state;
     if (st.phase !== 'run' || st.first < 0) return -1;
-    return Math.max(0, st.t0 + st.first + this.t.finishWindowS * 1000 - this.host.now());
+    // Alone against the computer there is no window (specs/race.md v2).
+    if (st.entries.filter((x) => x.ai < 0).length < 2) return -1;
+    return Math.max(0, st.t0 + st.first + raceWindow(this.t, st.first) - this.host.now());
   }
 
   private drive(dtMs: number, car: CarSample): void {
@@ -410,8 +412,8 @@ export class RaceSession {
     }
     if (this.host.shared || !e || st.phase !== 'run') return;
     if (e.ms < 0 && e.out === '') return;
-    // Alone against the computer: the end is known now (the drivers are on rails).
-    let first = e.ms;
+    // Alone against the computer: the end is known now (the drivers are on rails). No window
+    // after the winner alone (specs/raceworld.md v4).
     let lastAi = 0;
     let all = true;
     for (const x of st.entries) {
@@ -419,13 +421,10 @@ export class RaceSession {
       const d = this.race.driver(x.ai);
       if (!d) continue;
       const f = d.finish();
-      if (f >= 0) {
-        if (first < 0 || f < first) first = f;
-        lastAi = Math.max(lastAi, f);
-      } else if (!d.wrecked) all = false;
+      if (f >= 0) lastAi = Math.max(lastAi, f);
+      else if (!d.wrecked) all = false;
     }
     let end = this.t.timeCapS * 1000;
-    if (first >= 0) end = Math.min(end, first + this.t.finishWindowS * 1000);
     if (all) end = Math.min(end, Math.max(lastAi, e.ms >= 0 ? e.ms : 0, this.ms));
     end = Math.max(end, this.ms);
     this.end(end);
