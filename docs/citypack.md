@@ -79,6 +79,22 @@ Letenskou, kde autopilot u Josefské uvízne (3 vyproštění). Proto `prague_ne
 křížení Legerova × Žitná × Anglická) a `prague_grand` 8,8 km (nábřeží, Vyšehrad, Nusle,
 náměstí Míru, Vítkov, magistrála kolem Hlavního nádraží a Národního muzea; bez Petřína a Letné).
 
+**Havana, Paříž, Londýn, Berlín, Řím (R3, 2026-12-19).** Havana: `havana_old_town` 3,2 km × 2
+(Misiones, Prado, Capitolio), `havana_vedado_eight` 4,3 km × 2 (Univerzita, Malecón), `havana_malecon_grand`
+11,6 km (Plaza de la Revolución, Calle G, Malecón; bez Torreónu). Paříž: `paris_louvre_opera` 2,1 km × 3
+(Madeleine, Opéra, Vendôme, Concorde; Avenue de l'Opéra je jednosměrka, Louvre mimo),
+`paris_seine_eight` 4,8 km (Invalidovna, křížení na Pont Alexandre III), `paris_tour_grand` 11,9 km
+(Champs-Élysées, Pont Neuf, Alma, Trocadéro, Vítězný oblouk); Pont d'Iéna není ponechaný, Eiffelovka
+je mimo všechny tři. Londýn: `london_westminster` 3,3 km × 2, `london_bridges_eight` 5,0 km (Bank,
+Tower Bridge, London Bridge), `london_grand` 10,4 km (bez Marble Arch: Park Lane by vedla dvakrát přes
+Hyde Park Corner). Berlín: `berlin_tiergarten` 3,2 km × 2 (Braniborská brána, Potsdamer Platz; smyčka
+se Siegessäule je delší než 3,5 km), `berlin_linden_eight` 5,3 km (křížení Friedrichstraße × Unter den
+Linden), `berlin_wall_grand` 11,8 km (East Side Gallery, Oberbaumbrücke). Řím: Via dei Fori Imperiali
+není ponechaná, proto `rome_colosseum` 3,0 km × 2 bez Piazza Venezia (San Gregorio, Circo Massimo),
+`rome_tiber_eight` 3,8 km × 2 (dva mosty, Navona; křížení na Ponte Vittorio Emanuele II; Svatopetrské
+náměstí by přidalo křížení), `rome_seven_hills_grand` 9,5 km. Start na dvouproudé silnici: uzel, kterým
+trať projede rovně; zatáčka v uzlu startu = chyba „grid“.
+
 ## Terén (M5, `specs/terrain.md`)
 
 `city.yaml`: `elevation_sources` (pořadí = priorita): `local` čte první `content/cities/<id>/dem/*.asc`
