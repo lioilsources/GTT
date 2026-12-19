@@ -1,0 +1,35 @@
+# Race tracks of Mexico City (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order
+# is part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: mexicocity_condesa
+    kind: short
+    note: "Condesa: around Parque México and Parque España, four laps as the plan asks: down Insurgentes, west on Michoacán past Parque México, up Nuevo León past Parque España, east on Oaxaca and Álvaro Obregón. Avenida Amsterdam (the old racecourse oval) has no kept roads, so the loop runs on the avenues around it."
+    laps: 4
+    start: {a: "Avenida Álvaro Obregón", b: "Calle Salamanca"}
+    via:
+      - {a: "Calle Michoacán", b: "Avenida Insurgentes Sur"}
+      - {a: "Calle Michoacán", b: "Avenida Nuevo León"}
+      - {a: "Avenida Nuevo León", b: "Calle Juan Escutia"}
+      - {a: "Avenida Nuevo León", b: "Avenida Oaxaca"}
+  - id: mexicocity_reforma_eight
+    kind: eight
+    note: "Reforma: north loop up Ignacio Ramírez to the Monumento a la Revolución, down Insurgentes to the Monumento a Cuauhtémoc, Reforma, down Niza to the Glorieta de los Insurgentes; south loop west on Chapultepec, up Florencia to the Ángel de la Independencia, Reforma north-east past Cuauhtémoc to Morelos; crossing where Insurgentes meets Reforma. The Diana Cazadora is a block past the Ángel: with it the eight is longer than race.len_m.eight; it is on the grand loop."
+    start: {a: "Plaza de la República", b: "Calle Ponciano Arriaga"}
+    via:
+      - {a: "Avenida Insurgentes Centro", b: "Calle Valentín Gómez Farías"}
+      - {a: "Avenida Paseo de la Reforma", b: "Avenida Río Rhin"}
+      - {a: "Calle Niza", b: "Avenida Insurgentes Sur"}
+      - {a: "Calle Florencia", b: "Avenida Chapultepec"}
+      - {a: "Calle Florencia", b: "Avenida Paseo de la Reforma"}
+      - {a: "Avenida Morelos", b: "Calle Ignacio Ramírez"}
+  - id: mexicocity_grand
+    kind: grand
+    note: "Chapultepec to the Zócalo: east on Río de la Loza, up Eje Central (Lázaro Cárdenas) past the Torre Latinoamericana to Bellas Artes, east on 5 de Mayo to the Zócalo and the cathedral, back west on Tacuba and Hidalgo past the Palacio Postal and the Alameda, down Reforma past the Monumento a Cuauhtémoc, the Ángel and the Diana Cazadora, down Sevilla and Salamanca, Álvaro Obregón, up Insurgentes over the Glorieta de los Insurgentes, east on Chapultepec (straight along Chapultepec under the Glorieta the autopilot gets stuck). The Castillo de Chapultepec and the Museo Nacional de Antropología lie in the park 1.5 km beyond the Diana (no kept road near the castle; a loop with them is longer than race.len_m.grand); the Fuente de Cibeles is two blocks off Salamanca."
+    start: {a: "Avenida Doctor Río de la Loza", b: "Avenida Balderas"}
+    via:
+      - {a: "Avenida Lázaro Cárdenas", b: "Avenida 5 de Mayo"}
+      - {a: "Calle Monte de Piedad", b: "Calle Tacuba"}
+      - {a: "Avenida Paseo de la Reforma", b: "Calle Sevilla"}
+      - {a: "Calle Sevilla", b: "Avenida Chapultepec"}
+      - {a: "Avenida Monterrey", b: "Avenida Álvaro Obregón"}
+      - {a: "Avenida Cuauhtémoc", b: "Avenida Doctor Río de la Loza"}

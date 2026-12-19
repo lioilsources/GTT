@@ -1,0 +1,29 @@
+# Race tracks of Jakarta (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: jakarta_monas
+    kind: short
+    note: "Monas: east on Perwira past Istiqlal, past the cathedral on Katedral and Pos, back west on Lapangan Banteng Utara and down Lapangan Banteng Barat, Pejambon, up Merdeka Timur past Gambir Station along the east side of Merdeka Square. The full loop around Merdeka Square (with the National Museum) is 3.6 km, longer than race.len_m.short."
+    start: {a: "Jalan Perwira", b: "Jalan Lapangan Banteng Barat"}
+    via:
+      - {a: "Jalan Lapangan Banteng Utara", b: "Jalan Budi Utomo"}
+      - {a: "Jalan Lapangan Banteng Barat", b: "Jalan Pejambon"}
+      - {a: "Jalan Medan Merdeka Timur", b: "Jalan Pejambon"}
+  - id: jakarta_kota_tua_eight
+    kind: eight
+    note: "Kota Tua: west on Kopi, down Gedong Panjang and Pejagalan, east through the Perniagaan streets of Glodok, up Pintu Kecil, west on Malaka, up Malaka II and Tiang Bendera V, east on Tiang Bendera Raya, down Kali Besar Barat along the canal past Toko Merah; crossing at Kopi × Malaka II × Tiang Bendera V. Fatahillah Square is a pedestrian zone a block east. Jakarta Kota Station, the Kota Intan Bridge and Museum Bahari are left out: the east bank and Tongkol drain east and north, and a loop that takes them back to Kali Besar crosses itself more than once or is longer than race.len_m.eight."
+    start: {a: "Jalan Kopi", b: "Jalan Roa Malaka Selatan"}
+    via:
+      - {a: "Jalan Kopi", b: "Jalan Gedong Panjang"}
+      - {a: "Jalan Toko Tiga", b: "Jalan Pintu Kecil"}
+      - {a: "Jalan Malaka", b: "Jalan Malaka II"}
+      - {a: "Jalan Tiang Bendera V", b: "Jalan Tiang Bendera Raya"}
+  - id: jakarta_grand
+    kind: grand
+    note: "Thamrin and Sudirman: down Thamrin to Selamat Datang (Bundaran HI), along Sudirman to Dukuh Atas, through Menteng past Taman Suropati, up Menteng Raya to Gambir, around Lapangan Banteng past the cathedral, Veteran past Istiqlal, around Merdeka Square past Monas. Gelora Bung Karno is 5 km down Sudirman: a loop with it is longer than race.len_m.grand."
+    start: {a: "Jalan Mohammad Husni Thamrin", b: "Jalan Sunda"}
+    via:
+      - {a: "Jalan Jenderal Sudirman", b: "Jalan Blora"}
+      - taman_suropati
+      - {a: "Jalan Medan Merdeka Timur", b: "Jalan Pejambon"}
+      - {a: "Jalan Lapangan Banteng Timur", b: "Jalan Lapangan Banteng Selatan"}

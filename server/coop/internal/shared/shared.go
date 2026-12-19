@@ -1429,6 +1429,7 @@ var Cities = []City{
 			{ID: "bar_juice_valiasr", Kind: "bar", Minigame: -1, XDm: 7675, YDm: 19459},
 		},
 		Districts: []string{"Azadi", "Tarasht", "Tohid", "University", "Laleh Park", "Keshavarz", "Valiasr", "Haft-e Tir", "Ferdowsi", "Baharestan", "Amirieh", "Hasan Abad", "Arg", "Bazaar", "Yusef Abad", "Abbas Abad", "Vanak"},
+		Races:     []string{"tehran_laleh_park", "tehran_valiasr_eight", "tehran_grand"},
 	},
 	{
 		ID: "jakarta", OriginLat: -6.1754, OriginLon: 106.8272,
@@ -1514,6 +1515,7 @@ var Cities = []City{
 			{ID: "bar_cikini", Kind: "bar", Minigame: -1, XDm: 11387, YDm: -15123},
 		},
 		Districts: []string{"Sunda Kelapa", "Kota Tua", "Glodok", "Mangga Besar", "Tamansari", "Pasar Baru", "Harmoni", "Medan Merdeka", "Senen", "Tanah Abang", "Thamrin", "Cikini", "Menteng", "Setiabudi", "Semanggi", "Senayan"},
+		Races:     []string{"jakarta_monas", "jakarta_kota_tua_eight", "jakarta_grand"},
 	},
 	{
 		ID: "buenosaires", OriginLat: -34.608, OriginLon: -58.378,
@@ -1599,6 +1601,7 @@ var Cities = []City{
 			{ID: "bar_milonga_sur", Kind: "bar", Minigame: -1, XDm: 7322, YDm: -16123},
 		},
 		Districts: []string{"Reserva Ecológica", "La Boca", "Barracas", "Puerto Madero", "Constitución", "San Telmo", "Balvanera", "Monserrat", "Microcentro", "San Nicolás", "Palermo", "Retiro", "Recoleta"},
+		Races:     []string{"buenosaires_9_de_julio", "buenosaires_puerto_madero_eight", "buenosaires_grand"},
 	},
 	{
 		ID: "mexicocity", OriginLat: 19.426, OriginLon: -99.158,
@@ -1684,6 +1687,7 @@ var Cities = []City{
 			{ID: "bar_cantina_centro", Kind: "bar", Minigame: -1, XDm: 22546, YDm: 9452},
 		},
 		Districts: []string{"Bosque de Chapultepec", "Condesa", "Roma", "Doctores", "Zona Rosa", "Cuauhtémoc", "Juárez", "Tabacalera", "San Rafael", "Guerrero", "Alameda", "Centro Histórico"},
+		Races:     []string{"mexicocity_condesa", "mexicocity_reforma_eight", "mexicocity_grand"},
 	},
 	{
 		ID: "bangkok", OriginLat: 13.742, OriginLon: 100.515,
@@ -1775,6 +1779,7 @@ var Cities = []City{
 			{ID: "bar_silom", Kind: "bar", Minigame: -1, XDm: 19442, YDm: -14455},
 		},
 		Districts: []string{"Thonburi", "Banglamphu", "Rattanakosin", "Wat Saket", "Pak Khlong Talat", "Sampeng", "Yaowarat", "Talat Noi", "Hua Lamphong", "Siam", "Ratchaprasong", "Sam Yan", "Lumphini", "Bang Rak", "Silom", "Sathorn"},
+		Races:     []string{"bangkok_rattanakosin", "bangkok_yaowarat_eight", "bangkok_grand"},
 	},
 	{
 		ID: "mumbai", OriginLat: 18.945, OriginLon: 72.82,

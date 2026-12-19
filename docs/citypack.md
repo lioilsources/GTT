@@ -136,6 +136,32 @@ ke Clock Tower a Cultural Centre, severní k Temple Street; křížení Nathan �
 `hongkong_island_grand` 10,1 km (Gloucester Road kolem Noonday Gun k Victoria Parku, Queen's Road
 East, serpentina Cotton Tree Drive a Garden Road; balíček má jen jeden tubus Cross-Harbour Tunnel
 a Peak Road na vrcholu končí, takže chybí okruh přes přístav i přes Peak).
+**Teherán (R3, 2026-12-19).** `tehran_laleh_park` 2,7 km × 3 (Kargar, Keshavarz, Hejab a Fatemi
+kolem parku Laleh; brána univerzity je o dva bloky jižněji), `tehran_valiasr_eight` 5,2 km × 1
+(Ferdosi, Valiasr, Takht-e Jamshid, křížení Hafez × Enghelab), `tehran_grand` 10,1 km (Ferdosi,
+Azadi, Karegar, Moniriyeh; věž Azadi je 5 km na západ, Golestán a bazar v uličkách bez silnic).
+**Jakarta (R3).** `jakarta_monas` 3,2 km × 2 (Lapangan Banteng a Medan Merdeka Timur; celý okruh
+kolem náměstí Merdeka má 3,6 km), `jakarta_kota_tua_eight` 3,9 km × 2 (Kopi, Gedong Panjang, Pintu
+Kecil, Malaka; nádraží Kota a Kota Intan za kanálem bez průjezdu), `jakarta_grand` 11,4 km
+(Thamrin, Sudirman, Taman Suropati, Monas, Lapangan Banteng; GBK je 5 km stranou).
+**Buenos Aires (R3).** `buenosaires_9_de_julio` 3,0 km × 2 (Avenida de Mayo, Callao, Corrientes;
+Colón dva bloky severně), `buenosaires_puerto_madero_eight` 4,7 km × 2 (Plaza de Mayo, doky,
+křížení Moreau de Justo × Belgrano u mostu přes dok; Puente de la Mujer je jen pro pěší),
+`buenosaires_grand` 11,1 km (Paseo Colón, Libertador, Alvear, 9 de Julio; La Boca a Floralis
+Genérica by trať prodloužily).
+**Mexiko (R3).** `mexicocity_condesa` 2,5 km × 4 (kolem Parque México a Parque España; ovál
+Amsterdam nemá ponechané silnice), `mexicocity_reforma_eight` 5,1 km × 1 (Revolución, Cuauhtémoc,
+Glorieta, Ángel, křížení Insurgentes × Reforma; Diana je až na velké trati), `mexicocity_grand`
+10,8 km (Eje Central, Bellas Artes, Zócalo, Alameda, Reforma s Ángelem a Dianou; rovně po
+Chapultepecu pod Glorietou autopilot uvízne, trať jede po Insurgentes; Chapultepec s hradem
+a muzeem by ji prodloužily přes 12 km). Most #2883 trať nepoužívá.
+**Bangkok (R3).** `bangkok_rattanakosin` 2,5 km × 3 (Bamrung Mueang u Obří houpačky, Maha Chai
+u Loha Prasat, Ratchadamnoen kolem Pomníku demokracie, Tanao; Zlatá hora o blok východně, pevnost
+Phra Sumen 1 km severně), `bangkok_yaowarat_eight` 3,5 km × 2 (Yaowarat, Charoen Krung u Wat
+Mangkon, křížení Ratchawong × Yaowarat; Wat Traimit a Hua Lamphong za jednosměrkami opačným
+směrem), `bangkok_grand` 11,7 km (Rama IV od Hua Lamphong k Lumphini, Surawong, Charoen Krung,
+Yaowarat, Memorial Bridge, Pak Khlong Talat; druhý břeh s Wat Arun, Wat Pho a MahaNakhon by trať
+prodloužily na 18 km).
 
 ## Terén (M5, `specs/terrain.md`)
 
