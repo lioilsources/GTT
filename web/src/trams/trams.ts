@@ -214,12 +214,37 @@ export class Trams {
     };
   }
 
+  /**
+   * Traffic switch (specs/trams.md v7): false = no new trams, addTram gives nothing, running ones
+   * vanish out of shot (head farther than spawn_min_m) or after traffic.off_clear_s. Back to true
+   * spawns only in the ring, never from initial_min_m.
+   */
+  get live(): boolean {
+    return this.live_;
+  }
+
+  set live(v: boolean) {
+    if (v === this.live_) return;
+    this.live_ = v;
+    this.offT = 0;
+    if (v) {
+      this.fresh = false;
+      this.ringOnly = true;
+    }
+  }
+
+  private live_ = true;
+  private offT = 0;
+  /** After the switch comes back on: an empty surrounding fills from spawn_min_m, not initial_min_m. */
+  private ringOnly = false;
+
   /** Removes all trams and refills around the player on the next step. */
   reset(): void {
     for (const tr of this.trams) for (const c of tr.cars) this.world.destroyBody(c.body);
     this.trams.length = 0;
     this.items.length = 0;
     this.fresh = true;
+    this.ringOnly = false;
   }
 
   destroy(): void {
@@ -235,13 +260,16 @@ export class Trams {
     this.pvx = pv.x;
     this.pvy = pv.y;
     const px = player.x, py = player.y;
-    const d2 = t.despawnM * t.despawnM;
+    const off = !this.live_;
+    if (off) this.offT += dt;
+    const gone = off && this.offT >= this.tuning.traffic.offClearS;
+    const d2 = off ? t.spawnMinM * t.spawnMinM : t.despawnM * t.despawnM;
     for (let i = this.trams.length - 1; i >= 0; i--) {
       const h = this.trams[i]!.cars[0]!;
       const dx = h.x - px, dy = h.y - py;
-      if (dx * dx + dy * dy > d2) this.remove(i);
+      if (gone || dx * dx + dy * dy > d2) this.remove(i);
     }
-    this.spawn(dt, px, py);
+    if (!off) this.spawn(dt, px, py);
     for (let i = this.trams.length - 1; i >= 0; i--) {
       const tr = this.trams[i]!;
       if (tr.swayT >= 0) tr.swayT += dt;
@@ -303,9 +331,10 @@ export class Trams {
     if (!this.fresh && this.spawnTimer < t.spawnIntervalS) return;
     this.fresh = false;
     this.spawnTimer = 0;
+    if (this.trams.length > 0) this.ringOnly = false;
     if (this.trams.length >= t.maxTrams) return;
     // An empty city around the player (start, teleport) fills from initial_min_m.
-    const rMin = this.trams.length === 0 ? t.initialMinM : t.spawnMinM;
+    const rMin = this.trams.length === 0 && !this.ringOnly ? t.initialMinM : t.spawnMinM;
     const rMax = t.spawnMaxM;
     const c = this.cands;
     c.length = 0;
@@ -344,7 +373,7 @@ export class Trams {
   addTram(edge: number, dir: number, s: number): Tram | null {
     const t = this.tuning.trams;
     const e = this.graph.edges[edge];
-    if (!e || e.pointCount < 2 || this.trams.length >= t.maxTrams) return null;
+    if (!this.live_ || !e || e.pointCount < 2 || this.trams.length >= t.maxTrams) return null;
     const d = dir > 0 ? 1 : -1;
     const tr = new Tram(this.nextId++, e, d, Math.max(0, Math.min(s, e.length)), new Prng(this.rng.nextU32()), t.trailPoints);
     tr.enteredAt = this.stepCount;
