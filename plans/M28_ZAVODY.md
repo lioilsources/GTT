@@ -34,7 +34,7 @@ počítači smí hned po R2); R6 nakonec.
 | Fáze | PR | Stav |
 |---|---|---|
 | R0 | – | todo |
-| R1 | – | todo |
+| R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | – | todo |
 | R3 | – | todo |
 | R4 | – | todo |
