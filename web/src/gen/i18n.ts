@@ -2612,6 +2612,21 @@ export type MessageKey =
   | "race_prague_new_town_title"
   | "race_prague_vinohrady_eight_title"
   | "race_prague_grand_title"
+  | "race_tehran_laleh_park_title"
+  | "race_tehran_valiasr_eight_title"
+  | "race_tehran_grand_title"
+  | "race_jakarta_monas_title"
+  | "race_jakarta_kota_tua_eight_title"
+  | "race_jakarta_grand_title"
+  | "race_buenosaires_9_de_julio_title"
+  | "race_buenosaires_puerto_madero_eight_title"
+  | "race_buenosaires_grand_title"
+  | "race_mexicocity_condesa_title"
+  | "race_mexicocity_reforma_eight_title"
+  | "race_mexicocity_grand_title"
+  | "race_bangkok_rattanakosin_title"
+  | "race_bangkok_yaowarat_eight_title"
+  | "race_bangkok_grand_title"
   | "raceNoTracks"
   | "raceWantedBlock"
   | "raceYou"
@@ -5238,6 +5253,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "Nové Město",
     race_prague_vinohrady_eight_title: "Vinohradská osmička",
     race_prague_grand_title: "Velký pražský",
+    race_tehran_laleh_park_title: "Park Laleh",
+    race_tehran_valiasr_eight_title: "Osmička Valiasr",
+    race_tehran_grand_title: "Velký teheránský",
+    race_jakarta_monas_title: "Monas",
+    race_jakarta_kota_tua_eight_title: "Osmička Kota Tua",
+    race_jakarta_grand_title: "Velký jakartský",
+    race_buenosaires_9_de_julio_title: "9 de Julio",
+    race_buenosaires_puerto_madero_eight_title: "Osmička Puerto Madero",
+    race_buenosaires_grand_title: "Velký buenosaireský",
+    race_mexicocity_condesa_title: "Condesa",
+    race_mexicocity_reforma_eight_title: "Osmička Reforma",
+    race_mexicocity_grand_title: "Z Chapultepecu na Zócalo",
+    race_bangkok_rattanakosin_title: "Rattanakosin",
+    race_bangkok_yaowarat_eight_title: "Osmička Yaowarat",
+    race_bangkok_grand_title: "Řeka a Lumphini",
     raceNoTracks: "V tomhle městě zatím nejsou tratě",
     raceWantedBlock: "Nejdřív se zbav policie",
     raceYou: "Ty",
@@ -7862,6 +7892,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "New Town",
     race_prague_vinohrady_eight_title: "Vinohrady figure eight",
     race_prague_grand_title: "Grand Prague",
+    race_tehran_laleh_park_title: "Laleh Park",
+    race_tehran_valiasr_eight_title: "Valiasr figure eight",
+    race_tehran_grand_title: "Grand Tehran",
+    race_jakarta_monas_title: "Monas",
+    race_jakarta_kota_tua_eight_title: "Kota Tua figure eight",
+    race_jakarta_grand_title: "Grand Jakarta",
+    race_buenosaires_9_de_julio_title: "9 de Julio",
+    race_buenosaires_puerto_madero_eight_title: "Puerto Madero figure eight",
+    race_buenosaires_grand_title: "Grand Buenos Aires",
+    race_mexicocity_condesa_title: "Condesa",
+    race_mexicocity_reforma_eight_title: "Reforma figure eight",
+    race_mexicocity_grand_title: "Chapultepec to the Zócalo",
+    race_bangkok_rattanakosin_title: "Rattanakosin",
+    race_bangkok_yaowarat_eight_title: "Yaowarat figure eight",
+    race_bangkok_grand_title: "River and Lumphini",
     raceNoTracks: "No race tracks in this city yet",
     raceWantedBlock: "Lose the police first",
     raceYou: "You",
