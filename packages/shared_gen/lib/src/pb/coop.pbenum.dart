@@ -337,5 +337,92 @@ class EndReason extends $pb.ProtobufEnum {
   const EndReason._(super.value, super.name);
 }
 
+class RacePhase extends $pb.ProtobufEnum {
+  static const RacePhase RACE_NONE =
+      RacePhase._(0, _omitEnumNames ? '' : 'RACE_NONE');
+  static const RacePhase RACE_OPEN =
+      RacePhase._(1, _omitEnumNames ? '' : 'RACE_OPEN');
+  static const RacePhase RACE_GATHER =
+      RacePhase._(2, _omitEnumNames ? '' : 'RACE_GATHER');
+  static const RacePhase RACE_LIGHTS =
+      RacePhase._(3, _omitEnumNames ? '' : 'RACE_LIGHTS');
+  static const RacePhase RACE_RUN =
+      RacePhase._(4, _omitEnumNames ? '' : 'RACE_RUN');
+  static const RacePhase RACE_DONE =
+      RacePhase._(5, _omitEnumNames ? '' : 'RACE_DONE');
+
+  static const $core.List<RacePhase> values = <RacePhase>[
+    RACE_NONE,
+    RACE_OPEN,
+    RACE_GATHER,
+    RACE_LIGHTS,
+    RACE_RUN,
+    RACE_DONE,
+  ];
+
+  static final $core.List<RacePhase?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static RacePhase? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const RacePhase._(super.value, super.name);
+}
+
+class RaceRefuseReason extends $pb.ProtobufEnum {
+  static const RaceRefuseReason RACE_REFUSE_NONE =
+      RaceRefuseReason._(0, _omitEnumNames ? '' : 'RACE_REFUSE_NONE');
+  static const RaceRefuseReason RACE_REFUSE_BUSY =
+      RaceRefuseReason._(1, _omitEnumNames ? '' : 'RACE_REFUSE_BUSY');
+  static const RaceRefuseReason RACE_REFUSE_FULL =
+      RaceRefuseReason._(2, _omitEnumNames ? '' : 'RACE_REFUSE_FULL');
+  static const RaceRefuseReason RACE_REFUSE_PACK =
+      RaceRefuseReason._(3, _omitEnumNames ? '' : 'RACE_REFUSE_PACK');
+  static const RaceRefuseReason RACE_REFUSE_CLOSED =
+      RaceRefuseReason._(4, _omitEnumNames ? '' : 'RACE_REFUSE_CLOSED');
+
+  static const $core.List<RaceRefuseReason> values = <RaceRefuseReason>[
+    RACE_REFUSE_NONE,
+    RACE_REFUSE_BUSY,
+    RACE_REFUSE_FULL,
+    RACE_REFUSE_PACK,
+    RACE_REFUSE_CLOSED,
+  ];
+
+  static final $core.List<RaceRefuseReason?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static RaceRefuseReason? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const RaceRefuseReason._(super.value, super.name);
+}
+
+class RaceOut extends $pb.ProtobufEnum {
+  static const RaceOut RACE_OUT_NONE =
+      RaceOut._(0, _omitEnumNames ? '' : 'RACE_OUT_NONE');
+  static const RaceOut RACE_OUT_GAVEUP =
+      RaceOut._(1, _omitEnumNames ? '' : 'RACE_OUT_GAVEUP');
+  static const RaceOut RACE_OUT_AWAY =
+      RaceOut._(2, _omitEnumNames ? '' : 'RACE_OUT_AWAY');
+  static const RaceOut RACE_OUT_DNF =
+      RaceOut._(3, _omitEnumNames ? '' : 'RACE_OUT_DNF');
+  static const RaceOut RACE_OUT_WRECKED =
+      RaceOut._(4, _omitEnumNames ? '' : 'RACE_OUT_WRECKED');
+
+  static const $core.List<RaceOut> values = <RaceOut>[
+    RACE_OUT_NONE,
+    RACE_OUT_GAVEUP,
+    RACE_OUT_AWAY,
+    RACE_OUT_DNF,
+    RACE_OUT_WRECKED,
+  ];
+
+  static final $core.List<RaceOut?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static RaceOut? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const RaceOut._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

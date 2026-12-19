@@ -69,13 +69,14 @@ type Hub struct {
 	log   *slog.Logger
 	Stats Stats
 
-	mu     sync.Mutex
-	rooms  map[uint32][]*room // city → instances
-	online map[string]*Session
-	byIP   map[string]int
-	tick   uint64
-	s4     s4hub
-	s5     s5hub
+	mu      sync.Mutex
+	rooms   map[uint32][]*room // city → instances
+	online  map[string]*Session
+	byIP    map[string]int
+	tick    uint64
+	s4      s4hub
+	s5      s5hub
+	raceSeq uint32 // last race id (protocol 6)
 }
 
 type room struct {
@@ -83,6 +84,7 @@ type room struct {
 	members        map[uint32]*Session // slot → session
 	lastDots       time.Time
 	shots          map[uint32]time.Time // S5: last MeetShot per landmark
+	race           *roomRace            // protocol 6: the one race of the room (nil = none)
 }
 
 // New makes a hub. rnd supplies party codes (crypto/rand.Reader in the server).
@@ -296,6 +298,20 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		s.moveAck(body.MoveAck, now)
 	case *pb.ClientMsg_MeetShot:
 		s.meetShot(body.MeetShot, now)
+	case *pb.ClientMsg_RaceNew:
+		s.raceNew(body.RaceNew, now)
+	case *pb.ClientMsg_RaceJoin:
+		s.raceJoin(body.RaceJoin, now)
+	case *pb.ClientMsg_RaceReady:
+		s.raceReady(body.RaceReady, now)
+	case *pb.ClientMsg_RaceCp:
+		s.raceCp(body.RaceCp, now)
+	case *pb.ClientMsg_RaceLeave:
+		s.raceLeave(body.RaceLeave, now)
+	case *pb.ClientMsg_RaceDmg:
+		s.raceDmg(body.RaceDmg, now)
+	case *pb.ClientMsg_RaceHit:
+		s.raceHit(body.RaceHit, now)
 	case *pb.ClientMsg_Where:
 		if s.room == nil || int(body.Where.District) > len(shared.Cities[s.room.city].Districts) {
 			h.drop(DropRange)
@@ -351,7 +367,7 @@ func (s *Session) handleHello(m *pb.Hello, now time.Time) {
 	defer h.mu.Unlock()
 	if old := h.online[string(m.Id)]; old != nil {
 		// the same device again (a new tab or a reconnect before the old socket timed out)
-		old.leave()
+		old.leave(now)
 		old.sink.Close()
 	} else {
 		h.Stats.Players.Add(1)
@@ -377,7 +393,7 @@ func (s *Session) Close(now time.Time) {
 	}
 	h.Stats.Conns.Add(-1)
 	if s.hello {
-		s.leave()
+		s.leave(now)
 		if h.online[string(s.id)] == s {
 			delete(h.online, string(s.id))
 			h.Stats.Players.Add(-1)
@@ -389,11 +405,12 @@ func (s *Session) Close(now time.Time) {
 	}
 }
 
-func (s *Session) leave() {
+func (s *Session) leave(now time.Time) {
 	r := s.room
 	if r == nil {
 		return
 	}
+	s.raceExit(r, now)
 	delete(r.members, s.slot)
 	for _, o := range r.members {
 		delete(o.sent, s)
@@ -451,8 +468,12 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 			h.log.Error("join party", "err", err)
 		}
 	}
-	s.leave()
-	r := h.pick(j.City, s.party, s.matchRoom(j.City))
+	s.leave(now)
+	prefer := s.raceRoom(j.City)
+	if prefer == nil {
+		prefer = s.matchRoom(j.City)
+	}
+	r := h.pick(j.City, s.party, prefer)
 	s.room = r
 	s.slot = freeSlot(r)
 	s.color = freeColor(r)
@@ -471,6 +492,7 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 	s.deliverThanks()
 	s.matchBack(now)
 	s.sendPartyWeek(now)
+	s.raceEnter(now)
 }
 
 // pick: the instance of the match opponent (S4) or with a party member and room, else the fullest
@@ -783,8 +805,9 @@ func (s *Session) rename(n *pb.Name, now time.Time) {
 }
 
 type cand struct {
-	o *Session
-	d float64
+	o      *Session
+	d      float64
+	racing bool // protocol 6: both race in the room race (full rate, any distance)
 }
 
 // Tick sends poses and map dots; the server calls it send_hz times a second.
@@ -794,6 +817,7 @@ func (h *Hub) Tick(now time.Time) {
 	h.tick++
 	h.matchTick(now)
 	h.s5Tick(now)
+	h.raceTick(now)
 	farEvery := uint64(max(1, shared.SendHz/shared.FarHz))
 	var cs []cand
 	for _, list := range h.rooms {
@@ -808,11 +832,17 @@ func (h *Hub) Tick(now time.Time) {
 					if o == s || o.pose == nil || s.blocks(o) {
 						continue
 					}
-					if d, ok := s.near(o); ok {
-						cs = append(cs, cand{o, d})
+					if racing(s, o) {
+						d, _ := s.near(o)
+						cs = append(cs, cand{o, d, true})
+					} else if d, ok := s.near(o); ok {
+						cs = append(cs, cand{o, d, false})
 					}
 				}
 				sort.Slice(cs, func(i, j int) bool {
+					if cs[i].racing != cs[j].racing {
+						return cs[i].racing
+					}
 					if cs[i].d != cs[j].d {
 						return cs[i].d < cs[j].d
 					}
@@ -820,7 +850,7 @@ func (h *Hub) Tick(now time.Time) {
 				})
 				var poses []*pb.PeerPose
 				for i, c := range cs {
-					if i >= shared.AoiFull && h.tick%farEvery != 0 {
+					if !c.racing && i >= shared.AoiFull && h.tick%farEvery != 0 {
 						continue
 					}
 					if s.sent[c.o] == c.o.poseSeq {

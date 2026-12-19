@@ -89,6 +89,15 @@ func (s *Session) sendBoard(now time.Time) {
 	for _, c := range chs {
 		b.Challenges = append(b.Challenges, &pb.Challenge{Spot: c.Spot, Best: pbBest(&c.Best), Seed: c.Seed, AgeS: c.AgeS})
 	}
+	if s.protocol >= 6 {
+		races, err := h.store.RaceRecords(s.room.city, -1, now)
+		if err != nil {
+			h.log.Error("race records", "err", err)
+		}
+		for _, r := range races {
+			b.Races = append(b.Races, pbRaceRecord(r))
+		}
+	}
 	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Board{Board: b}})
 }
 

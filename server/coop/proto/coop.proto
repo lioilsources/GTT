@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v7, protocol 5): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v8, protocol 6): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -45,6 +45,13 @@ message ClientMsg {
     Move move = 28;
     MoveAck move_ack = 29;
     MeetShot meet_shot = 30;       // protocol 5 (S5)
+    RaceNew race_new = 31;         // protocol 6 (M28-R4, races)
+    RaceJoin race_join = 32;
+    RaceReady race_ready = 33;
+    RaceCp race_cp = 34;
+    RaceLeave race_leave = 35;
+    RaceDmg race_dmg = 36;
+    RaceHit race_hit = 37;
   }
 }
 
@@ -348,6 +355,12 @@ message ServerMsg {
     MatchEnd match_end = 22;
     MeetShotGo meet_shot_go = 23;     // protocol 5 (S5)
     PartyWeek party_week = 24;
+    RaceOpen race_open = 25;          // protocol 6 (M28-R4, races)
+    RaceRefuse race_refuse = 26;
+    RaceField race_field = 27;
+    RaceState race_state = 28;
+    RaceHit race_hit = 29;
+    RaceEnd race_end = 30;
   }
 }
 
@@ -485,6 +498,7 @@ message Board {
   uint32 city = 1;
   repeated SpotRecord records = 2;
   repeated Challenge challenges = 3;  // the best coop.challenges_per_spot per spot
+  repeated RaceRecord races = 4;      // protocol 6: track records of the city (tracks with a record)
 }
 
 message Note {
@@ -626,4 +640,175 @@ message PartyWeek {
   uint32 week = 1;      // floor((floor(t / 86400) + 3) / 7)
   uint64 dm = 2;        // decimetres so far
   uint64 goal_dm = 3;   // coop.party_week_km in decimetres
+}
+
+// ---------- races, protocol 6 (specs/coop.md v8 "Závody", Prompts/10 chapter 10)
+//
+// One race per room (instance of a city), memory only. The server runs the P0 module race
+// (specs/race.md, server/coop/internal/race) without the track: phases, entries, grid, the
+// checkpoint bounds and the order of the people. It never simulates driving (C7); the computer
+// drivers are a pure function of time that every client computes itself.
+
+// Announce a race (button, invitation, rematch). The pack values let the server check the bounds
+// without city packs: ncp and len_dm of the track in the sender's pack (len_dm must lie in the
+// race.len_m band of the track kind), fp = the track fingerprint of races.pb.
+message RaceNew {
+  uint32 track = 1;     // races.yaml order of the room's city
+  uint32 laps = 2;      // 1..race.laps_max
+  bool collisions = 3;  // derby (chapter 6a)
+  uint32 fp = 4;
+  uint32 tier = 5;      // licence class 0..4 (D..S)
+  uint32 ncp = 6;       // checkpoints of one lap (with the start line)
+  uint32 len_dm = 7;    // lap length (P0 integer length)
+}
+
+// Enter the open race (only in phase open). fp must equal the announcer's.
+message RaceJoin {
+  uint32 race = 1;
+  uint32 fp = 2;
+  uint32 tier = 3;
+}
+
+// The own car stands in the grid zone: the next free grid slot (who comes first stands in front).
+message RaceReady {
+  uint32 race = 1;
+}
+
+// A checkpoint passed: lap, checkpoint index (0 = the line, closes a lap), race time in ms.
+message RaceCp {
+  uint32 race = 1;
+  uint32 lap = 2;
+  uint32 cp = 3;
+  uint32 ms = 4;
+}
+
+// Give up (raceGiveUp). Before the lights it leaves the entries.
+message RaceLeave {
+  uint32 race = 1;
+}
+
+// Derby: the own damage, only grows, at most once per race.derby.dmg_rate_s.
+message RaceDmg {
+  uint32 race = 1;
+  uint32 hp = 2;
+}
+
+// Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
+// with by = 1 when the sender drove into the driver (attacker), else 0; server → every racer (the
+// sender too, in the server's order) with by = racer index + 1 of the attacker (0 = nobody).
+message RaceHit {
+  uint32 race = 1;
+  uint32 k = 2;
+  uint32 ms = 3;
+  uint32 dv = 4;
+  uint32 by = 5;
+}
+
+enum RacePhase {
+  RACE_NONE = 0;
+  RACE_OPEN = 1;      // entries open
+  RACE_GATHER = 2;    // to the grid
+  RACE_LIGHTS = 3;
+  RACE_RUN = 4;
+  RACE_DONE = 5;
+}
+
+// The race of the room: to everyone of protocol 6 in the room when it is announced, to whoever
+// enters the room while it lasts, and with RACE_REFUSE_BUSY to a second RaceNew.
+message RaceOpen {
+  uint32 race = 1;       // server id of the race, 1..
+  uint32 track = 2;
+  uint64 start_ms = 3;   // T0 (server time): the lights go out
+  uint32 from = 4;       // slot of who announced it
+  uint32 laps = 5;
+  bool collisions = 6;
+  uint32 fp = 7;
+  RacePhase phase = 8;
+  uint32 people = 9;     // people entered so far
+}
+
+enum RaceRefuseReason {
+  RACE_REFUSE_NONE = 0;
+  RACE_REFUSE_BUSY = 1;    // a race is on in this room already (RaceOpen follows)
+  RACE_REFUSE_FULL = 2;    // race.field people in it already (also when it would meet a block)
+  RACE_REFUSE_PACK = 3;    // other track fingerprint: another version of the city pack
+  RACE_REFUSE_CLOSED = 4;  // entries closed or no such race
+}
+
+message RaceRefuse {
+  uint32 race = 1;
+  RaceRefuseReason reason = 2;
+}
+
+// One person in the race; the index in RaceField.racers is the racer index of RaceState and RaceEnd.
+message RaceRacer {
+  bytes id = 1;      // 16 bytes
+  uint32 slot = 2;   // slot in the room (0 = not in the room right now)
+  uint32 tier = 3;
+  sint32 grid = 4;   // grid slot, -1 until standing
+  Name name = 5;
+}
+
+// The field: to every racer when the people or the grid change. From the gather on, ai computer
+// drivers k = 0.. fill the grid behind the people at level (1..5); seed drives them (specs/race.md).
+message RaceField {
+  uint32 race = 1;
+  repeated RaceRacer racers = 2;
+  uint32 ai = 3;
+  uint32 level = 4;
+  uint32 seed = 5;
+  uint64 start_ms = 6;
+  uint32 laps = 7;
+}
+
+enum RaceOut {
+  RACE_OUT_NONE = 0;
+  RACE_OUT_GAVEUP = 1;
+  RACE_OUT_AWAY = 2;
+  RACE_OUT_DNF = 3;      // out of bounds
+  RACE_OUT_WRECKED = 4;
+}
+
+// The progress of one person (P0 Entry); ms and best are -1 while none.
+message RaceRow {
+  uint32 i = 1;       // racer index in RaceField.racers
+  uint32 lap = 2;
+  uint32 cp = 3;
+  uint32 cp_ms = 4;
+  sint32 ms = 5;
+  sint32 best = 6;
+  RaceOut out = 7;
+  uint32 hp = 8;
+  uint32 td = 9;
+  uint32 w_cps = 10;  // wrecked: progress (cps) and race ms when it happened; the standings order wrecks by them
+  sint32 w_ms = 11;
+}
+
+// The progress of every person, at most race.state_hz times a second while it changes.
+message RaceState {
+  uint32 race = 1;
+  repeated RaceRow rows = 2;
+}
+
+// A track record: the best race time of the UTC day and of all time with its best lap.
+message RaceBest {
+  bytes id = 1;      // 16 bytes
+  Name name = 2;
+  uint32 ms = 3;
+  uint32 lap_ms = 4;
+}
+
+message RaceRecord {
+  uint32 track = 1;
+  RaceBest day = 2;
+  RaceBest all = 3;
+}
+
+// The end (phase done): the final order of the people as racer indices; the computer drivers each
+// client places itself from aiPos. record = the track record after this race (Board.races shape).
+message RaceEnd {
+  uint32 race = 1;
+  repeated uint32 order = 2;
+  RaceRecord record = 3;
+  uint64 end_ms = 4;    // server time of the end: every client places the computer drivers at it
 }

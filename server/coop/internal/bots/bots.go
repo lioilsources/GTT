@@ -31,6 +31,8 @@ type Bot struct {
 	Party       []byte
 	CrewSpeed   float64 // m/s of the crew bots (0 = 12)
 	N           int     // bot number in the run (ring slot, convoy order)
+	// Race (specs/coop.md v8): race mode, see race.go; nil = off.
+	Race *RaceBot
 
 	x, y, heading, speed float64
 	target               int
@@ -126,7 +128,12 @@ func (b *Bot) meetCentre(nowMs int64) (cx, cy float64, lm int) {
 func (b *Bot) Step(nowMs int64, dt float64) [][]byte {
 	c := shared.Cities[b.City]
 	var out [][]byte
-	if b.Park && (b.At != nil || len(c.Meet) > 0) {
+	if b.Joined && b.joinedMs == 0 {
+		b.joinedMs = nowMs
+	}
+	if b.Race != nil {
+		out = append(out, b.raceStep(nowMs)...)
+	} else if b.Park && (b.At != nil || len(c.Meet) > 0) {
 		// S5: stand on a ring of 18 m around the landmark, one slot per bot, pose at idle_send_hz
 		cx, cy, lm := b.meetCentre(nowMs)
 		a := float64(b.N) * 2 * math.Pi / 7
@@ -179,7 +186,7 @@ func (b *Bot) Step(nowMs int64, dt float64) [][]byte {
 		Seq: b.seq, TMs: uint32(nowMs) & 0xFFFF, XDm: int32(math.Round(b.x * 10)), YDm: int32(math.Round(b.y * 10)),
 		Heading: uint32(h) & 1023, SpeedCms: int32(b.speed * 100), Flags: uint32(pb.PoseFlag_POSE_FLAG_LIGHTS),
 	}}}))
-	if b.Joined && nowMs >= b.nextSignalMs {
+	if b.Joined && nowMs >= b.nextSignalMs && b.Race == nil {
 		if b.nextSignalMs != 0 {
 			kinds := []pb.SignalKind{pb.SignalKind_SIGNAL_HELLO, pb.SignalKind_SIGNAL_THANKS, pb.SignalKind_SIGNAL_NICE, pb.SignalKind_SIGNAL_FOLLOW_ME}
 			out = append(out, b.frame(&pb.ClientMsg{Body: &pb.ClientMsg_Signal{Signal: &pb.Signal{Kind: kinds[b.rng.IntN(len(kinds))]}}}))
@@ -262,6 +269,9 @@ func (b *Bot) Receive(f []byte) {
 	var m pb.ServerMsg
 	if proto.Unmarshal(f, &m) != nil {
 		return
+	}
+	if b.Race != nil {
+		b.raceReceive(&m)
 	}
 	switch x := m.Body.(type) {
 	case *pb.ServerMsg_Welcome:

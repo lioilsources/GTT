@@ -96,6 +96,11 @@ CREATE INDEX IF NOT EXISTS challenges_spot ON challenges (city, spot, id);
 CREATE INDEX IF NOT EXISTS notes_city ON notes (city);
 CREATE INDEX IF NOT EXISTS notes_id ON notes (id);
 CREATE INDEX IF NOT EXISTS traces_city ON traces (city, id);
+CREATE TABLE IF NOT EXISTS race_records (
+  city INTEGER NOT NULL, track INTEGER NOT NULL, day INTEGER NOT NULL, fp INTEGER NOT NULL,
+  id BLOB NOT NULL, ms INTEGER NOT NULL, lap_ms INTEGER NOT NULL, created_s INTEGER NOT NULL,
+  PRIMARY KEY (city, track, day)
+);
 CREATE TABLE IF NOT EXISTS party_weeks (
   code BLOB NOT NULL, week INTEGER NOT NULL, dm INTEGER NOT NULL, start_s INTEGER NOT NULL,
   PRIMARY KEY (code, week)
@@ -334,6 +339,7 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 		{`DELETE FROM notes WHERE created_s < ?`, t - shared.KeepNoteDays*86400},
 		{`DELETE FROM challenges WHERE created_s < ?`, t - shared.KeepChallengeDays*86400},
 		{`DELETE FROM records WHERE created_s < ? AND day >= 0`, t - shared.KeepChallengeDays*86400},
+		{`DELETE FROM race_records WHERE created_s < ? AND day >= 0`, t - shared.KeepChallengeDays*86400},
 		{`DELETE FROM party_members WHERE id IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contacts WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contact_wants WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
@@ -358,6 +364,7 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 	// S3: what belongs to a profile that is gone (the all-time records have no own deadline).
 	for _, q := range []string{
 		`DELETE FROM records WHERE id NOT IN (SELECT id FROM players)`,
+		`DELETE FROM race_records WHERE id NOT IN (SELECT id FROM players)`,
 		`DELETE FROM challenges WHERE id NOT IN (SELECT id FROM players)`,
 		`DELETE FROM notes WHERE id NOT IN (SELECT id FROM players)`,
 		`DELETE FROM traces WHERE id NOT IN (SELECT id FROM players)`,
