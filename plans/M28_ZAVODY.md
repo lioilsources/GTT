@@ -45,7 +45,7 @@ počítači smí hned po R2); R6 nakonec.
 | R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804) | P0 hotov; W hotov: `specs/raceworld.md` v1, scénáře `scenarios/race/`, parita F-226–F-229 (web done). F zbývá, viz poznámka níže |
-| R3 | – | todo |
+| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia | wip: Havana, Paříž, Londýn, Berlín, Řím a Tokio, Moskva, Istanbul, Rio, Hongkong hotové (30 tratí, autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly); čeká na Ol1na (náhledy, K10) |
 | R4 | shared/races-coop | server a protokol 6 hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-230); W klient po něm, F zbývá. Měření níž |
 | R5 | – | todo |
 | R6 | – | todo |

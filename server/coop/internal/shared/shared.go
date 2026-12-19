@@ -668,6 +668,8 @@ var Cities = []City{
 			{ID: "bar_yurakucho", Kind: "bar", Minigame: -1, XDm: -3703, YDm: -6338},
 		},
 		Districts: []string{"Marunouchi", "Kōkyo", "Ginza", "Nihonbashi", "Tsukiji", "Shimbashi", "Kasumigaseki", "Akasaka", "Roppongi", "Kudan", "Kanda", "Akihabara", "Ueno", "Asakusa", "Oshiage", "Ryōgoku"},
+		Races:     []string{"tokyo_ginza", "tokyo_palace_eight", "tokyo_sumida_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "moscow", OriginLat: 55.7539, OriginLon: 37.6208,
@@ -754,6 +756,8 @@ var Cities = []City{
 			{ID: "bar_chistye_prudy", Kind: "bar", Minigame: -1, XDm: 13266, YDm: 10675},
 		},
 		Districts: []string{"Kremlin", "Kitay-gorod", "Tverskoy", "Meshchansky", "Basmanny", "Taganka", "Zamoskvorechye", "Yakimanka", "Khamovniki", "Arbat", "Presnensky"},
+		Races:     []string{"moscow_manege", "moscow_zamoskvorechye", "moscow_garden_ring"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "istanbul", OriginLat: 41.0175, OriginLon: 28.974,
@@ -847,6 +851,8 @@ var Cities = []City{
 			{ID: "ferry_kadikoy", Kind: "ferry", Minigame: -1, XDm: 40690, YDm: -28355},
 		},
 		Districts: []string{"Sultanahmet", "Eminönü", "Beyazıt", "Kumkapı", "Aksaray", "Fatih", "Karaköy", "Galata", "Cihangir", "Beyoğlu", "Taksim", "Kabataş", "Beşiktaş", "Ortaköy", "Beylerbeyi", "Kuzguncuk", "Üsküdar", "Harem", "Kadıköy"},
+		Races:     []string{"istanbul_galata", "istanbul_sultanahmet", "istanbul_bosphorus"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "rio", OriginLat: -22.94, OriginLon: -43.19,
@@ -934,6 +940,8 @@ var Cities = []City{
 			{ID: "bar_lapa", Kind: "bar", Minigame: -1, XDm: 11264, YDm: 28355},
 		},
 		Districts: []string{"Saúde", "Lapa", "Centro", "Cidade Nova", "Glória", "Catete", "Cosme Velho", "Laranjeiras", "Santa Teresa", "Flamengo", "Humaitá", "Urca", "Leme", "Ipanema", "Copacabana", "Botafogo", "Lagoa", "Jardim Botânico", "Corcovado"},
+		Races:     []string{"rio_copacabana", "rio_arpoador_eight", "rio_centro_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "hongkong", OriginLat: 22.286, OriginLon: 114.161,
@@ -1024,6 +1032,8 @@ var Cities = []City{
 			{ID: "ferry_tsim_sha_tsui", Kind: "ferry", Minigame: -1, XDm: 7511, YDm: 8896},
 		},
 		Districts: []string{"Sheung Wan", "Central", "Mid-Levels", "The Peak", "Admiralty", "Wan Chai", "Happy Valley", "Causeway Bay", "Tin Hau", "Tsim Sha Tsui", "Hung Hom", "Jordan", "Yau Ma Tei", "Mong Kok", "Prince Edward"},
+		Races:     []string{"hongkong_central", "hongkong_kowloon_eight", "hongkong_island_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "havana", OriginLat: 23.138, OriginLon: -82.37,
@@ -1099,6 +1109,8 @@ var Cities = []City{
 			{ID: "ferry_casablanca", Kind: "ferry", Minigame: -1, XDm: 26074, YDm: 4337},
 		},
 		Districts: []string{"El Morro", "La Cabaña", "Casablanca", "San Isidro", "Habana Vieja", "Prado", "Barrio Chino", "Cayo Hueso", "Centro Habana", "La Rampa", "Plaza de la Revolución", "El Carmelo", "Almendares", "Vedado"},
+		Races:     []string{"havana_old_town", "havana_vedado_eight", "havana_malecon_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "paris", OriginLat: 48.8656, OriginLon: 2.3212,
@@ -1184,6 +1196,8 @@ var Cities = []City{
 			{ID: "bar_saint_germain", Kind: "bar", Minigame: -1, XDm: 11923, YDm: -13788},
 		},
 		Districts: []string{"Île de la Cité", "Île Saint-Louis", "Montmartre", "Pigalle", "Saint-Lazare", "Opéra", "Grands Boulevards", "République", "Étoile", "Champs-Élysées", "Trocadéro", "Gros-Caillou", "Invalides", "Louvre", "Bastille", "Le Marais", "Saint-Germain-des-Prés", "Quartier latin", "Luxembourg"},
+		Races:     []string{"paris_louvre_opera", "paris_seine_eight", "paris_tour_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "london", OriginLat: 51.5073, OriginLon: -0.1277,
@@ -1274,6 +1288,8 @@ var Cities = []City{
 			{ID: "ferry_london_bridge", Kind: "ferry", Minigame: -1, XDm: 30383, YDm: -1557},
 		},
 		Districts: []string{"Charing Cross", "Tower Hill", "Hyde Park", "Belgravia", "Mayfair", "St James's", "Westminster", "Soho", "Covent Garden", "Bloomsbury", "Holborn", "City of London", "South Bank", "Lambeth", "London Bridge", "Southwark", "Bermondsey"},
+		Races:     []string{"london_westminster", "london_bridges_eight", "london_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "berlin", OriginLat: 52.518, OriginLon: 13.4,
@@ -1359,6 +1375,8 @@ var Cities = []City{
 			{ID: "bar_oranienstrasse", Kind: "bar", Minigame: -1, XDm: 12179, YDm: -18903},
 		},
 		Districts: []string{"Regierungsviertel", "Tiergarten", "Potsdamer Platz", "Museumsinsel", "Friedrichstadt", "Spandauer Vorstadt", "Alexanderplatz", "Rosenthaler Vorstadt", "Prenzlauer Berg", "Fischerinsel", "Kreuzberg", "Luisenstadt", "Friedrichshain", "Wrangelkiez"},
+		Races:     []string{"berlin_tiergarten", "berlin_linden_eight", "berlin_wall_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "rome", OriginLat: 41.896, OriginLon: 12.483,
@@ -1443,6 +1461,8 @@ var Cities = []City{
 			{ID: "bar_trilussa", Kind: "bar", Minigame: -1, XDm: -10760, YDm: -5004},
 		},
 		Districts: []string{"Borgo", "Prati", "Gianicolo", "Trastevere", "Testaccio", "Villa Borghese", "Tridente", "Esquilino", "Ludovisi", "Trevi", "Centro Storico", "Ghetto", "Fori Imperiali", "Monti", "Colosseo", "Palatino", "Aventino", "Caracalla"},
+		Races:     []string{"rome_colosseum", "rome_tiber_eight", "rome_seven_hills_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "tehran", OriginLat: 35.7, OriginLon: 51.4,
