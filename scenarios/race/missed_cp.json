@@ -10,10 +10,10 @@
     {"t": 60, "op": "stop"}
   ],
   "expect": {
-    "missed": {"value": null, "tol": 0},
-    "cps_before_return": {"value": null, "tol": 0},
-    "to_track_x_m": {"value": null, "tol": 0},
-    "to_track_y_m": {"value": null, "tol": 0},
-    "cps_at_end": {"value": null, "tol": 0}
+    "missed": {"value": 1, "tol": 0},
+    "cps_before_return": {"value": 0, "tol": 0},
+    "to_track_x_m": {"value": 0, "tol": 0},
+    "to_track_y_m": {"value": 0, "tol": 0},
+    "cps_at_end": {"value": 2, "tol": 0}
   }
 }

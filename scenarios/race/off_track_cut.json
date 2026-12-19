@@ -4,13 +4,13 @@
   "inputs": [
     {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": false, "start": "grid", "op": "stop"},
     {"t": 30, "op": "along", "speed_mps": 20},
-    {"t": 39, "op": "along", "speed_mps": 20, "lane_m": 40}
+    {"t": 39, "op": "along", "speed_mps": 20, "lane_m": -40}
   ],
   "expect": {
-    "cut_after_s": {"value": null, "tol": 0.02},
-    "cut_cp": {"value": null, "tol": 0},
-    "cut_x_m": {"value": null, "tol": 0},
-    "cut_y_m": {"value": null, "tol": 0},
-    "speed_after_mps": {"value": null, "tol": 0}
+    "cut_after_s": {"value": 3, "tol": 0.02},
+    "cut_cp": {"value": 1, "tol": 0},
+    "cut_x_m": {"value": 150, "tol": 0},
+    "cut_y_m": {"value": 0, "tol": 0},
+    "speed_after_mps": {"value": 0, "tol": 0}
   }
 }

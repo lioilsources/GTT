@@ -6,9 +6,9 @@
     {"t": 30, "op": "along", "speed_mps": 25}
   ],
   "expect": {
-    "finish_ms": {"value": null, "tol": 0.001},
-    "best_lap_ms": {"value": null, "tol": 0.001},
-    "place": {"value": null, "tol": 0},
-    "laps": {"value": null, "tol": 0}
+    "finish_ms": {"value": 63533, "tol": 0.001},
+    "best_lap_ms": {"value": 31533, "tol": 0.001},
+    "place": {"value": 1, "tol": 0},
+    "laps": {"value": 2, "tol": 0}
   }
 }

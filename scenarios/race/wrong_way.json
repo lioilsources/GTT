@@ -7,7 +7,7 @@
     {"t": 36, "op": "reverse", "speed_mps": 10}
   ],
   "expect": {
-    "wrong_way_after_s": {"value": null, "tol": 0.02},
-    "off_track": {"value": null, "tol": 0}
+    "wrong_way_after_s": {"value": 1.98, "tol": 0.02},
+    "off_track": {"value": 0, "tol": 0}
   }
 }
