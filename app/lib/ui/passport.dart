@@ -184,7 +184,7 @@ class PostcardCard extends StatelessWidget {
 
 /// Shows postcards (landmarks) and stamp labels (districts) as they are stamped.
 class PassportOverlay extends StatefulWidget {
-  const PassportOverlay({super.key, required this.events, required this.seconds, this.city, this.overlays});
+  const PassportOverlay({super.key, required this.events, required this.seconds, this.city, this.overlays, this.quiet});
   final ValueListenable<StampEvent?> events;
   final double seconds;
 
@@ -194,6 +194,10 @@ class PassportOverlay extends StatefulWidget {
   /// The postcard pauses the game until it is closed or times out (specs/pause.md); the stamp
   /// toast does not.
   final OverlayRegistry? overlays;
+
+  /// True while a landmark shows only as a stamp toast (a race: a postcard would cover the track,
+  /// specs/raceworld.md).
+  final bool Function()? quiet;
 
   @override
   State<PassportOverlay> createState() => _PassportOverlayState();
@@ -230,7 +234,11 @@ class _PassportOverlayState extends State<PassportOverlay> {
   void _onEvent() {
     final e = widget.events.value;
     if (e == null) return;
-    if (e.landmark != null) {
+    if (e.landmark != null && (widget.quiet?.call() ?? false)) {
+      _toastTimer?.cancel();
+      setState(() => _toast = e.landmark!.name);
+      _toastTimer = Timer(_d, () => mounted ? setState(() => _toast = null) : null);
+    } else if (e.landmark != null) {
       _cardTimer?.cancel();
       _setCard(e.landmark);
       _cardTimer = Timer(_d, () => mounted ? _setCard(null) : null);
