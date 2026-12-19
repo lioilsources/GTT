@@ -408,3 +408,40 @@ func TestRaceDerbyAndRange(t *testing.T) {
 		t.Fatalf("wrecked: %+v", st)
 	}
 }
+
+// v9: INVITE_RACE carries the track (THING_RACE); only clients of protocol 6 get it, a landmark
+// invitation of an older client still goes to everyone, a track out of the city list is dropped.
+func TestRaceInvitation(t *testing.T) {
+	e := newEnv(t)
+	ps := e.people(2, 1)
+	old := e.connect("10.0.1.1", 50)
+	old.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Hello{Hello: &pb.Hello{Protocol: 5, Id: old.id, Key: make([]byte, 32), Name: &pb.Name{Num: 1}}}})
+	old.join(0, nil)
+	for _, c := range []*client{ps[0], ps[1], old} {
+		c.pose(0, 0)
+	}
+	drain(ps[0], ps[1], old)
+	ps[0].signal(pb.SignalKind_SIGNAL_INVITE_RACE, 0, &pb.Thing{Kind: pb.ThingKind_THING_RACE, Index: 1})
+	if got := ps[1].sink.take(); len(got) != 1 || got[0].GetSignal().GetSignal().GetThing().GetKind() != pb.ThingKind_THING_RACE {
+		t.Fatalf("protocol 6 peer: %v", got)
+	}
+	if got := old.sink.take(); len(got) != 0 {
+		t.Errorf("protocol 5 got a track invitation: %v", got)
+	}
+	e.clk.Add(shared.SignalMinMs * time.Millisecond)
+	ps[0].signal(pb.SignalKind_SIGNAL_INVITE_RACE, old.s.slot, &pb.Thing{Kind: pb.ThingKind_THING_RACE, Index: 0})
+	if got := old.sink.take(); len(got) != 0 {
+		t.Errorf("direct track invitation reached protocol 5: %v", got)
+	}
+	e.clk.Add(shared.SignalMinMs * time.Millisecond)
+	old.signal(pb.SignalKind_SIGNAL_INVITE_RACE, 0, &pb.Thing{Kind: pb.ThingKind_THING_LANDMARK, Index: 0})
+	if got := ps[0].sink.take(); len(got) != 1 {
+		t.Errorf("landmark invitation of an older client: %v", got)
+	}
+	drops := e.h.Stats.Drops[DropRange].Load()
+	e.clk.Add(shared.SignalMinMs * time.Millisecond)
+	ps[1].signal(pb.SignalKind_SIGNAL_INVITE_RACE, 0, &pb.Thing{Kind: pb.ThingKind_THING_RACE, Index: uint32(len(shared.Cities[0].RaceKinds))})
+	if e.h.Stats.Drops[DropRange].Load() != drops+1 {
+		t.Errorf("track out of the list not dropped")
+	}
+}
