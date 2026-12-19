@@ -258,6 +258,26 @@ class BestResult {
       };
 }
 
+class RaceRecord {
+  RaceRecord({
+    required this.ms,
+    required this.lap,
+  });
+
+  factory RaceRecord.fromJson(Map<String, Object?> j) => RaceRecord(
+        ms: _int(j['ms'], 'ms'),
+        lap: _int(j['lap'], 'lap'),
+      );
+
+  int ms;
+  int lap;
+
+  Map<String, Object?> toJson() => {
+        'ms': ms,
+        'lap': lap,
+      };
+}
+
 class Save {
   Save({
     required this.version,
@@ -275,6 +295,7 @@ class Save {
     this.souvenirs,
     this.upgrades,
     this.looks,
+    this.race,
   });
 
   factory Save.fromJson(Map<String, Object?> j) => Save(
@@ -293,6 +314,7 @@ class Save {
         souvenirs: j['souvenirs'] == null ? null : [for (final e in _list(j['souvenirs'], 'souvenirs')) _str(e, 'souvenirs[]')],
         upgrades: j['upgrades'] == null ? null : {for (final e in _map(j['upgrades'], 'upgrades').entries) e.key: {for (final e in _map(e.value, 'upgrades{}').entries) e.key: _int(e.value, 'upgrades{}{}')}},
         looks: j['looks'] == null ? null : {for (final e in _map(j['looks'], 'looks').entries) e.key: {for (final e in _map(e.value, 'looks{}').entries) e.key: _int(e.value, 'looks{}{}')}},
+        race: j['race'] == null ? null : SaveRace.fromJson(_map(j['race'], 'race')),
       );
 
   int version;
@@ -319,6 +341,7 @@ class Save {
   Map<String, Map<String, int>>? upgrades;
   /// Cosmetic choice per car and part (specs/garage.md); missing = {}.
   Map<String, Map<String, int>>? looks;
+  SaveRace? race;
 
   Map<String, Object?> toJson() => {
         'version': version,
@@ -336,6 +359,7 @@ class Save {
         if (souvenirs != null) 'souvenirs': souvenirs,
         if (upgrades != null) 'upgrades': {for (final e in upgrades!.entries) e.key: {for (final e in e.value.entries) e.key: e.value}},
         if (looks != null) 'looks': {for (final e in looks!.entries) e.key: {for (final e in e.value.entries) e.key: e.value}},
+        if (race != null) 'race': race!.toJson(),
       };
 }
 
@@ -387,6 +411,65 @@ class SaveNpc {
         'vibe': {for (final e in vibe.entries) e.key: e.value},
         'contacts': contacts,
         'recent': recent,
+      };
+}
+
+/// Races in this city (specs/race.md, save.md v5); missing = empty. The licence is the sum of pts over all city saves.
+class SaveRace {
+  SaveRace({
+    required this.pts,
+    required this.starts,
+    required this.finishes,
+    required this.wins,
+    required this.podiums,
+    required this.fastest,
+    required this.held,
+    required this.takedowns,
+    required this.clean,
+    required this.records,
+    required this.cups,
+  });
+
+  factory SaveRace.fromJson(Map<String, Object?> j) => SaveRace(
+        pts: _int(j['pts'], 'pts'),
+        starts: _int(j['starts'], 'starts'),
+        finishes: _int(j['finishes'], 'finishes'),
+        wins: _int(j['wins'], 'wins'),
+        podiums: _int(j['podiums'], 'podiums'),
+        fastest: _int(j['fastest'], 'fastest'),
+        held: _int(j['held'], 'held'),
+        takedowns: _int(j['takedowns'], 'takedowns'),
+        clean: _int(j['clean'], 'clean'),
+        records: {for (final e in _map(j['records'], 'records').entries) e.key: RaceRecord.fromJson(_map(e.value, 'records{}'))},
+        cups: {for (final e in _map(j['cups'], 'cups').entries) e.key: _int(e.value, 'cups{}')},
+      );
+
+  int pts;
+  int starts;
+  int finishes;
+  int wins;
+  int podiums;
+  int fastest;
+  int held;
+  int takedowns;
+  int clean;
+  /// Personal best race and lap per track id.
+  Map<String, RaceRecord> records;
+  /// Best place per track id: 1 gold, 2 silver, 3 bronze.
+  Map<String, int> cups;
+
+  Map<String, Object?> toJson() => {
+        'pts': pts,
+        'starts': starts,
+        'finishes': finishes,
+        'wins': wins,
+        'podiums': podiums,
+        'fastest': fastest,
+        'held': held,
+        'takedowns': takedowns,
+        'clean': clean,
+        'records': {for (final e in records.entries) e.key: e.value.toJson()},
+        'cups': {for (final e in cups.entries) e.key: e.value},
       };
 }
 

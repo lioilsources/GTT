@@ -1,6 +1,6 @@
 {
  "module": "save",
- "specVersion": 4,
+ "specVersion": 5,
  "cases": [
   {
    "name": "migrate version 1",
@@ -52,7 +52,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 1250,
       "cars": [
@@ -92,7 +92,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -174,7 +187,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -225,7 +238,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -285,7 +311,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -336,7 +362,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -396,7 +435,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -447,7 +486,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -505,7 +557,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -555,7 +607,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -587,7 +652,7 @@
       "save": null
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -614,7 +679,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -624,7 +702,7 @@
       "save": "text"
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -651,7 +729,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -664,7 +755,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -691,7 +782,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -725,7 +829,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -752,7 +856,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -786,7 +903,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -813,7 +930,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -872,7 +1002,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -899,7 +1029,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -948,7 +1091,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -975,7 +1118,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1057,7 +1213,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1108,7 +1264,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -1171,7 +1340,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1222,7 +1391,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1310,7 +1492,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1365,7 +1547,20 @@
       ],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1447,7 +1642,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1498,7 +1693,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1584,7 +1792,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -1611,7 +1819,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -1672,7 +1893,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -1699,7 +1920,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     },
     {
@@ -1759,7 +1993,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1810,7 +2044,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1872,7 +2119,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -1903,7 +2150,20 @@
       ],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -1970,7 +2230,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -2004,7 +2264,20 @@
        "souvenir_dumbo"
       ],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2066,7 +2339,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -2097,7 +2370,20 @@
       ],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2163,7 +2449,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -2190,7 +2476,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2256,7 +2555,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -2290,7 +2589,20 @@
        "souvenir_canal"
       ],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2371,7 +2683,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -2418,6 +2730,19 @@
         "glow": 0,
         "paint": 3
        }
+      },
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
       }
      }
     }
@@ -2484,7 +2809,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 300,
       "cars": [
@@ -2518,7 +2843,20 @@
        "souvenir_canal"
       ],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2589,7 +2927,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -2616,7 +2954,20 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
@@ -2687,7 +3038,7 @@
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -2714,14 +3065,144 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
    "result": null
   },
   {
-   "name": "version 6 gives a fresh save",
+   "name": "migrate version 5 to 6",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 5,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {}
+      }
+     },
+     "state": {
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 300,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [
+       "district:soho"
+      ],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [
+       "subway_times_sq"
+      ],
+      "souvenirs": [],
+      "upgrades": {
+       "m0_coupe": {
+        "engine": 1
+       }
+      },
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 6 normalises the race part",
    "config": {
     "cityId": "nyc",
     "startCash": 0,
@@ -2772,11 +3253,415 @@
        },
        "stations": [
         "subway_times_sq"
-       ]
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {},
+       "race": {
+        "pts": 57,
+        "starts": 4,
+        "finishes": 3,
+        "wins": -2,
+        "podiums": 2,
+        "fastest": 1,
+        "held": 0,
+        "takedowns": 3,
+        "clean": 0,
+        "records": {
+         "prague_castle_eight": {
+          "ms": 245000,
+          "lap": 118000
+         },
+         "nyc_midtown": {
+          "ms": 0,
+          "lap": 50000
+         },
+         "aaa": {
+          "ms": 200000,
+          "lap": -1
+         }
+        },
+        "cups": {
+         "prague_castle_eight": 1,
+         "nyc_midtown": 4,
+         "nyc_broadway": 3,
+         "zero": 0
+        }
+       }
       }
      },
      "state": {
-      "version": 5,
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 300,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [
+       "district:soho"
+      ],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [
+       "subway_times_sq"
+      ],
+      "souvenirs": [],
+      "upgrades": {
+       "m0_coupe": {
+        "engine": 1
+       }
+      },
+      "looks": {},
+      "race": {
+       "pts": 57,
+       "starts": 4,
+       "finishes": 3,
+       "wins": 0,
+       "podiums": 2,
+       "fastest": 1,
+       "held": 0,
+       "takedowns": 3,
+       "clean": 0,
+       "records": {
+        "prague_castle_eight": {
+         "ms": 245000,
+         "lap": 118000
+        }
+       },
+       "cups": {
+        "nyc_broadway": 3,
+        "prague_castle_eight": 1
+       }
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 6 with a partial race part fills the rest",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 6,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {},
+       "race": {
+        "pts": 12,
+        "starts": 1
+       }
+      }
+     },
+     "state": {
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 300,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [
+       "district:soho"
+      ],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [
+       "subway_times_sq"
+      ],
+      "souvenirs": [],
+      "upgrades": {
+       "m0_coupe": {
+        "engine": 1
+       }
+      },
+      "looks": {},
+      "race": {
+       "pts": 12,
+       "starts": 1,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 6 without the race part",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 6,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {}
+      }
+     },
+     "state": {
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 300,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [
+       "district:soho"
+      ],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [
+       "subway_times_sq"
+      ],
+      "souvenirs": [],
+      "upgrades": {
+       "m0_coupe": {
+        "engine": 1
+       }
+      },
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 6 with a fractional race counter gives a fresh save",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 6,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {},
+       "race": {
+        "pts": 1.5
+       }
+      }
+     },
+     "state": {
+      "version": 6,
       "cityId": "nyc",
       "cash": 0,
       "cars": [
@@ -2803,7 +3688,239 @@
       "stations": [],
       "souvenirs": [],
       "upgrades": {},
-      "looks": {}
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 6 with a bad record gives a fresh save",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 6,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ],
+       "souvenirs": [],
+       "upgrades": {
+        "m0_coupe": {
+         "engine": 1
+        }
+       },
+       "looks": {},
+       "race": {
+        "records": {
+         "x": {
+          "ms": "fast",
+          "lap": 1
+         }
+        }
+       }
+      }
+     },
+     "state": {
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 0,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [],
+      "souvenirs": [],
+      "upgrades": {},
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "version 7 gives a fresh save",
+   "config": {
+    "cityId": "nyc",
+    "startCash": 0,
+    "startOwned": [
+     "m0_coupe"
+    ],
+    "startCar": "m0_coupe",
+    "cars": [
+     "hatch_pip",
+     "m0_coupe",
+     "muscle_brute",
+     "pickup_hauler",
+     "taxi_metro"
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "save": {
+       "version": 7,
+       "cityId": "nyc",
+       "cash": 300,
+       "cars": [
+        "m0_coupe"
+       ],
+       "car": "m0_coupe",
+       "stamps": [
+        "district:soho"
+       ],
+       "best": {},
+       "plays": {},
+       "feed": {
+        "prefs": {},
+        "visits": {},
+        "districts": []
+       },
+       "npc": {
+        "vibe": {},
+        "contacts": [],
+        "recent": []
+       },
+       "settings": {
+        "scheme": "a",
+        "night": false
+       },
+       "stations": [
+        "subway_times_sq"
+       ]
+      }
+     },
+     "state": {
+      "version": 6,
+      "cityId": "nyc",
+      "cash": 0,
+      "cars": [
+       "m0_coupe"
+      ],
+      "car": "m0_coupe",
+      "stamps": [],
+      "best": {},
+      "plays": {},
+      "feed": {
+       "prefs": {},
+       "visits": {},
+       "districts": []
+      },
+      "npc": {
+       "vibe": {},
+       "contacts": [],
+       "recent": []
+      },
+      "settings": {
+       "scheme": "a",
+       "night": false
+      },
+      "stations": [],
+      "souvenirs": [],
+      "upgrades": {},
+      "looks": {},
+      "race": {
+       "pts": 0,
+       "starts": 0,
+       "finishes": 0,
+       "wins": 0,
+       "podiums": 0,
+       "fastest": 0,
+       "held": 0,
+       "takedowns": 0,
+       "clean": 0,
+       "records": {},
+       "cups": {}
+      }
      }
     }
    ],
