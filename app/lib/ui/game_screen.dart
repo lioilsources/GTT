@@ -60,6 +60,8 @@ import '../firstrun/intro_store.dart';
 import '../firstrun/load_progress.dart';
 import '../drift/drift_hud.dart';
 import '../minigames/world_hud.dart';
+import '../race/race_controller.dart';
+import '../race/race_hud.dart';
 import '../sprint/sprint_controller.dart';
 import '../sprint/sprint_hud.dart';
 import '../taxi/taxi_controller.dart';
@@ -112,6 +114,8 @@ class _GameScreenState extends State<GameScreen> {
   TaxiController? _taxi;
   DriftController? _drift;
   SprintController? _sprint;
+  // Races (specs/raceworld.md, M28-R2): alone against the computer.
+  RaceController? _race;
   BoothsController? _booths;
   FastTravelController? _fastTravel;
   PhotoController? _photo;
@@ -191,6 +195,7 @@ class _GameScreenState extends State<GameScreen> {
     if (_padSettings != null) settingsSections.remove(_padSettings);
     gamepad.onConnected.remove(_padConnected);
     gamepad.onDisconnected.remove(_padDisconnected);
+    _race?.dispose();
     _coopUninstall?.call();
     _coop?.dispose();
     _weather?.dispose();
@@ -297,12 +302,25 @@ class _GameScreenState extends State<GameScreen> {
     loop.start(s.id);
   }
 
+  RaceController _installRace(MetropoleGame game, PhoneController phone, LoopController loop) {
+    final r = RaceController(game, phone, loop);
+    registerPhoneApp(PhoneAppId.races, (context, phone) => RacesAppScreen(race: r));
+    RaceController.loadTracks(game).then((ts) {
+      if (_race != r) return;
+      r.tracks = ts;
+      r.debugStart();
+      if (mounted) setState(() {});
+    });
+    return r;
+  }
+
   /// The controller in this game (specs/gamepad.md "Ve hře"): the Settings block, the actions, the
   /// context buttons X / Y report into (the same conditions their layers draw them by) and the
   /// connection (toast; a disconnect past the grace pauses with the phone and shows the HUD).
   void _wirePad(
     MetropoleGame game,
     PhoneController phone, {
+    required RaceController race,
     required LoopController loop,
     required BoothsController booths,
     required FastTravelController travel,
@@ -334,6 +352,13 @@ class _GameScreenState extends State<GameScreen> {
       )
       ..register(CtxKind.photo, () => photo.mode == null && photo.openable.value ? photo.tryOpen : null)
       ..register(CtxKind.shop, () => shops.here.value != null && shops.card.value == null ? shops.tryOpen : null)
+      ..register(CtxKind.raceTrack, () => race.canToTrack ? () => race.toTrack() : null)
+      ..register(
+        CtxKind.raceAnnounce,
+        () => race.markerTrack >= 0 && race.session == null && race.results.value == null
+            ? () => race.announce(race.markerTrack, race.lastCollisions)
+            : null,
+      )
       ..register(CtxKind.play, () {
         final spot = loop.playSpot.value;
         return spot != null && loop.outcome.value == null ? () => loop.start(spot.id) : null;
@@ -623,10 +648,13 @@ class _GameScreenState extends State<GameScreen> {
             city: game.city.id,
             overlays: game.pauseOverlays,
           );
+          // Races (specs/raceworld.md): after Spolu, whose layer drawing they chain; tracks from races.pb.
+          final race = _race ??= _installRace(game, phone, loop);
           if (_padSettings == null) {
             _wirePad(
               game,
               phone,
+              race: race,
               loop: loop,
               booths: booths,
               travel: fastTravel,
@@ -674,6 +702,13 @@ class _GameScreenState extends State<GameScreen> {
                   onResetSave: loop.resetSave,
                   onDebugCash: loop.grantDebugCash,
                   weather: weather,
+                  extra: [
+                    for (final d in race.tracks)
+                      (
+                        label: '${race.t(MessageKey.raceAnnounce)}: ${race.title(d)}',
+                        onTap: () => race.announce(d.index, false, debug: true),
+                      ),
+                  ],
                 ),
                 onPassport: openPassport,
               ),
@@ -695,6 +730,7 @@ class _GameScreenState extends State<GameScreen> {
               TestDriveHud(game: game),
               DriftHud(drift: drift),
               SprintHud(sprint: sprint),
+              RaceHud(race: race),
               CoopLayer(coop: coop),
               PhoneLayer(phone: phone),
               LoopLayer(loop: loop),
@@ -703,15 +739,18 @@ class _GameScreenState extends State<GameScreen> {
               PhotoLayer(photo: photo),
               ShopsLayer(shops: shops),
               WeatherLayer(weather: weather),
+              RaceOverlayLayer(race: race),
               Positioned(top: 120, left: 0, right: 0, child: RadioToast(radio: radio)),
               PassportOverlay(
                 events: game.passportEvent,
                 seconds: game.tuning.passport.postcardS,
                 city: game.city.id,
                 overlays: game.pauseOverlays,
+                quiet: () => race.active,
               ),
               _BenchOverlay(game: game),
-              if (_introGate?.isOpen ?? false) IntroCard(current: widget.city, cities: cityLibrary.playableCities, onClose: _closeIntro),
+              if (_introGate?.isOpen ?? false)
+                IntroCard(current: widget.city, cities: cityLibrary.playableCities, onClose: _closeIntro),
             ],
           );
           // The pad scope gives the context buttons of every layer their controller letter.

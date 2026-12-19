@@ -79,6 +79,9 @@ class Car {
   /// rules of specs/drive.md as they are.
   double gripScale = 1;
 
+  /// Top speed multiplier (a damaged car in a derby race, specs/raceworld.md "Zpomalení").
+  double topScale = 1;
+
   /// Brake and engine multipliers of the surface under the car (specs/nature.md "Jízda"); 1 on asphalt.
   double brakeScale = 1;
   double powerScale = 1;
@@ -211,7 +214,7 @@ class Car {
     final m = body.mass;
     final speedF = v.x * fx + v.y * fy;
     final speed = v.length;
-    final topSpeed = math.min(top, spec.topSpeed);
+    final topSpeed = math.min(top, spec.topSpeed) * topScale;
 
     // Steering: wheels turn at steer_speed, less lock at speed.
     final lock = t.steerLockRad - t.steerLockDropRad * (speed / math.max(topSpeed, 1)).clamp(0.0, 1.0);

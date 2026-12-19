@@ -21,7 +21,8 @@ VoidCallback? coopPadHorn;
 
 /// Context buttons in the order of specs/gamepad.md "Akce jízdy": `ctx1` (A) = the first visible
 /// one, `ctx2` (R1) = the second.
-enum CtxKind { boothAnswer, photo, shop, play, car, travel, toRoad }
+/// Race buttons (specs/raceworld.md "Ovladač"): "Zpět na trať" and "Vypsat závod" before "Hrát".
+enum CtxKind { boothAnswer, photo, shop, raceTrack, raceAnnounce, play, car, travel, toRoad }
 
 /// The registry the context buttons report into: each kind gives its action while its button is
 /// visible (the same condition its layer draws it by), null otherwise.

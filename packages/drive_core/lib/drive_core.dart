@@ -29,6 +29,7 @@ export 'src/police/roadblock.dart';
 export 'src/police/rules.dart';
 export 'src/police/sense.dart';
 export 'src/props.dart';
+export 'src/race_bodies.dart';
 export 'src/ram.dart';
 export 'src/slope.dart';
 export 'src/traffic/road_rules.dart';
