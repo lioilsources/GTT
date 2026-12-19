@@ -223,11 +223,11 @@ void main() {
           ..remove('upgrades')
           ..remove('looks');
 
-    test('fresh save is version 5 with empty upgrades and looks; spec version 4', () {
+    test('fresh save is the current version with empty upgrades and looks; spec version 5', () {
       final s = freshSave(sc);
-      expect(s['version'], 5);
+      expect(s['version'], saveVersion);
       expect([s['upgrades'], s['looks']], [isEmpty, isEmpty]);
-      expect(SaveRules().specVersion, 4);
+      expect(SaveRules().specVersion, 5);
     });
 
     test('migration 4 → 5 keeps everything and sets {} (even when a v4 save carries some)', () {
@@ -240,7 +240,7 @@ void main() {
       expect(
         [s['version'], s['cash'], s['souvenirs']],
         [
-          5,
+          saveVersion,
           300,
           ['souvenir_soho'],
         ],

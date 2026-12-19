@@ -139,9 +139,9 @@ void main() {
       }
     });
 
-    test('ids and spec versions: travel 1, save 4', () {
+    test('ids and spec versions: travel 1, save 5', () {
       expect((TravelRules().id, TravelRules().specVersion), ('travel', 2));
-      expect(SaveRules().specVersion, 4);
+      expect(SaveRules().specVersion, 5);
     });
   });
 
@@ -292,15 +292,15 @@ void main() {
     };
     String fresh() => canonical(freshSave(sc));
 
-    test('fresh save is version 5 with no stations', () {
+    test('fresh save is the current version with no stations', () {
       final s = freshSave(sc);
-      expect(s['version'], 5);
+      expect(s['version'], saveVersion);
       expect(s['stations'], isEmpty);
     });
 
     test('migration 2 → 3: everything kept, stations = [] (even when a v2 save carries some)', () {
       final s = normalizeSave(sc, v2);
-      expect(s['version'], 5);
+      expect(s['version'], saveVersion);
       expect([s['cash'], (s['settings'] as Map)['scheme'], s['stations']], [300, 'b', <String>[]]);
       expect(
         normalizeSave(sc, {
@@ -332,7 +332,7 @@ void main() {
         fresh(),
       );
       expect(canonical(normalizeSave(sc, {...v2, 'version': 3, 'stations': 'a'})), fresh());
-      expect(canonical(normalizeSave(sc, {...v2, 'version': 6})), fresh());
+      expect(canonical(normalizeSave(sc, {...v2, 'version': 7})), fresh());
     });
 
     test('round trip of a v3 save through JSON is exact', () {

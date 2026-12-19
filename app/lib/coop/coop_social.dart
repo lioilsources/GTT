@@ -49,6 +49,7 @@ class CoopSocial extends CoopModule with ChangeNotifier {
       paid: b.eco.paid,
       last: b.eco.last,
       coop: EconomyCoop.read(lists.readEco()),
+      race: b.eco.race,
     );
     loop.outcome.addListener(_outcome);
     coop.horn = (now) => now < _hornUntil;
