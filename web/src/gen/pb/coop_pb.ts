@@ -2666,7 +2666,8 @@ export const RaceDmgSchema: GenMessage<RaceDmg> = /*@__PURE__*/
 
 /**
  * Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
- * without by; server → every racer with by = racer index + 1 of who hit (0 = nobody).
+ * with by = 1 when the sender drove into the driver (attacker), else 0; server → every racer (the
+ * sender too, in the server's order) with by = racer index + 1 of the attacker (0 = nobody).
  *
  * @generated from message coop.RaceHit
  */
