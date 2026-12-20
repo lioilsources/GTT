@@ -2516,6 +2516,20 @@ race:
   ai_alpha: 0.7                # computer driver without collisions (a ghost)
   label_m: 120.0               # name tag over a computer driver up to this distance
   map_tap_px: 24.0             # a tap this close to a start on the phone map navigates there
+  # Junctions of the track (specs/raceworld.md v5 "Odbočky"): the turn arrow and the barriers.
+  turn_probe_m: 12.0           # an exit's direction is taken this far from its node
+  turn_span_m: 20.0            # the direction of the track before and after a junction, this far from its ends
+  turn_merge_m: 25.0           # nodes closer than this along the lap are one junction
+  turn_slight_rad: 0.4         # less = straight on
+  turn_sharp_rad: 0.9          # less = a slight turn
+  turn_uturn_rad: 2.6
+  turn_same_rad: 0.3           # an exit this close to the track's direction is the track
+  turn_show_m: 200.0           # the arrow shows the next turn from here, straight on before
+  barrier_gap_m: 2.0           # a barrier stands this far beyond the edge of the track's road
+  barrier_walk_m: 60.0         # an exit still beside the track after this is no exit
+  barrier_ahead_m: 300.0       # barriers of the junctions this far ahead are drawn
+  barrier_depth_m: 1.4
+  barrier_stripe_m: 1.5
   derby:                        # collisions on (chapter 6a)
     hp: 1000
     dv_min: 30                  # dm/s; softer touches do no damage

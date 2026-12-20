@@ -2880,6 +2880,8 @@
   "raceSolo": "Against the computer",
   "raceCollisions": "Collisions",
   "raceCollisionsHint": "Demolition derby: cars crash, take damage and wrecked cars are out",
+  "raceTurnDist": "{m} m",
+  "@raceTurnDist": {"placeholders":{"m":{"type":"int"}}},
   "raceMissedCp": "You missed a checkpoint",
   "raceOffTrack": "Off the track, head back",
   "raceWrongWay": "Wrong way",

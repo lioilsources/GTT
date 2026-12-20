@@ -2546,6 +2546,7 @@
   "raceSolo": "Sám proti počítači",
   "raceCollisions": "Srážky",
   "raceCollisionsHint": "Demoliční derby: auta se srážejí, sbírají poškození a zničené auto vypadne",
+  "raceTurnDist": "{m} m",
   "raceMissedCp": "Vynechal jsi kontrolu",
   "raceOffTrack": "Mimo trať, vrať se",
   "raceWrongWay": "Jedeš v protisměru",

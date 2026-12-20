@@ -874,6 +874,9 @@
   --color-race-line: #FFD23FCC;
   --color-race-line-far: #FFD23F40;
   --color-race-chevron: #FFFFFFE6;
+  --color-race-barrier: #E5282AF2;
+  --color-race-barrier-alt: #FFFFFFF2;
+  --color-race-turn: #FFD23F;
   --color-race-checkpoint: #FFFFFFB3;
   --color-race-start: #FFFFFF;
   --color-race-start-dark: #15151B;

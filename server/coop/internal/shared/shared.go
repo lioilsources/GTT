@@ -330,7 +330,31 @@ const (
 	RaceLabelM = 120.0
 	// a tap this close to a start on the phone map navigates there
 	RaceMapTapPx = 24.0
-	RaceDerbyHp  = 1000
+	// Junctions of the track (specs/raceworld.md v5 "Odbočky"): the turn arrow and the barriers.
+	// an exit's direction is taken this far from its node
+	RaceTurnProbeM = 12.0
+	// the direction of the track before and after a junction, this far from its ends
+	RaceTurnSpanM = 20.0
+	// nodes closer than this along the lap are one junction
+	RaceTurnMergeM = 25.0
+	// less = straight on
+	RaceTurnSlightRad = 0.4
+	// less = a slight turn
+	RaceTurnSharpRad = 0.9
+	RaceTurnUturnRad = 2.6
+	// an exit this close to the track's direction is the track
+	RaceTurnSameRad = 0.3
+	// the arrow shows the next turn from here, straight on before
+	RaceTurnShowM = 200.0
+	// a barrier stands this far beyond the edge of the track's road
+	RaceBarrierGapM = 2.0
+	// an exit still beside the track after this is no exit
+	RaceBarrierWalkM = 60.0
+	// barriers of the junctions this far ahead are drawn
+	RaceBarrierAheadM  = 300.0
+	RaceBarrierDepthM  = 1.4
+	RaceBarrierStripeM = 1.5
+	RaceDerbyHp        = 1000
 	// dm/s; softer touches do no damage
 	RaceDerbyDvMin = 30
 	// M28-R6: 4 → 3, one wall crash at top speed is no longer a wreck

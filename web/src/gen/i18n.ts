@@ -2551,6 +2551,7 @@ export type MessageKey =
   | "raceSolo"
   | "raceCollisions"
   | "raceCollisionsHint"
+  | "raceTurnDist"
   | "raceMissedCp"
   | "raceOffTrack"
   | "raceWrongWay"
@@ -5247,6 +5248,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceSolo: "Sám proti počítači",
     raceCollisions: "Srážky",
     raceCollisionsHint: "Demoliční derby: auta se srážejí, sbírají poškození a zničené auto vypadne",
+    raceTurnDist: "{m} m",
     raceMissedCp: "Vynechal jsi kontrolu",
     raceOffTrack: "Mimo trať, vrať se",
     raceWrongWay: "Jedeš v protisměru",
@@ -7941,6 +7943,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceSolo: "Against the computer",
     raceCollisions: "Collisions",
     raceCollisionsHint: "Demolition derby: cars crash, take damage and wrecked cars are out",
+    raceTurnDist: "{m} m",
     raceMissedCp: "You missed a checkpoint",
     raceOffTrack: "Off the track, head back",
     raceWrongWay: "Wrong way",

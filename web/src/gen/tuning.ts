@@ -15030,6 +15030,32 @@ export class TuningRace {
   labelM: number;
   /** a tap this close to a start on the phone map navigates there */
   mapTapPx: number;
+  /**
+   * Junctions of the track (specs/raceworld.md v5 "Odbočky"): the turn arrow and the barriers.
+   * an exit's direction is taken this far from its node
+   */
+  turnProbeM: number;
+  /** the direction of the track before and after a junction, this far from its ends */
+  turnSpanM: number;
+  /** nodes closer than this along the lap are one junction */
+  turnMergeM: number;
+  /** less = straight on */
+  turnSlightRad: number;
+  /** less = a slight turn */
+  turnSharpRad: number;
+  turnUturnRad: number;
+  /** an exit this close to the track's direction is the track */
+  turnSameRad: number;
+  /** the arrow shows the next turn from here, straight on before */
+  turnShowM: number;
+  /** a barrier stands this far beyond the edge of the track's road */
+  barrierGapM: number;
+  /** an exit still beside the track after this is no exit */
+  barrierWalkM: number;
+  /** barriers of the junctions this far ahead are drawn */
+  barrierAheadM: number;
+  barrierDepthM: number;
+  barrierStripeM: number;
   /** collisions on (chapter 6a) */
   readonly derby: TuningRaceDerby;
   readonly ai: TuningRaceAi;
@@ -15087,6 +15113,19 @@ export class TuningRace {
     this.aiAlpha = r.d('ai_alpha');
     this.labelM = r.d('label_m');
     this.mapTapPx = r.d('map_tap_px');
+    this.turnProbeM = r.d('turn_probe_m');
+    this.turnSpanM = r.d('turn_span_m');
+    this.turnMergeM = r.d('turn_merge_m');
+    this.turnSlightRad = r.d('turn_slight_rad');
+    this.turnSharpRad = r.d('turn_sharp_rad');
+    this.turnUturnRad = r.d('turn_uturn_rad');
+    this.turnSameRad = r.d('turn_same_rad');
+    this.turnShowM = r.d('turn_show_m');
+    this.barrierGapM = r.d('barrier_gap_m');
+    this.barrierWalkM = r.d('barrier_walk_m');
+    this.barrierAheadM = r.d('barrier_ahead_m');
+    this.barrierDepthM = r.d('barrier_depth_m');
+    this.barrierStripeM = r.d('barrier_stripe_m');
     this.derby = new TuningRaceDerby(r.sub('derby'));
     this.ai = new TuningRaceAi(r.sub('ai'));
   }
@@ -15145,6 +15184,19 @@ export class TuningRace {
       ai_alpha: this.aiAlpha,
       label_m: this.labelM,
       map_tap_px: this.mapTapPx,
+      turn_probe_m: this.turnProbeM,
+      turn_span_m: this.turnSpanM,
+      turn_merge_m: this.turnMergeM,
+      turn_slight_rad: this.turnSlightRad,
+      turn_sharp_rad: this.turnSharpRad,
+      turn_uturn_rad: this.turnUturnRad,
+      turn_same_rad: this.turnSameRad,
+      turn_show_m: this.turnShowM,
+      barrier_gap_m: this.barrierGapM,
+      barrier_walk_m: this.barrierWalkM,
+      barrier_ahead_m: this.barrierAheadM,
+      barrier_depth_m: this.barrierDepthM,
+      barrier_stripe_m: this.barrierStripeM,
       derby: this.derby.toJson(),
       ai: this.ai.toJson(),
     };

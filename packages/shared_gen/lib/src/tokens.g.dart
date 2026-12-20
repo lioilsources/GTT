@@ -724,6 +724,9 @@ abstract final class Tokens {
   static const int colorRaceLine = 0xCCFFD23F;
   static const int colorRaceLineFar = 0x40FFD23F;
   static const int colorRaceChevron = 0xE6FFFFFF;
+  static const int colorRaceBarrier = 0xF2E5282A;
+  static const int colorRaceBarrierAlt = 0xF2FFFFFF;
+  static const int colorRaceTurn = 0xFFFFD23F;
   static const int colorRaceCheckpoint = 0xB3FFFFFF;
   static const int colorRaceStart = 0xFFFFFFFF;
   static const int colorRaceStartDark = 0xFF15151B;
