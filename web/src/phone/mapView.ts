@@ -2,6 +2,8 @@ import type { Spots } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
 import type { TuningPhone } from '../gen/tuning';
 import type { RoadGraph } from '../world/model';
+import { padHooks } from '../gamepad/focus';
+import { MapCamera, mapFit } from './mapCamera';
 import type { MapNatureSource } from './mapNature';
 
 /** The Map app (specs/phone.md "Mapa"): north-up overview of kept roads, spots, player and route. */
@@ -27,31 +29,22 @@ export interface MapViewEnv {
 /** Label sizes on the map by area (presentation): big bodies get the bigger font. */
 const LABEL_PX = [[1_000_000, 12], [100_000, 11], [0, 10]] as const;
 
-/** Fits the bounds of a ring into w × h with padding; north up. */
-export function mapFit(ring: ArrayLike<number>, w: number, h: number, pad: number): { s: number; ox: number; oy: number } {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (let i = 0; i + 1 < ring.length; i += 2) {
-    x0 = Math.min(x0, ring[i]!);
-    x1 = Math.max(x1, ring[i]!);
-    y0 = Math.min(y0, ring[i + 1]!);
-    y1 = Math.max(y1, ring[i + 1]!);
-  }
-  if (!Number.isFinite(x0)) return { s: 1, ox: w / 2, oy: h / 2 };
-  const s = Math.min((w - 2 * pad) / Math.max(1, x1 - x0), (h - 2 * pad) / Math.max(1, y1 - y0));
-  // screen = (x * s + ox, -y * s + oy), centred.
-  return { s, ox: w / 2 - ((x0 + x1) / 2) * s, oy: h / 2 + ((y0 + y1) / 2) * s };
-}
-
 export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
   const canvas = document.createElement('canvas');
   canvas.className = 'phone-map';
   host.append(canvas);
   const ctx = canvas.getContext('2d')!;
   let roads: Path2D | null = null;
+  // The transform of this frame, and the whole-city one the cached layers are built in.
   let fit = { s: 1, ox: 0, oy: 0 };
+  let base = fit;
+  const start = env.player();
+  const camera = new MapCamera(env.area, start.x, start.y, env.phone);
   let w = 0, hgt = 0;
   // The nature fill layer is drawn once per layout and data version into its own canvas.
   const fill = document.createElement('canvas');
+  // The same layer as paths, drawn directly while zoomed in (the canvas would blur).
+  let fillPaths: Array<{ path: Path2D; color: string; water: boolean }> = [];
   let fillVersion = -1;
   env.nature?.start();
 
@@ -65,7 +58,7 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     canvas.width = Math.max(1, Math.round(w * dpr));
     canvas.height = Math.max(1, Math.round(hgt * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fit = mapFit(env.area, w, hgt, env.phone.mapPaddingPx);
+    fit = base = mapFit(env.area, w, hgt, env.phone.mapPaddingPx);
     roads = new Path2D();
     for (const e of env.graph.edges) {
       if (!e.kept) continue;
@@ -88,8 +81,8 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     fill.height = canvas.height;
     const f = fill.getContext('2d')!;
     f.setTransform(canvas.width / Math.max(w, 1), 0, 0, canvas.height / Math.max(hgt, 1), 0, 0);
+    fillPaths = [];
     const masses = (list: typeof n.wood, col: string): void => {
-      f.fillStyle = col;
       const p = new Path2D();
       for (const m of list) {
         let start = 0;
@@ -103,12 +96,10 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
           start = end;
         }
       }
-      f.fill(p, 'evenodd');
+      fillPaths.push({ path: p, color: col, water: false });
     };
     masses(n.park, tokens.colorGreenParkland);
     masses(n.wood, tokens.colorGreenWood);
-    f.fillStyle = f.strokeStyle = tokens.colorWaterRiver;
-    f.lineWidth = 0.6;
     const p = new Path2D();
     for (const t of n.water) {
       for (let i = 0; i + 5 < t.length; i += 6) {
@@ -118,9 +109,17 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
         p.closePath();
       }
     }
-    f.fill(p);
-    // A thin stroke closes the hairline gaps between triangles.
-    f.stroke(p);
+    fillPaths.push({ path: p, color: tokens.colorWaterRiver, water: true });
+    paintFill(f, 1);
+  };
+  const paintFill = (f: CanvasRenderingContext2D, k: number): void => {
+    for (const { path, color, water } of fillPaths) {
+      f.fillStyle = f.strokeStyle = color;
+      f.fill(path, water ? 'nonzero' : 'evenodd');
+      // A thin stroke closes the hairline gaps between triangles.
+      f.lineWidth = 0.6 / k;
+      if (water) f.stroke(path);
+    }
   };
 
   /** Names by area, biggest first; a name that would overlap one already drawn is skipped. */
@@ -146,18 +145,28 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
 
   const draw = (): void => {
     layout();
+    fit = base;
     ctx.fillStyle = tokens.colorPhoneMapLand;
     ctx.fillRect(0, 0, w, hgt);
-    if (env.nature) {
-      natureFill();
+    if (env.nature) natureFill();
+    // The cached layers are scaled from the whole city to the zoomed view.
+    fit = camera.fit(w, hgt);
+    const k = fit.s / base.s;
+    const zoomed = k > 1.001;
+    if (env.nature && !zoomed) {
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(fill, 0, 0);
       ctx.restore();
     }
+    ctx.save();
+    ctx.translate(fit.ox - base.ox * k, fit.oy - base.oy * k);
+    ctx.scale(k, k);
+    if (env.nature && zoomed) paintFill(ctx, k);
     ctx.strokeStyle = tokens.colorPhoneMapRoad;
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1 / k;
     if (roads) ctx.stroke(roads);
+    ctx.restore();
     const route = env.route();
     if (route.length >= 4) {
       ctx.strokeStyle = tokens.colorUiRouteArrow;
@@ -230,6 +239,13 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
   });
   let raf = 0;
   let lastDraw = 0;
+  // Controller (specs/phone.md v11): triggers zoom, both sticks pan; a change draws the next frame.
+  padHooks(canvas, {
+    analog: (a) => {
+      if (camera.step(a.dt, w, hgt, a.zoomIn, a.zoomOut, a.x, a.y)) lastDraw = 0;
+      return true;
+    },
+  });
   const loop = (now: number): void => {
     if (now - lastDraw > 100) {
       lastDraw = now;

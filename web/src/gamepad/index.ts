@@ -230,8 +230,15 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
     // Overlays (J4 / G3): focus on open, the right stick scrolls, the overlay actions act on the
     // topmost overlay; Menu falls back to [handlers].close when no overlay took it.
     const overlay = m === 'overlay';
-    env.nav?.frame(dt, overlay ? state.ry : 0, overlay && active.pad);
+    const trigger = (i: number): number =>
+      state.blocked & (1 << i) ? 0 : Math.max(0, raw.buttons[i]! - cfg.trigDeadPm) / (1000 - cfg.trigDeadPm);
+    const analog = overlay && active.pad && (env.nav?.analog({
+      dt, zoomIn: trigger(7), zoomOut: trigger(6), x: (state.lx + state.rx) / 1000, y: (state.ly + state.ry) / 1000,
+    }) ?? false);
+    const stickNav = analog && (state.lx !== 0 || state.ly !== 0);
+    env.nav?.frame(dt, overlay && !analog ? state.ry : 0, overlay && active.pad);
     for (const a of state.actions) {
+      if (stickNav && a.startsWith('nav_')) continue;
       if (overlay && env.nav?.action(a)) continue;
       dispatch(a);
     }
