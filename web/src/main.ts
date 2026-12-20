@@ -237,8 +237,8 @@ async function main(): Promise<void> {
   // Cockpit (specs/camera.md, plan 09 D4): collision bodies as boxes, flat cars are edge-on from the eye.
   const cockpitBodies = new CockpitBodyView(view.scene, tuning, tramDecker(tuning, cityId), cityId);
   const bodySources: BodySources = { traffic: drive.traffic?.cars ?? [], trams: drive.trams?.items ?? [], parked: fleet.parked, specs: fleet.specs };
-  const bodyHeight = (x: number, y: number, layer: number, z: number | null): number =>
-    baseHeight(city.terrain, x, y, layer, tuning.layers.deckLiftM, z);
+  const bodyHeight = (x: number, y: number, layer: number, z: number | null, heading?: number): number =>
+    baseHeight(city.terrain, x, y, layer, tuning.layers.deckLiftM, z ?? (heading === undefined ? null : city.terrain.vehicleZ(x, y, heading, layer)));
   // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.
   const shipView = city.ferries.length > 0 ? new ShipView(view.scene, city.ferries, tuning) : null;
   // Far scenery (specs/models.md v10): the Corcovado silhouette and the Sugarloaf cable car, 3D views only.
