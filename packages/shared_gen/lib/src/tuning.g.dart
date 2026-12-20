@@ -16668,6 +16668,19 @@ class TuningRace {
         aiAlpha = r.d('ai_alpha'),
         labelM = r.d('label_m'),
         mapTapPx = r.d('map_tap_px'),
+        turnProbeM = r.d('turn_probe_m'),
+        turnSpanM = r.d('turn_span_m'),
+        turnMergeM = r.d('turn_merge_m'),
+        turnSlightRad = r.d('turn_slight_rad'),
+        turnSharpRad = r.d('turn_sharp_rad'),
+        turnUturnRad = r.d('turn_uturn_rad'),
+        turnSameRad = r.d('turn_same_rad'),
+        turnShowM = r.d('turn_show_m'),
+        barrierGapM = r.d('barrier_gap_m'),
+        barrierWalkM = r.d('barrier_walk_m'),
+        barrierAheadM = r.d('barrier_ahead_m'),
+        barrierDepthM = r.d('barrier_depth_m'),
+        barrierStripeM = r.d('barrier_stripe_m'),
         derby = TuningRaceDerby._(r.sub('derby')),
         ai = TuningRaceAi._(r.sub('ai'));
 
@@ -16807,6 +16820,43 @@ class TuningRace {
   /// a tap this close to a start on the phone map navigates there
   double mapTapPx;
 
+  /// Junctions of the track (specs/raceworld.md v5 "Odbočky"): the turn arrow and the barriers.
+  /// an exit's direction is taken this far from its node
+  double turnProbeM;
+
+  /// the direction of the track before and after a junction, this far from its ends
+  double turnSpanM;
+
+  /// nodes closer than this along the lap are one junction
+  double turnMergeM;
+
+  /// less = straight on
+  double turnSlightRad;
+
+  /// less = a slight turn
+  double turnSharpRad;
+
+  double turnUturnRad;
+
+  /// an exit this close to the track's direction is the track
+  double turnSameRad;
+
+  /// the arrow shows the next turn from here, straight on before
+  double turnShowM;
+
+  /// a barrier stands this far beyond the edge of the track's road
+  double barrierGapM;
+
+  /// an exit still beside the track after this is no exit
+  double barrierWalkM;
+
+  /// barriers of the junctions this far ahead are drawn
+  double barrierAheadM;
+
+  double barrierDepthM;
+
+  double barrierStripeM;
+
   /// collisions on (chapter 6a)
   final TuningRaceDerby derby;
 
@@ -16865,6 +16915,19 @@ class TuningRace {
         'ai_alpha': aiAlpha,
         'label_m': labelM,
         'map_tap_px': mapTapPx,
+        'turn_probe_m': turnProbeM,
+        'turn_span_m': turnSpanM,
+        'turn_merge_m': turnMergeM,
+        'turn_slight_rad': turnSlightRad,
+        'turn_sharp_rad': turnSharpRad,
+        'turn_uturn_rad': turnUturnRad,
+        'turn_same_rad': turnSameRad,
+        'turn_show_m': turnShowM,
+        'barrier_gap_m': barrierGapM,
+        'barrier_walk_m': barrierWalkM,
+        'barrier_ahead_m': barrierAheadM,
+        'barrier_depth_m': barrierDepthM,
+        'barrier_stripe_m': barrierStripeM,
         'derby': derby.toJson(),
         'ai': ai.toJson(),
       };

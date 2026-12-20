@@ -1,11 +1,12 @@
 # Provoz a semafory
 
-**version: 9** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 10** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
 (`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla,
 v7 tank (`specs/ram.md`: probuzení před dotykem, odpal, let, řetěz, mizení; parita F-168),
 v8 vypínač provozu v Nastavení a uzavřená trať závodu (`Prompts/10-METROPOLE_RACES_PLAN.md`
-kap. 11, Z5, Z12, K6; parita F-224), v9 výška auta z profilu jeho hrany
+kap. 11, Z5, Z12, K6; parita F-224), v9 výška auta z profilu jeho hrany,
+v10 stejná výška i pro tramvaje, auta Spolu a jezdce závodu
 
 ## Účel
 
@@ -27,6 +28,10 @@ vypínačem provozu (v8, níže).
   auta), ne na terénu. Vozovka se kreslí ve výšce profilu, a most, nájezd nebo vjezd do tunelu ve
   vrstvě 0 se od terénu liší o metry: auto na terénu tam viselo nad vozovkou, nebo zapadlo pod ni.
   Uvolněné auto (krok 7) mimo koridor své hrany (`d > width/2`) stojí na terénu.
+- **Výška podle polohy (v10, jen kreslení):** tramvaj, auto Spolu a jezdec počítače svou hranu neznají.
+  Stojí na povrchu nejbližší hrany, v jejímž koridoru jsou (`d ≤ width/2`) a která má v tom místě
+  jejich vrstvu; přednost mají hrany ve směru jízdy (`|cos| ≥ 0,7`), aby se u křížení v různých
+  výškách nebrala ta druhá. Mimo koridory platí dosavadní výška terénu nebo hrany vrstvy.
 
 ## Deterministické funkce (oba klienti, stejné výsledky v testech)
 

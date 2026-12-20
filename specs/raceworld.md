@@ -1,6 +1,6 @@
 # Závod ve světě (klient)
 
-**version: 4** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
+**version: 5** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
 `scenarios/race/`) + P2 (kreslení, HUD, aplikace Závody, mapa, zvuk) · pravidla P0 `specs/race.md`
 (modul `race`) · plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 6, 6a, 7, 8, 9 · pod-plán
 `plans/M28_ZAVODY.md` · navazuje na `specs/citypack.md` v8 (`races.pb`), `specs/economy.md` v6
@@ -179,6 +179,21 @@ Jen se srážkami (`collisions`):
   (tunel / ostatní): pás `race.line_width_m` v `color.race.line`, šipky `color.race.chevron` po
   `race.chevron_m` ve směru jízdy. Plně dalších `race.line_ahead_m` od průmětu hráče, zbytek kola
   `color.race.lineFar`. Před `run` celá čára slabě, od startu.
+- **Odbočky** (v5): na křižovatkách je vždy vidět, kudy trať vede.
+  - **Křižovatka** = uzel grafu na trati s aspoň jedním **špatným výjezdem**: hrana od uzlu (bez
+    schodů, ve skupině vrstvy trati), jejíž směr v `race.turn_probe_m` se od trati (zpět i vpřed) liší
+    aspoň o `turn_same_rad` a po které se jde od uzlu (dál po nejrovnější hraně), až je
+    `barrier_gap_m` za okrajem silnice trati. Výjezd, který dojde zpět na uzel trati nebo je
+    po `barrier_walk_m` pořád vedle ní, špatný není (spojky uvnitř křižovatky, souběžné pásy). Uzly
+    do `turn_merge_m` od sebe po trati jsou jedna křižovatka, zábrany blíž než 4 m jedna zábrana.
+  - **Směr** = rozdíl směru trati `turn_span_m` za křižovatkou a před ní: pod `turn_slight_rad` rovně,
+    pod `turn_sharp_rad` mírně vlevo / vpravo, od `turn_uturn_rad` otočka, jinak vlevo / vpravo.
+  - **Šipka v HUD** pod pilulkou závodu (jen v `run`, do cíle hráče, ne mimo trať ani po vynechané
+    kontrole): nejbližší odbočka, která není rovně, do `turn_show_m` a před cílem závodu, s textem
+    `raceTurnDist` (po 10 m, k začátku křižovatky); jinak šipka rovně bez vzdálenosti. Barva `color.race.turn`.
+  - **Zábrana** přes každý špatný výjezd křižovatek do `barrier_ahead_m` před hráčem a té, na které
+    je: pruh přes celou šířku silnice (na šikmém výjezdu jen po okraj silnice trati) hluboký `barrier_depth_m`, pruhy po `barrier_stripe_m`
+    v `color.race.barrier|barrierAlt`. Jen kresba, auto projede (mimo trať řeší návrat).
 - **Kontrola:** příčný pruh přes silnici (`2 · w_c`) v `color.race.checkpoint` u další kontroly.
 - **Start a cíl:** šachovnicový pruh přes silnici (`color.race.start|startDark`), místa roštu jako
   obdélníky, brána: příčka nad startem s pěti světly (`lightOn|lightOff`); stejných pět světel velce
@@ -349,3 +364,4 @@ Hodnoty nahrává W (vedoucí klient), F je přehraje.
   nebo přihlásí jako `raceAnnounce`, karta pozvánky přihlásí do závodu místnosti; odveta přes server.
 - 4 – ladění (M28-R6): sám proti počítači bez okna po vítězi (hráč vždy dojede do stropu), Spolu
   okno úměrné času vítěze (`specs/race.md` v2).
+- 5 – odbočky (dogfooding 2026-12-20): šipka další odbočky v HUD a zábrany přes špatné výjezdy křižovatek.
