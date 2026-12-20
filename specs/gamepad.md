@@ -259,6 +259,10 @@ Spolu, úvodní karta.
 - `tab_prev` / `tab_next` (L1 / R1) = záložky (garáž, obchod, Pas, Galerie, Spolu; kde záložky nejsou,
   nic).
 - Pravá páčka (`ry`) posouvá seznam s fokusem nebo celý obsah překryvu.
+- **Mapa** (dogfooding 2026-12-20): R2 / L2 přibližují a oddalují, obě páčky posouvají mapu místo seznamu a
+  fokusu (`specs/phone.md` v11). Modul P0 se nemění: klient čte `buttons[6]`, `buttons[7]` přes `trig`
+  a `lx, ly, rx, ry` ze stavu. Spoušť držená při otevření Mapy (bit v `blocked`) se nepočítá, dokud ji
+  hráč nepustí.
 - Akce spuštěné uvnitř překryvu (koupit, nastoupit do metra, hrát minihru) se chovají stejně jako
   dotykem; pojistka z kroku 2 zařídí, že A, které zavřelo kartu, nezapne za jízdy kontextovou akci.
 

@@ -5962,6 +5962,12 @@ export class TuningPhone {
   mapSpotPx: number;
   mapPlayerPx: number;
   mapRoutePx: number;
+  /** controller zoom of the Map, times the whole-city scale (specs/phone.md v11) */
+  mapZoomMax: number;
+  /** a fully pressed trigger multiplies the scale by this per second */
+  mapZoomRate: number;
+  /** Map pan at full stick deflection (screen px/s) */
+  mapPanPxS: number;
 
   constructor(r: R) {
     this.timeScale = r.d('time_scale');
@@ -5985,6 +5991,9 @@ export class TuningPhone {
     this.mapSpotPx = r.d('map_spot_px');
     this.mapPlayerPx = r.d('map_player_px');
     this.mapRoutePx = r.d('map_route_px');
+    this.mapZoomMax = r.d('map_zoom_max');
+    this.mapZoomRate = r.d('map_zoom_rate');
+    this.mapPanPxS = r.d('map_pan_px_s');
   }
 
   toJson(): Record<string, unknown> {
@@ -6010,6 +6019,9 @@ export class TuningPhone {
       map_spot_px: this.mapSpotPx,
       map_player_px: this.mapPlayerPx,
       map_route_px: this.mapRoutePx,
+      map_zoom_max: this.mapZoomMax,
+      map_zoom_rate: this.mapZoomRate,
+      map_pan_px_s: this.mapPanPxS,
     };
   }
 }

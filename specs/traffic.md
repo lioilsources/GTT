@@ -1,11 +1,11 @@
 # Provoz a semafory
 
-**version: 8** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 9** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
 (`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla,
 v7 tank (`specs/ram.md`: probuzení před dotykem, odpal, let, řetěz, mizení; parita F-168),
 v8 vypínač provozu v Nastavení a uzavřená trať závodu (`Prompts/10-METROPOLE_RACES_PLAN.md`
-kap. 11, Z5, Z12, K6; parita F-224)
+kap. 11, Z5, Z12, K6; parita F-224), v9 výška auta z profilu jeho hrany
 
 ## Účel
 
@@ -23,6 +23,10 @@ vypínačem provozu (v8, níže).
 - **Auto:** hrana, směr (+1 from → to, −1 to → from), dráha `s` od začátku hrany ve směru jízdy (m),
   pruh, rychlost (m/s), vrstva, vlastní PRNG, časovač zastavení po nárazu, barva (index do
   `color.traffic.bodies`), poloha a natočení.
+- **Výška (v9, jen kreslení):** auto stojí na povrchu své hrany (`edge.z` lineárně mezi vrcholy v místě
+  auta), ne na terénu. Vozovka se kreslí ve výšce profilu, a most, nájezd nebo vjezd do tunelu ve
+  vrstvě 0 se od terénu liší o metry: auto na terénu tam viselo nad vozovkou, nebo zapadlo pod ni.
+  Uvolněné auto (krok 7) mimo koridor své hrany (`d > width/2`) stojí na terénu.
 
 ## Deterministické funkce (oba klienti, stejné výsledky v testech)
 
