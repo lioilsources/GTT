@@ -377,3 +377,45 @@ p.race-master {
   display: block;
   border-radius: 6px;
 }
+/* Beside the order tower in portrait, under the pill in landscape. */
+.race-turn {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 96px);
+  right: calc(env(safe-area-inset-right) + 8px);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  border-radius: var(--radius-button);
+  background: var(--color-race-pill);
+  color: var(--color-race-tower-ink);
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.race-turn[hidden] {
+  display: none;
+}
+.race-turn svg {
+  width: 52px;
+  height: 52px;
+}
+.race-turn path {
+  fill: none;
+  stroke: var(--color-race-turn);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.race-turn span:empty {
+  display: none;
+}
+@media (orientation: landscape) {
+  .race-turn {
+    top: calc(env(safe-area-inset-top) + 112px);
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

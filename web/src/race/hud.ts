@@ -1,5 +1,6 @@
 // Race HUD in DOM (specs/raceworld.md "Kreslení a HUD", P2): the race pill, the order tower, the
 // flash and status lines, and the results screen with the podium drawn by code.
+import { TURN_DEG, type TurnDir } from './turns';
 import './race.css';
 
 import type { MessageKey } from '../gen/i18n';
@@ -75,6 +76,9 @@ export class RaceHud {
   private readonly sub = h('div.race-sub', { hidden: true });
   private readonly dmgFill = h('div', {});
   private readonly dmg = h('div.race-damage', { hidden: true }, this.dmgFill);
+  private readonly turnPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  private readonly turnDist = h('span', {});
+  private readonly turn = h('div.race-turn', { hidden: true });
   readonly tower = h('div', { id: 'race-tower', hidden: true });
   private readonly flash = h('div.pill', { id: 'race-flash', hidden: true });
   private readonly status = h('div.pill', { id: 'race-status', hidden: true });
@@ -82,7 +86,11 @@ export class RaceHud {
 
   constructor(private readonly t: T, parent: HTMLElement) {
     this.root = h('div', { id: 'race-hud', hidden: true }, h('div.race-pill', {}, this.pos, this.lap, this.time), this.sub, this.dmg);
-    parent.append(this.root, this.tower);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '-20 -20 40 40');
+    svg.append(this.turnPath);
+    this.turn.append(svg, this.turnDist);
+    parent.append(this.root, this.tower, this.turn);
     document.body.append(this.flash, this.status);
   }
 
@@ -123,6 +131,15 @@ export class RaceHud {
     if (v.damage !== null) this.dmgFill.style.width = `${Math.round(Math.min(1, v.damage) * 100)}%`;
   }
 
+  /** The next turn of the track (spec "Odbočky"); null hides it. */
+  turnView(v: { dir: TurnDir; dist: number | null } | null): void {
+    this.turn.hidden = v === null;
+    if (!v) return;
+    this.turn.dataset['dir'] = v.dir;
+    this.turnPath.setAttribute('d', turnArrow(v.dir));
+    this.turnDist.textContent = v.dist === null ? '' : this.t('raceTurnDist', { m: v.dist });
+  }
+
   /** The order tower (rows already chosen), names by id. */
   towerView(rows: readonly RaceRow[] | null, me: string, name: (r: RaceRow) => string, gap: (r: RaceRow) => string): void {
     this.tower.hidden = rows === null || rows.length === 0;
@@ -139,8 +156,18 @@ export class RaceHud {
   hideAll(): void {
     this.root.hidden = true;
     this.tower.hidden = true;
+    this.turn.hidden = true;
     this.setStatus(null);
   }
+}
+
+/** The arrow in a 40 × 40 box: a stem from below, a bend in the middle and a head the way to go. */
+function turnArrow(dir: TurnDir): string {
+  if (dir === 'uturn') return 'M9 16V-3A7 7 0 0 0 -5 -3V8M-12 1L-5 9L2 1';
+  const a = (TURN_DEG[dir] * Math.PI) / 180, p = (r: number, b: number): string => `${(r * Math.sin(b)).toFixed(1)} ${(-r * Math.cos(b)).toFixed(1)}`;
+  const tx = 14 * Math.sin(a), ty = -14 * Math.cos(a);
+  const head = (b: number): string => `${(tx + 10 * Math.sin(b)).toFixed(1)} ${(ty - 10 * Math.cos(b)).toFixed(1)}`;
+  return `M0 16V0L${p(14, a)}M${head(a + 2.4)}L${p(14, a)}L${head(a - 2.4)}`;
 }
 
 export interface ResultsView {

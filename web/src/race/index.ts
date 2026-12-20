@@ -34,7 +34,7 @@ import { drunkInput } from '../shops/shops';
 import type { TrafficSwitch } from '../traffic/trafficSwitch';
 import { decodeRaces, type PackSource } from '../world/citypack';
 import type { City } from '../world/model';
-import { drawAiLabels, drawCpBar, drawEdgeArrow, drawLightsHud, drawPointer, drawSmoke, drawStart, drawTrackLine, type DrawFrame } from './draw';
+import { drawAiLabels, drawCpBar, drawEdgeArrow, drawLightsHud, drawPointer, drawSmoke, drawStart, drawBarriers, drawTrackLine, type DrawFrame } from './draw';
 import { LocalRaceHost, type RaceHost } from './host';
 import { gapToLeader, raceNames, RaceHud, showResults, towerRows } from './hud';
 import { applyOutcome, gapText, licencePts, raceOutcome, raceTime, utcDay } from './results';
@@ -43,6 +43,7 @@ import { raceAward, raceTier, type RaceRow } from './rules';
 import { RaceSession, type AiPose, type RaceEvent } from './session';
 import { hexId, OUTS, PHASES, SpoluRaceHost, type RaceOpenInfo, type RaceRecordInfo } from './spolu';
 import { raceAudioWake, raceTone } from './sound';
+import { nextTurn, raceTurns, trackLeft, type RaceTurn } from './turns';
 import { layerGroup, raceConfig, trackDef, type Pose, type TrackDef } from './track';
 
 type T = (k: MessageKey, a?: Record<string, string | number>) => string;
@@ -123,6 +124,13 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     .then((b) => decodeRaces(b))
     .then((r) => r.items.map((x, i) => trackDef(x, i, rt, halfWidthAt)))
     .catch((): TrackDef[] => []);
+  // Junctions of a track (specs/raceworld.md v5), found once when it is first raced.
+  const turnsOf = new Map<string, RaceTurn[]>();
+  const turns = (d: TrackDef): RaceTurn[] => {
+    let v = turnsOf.get(d.id);
+    if (!v) turnsOf.set(d.id, (v = raceTurns(d.geom, city.graph, rt)));
+    return v;
+  };
   const title = (d: TrackDef): string => {
     const k = `race_${d.id}_title` as MessageKey;
     const s = t(k);
@@ -821,6 +829,10 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       const leader = rows[0]!;
       hud.towerView(towerRows(rows, me, portrait, rt.towerRowsPortrait), me, nameOf, (r) => gapToLeader(r, leader, s.ncp, s.cpTimes, t));
     }
+    const me0 = s.me, G = def?.geom;
+    hud.turnView(def && G && st.phase === 'run' && s.proj && !s.over && !s.offTrack && !s.missed && me0 && me0.ms < 0 && me0.out === ''
+      ? nextTurn(turns(def), G.length, s.proj.s, rt.turnShowM, trackLeft(st.laps, me0.lap, s.next, s.proj.s, G.length))
+      : null);
     hud.setStatus(s.wrongWay ? t('raceWrongWay') : s.offTrack ? t('raceOffTrack') : s.missed ? t('raceMissedCp') : null);
   };
 
@@ -833,6 +845,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     const st = s.state;
     const from = st.phase === 'run' && s.proj ? s.proj.s : 0;
     drawTrackLine(f, d, from, c.layer);
+    drawBarriers(f, turns(d), d.geom.length, from, c.layer);
     drawStart(f, d, s.lightsOn, c.layer);
     if (st.phase === 'run') {
       const nc = d.cps[s.next]!;
