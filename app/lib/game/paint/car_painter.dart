@@ -142,7 +142,7 @@ void paintParked(
         canvas,
         p.x,
         p.y,
-        0,
+        (ter) => ter.heightAt(p.x, p.y, 0),
         p.heading,
         hl,
         hw,

@@ -58,6 +58,15 @@ export function padModeOf(minigame: boolean, paused: boolean, overlayUp: () => b
   return minigame ? 'minigame' : paused || overlayUp() ? 'overlay' : 'drive';
 }
 
+/** Analog controls of one frame: triggers 0..1 past their dead zone, the sum of both sticks (up positive). */
+export interface PadAnalog {
+  dt: number;
+  zoomIn: number;
+  zoomOut: number;
+  x: number;
+  y: number;
+}
+
 /** Per-overlay behaviour; every hook is optional (the generic mechanism covers the rest). */
 export interface PadHooks {
   /** The element focused on open and on a scope change (null = none). */
@@ -72,6 +81,8 @@ export interface PadHooks {
   tab?(d: -1 | 1): boolean;
   /** nav_<d> before the spatial move (true = handled). */
   nav?(d: NavDir): boolean;
+  /** Takes the triggers and both sticks (the Map, specs/phone.md v11); true = no scroll, no stick focus. */
+  analog?(a: PadAnalog): boolean;
   /** A key of the current page (phone app, tab): a change focuses the main element. */
   scope?(): string;
 }
@@ -158,6 +169,12 @@ export class PadNav {
     }
     this.sync(root);
     if (ry !== 0) this.scroll(root, (-ry / 1000) * this.o.scrollPxS * dt);
+  }
+
+  /** The analog controls of this frame for the topmost overlay; true when it took them. */
+  analog(a: PadAnalog): boolean {
+    const root = this.top();
+    return !!root && this.chain(root).some((x) => x.analog?.(a) ?? false);
   }
 
   /** One overlay action of the controller module; true when handled here. */

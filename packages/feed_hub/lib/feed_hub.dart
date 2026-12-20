@@ -3,4 +3,5 @@
 library;
 
 export 'src/feed.dart';
+export 'src/map_camera.dart';
 export 'src/nav.dart';

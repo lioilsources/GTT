@@ -352,7 +352,8 @@ class _GameScreenState extends State<GameScreen> {
     pad
       ..onHorn = (() => coopPadHorn?.call())
       ..onAction = ((a) => _padAction(game, phone, a, openPassport: openPassport))
-      ..onScroll = padOverlays.scroll;
+      ..onScroll = padOverlays.scroll
+      ..onAnalog = padOverlays.analog;
     // The overlay focus ring follows the active device (specs/gamepad.md v2 "Rámeček fokusu").
     void device() => padOverlays.device.value = pad.active.value;
     pad.active.addListener(device);

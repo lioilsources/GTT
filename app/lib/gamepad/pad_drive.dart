@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:drive_core/drive_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_gen/shared_gen.dart' show Tuning;
@@ -6,6 +8,7 @@ import '../game/pause.dart';
 import 'gamepad_service.dart';
 import 'input_mix.dart';
 import 'look.dart';
+import 'pad_keys.dart' show PadIdx;
 
 /// Mode of the `gamepad` module from the open overlays (specs/gamepad.md "Režim"): `minigame`
 /// while only a minigame outside the car is open, `overlay` for any other overlay, else `drive`.
@@ -49,6 +52,9 @@ String? padButtonFor(Tuning t, String action) {
   final i = row.indexOf(action);
   return i < 0 ? null : gamepadButtonIds[i];
 }
+
+/// One frame of the analog controls for the Map: triggers 0..1, the sum of both sticks (up positive).
+typedef PadAnalog = ({double dt, double zoomIn, double zoomOut, double x, double y});
 
 /// The controller in one game (specs/gamepad.md "Ve hře"): one module step per frame before the
 /// drive step, the drive input of the controller, the look, the active device and the edge
@@ -107,6 +113,16 @@ class PadDrive {
   /// frame, positive = down.
   bool Function(double dy)? onScroll;
 
+  /// Analog controls of the Map (specs/phone.md v11): the triggers and both sticks in an overlay;
+  /// true = taken, so the right stick does not scroll and the left one does not move the focus.
+  bool Function(PadAnalog a)? onAnalog;
+
+  /// A trigger 0..1 past its dead zone; 0 while held over from another mode.
+  double _trigger(int i, bool live) {
+    if (!live || state.blocked & (1 << i) != 0) return 0;
+    return math.max(0, service.reader.buttons[i] - config.trigDeadPm) / (1000 - config.trigDeadPm);
+  }
+
   /// The Spolu horn (pressed edge of the held `horn`); null without Spolu.
   VoidCallback? onHorn;
   bool _horn = false;
@@ -155,12 +171,23 @@ class PadDrive {
     }
     // The right stick scrolls the overlay content (stick up = towards the top); the cursor speed of
     // the tuning (`gamepad.cursor.speed_px_s`) at full deflection.
-    if (mode == 'overlay' && state.ry != 0) {
+    final analog = mode == 'overlay' &&
+        (onAnalog?.call((
+              dt: dt,
+              zoomIn: _trigger(PadIdx.r2, live),
+              zoomOut: _trigger(PadIdx.l2, live),
+              x: (state.lx + state.rx) / 1000,
+              y: (state.ly + state.ry) / 1000,
+            )) ??
+            false);
+    final stickNav = analog && (state.lx != 0 || state.ly != 0);
+    if (mode == 'overlay' && state.ry != 0 && !analog) {
       onScroll?.call(-state.ry / 1000 * tuning.gamepad.cursor.speedPxS * dt);
     }
     if (state.horn && !_horn) onHorn?.call();
     _horn = state.horn;
     for (final a in state.actions) {
+      if (stickNav && a.startsWith('nav_')) continue;
       if (a == 'hop') {
         hop?.call();
       } else {

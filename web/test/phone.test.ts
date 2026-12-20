@@ -9,7 +9,7 @@ import { GraphSchema } from '../src/gen/pb/citypack_pb';
 import { Tuning } from '../src/gen/tuning';
 import { bandScore, buildCandidates, feedConfig, FeedRules, type FeedCandidate } from '../src/phone/feed';
 import { driveMinutes, edgeArrow, edgeLengthsDm, feedDistDm, formatDistance, navGoal, navPath, navStart, Navigator } from '../src/phone/nav';
-import { mapFit } from '../src/phone/mapView';
+import { MapCamera, mapFit } from '../src/phone/mapCamera';
 import {
   easeOutCubic, hintOpacity, lockAxis, releaseVelocity, sideRelease, stripOffset, tiltDeg, verticalRelease,
 } from '../src/phone/feedView';
@@ -256,6 +256,44 @@ describe('navigation (specs/phone.md "Navigace")', () => {
     const f = mapFit([0, 0, 100, 0, 100, 200, 0, 200], 120, 220, 10);
     expect(f.s).toBe(1);
     expect([0 * f.s + f.ox, -0 * f.s + f.oy]).toEqual([10, 210]);
+  });
+
+  // The same cases as packages/feed_hub/test/feed_hub_test.dart.
+  describe('map camera (specs/phone.md v11)', () => {
+    const ring = [0, 0, 100, 0, 100, 200, 0, 200];
+    const mk = (x: number, y: number): MapCamera => new MapCamera(ring, x, y, { mapPaddingPx: 10, mapZoomMax: 12, mapZoomRate: 4, mapPanPxS: 100 });
+
+    it('opens on the whole city and zooms to the player', () => {
+      const c = mk(50, 60);
+      expect(c.fit(120, 220)).toEqual(mapFit(ring, 120, 220, 10));
+      expect(c.step(0.5, 120, 220, 1, 0, 0, 0)).toBe(true);
+      expect(c.zoom).toBeCloseTo(2);
+      const f = c.fit(120, 220);
+      expect([50 * f.s + f.ox, -60 * f.s + f.oy]).toEqual([60, 110]);
+    });
+
+    it('clamps the zoom and the pan to the city', () => {
+      const c = mk(0, 0);
+      for (let i = 0; i < 100; i++) c.step(0.1, 120, 220, 1, 0, 0, 0);
+      expect(c.zoom).toBe(12);
+      for (let i = 0; i < 400; i++) c.step(0.1, 120, 220, 0, 0, 1, 1);
+      const f = c.fit(120, 220);
+      expect(100 * f.s + f.ox).toBeCloseTo(110);
+      expect(-200 * f.s + f.oy).toBeCloseTo(10);
+      const x = c.cx;
+      c.step(0.1, 120, 220, 0, 0, -1, 0);
+      expect(x - c.cx).toBeCloseTo(10 / 12);
+      for (let i = 0; i < 100; i++) c.step(0.1, 120, 220, 0, 1, 0, 0);
+      expect(c.fit(120, 220)).toEqual(mapFit(ring, 120, 220, 10));
+    });
+
+    it('a diagonal is not faster, and panning the whole city does nothing', () => {
+      const c = mk(50, 100);
+      expect(c.step(0.1, 120, 220, 0, 0, 1, 0)).toBe(false);
+      c.zoom = 10;
+      c.step(0.1, 120, 220, 0, 0, 1, 1);
+      expect(Math.hypot(c.cx - 50, c.cy - 100)).toBeCloseTo(1);
+    });
   });
 });
 
