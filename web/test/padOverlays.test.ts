@@ -198,6 +198,25 @@ describe('PadNav generic', () => {
     release();
   });
 
+  it('the Map takes the triggers and both sticks; the d-pad still moves the focus', () => {
+    const got: number[][] = [];
+    const map = padHooks(h('div', {}), { analog: (a) => (got.push([a.zoomIn, a.zoomOut, a.x, a.y]), true) });
+    const sheet = padRoot(h('div', {}, h('button.one', { type: 'button' }, '1'), h('button.two', { type: 'button' }, '2'), map), 'phone');
+    document.body.append(sheet);
+    const release = overlays.open('phone');
+    pad.press('down');
+    const at = pad.focused;
+    pad.frame(fakePad([7], [0, 1, 0, 0]), 0.1);
+    expect(got.at(-1)).toEqual([1, 0, 0, -1]);
+    expect(pad.focused).toBe(at);
+    pad.frame(fakePad([6], [0, 0, 1, 0]), 0.1);
+    expect(got.at(-1)).toEqual([0, 1, 1, 0]);
+    pad.frame();
+    pad.press('up');
+    expect(pad.focused).not.toBe(at);
+    release();
+  });
+
   it('a Spolu sheet does not pause yet takes the controller (overlay mode)', () => {
     let sent = 0;
     const sheet = padRoot(h('div.coop-sheet', {},
