@@ -389,13 +389,33 @@ void main() {
                 inside('lights');
                 _drive(w, stop: () => (r.session?.me?.cp ?? 0) >= 3);
                 r.update(1 / 30, 1 / 30);
-                w.g.drive.spawn(d.cps.first.x + 60, d.cps.first.y + 60, 0);
-                r.update(1 / 30, 1 / 30);
+                // On the track: the turn arrow (specs/raceworld.md v5), clear of the tower.
+                await tester.pump();
+                expect(find.byKey(const Key('race-turn')), findsOneWidget);
+                expect(
+                  tester
+                      .getRect(find.byKey(const Key('race-turn')))
+                      .overlaps(tester.getRect(find.byKey(const Key('race-tower')))),
+                  isFalse,
+                  reason: 'the arrow covers the tower',
+                );
+                inside('turn');
+                var away = 60.0;
+                while (d.geom.project(d.cps.first.x + away, d.cps.first.y + away, 0, null, 0).dist <
+                    2 * tuning.race.offTrackM) {
+                  away += 20;
+                }
+                w.g.drive.spawn(d.cps.first.x + away, d.cps.first.y + away, 0);
+                // The HUD refreshes ten times a second.
+                for (var i = 0; i < 4; i++) {
+                  r.update(1 / 30, 1 / 30);
+                }
                 await tester.pump();
                 expect(find.byKey(const Key('race-tower')), findsOneWidget);
                 expect(find.byKey(const Key('race-damage')), findsOneWidget);
                 expect(find.byKey(const Key('race-track')), findsOneWidget);
                 expect(find.byKey(const Key('race-status')), findsOneWidget);
+                expect(find.byKey(const Key('race-turn')), findsNothing);
                 final towerRows = portrait ? tuning.race.towerRowsPortrait : tuning.race.field;
                 expect(
                   find

@@ -9,6 +9,8 @@ import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart' show PadCtxBadge;
 import '../minigames/world_hud.dart' show worldLocale;
 import 'race_controller.dart';
+import 'race_turns.dart';
+import 'race_paint.dart';
 
 const _ink = TextStyle(
   color: Color(Tokens.colorRaceTowerInk),
@@ -245,9 +247,20 @@ class RaceHud extends StatelessWidget {
                     ),
                   ),
                 ],
+                if (!portrait && race.turn != null) ...[const SizedBox(height: 4), _TurnBox(turn: race.turn!)],
               ],
             ),
           ),
+        ),
+      );
+    }
+    // In portrait the order tower stands under the pill on the left: the arrow goes beside it.
+    if (portrait && race.turn != null) {
+      out.add(
+        Positioned(
+          right: Tokens.spaceSm,
+          top: 150,
+          child: IgnorePointer(child: _TurnBox(turn: race.turn!)),
         ),
       );
     }
@@ -386,6 +399,34 @@ class RaceLights extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The next turn of the track (specs/raceworld.md v5): the arrow and the distance to it.
+class _TurnBox extends StatelessWidget {
+  const _TurnBox({required this.turn}) : super(key: const Key('race-turn'));
+  final ({TurnDir dir, int? dist}) turn;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+    decoration: BoxDecoration(
+      color: const Color(Tokens.colorRacePill),
+      borderRadius: BorderRadius.circular(Tokens.radiusButton),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CustomPaint(size: const Size.square(52), painter: RaceTurnPainter(turn.dir)),
+        if (turn.dist case final m?) ...[
+          const SizedBox(width: 6),
+          Text(
+            tr(worldLocale(context), MessageKey.raceTurnDist, {'m': m}),
+            style: _ink.copyWith(fontSize: 22, fontWeight: FontWeight.w900),
+          ),
+        ],
+      ],
+    ),
+  );
 }
 
 class _Pill extends StatelessWidget {

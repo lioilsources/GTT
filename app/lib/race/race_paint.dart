@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:drive_core/drive_core.dart' show paintArgb;
 import 'package:feed_hub/feed_hub.dart' as feed show edgeArrow;
-import 'package:flutter/painting.dart';
+import 'package:flutter/rendering.dart';
 import 'package:game_loop/game_loop.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:world_engine/world_engine.dart' show CameraRig;
@@ -11,7 +11,9 @@ import 'package:world_engine/world_engine.dart' show CameraRig;
 import '../coop/coop_paint.dart' show coopText;
 import '../game/metropole_game.dart';
 import '../game/paint/car_painter.dart';
+import '../game/paint/relief.dart';
 import '../game/scene3d.dart' show Box3;
+import 'race_turns.dart';
 
 /// Race drawing of client F (specs/raceworld.md "Kreslení a HUD", P2): the track line with
 /// chevrons, the next checkpoint bar, the start with its grid and gantry in world metres; the
@@ -104,6 +106,75 @@ void paintTrackLine(ui.Canvas c, RaceTrackDef d, double from, int layer, TuningR
   }
 }
 
+/// Striped barriers across the wrong exits of the junctions ahead of [from] (spec "Odbočky").
+void paintBarriers(ui.Canvas c, List<RaceTurn> turns, double length, double from, int layer, TuningRace r) {
+  final paint = Paint();
+  for (final u in turns) {
+    if (turnAhead(u, length, from) > r.barrierAheadM) continue;
+    for (final x in u.exits) {
+      if (raceLayerGroup(x.layer) != raceLayerGroup(layer)) continue;
+      final n = math.max(3, (2 * x.halfWidth / r.barrierStripeM).round()), hw = x.halfWidth / n;
+      for (var i = 0; i < n; i++) {
+        final off = -x.halfWidth + (2 * i + 1) * hw;
+        c.drawPath(
+          _quad(x.x - x.dirY * off, x.y + x.dirX * off, x.dirX, x.dirY, r.barrierDepthM / 2, hw),
+          paint..color = Color(i.isOdd ? Tokens.colorRaceBarrierAlt : Tokens.colorRaceBarrier),
+        );
+      }
+    }
+  }
+}
+
+/// The arrow of the next turn in the HUD: a stem from below, a bend in the middle and a head the way
+/// to go.
+class RaceTurnPainter extends CustomPainter {
+  const RaceTurnPainter(this.dir);
+  final TurnDir dir;
+
+  @override
+  void paint(Canvas c, Size size) {
+    final k = size.width / 40;
+    c
+      ..translate(size.width / 2, size.height / 2)
+      ..scale(k);
+    final p = ui.Path();
+    if (dir == TurnDir.uturn) {
+      p
+        ..moveTo(9, 16)
+        ..lineTo(9, -3)
+        ..arcToPoint(const Offset(-5, -3), radius: const Radius.circular(7), clockwise: false)
+        ..lineTo(-5, 8)
+        ..moveTo(-12, 1)
+        ..lineTo(-5, 9)
+        ..lineTo(2, 1);
+    } else {
+      final a = dir.deg * math.pi / 180;
+      final tip = Offset(14 * math.sin(a), -14 * math.cos(a));
+      Offset head(double b) => tip + Offset(10 * math.sin(b), -10 * math.cos(b));
+      final l = head(a + 2.4), r = head(a - 2.4);
+      p
+        ..moveTo(0, 16)
+        ..lineTo(0, 0)
+        ..lineTo(tip.dx, tip.dy)
+        ..moveTo(l.dx, l.dy)
+        ..lineTo(tip.dx, tip.dy)
+        ..lineTo(r.dx, r.dy);
+    }
+    c.drawPath(
+      p,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = const Color(Tokens.colorRaceTurn),
+    );
+  }
+
+  @override
+  bool shouldRepaint(RaceTurnPainter old) => old.dir != dir;
+}
+
 /// A bar across the road at a checkpoint.
 void paintCpBar(ui.Canvas c, RaceCp cp, int color) {
   final nx = -cp.dirY, ny = cp.dirX, hw = cp.halfWidth;
@@ -183,9 +254,10 @@ CarSpec raceAiSpec(MetropoleGame game, int k) =>
 void paintAiCar(ui.Canvas c, MetropoleGame game, RaceAiPose a, double alpha) {
   final spec = raceAiSpec(game, a.k);
   final layer = alpha < 1;
+  final (x, y) = mapRelief.onRoad(a.x, a.y, a.heading, a.layer);
   if (layer) {
     c.saveLayer(
-      Rect.fromCircle(center: Offset(a.x, a.y), radius: spec.lengthM + 2),
+      Rect.fromCircle(center: Offset(x, y), radius: spec.lengthM + 2),
       Paint()..color = Color.fromRGBO(0, 0, 0, alpha),
     );
   }
@@ -193,8 +265,8 @@ void paintAiCar(ui.Canvas c, MetropoleGame game, RaceAiPose a, double alpha) {
   paintGhostCar(
     c,
     spec,
-    a.x,
-    a.y,
+    x,
+    y,
     a.heading,
     game.tuning,
     night: game.night,
