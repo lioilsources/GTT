@@ -255,6 +255,51 @@ void main() {
       expect(f.s, 1);
       expect([f.ox, f.oy], [10, 210]);
     });
+
+    // The same cases as web/test/phone.test.ts.
+    group('map camera (specs/phone.md v11)', () {
+      const ring = [0.0, 0.0, 100.0, 0.0, 100.0, 200.0, 0.0, 200.0];
+      MapCamera mk(double x, double y) => MapCamera(ring, x, y, pad: 10, zoomMax: 12, zoomRate: 4, panPxS: 100);
+
+      test('opens on the whole city and zooms to the player', () {
+        final c = mk(50, 60);
+        expect(c.fit(120, 220), mapFit(ring, 120, 220, 10));
+        expect(c.step(0.5, 120, 220, zoomIn: 1), isTrue);
+        expect(c.zoom, closeTo(2, 1e-9));
+        final f = c.fit(120, 220);
+        expect(50 * f.s + f.ox, closeTo(60, 1e-9));
+        expect(-60 * f.s + f.oy, closeTo(110, 1e-9));
+      });
+
+      test('clamps the zoom and the pan to the city', () {
+        final c = mk(0, 0);
+        for (var i = 0; i < 100; i++) {
+          c.step(0.1, 120, 220, zoomIn: 1);
+        }
+        expect(c.zoom, 12);
+        for (var i = 0; i < 400; i++) {
+          c.step(0.1, 120, 220, px: 1, py: 1);
+        }
+        final f = c.fit(120, 220);
+        expect(100 * f.s + f.ox, closeTo(110, 1e-6));
+        expect(-200 * f.s + f.oy, closeTo(10, 1e-6));
+        final x = c.cx;
+        c.step(0.1, 120, 220, px: -1);
+        expect(x - c.cx, closeTo(10 / 12, 1e-9));
+        for (var i = 0; i < 100; i++) {
+          c.step(0.1, 120, 220, zoomOut: 1);
+        }
+        expect(c.fit(120, 220), mapFit(ring, 120, 220, 10));
+      });
+
+      test('a diagonal is not faster, and panning the whole city does nothing', () {
+        final c = mk(50, 100);
+        expect(c.step(0.1, 120, 220, px: 1), isFalse);
+        c.zoom = 10;
+        c.step(0.1, 120, 220, px: 1, py: 1);
+        expect(math.sqrt(math.pow(c.cx - 50, 2) + math.pow(c.cy - 100, 2)), closeTo(1, 1e-9));
+      });
+    });
   });
 
   test('pure: no Flutter or dart:ui imports in lib/', () {

@@ -102,14 +102,14 @@ void main() {
       r.stepArc(1 / 60, tuning.ram);
     }
     expect(r.underside, isTrue);
-    final img = await _render(200, 120, 6, (c) => paintRamCar(c, 0, 0, 0, 0, 5.75, 2.4, r, body, tuning.ram));
+    final img = await _render(200, 120, 6, (c) => paintRamCar(c, 0, 0, (_) => 0, 0, 5.75, 2.4, r, body, tuning.ram));
     final px = await _argb(img);
     expect(px[60 * 200 + 100] & 0xFFFFFF, Tokens.colorTrafficUnderside & 0xFFFFFF);
     // In the air, upright: the body colour, wider than at rest.
     final up = RamState()
       ..mode = RamMode.fly
       ..z = 4;
-    final img2 = await _render(200, 120, 6, (c) => paintRamCar(c, 0, 0, 0, 0, 5.75, 2.4, up, body, tuning.ram));
+    final img2 = await _render(200, 120, 6, (c) => paintRamCar(c, 0, 0, (_) => 0, 0, 5.75, 2.4, up, body, tuning.ram));
     final px2 = await _argb(img2);
     expect(px2[60 * 200 + 100] & 0xFFFFFF, isNot(Tokens.colorTrafficUnderside & 0xFFFFFF));
     var w = 0;
@@ -139,7 +139,7 @@ void main() {
     final strip = await _render(960, 160, 4, (c) {
       c.drawRect(const Rect.fromLTRB(-120, -20, 120, 20), Paint()..color = const Color(0xFF8A8D93));
       for (var i = 0; i < phases.length; i++) {
-        paintRamCar(c, -105 + 30.0 * i, 0, 0, 0, 5.75, 2.4, phases[i], body, tuning.ram);
+        paintRamCar(c, -105 + 30.0 * i, 0, (_) => 0, 0, 5.75, 2.4, phases[i], body, tuning.ram);
       }
     });
     await _save(strip, 'f_flip_phases.png');

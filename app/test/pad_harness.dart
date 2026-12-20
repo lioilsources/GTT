@@ -48,7 +48,8 @@ class PadHarness {
         h.actions.add(a);
         padOverlays.handle(a);
       })
-      ..onScroll = padOverlays.scroll;
+      ..onScroll = padOverlays.scroll
+      ..onAnalog = padOverlays.analog;
     pad.active.addListener(() => padOverlays.device.value = pad.active.value);
     // The first step enters overlay mode (a mode change blocks what is held, specs/gamepad.md).
     h._step();
@@ -91,6 +92,17 @@ class PadHarness {
       _step();
     }
     src.send('0', 'r.joystick - yAxis', 0);
+    _step();
+    await _settle(tester);
+  }
+
+  /// Raw element [key] held at [v] for [frames] frames.
+  Future<void> hold(WidgetTester tester, String key, double v, {int frames = 30}) async {
+    src.send('0', key, v);
+    for (var i = 0; i < frames; i++) {
+      _step();
+    }
+    src.send('0', key, 0);
     _step();
     await _settle(tester);
   }

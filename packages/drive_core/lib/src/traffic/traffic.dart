@@ -40,6 +40,26 @@ class TrafficCar {
   double y = 0;
   double heading = 0;
 
+  /// Height of the edge's surface at the lane point (specs/traffic.md v9; 0 in a flat pack).
+  double z = 0;
+
+  /// Height the car stands at for drawing (specs/traffic.md v9): its edge's surface, where the road
+  /// is drawn; a pushed car outside the corridor of its edge stands on the terrain.
+  double surfaceZ(Terrain t) {
+    if (!t.enabled) return 0;
+    if (!loose && !blocking) return z;
+    final e = edge;
+    var d2 = double.infinity;
+    for (var i = 0; i + 1 < e.pointCount; i++) {
+      final ax = e.pts[2 * i], ay = e.pts[2 * i + 1];
+      final dx = e.pts[2 * i + 2] - ax, dy = e.pts[2 * i + 3] - ay, l2 = dx * dx + dy * dy;
+      final f = l2 == 0 ? 0.0 : (((x - ax) * dx + (y - ay) * dy) / l2).clamp(0.0, 1.0);
+      final qx = ax + dx * f - x, qy = ay + dy * f - y;
+      d2 = math.min(d2, qx * qx + qy * qy);
+    }
+    return d2 <= e.width * e.width / 4 ? t.edgeZ(e, x, y) : t.heightAt(x, y, layer);
+  }
+
   /// Speed along the lane, m/s (never negative).
   double speed = 0;
   int layer = 0;
@@ -615,6 +635,7 @@ class Traffic {
     final i = 2 * c.seg;
     final ax = e.pts[i], ay = e.pts[i + 1], bx = e.pts[i + 2], by = e.pts[i + 3];
     final f = len > 0 ? ((d - c.segStart) / len).clamp(0.0, 1.0) : 0.0;
+    c.z = e.zOnSeg(c.seg, f);
     var ux = len > 0 ? (bx - ax) / len : 1.0, uy = len > 0 ? (by - ay) / len : 0.0;
     if (c.dir < 0) {
       ux = -ux;
