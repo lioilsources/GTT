@@ -16,6 +16,7 @@ import '../diag/perf_switches.dart';
 import '../game/metropole_game.dart';
 import '../game/scene3d.dart' show Box3;
 import '../game/paint/car_painter.dart';
+import '../game/paint/relief.dart';
 import '../phone/phone_controller.dart';
 import 'coop_env.dart';
 import 'coop_paint.dart';
@@ -340,11 +341,12 @@ class CoopController extends ChangeNotifier {
     for (final g in ghosts) {
       if (g.layer != layer || (g.layer < 0) != (carLayer < 0)) continue;
       final spec = _spec(g.look.car) ?? game.drive.spec;
-      final bounds = Rect.fromCircle(center: Offset(g.x, g.y), radius: math.max(ct.ringRadiusM, spec.lengthM) + 2);
+      final (x, y) = mapRelief.onRoad(g.x, g.y, g.heading, g.layer);
+      final bounds = Rect.fromCircle(center: Offset(x, y), radius: math.max(ct.ringRadiusM, spec.lengthM) + 2);
       c.saveLayer(bounds, Paint()..color = Color.fromRGBO(0, 0, 0, g.alpha));
       if (g.ring) {
         c.drawCircle(
-          Offset(g.x, g.y),
+          Offset(x, y),
           ct.ringRadiusM,
           Paint()
             ..style = PaintingStyle.stroke
@@ -356,8 +358,8 @@ class CoopController extends ChangeNotifier {
       paintGhostCar(
         c,
         spec,
-        g.x,
-        g.y,
+        x,
+        y,
         g.heading,
         tuning,
         night: game.night,

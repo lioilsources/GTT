@@ -27,6 +27,7 @@ import '../ui/passport.dart' show passportSections;
 import 'race_cups.dart';
 import 'race_paint.dart';
 import 'race_sound.dart';
+import 'race_turns.dart';
 
 /// Debug start of client F (the counterpart of W `?race=<id>&derby&racepilot`): a race on the grid
 /// right after the city loads, optionally with collisions and the bench autopilot.
@@ -159,6 +160,19 @@ class RaceController extends ChangeNotifier {
   RaceHost? _host;
   RaceSession? session;
   RaceTrackDef? def;
+
+  /// Junctions of a track (specs/raceworld.md v5), found once when it is first raced.
+  final Map<String, List<RaceTurn>> _turns = {};
+  List<RaceTurn> turnsOf(RaceTrackDef d) => _turns[d.id] ??= raceTurns(d.geom, game.city.graph, rt);
+
+  /// The arrow of the HUD; null = hidden (not in the run, finished, off the track).
+  ({TurnDir dir, int? dist})? get turn {
+    final s = session, d = def, p = s?.proj, me = s?.me;
+    if (s == null || d == null || p == null || me == null || s.race.phase != 'run') return null;
+    if (s.over || s.offTrack || s.missed || me.ms >= 0 || me.out != '') return null;
+    final l = d.geom.length;
+    return nextTurn(turnsOf(d), l, p.s, rt.turnShowM, trackLeft(s.race.laps, me.lap, s.next, p.s, l));
+  }
   bool collisions = false;
 
   /// The Races app switch, remembered for the start marker and the rematch.
@@ -1267,6 +1281,7 @@ class RaceController extends ChangeNotifier {
     final car = game.drive.car;
     final run = s.race.phase == 'run';
     paintTrackLine(c, d, run && s.proj != null ? s.proj!.s : 0, car.layer, rt, ppm: _ppm);
+    paintBarriers(c, turnsOf(d), d.geom.length, run && s.proj != null ? s.proj!.s : 0, car.layer, rt);
     paintStart(c, d, s.lightsOn, car.layer, tuning);
     if (run) {
       final nc = d.cps[s.next];

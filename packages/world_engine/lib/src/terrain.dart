@@ -147,6 +147,24 @@ class Terrain {
     return terrainAt(x, y) ?? nearestNodeZ(x, y);
   }
 
+  /// Height a vehicle known only by its pose stands at for drawing (specs/traffic.md v10: trams,
+  /// Spolu ghosts, race rivals): the surface of the road under it on [layer], the one that runs along
+  /// [heading] first (two roads crossing at different heights); off every road [heightAt].
+  double vehicleZ(double x, double y, double heading, int layer) {
+    if (!enabled) return 0;
+    final hx = math.cos(heading), hy = math.sin(heading);
+    EdgeHit? best;
+    var along = false;
+    for (final h in graph.near(x, y, 20)) {
+      if (h.dist > h.edge.width / 2 || h.edge.z == null || h.edge.layerAt(h.t) != layer) continue;
+      final a = (h.dirX * hx + h.dirY * hy).abs() >= 0.7;
+      if (best != null && (along && !a || along == a && h.dist >= best.dist)) continue;
+      best = h;
+      along = a;
+    }
+    return best == null ? heightAt(x, y, layer) : best.edge.zAt(best.t * best.edge.length);
+  }
+
   /// Approximate real elevation (m) of game height [z] (specs/terrain.md HUD).
   double altitude(double z) => z0 + z / exaggeration;
 }
@@ -273,6 +291,11 @@ class Relief {
     final t = terrain;
     return !on || t == null ? (x, y) : at(x, y, z(t));
   }
+
+  /// [at] for a vehicle known only by its pose (specs/traffic.md v10): a tram, a shared-ride car or
+  /// a computer driver on the road under it.
+  (double, double) onRoad(double x, double y, double heading, int layer) =>
+      onMapZ(x, y, (t) => t.vehicleZ(x, y, heading, layer));
 
   /// Displayed height (m) of a building whose flat extrusion factor is [s] (the same factor on a
   /// plain: H / (H − h) = s).

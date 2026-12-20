@@ -192,7 +192,7 @@ class TramsPainter {
     final window = night ? const Color(Tokens.colorTramsWindowLit) : const Color(Tokens.colorTramsWindow);
     for (final c in trams.items) {
       if (c.layer != layer) continue;
-      final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
+      final (px, py) = mapRelief.onRoad(c.x, c.y, c.heading, c.layer);
       canvas.save();
       canvas.translate(px, py);
       canvas.rotate(c.heading);
