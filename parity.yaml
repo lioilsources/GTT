@@ -1674,12 +1674,12 @@
   level: P2
   spec: specs/raceworld.md@5
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 - id: F-237
   name: "Výška tramvají, aut Spolu a jezdců závodu z profilu hrany podle polohy, směru a vrstvy"
   level: P2
   spec: specs/traffic.md@10
   lead: flutter
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
