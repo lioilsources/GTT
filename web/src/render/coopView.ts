@@ -123,7 +123,7 @@ export class CoopView {
     const cap = tu.coop.roomMax + tu.coop.tracesMax;
     for (const g of cars) {
       if (g.alpha <= 0 || g.layer < 0 !== inTunnel || n >= cap || nb >= cap) continue;
-      const base = baseHeight(this.terrain, g.x, g.y, g.layer, lift);
+      const base = baseHeight(this.terrain, g.x, g.y, g.layer, lift, this.terrain?.vehicleZ(g.x, g.y, g.heading, g.layer));
       if (g.ring !== false) {
         // Ring on the road under the car.
         Matrix.RotationYToRef(0, this.m);

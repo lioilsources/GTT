@@ -7,6 +7,7 @@ import { edgeArrow } from '../phone/nav';
 import type { CameraRig } from '../render/worldView';
 import type { AiPose } from './session';
 import { layerGroup, type TrackDef, type TrackGeom } from './track';
+import { turnAhead, type RaceTurn } from './turns';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -267,4 +268,22 @@ export function drawSmoke(f: DrawFrame, x: number, y: number, t: number): void {
     ctx.fill();
   }
   ctx.globalAlpha = 1;
+}
+
+/** Striped barriers across the wrong exits of the junctions ahead of `from` (spec "Odbočky"). */
+export function drawBarriers(f: DrawFrame, turns: readonly RaceTurn[], length: number, from: number, layer: number): void {
+  const r = f.tuning.race;
+  for (const u of turns) {
+    if (turnAhead(u, length, from) > r.barrierAheadM) continue;
+    for (const x of u.exits) {
+      if (layerGroup(x.layer) !== layerGroup(layer)) continue;
+      const n = Math.max(3, Math.round((2 * x.halfWidth) / r.barrierStripeM)), hw = x.halfWidth / n;
+      for (let i = 0; i < n; i++) {
+        const off = -x.halfWidth + (2 * i + 1) * hw;
+        quad(f, x.x - x.dirY * off, x.y + x.dirX * off, x.dirX, x.dirY, r.barrierDepthM / 2, hw);
+        f.ctx.fillStyle = i % 2 ? tokens.colorRaceBarrierAlt : tokens.colorRaceBarrier;
+        f.ctx.fill();
+      }
+    }
+  }
 }

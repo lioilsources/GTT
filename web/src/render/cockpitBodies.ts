@@ -83,7 +83,7 @@ export function bodyColours(tramDecker: boolean, cityId = ''): BodyColours {
  */
 export function collectBodyBoxes(
   src: BodySources, playerLayer: number, cx: number, cy: number, reach: number,
-  heightOf: (x: number, y: number, layer: number, z: number | null) => number, colours: BodyColours, out: BodyBox[],
+  heightOf: (x: number, y: number, layer: number, z: number | null, heading?: number) => number, colours: BodyColours, out: BodyBox[],
 ): number {
   const inTunnel = playerLayer < 0;
   let n = 0;
@@ -108,7 +108,7 @@ export function collectBodyBoxes(
   }
   for (const c of src.trams) {
     if (c.layer < 0 !== inTunnel || !near(c.x, c.y, c.halfLength, c.halfWidth)) continue;
-    put(c.x, c.y, c.heading, c.halfLength, c.halfWidth, heightOf(c.x, c.y, c.layer, null), colours.tram);
+    put(c.x, c.y, c.heading, c.halfLength, c.halfWidth, heightOf(c.x, c.y, c.layer, null, c.heading), colours.tram);
   }
   if (!inTunnel) {
     for (const p of src.parked) {
@@ -206,7 +206,7 @@ export class CockpitBodyView {
    * otherwise nothing is drawn.
    */
   update(on: boolean, src: BodySources, playerLayer: number, cx: number, cy: number, reach: number,
-    heightOf: (x: number, y: number, layer: number, z: number | null) => number): void {
+    heightOf: (x: number, y: number, layer: number, z: number | null, heading?: number) => number): void {
     const n = on ? collectBodyBoxes(src, playerLayer, cx, cy, reach, heightOf, this.colours, this.boxes) : 0;
     if (n > this.cap) {
       while (this.cap < n) this.cap *= 2;

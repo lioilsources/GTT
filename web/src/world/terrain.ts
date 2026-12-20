@@ -1,6 +1,6 @@
 import type { Manifest } from '../gen/pb/citypack_pb';
 import { TERRAIN_N, type ChunkData } from './chunk';
-import { chunkKey, type RoadEdge, type RoadGraph } from './model';
+import { chunkKey, type EdgeHit, type RoadEdge, type RoadGraph } from './model';
 
 /** One loaded chunk's terrain grid (game heights in metres) and hillshade. */
 interface Grid {
@@ -139,6 +139,25 @@ export class Terrain {
       if (hit) return hit.edge.zAt(hit.t * hit.edge.length);
     }
     return this.terrainAt(x, y) ?? this.nearestNodeZ(x, y);
+  }
+
+  /**
+   * Height a vehicle known only by its pose stands at for drawing (specs/traffic.md v10: trams,
+   * Spolu ghosts, race rivals): the surface of the road under it on `layer`, the one that runs along
+   * `heading` first (two roads crossing at different heights); off every road heightAt.
+   */
+  vehicleZ(x: number, y: number, heading: number, layer: number): number {
+    if (!this.enabled) return 0;
+    const hx = Math.cos(heading), hy = Math.sin(heading);
+    let best: EdgeHit | null = null, along = false;
+    for (const h of this.graph.near(x, y, 20)) {
+      if (h.dist > h.edge.width / 2 || h.edge.z === null || h.edge.layerAt(h.t) !== layer) continue;
+      const a = Math.abs(h.dirX * hx + h.dirY * hy) >= 0.7;
+      if (best && ((along && !a) || (along === a && h.dist >= best.dist))) continue;
+      best = h;
+      along = a;
+    }
+    return best ? best.edge.zAt(best.t * best.edge.length) : this.heightAt(x, y, layer);
   }
 
   /** Approximate real elevation (m) of game height z (specs/terrain.md HUD). */

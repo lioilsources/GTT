@@ -23,7 +23,8 @@ export interface ShapeSources {
   specs: ReadonlyMap<string, CarSpec>;
   /** Tank arc and fade of a parked car, null when it stands (specs/ram.md). */
   parkedRam(p: ParkedCar): { arc: RamArc; airborne: boolean; fade: number } | null;
-  heightOf(x: number, y: number, layer: number, z: number | null): number;
+  /** `heading` of a vehicle that knows only its pose (specs/traffic.md v10). */
+  heightOf(x: number, y: number, layer: number, z: number | null, heading?: number): number;
   peers(): readonly GhostCar[];
 }
 
@@ -114,7 +115,7 @@ export class CarShapeScene {
       const id = carIdValues[g.car] ?? '', s = src.specs.get(id), mesh = pack.cars[id];
       const paint = s ? lookPaint(s, { paint: g.paint, wheels: g.wheels, decal: g.decal }) : '#9A9AA0';
       const hl = (s?.length_m ?? t.traffic.carLengthM) * scale, hw = (s?.width_m ?? t.traffic.carWidthM) * scale;
-      this.put(mesh ?? pack.traffic[0]!, g.x, g.y, src.heightOf(g.x, g.y, g.layer, null), g.heading, hl, hw, this.hexPaint(paint), null, f, g.braking, -1, g.alpha);
+      this.put(mesh ?? pack.traffic[0]!, g.x, g.y, src.heightOf(g.x, g.y, g.layer, null, g.heading), g.heading, hl, hw, this.hexPaint(paint), null, f, g.braking, -1, g.alpha);
     }
     const p = f.player, mesh = p ? pack.cars[p.spec.id] : undefined;
     if (p && mesh) {

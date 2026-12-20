@@ -151,7 +151,7 @@ export class TramView {
     let n = 0;
     for (const c of this.trams.items) {
       if (c.layer < 0 !== inTunnel || n >= max) continue;
-      const h = baseHeight(this.terrain, c.x, c.y, c.layer, lift) + Z.car;
+      const h = baseHeight(this.terrain, c.x, c.y, c.layer, lift, this.terrain?.vehicleZ(c.x, c.y, c.heading, c.layer)) + Z.car;
       // Babylon rotates about +Y clockwise seen from above; world headings are CCW. A hit sways
       // the whole tram about its long axis (specs/ram.md 6).
       const sway = tramSway(c.tram.swayT, this.tuning.ram);
