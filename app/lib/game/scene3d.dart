@@ -694,7 +694,7 @@ class Scene3D {
       final blink = (_clock / math.max(t.police.lightBlinkS, 0.05)).floor() & 1;
       for (final c in tr.cars) {
         if (!pick.traffic(c)) continue;
-        final z = _heightAt(c.x, c.y, c.layer);
+        final z = c.surfaceZ(game.city.terrain);
         final shape = c.police ? shapes?.police : shapes?.traffic[c.colour % shapes.traffic.length];
         final braking = c.braking || c.hitTimer > 0;
         if (c.ram.shows) {

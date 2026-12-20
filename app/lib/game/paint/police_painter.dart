@@ -34,7 +34,7 @@ void paintPolice(
         canvas,
         c.x,
         c.y,
-        c.layer,
+        c.surfaceZ,
         c.heading,
         hl,
         hw,
@@ -45,7 +45,7 @@ void paintPolice(
       );
       continue;
     }
-    final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
+    final (px, py) = mapRelief.onMapZ(c.x, c.y, c.surfaceZ);
     canvas.save();
     canvas.translate(px, py);
     canvas.rotate(c.heading);

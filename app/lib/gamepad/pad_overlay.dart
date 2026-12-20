@@ -4,6 +4,7 @@ import 'package:shared_gen/shared_gen.dart' show Tokens;
 
 import 'focus_pick.dart';
 import 'input_mix.dart';
+import 'pad_drive.dart' show PadAnalog;
 
 /// Overlays driven by the controller (specs/gamepad.md v2 "Překryvy ovladačem"): every open overlay
 /// wraps its content in a [PadOverlay]; the newest one in the current route is the top one and gets
@@ -60,6 +61,24 @@ class PadOverlayStack {
   /// Scrolls the list with the focus, or the first vertical list of the top overlay, by [dy]
   /// logical px (positive = down); false when nothing scrolled.
   bool scroll(double dy) => _top?.scroll(dy) ?? false;
+
+  (BuildContext, bool Function(PadAnalog a))? _analog;
+
+  /// The widget at [c] (the Map) takes the analog controls while its overlay is the top one; null
+  /// [f] gives them back.
+  void setAnalog(BuildContext c, bool Function(PadAnalog a)? f) {
+    if (f != null) {
+      _analog = (c, f);
+    } else if (_analog?.$1 == c) {
+      _analog = null;
+    }
+  }
+
+  bool analog(PadAnalog a) {
+    final h = _analog, t = _top;
+    if (h == null || t == null || !h.$1.mounted) return false;
+    return h.$1.findAncestorStateOfType<_PadOverlayState>() == t && h.$2(a);
+  }
 
   void _add(_PadOverlayState s) {
     s._seq = ++_seq;

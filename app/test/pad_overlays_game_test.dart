@@ -5,6 +5,7 @@ import 'package:drive_core/drive_core.dart';
 import 'package:flame/game.dart' show Vector2;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:feed_hub/feed_hub.dart' show MapCamera;
 import 'package:game_loop/game_loop.dart';
 import 'package:metropole/appicon/app_icon.dart';
 import 'package:metropole/appicon/settings_screen.dart';
@@ -19,6 +20,7 @@ import 'package:metropole/l10n/app_localizations.dart';
 import 'package:metropole/loop/loop_controller.dart';
 import 'package:metropole/loop/loop_layer.dart';
 import 'package:metropole/loop/save_store.dart';
+import 'package:metropole/phone/map_screen.dart';
 import 'package:metropole/phone/phone_controller.dart';
 import 'package:metropole/phone/phone_sheet.dart';
 import 'package:metropole/photo/photo_controller.dart';
@@ -190,6 +192,33 @@ void main() {
       await tester.pump();
       await pad.press(tester, 'menu');
       expect(w.phone.isOpen, isFalse);
+      await close(tester, w);
+    }, skip: !has);
+
+    testWidgets('Map: R2 zooms to the car, the sticks pan, L2 zooms back out (phone.md v11)', (tester) async {
+      final w = await open(tester);
+      w.phone.open(PhoneAppId.map);
+      await tester.pump();
+      await tester.pump();
+      MapCamera cam() => (tester.state(find.byType(MapScreen)) as dynamic).camera as MapCamera;
+      final car = w.g.drive.car;
+      expect([cam().zoom, cam().cx, cam().cy], [1, car.x, car.y]);
+      await pad.hold(tester, 'rt.rectangle', 1, frames: 120);
+      expect(cam().zoom, closeTo(9, 0.5));
+      for (final (key, v, right) in [('l.joystick - xAxis', 1.0, true), ('r.joystick - xAxis', -1.0, false)]) {
+        final x = cam().cx;
+        await pad.hold(tester, key, v);
+        expect(cam().cx, right ? greaterThan(x) : lessThan(x), reason: key);
+      }
+      expect(w.phone.app, PhoneAppId.map);
+      // The left stick pans instead of moving the focus; the d-pad still moves it.
+      expect(pad.actions.where((a) => a.startsWith('nav_')), isEmpty);
+      await pad.nav(tester, 'up');
+      expect(pad.actions, contains('nav_up'));
+      await pad.hold(tester, 'lt.rectangle', 1, frames: 240);
+      expect(cam().zoom, 1);
+      await pad.press(tester, 'b');
+      expect(w.phone.app, isNull);
       await close(tester, w);
     }, skip: !has);
 

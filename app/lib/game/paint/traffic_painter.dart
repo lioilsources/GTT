@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:drive_core/drive_core.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:world_engine/world_engine.dart' show Terrain;
 
 import 'car_shape.dart' show carWheels;
 import 'car_sprites.dart';
@@ -40,7 +41,7 @@ void paintTraffic(
         canvas,
         c.x,
         c.y,
-        c.layer,
+        c.surfaceZ,
         c.heading,
         hl,
         hw,
@@ -51,7 +52,7 @@ void paintTraffic(
       );
       continue;
     }
-    final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
+    final (px, py) = mapRelief.onMapZ(c.x, c.y, c.surfaceZ);
     canvas.save();
     canvas.translate(px, py);
     canvas.rotate(c.heading);
@@ -105,7 +106,7 @@ void addTrafficSprite(
   required bool braking,
 }) {
   final hl = c.halfLength, hw = c.halfWidth;
-  final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
+  final (px, py) = mapRelief.onMapZ(c.x, c.y, c.surfaceZ);
   final along = 2 * hl * carSpriteCanvas, across = 2 * hw * carSpriteCanvas;
   final h = sprite.height;
   final w = (h * across / along).round();
@@ -163,7 +164,7 @@ void paintRamCar(
   Canvas canvas,
   double x,
   double y,
-  int layer,
+  double Function(Terrain t) ground,
   double heading,
   double hl,
   double hw,
@@ -177,7 +178,7 @@ void paintRamCar(
   final z = r.z;
   final grow = 1 + z * t.scalePerM;
   final off = z * t.shadowPerM / math.sqrt2;
-  final (px, py) = mapRelief.onMap(x, y, layer);
+  final (px, py) = mapRelief.onMapZ(x, y, ground);
   // Shadow on the ground: moved towards (+1, −1), smaller as the car rises.
   canvas.save();
   canvas.translate(px + off, py - off);

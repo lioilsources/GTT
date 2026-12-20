@@ -268,6 +268,12 @@ class Relief {
     return at(x, y, t.heightAt(x, y, layer));
   }
 
+  /// [at] for a thing whose height [z] of the loaded [terrain] is known.
+  (double, double) onMapZ(double x, double y, double Function(Terrain t) z) {
+    final t = terrain;
+    return !on || t == null ? (x, y) : at(x, y, z(t));
+  }
+
   /// Displayed height (m) of a building whose flat extrusion factor is [s] (the same factor on a
   /// plain: H / (H − h) = s).
   double heightOfScale(double s) => h * (1 - 1 / s);

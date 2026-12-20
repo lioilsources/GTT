@@ -7,6 +7,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import '../gamepad/pad_drive.dart' show PadAnalog;
+import '../gamepad/pad_overlay.dart';
 import 'map_nature.dart';
 import 'phone_controller.dart';
 
@@ -22,17 +24,39 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   late final Timer _timer;
   final _tick = ValueNotifier<int>(0);
-  late final _painter = _MapPainter(widget.phone, _tick);
+  /// Zoom and centre of the view (read by tests).
+  late final MapCamera camera = () {
+    final p = widget.phone, t = p.tuning.phone, car = p.game.drive.car;
+    return MapCamera(
+      p.game.city.area,
+      car.x,
+      car.y,
+      pad: t.mapPaddingPx,
+      zoomMax: t.mapZoomMax,
+      zoomRate: t.mapZoomRate,
+      panPxS: t.mapPanPxS,
+    );
+  }();
+  late final _painter = _MapPainter(widget.phone, camera, _tick);
+
+  /// Triggers zoom, the sticks pan (specs/phone.md v11); the Map takes them all the time it is open.
+  bool _pad(PadAnalog a) {
+    final s = _painter._size;
+    if (camera.step(a.dt, s.width, s.height, zoomIn: a.zoomIn, zoomOut: a.zoomOut, px: a.x, py: a.y)) _tick.value++;
+    return true;
+  }
 
   @override
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick.value++);
     widget.phone.game.mapNature.start();
+    padOverlays.setAnalog(context, _pad);
   }
 
   @override
   void dispose() {
+    padOverlays.setAnalog(context, null);
     _timer.cancel();
     _tick.dispose();
     super.dispose();
@@ -42,7 +66,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onTapUp: (d) => _tap(d.localPosition),
-    child: CustomPaint(painter: _painter, child: const SizedBox.expand()),
+    child: ClipRect(child: CustomPaint(painter: _painter, child: const SizedBox.expand())),
   );
 
   /// A tap goes to the modules' map taps (a race start, specs/raceworld.md "Mapa") at its world point.
@@ -58,8 +82,9 @@ class _MapScreenState extends State<MapScreen> {
 }
 
 class _MapPainter extends CustomPainter {
-  _MapPainter(this.phone, Listenable tick) : super(repaint: tick);
+  _MapPainter(this.phone, this.camera, Listenable tick) : super(repaint: tick);
   final PhoneController phone;
+  final MapCamera camera;
   Path? _roads;
   Size _size = Size.zero;
 
@@ -67,16 +92,19 @@ class _MapPainter extends CustomPainter {
   ui.Picture? _fill;
   int _fillVersion = -1;
   final Map<(String, bool), TextPainter> _labels = {};
+  /// The transform of this frame, and the whole-city one [_roads] and [_fill] are built in.
   ({double s, double ox, double oy}) _fit = (s: 1, ox: 0, oy: 0);
+  ({double s, double ox, double oy}) _base = (s: 1, ox: 0, oy: 0);
 
   Offset _p(double x, double y) => Offset(x * _fit.s + _fit.ox, -y * _fit.s + _fit.oy);
 
   @override
   void paint(Canvas canvas, Size size) {
     final city = phone.game.city, t = phone.tuning.phone;
+    _fit = _base;
     if (size != _size || _roads == null) {
       _size = size;
-      _fit = mapFit(city.area, size.width, size.height, t.mapPaddingPx);
+      _fit = _base = mapFit(city.area, size.width, size.height, t.mapPaddingPx);
       final roads = Path();
       for (final e in city.graph.edges) {
         if (!e.kept) continue;
@@ -96,14 +124,22 @@ class _MapPainter extends CustomPainter {
       _fill = _natureFill(nature);
     }
     final fill = _fill;
+    // The cached layers are scaled from the whole city to the zoomed view.
+    _fit = camera.fit(size.width, size.height);
+    final k = _fit.s / _base.s;
+    canvas
+      ..save()
+      ..translate(_fit.ox - _base.ox * k, _fit.oy - _base.oy * k)
+      ..scale(k);
     if (fill != null) canvas.drawPicture(fill);
     canvas.drawPath(
       _roads!,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
+        ..strokeWidth = 1 / k
         ..color = const Color(Tokens.colorPhoneMapRoad),
     );
+    canvas.restore();
     final route = phone.nav.ahead();
     if (route.length >= 4) {
       final path = Path();
