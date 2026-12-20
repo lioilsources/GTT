@@ -1275,6 +1275,9 @@ phone:
   map_spot_px: 5.0
   map_player_px: 7.0
   map_route_px: 3.0
+  map_zoom_max: 12.0        # controller zoom of the Map, times the whole-city scale (specs/phone.md v11)
+  map_zoom_rate: 3.0        # a fully pressed trigger multiplies the scale by this per second
+  map_pan_px_s: 600.0       # Map pan at full stick deflection (screen px/s)
 
 # Feed deck selection (specs/feed.md, P0, integers only).
 feed:

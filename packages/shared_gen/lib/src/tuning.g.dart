@@ -6632,7 +6632,10 @@ class TuningPhone {
         mapPaddingPx = r.d('map_padding_px'),
         mapSpotPx = r.d('map_spot_px'),
         mapPlayerPx = r.d('map_player_px'),
-        mapRoutePx = r.d('map_route_px');
+        mapRoutePx = r.d('map_route_px'),
+        mapZoomMax = r.d('map_zoom_max'),
+        mapZoomRate = r.d('map_zoom_rate'),
+        mapPanPxS = r.d('map_pan_px_s');
 
   /// unused since specs/phone.md v3 (the phone pauses the game, specs/pause.md)
   double timeScale;
@@ -6692,6 +6695,15 @@ class TuningPhone {
 
   double mapRoutePx;
 
+  /// controller zoom of the Map, times the whole-city scale (specs/phone.md v11)
+  double mapZoomMax;
+
+  /// a fully pressed trigger multiplies the scale by this per second
+  double mapZoomRate;
+
+  /// Map pan at full stick deflection (screen px/s)
+  double mapPanPxS;
+
   Map<String, Object> toJson() => {
         'time_scale': timeScale,
         'height_pct': heightPct,
@@ -6714,6 +6726,9 @@ class TuningPhone {
         'map_spot_px': mapSpotPx,
         'map_player_px': mapPlayerPx,
         'map_route_px': mapRoutePx,
+        'map_zoom_max': mapZoomMax,
+        'map_zoom_rate': mapZoomRate,
+        'map_pan_px_s': mapPanPxS,
       };
 }
 

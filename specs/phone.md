@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 10** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 11** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -99,6 +99,23 @@ Pohled shora na celé město: ponechané silnice (`kept`), body spotů (s minihr
 poloha a směr hráče, aktivní trasa. Měřítko: obrys oblasti města se vejde do plochy s okrajem
 `phone.map_padding_px`, sever nahoře.
 
+### Přiblížení a posun ovladačem (v11)
+
+V Mapě (aplikace Mapa je v nejvyšším otevřeném překryvu) platí:
+
+- **R2 přibližuje, L2 oddaluje** plynule: `zoom ← clamp(zoom · map_zoom_rate^((r2 − l2) · dt), 1, map_zoom_max)`,
+  kde `r2`, `l2` ∈ 0 … 1 jsou spouště po mrtvé zóně (`trig` ze `specs/gamepad.md` krok 4). `zoom = 1` je
+  celé město jako dosud.
+- **Levá i pravá páčka mapu posouvají** (součet výchylek po mrtvé zóně, délka oříznutá na 1) rychlostí
+  `map_pan_px_s` px obrazovky za sekundu; páčka doprava ukáže, co je vpravo. Krok fokusem z levé páčky
+  (`nav_*`) se v Mapě neprovede, kříž fokusem hýbe dál.
+- **Střed** `(cx, cy)` v metrech je po otevření Mapy poloha hráče, takže se přibližuje k autu. Na
+  obrazovce se ořízne pro každou osu zvlášť: `s = fit.s · zoom`, `half = (rozměr / 2 − map_padding_px) / s`,
+  obrys města `[a, b]`; `b − a ≤ 2 · half` → `(a + b) / 2`, jinak `clamp(c, a + half, b − half)`. Posun
+  vychází z oříznutého středu a výsledek znovu ořízne (páčka proti okraji nic nestřádá).
+- Tloušťky čar, body a popisky mají stálou velikost na obrazovce; ťuknutí platí v zobrazeném měřítku.
+- Zoom a střed se neukládají: nové otevření Mapy začíná celým městem. Dotyk se nemění.
+
 ## Navigace
 
 ### Start a cíl
@@ -158,6 +175,7 @@ parkovacího bodu je před autem), čára vede rovnou po hraně.
 - Na šířku (F s ovladačem) smí telefon zabrat celou výšku obrazovky (místo `phone.height_pct`).
 
 ## Verze
+- 11 – Mapa ovladačem: přiblížení R2 / L2, posun páčkami (dogfooding 2026-12-20).
 - 10 – dogfood 0.2.0: kruhový pás feedu (`specs/feed.md` v3, `feedDone` jen po `over`), mezera mezi
   kartami a zmenšení se ztmavením odcházející karty, rozvržení karty na šířku s portrétem vlevo a
   nejmenší výška portrétu na výšku.

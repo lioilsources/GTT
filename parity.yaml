@@ -1655,3 +1655,17 @@
   lead: web
   flutter: done
   web: done
+- id: F-234
+  name: "Mapa ovladačem: přiblížení R2 / L2 ke středu na hráči, posun oběma páčkami s oříznutím na město, kříž dál hýbe fokusem"
+  level: P2
+  spec: specs/phone.md@11
+  lead: flutter
+  flutter: todo
+  web: todo
+- id: F-235
+  name: "Výška aut provozu z profilu hrany: na mostech, nájezdech a u tunelů ve vrstvě 0 stojí na vozovce ve všech pohledech"
+  level: P2
+  spec: specs/traffic.md@9
+  lead: web
+  flutter: todo
+  web: done
