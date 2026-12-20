@@ -247,6 +247,8 @@ class Scene3D {
   /// Height of the player's car body base: the ride surface with a jump, plus a hop.
   double carZ() => scene3dCarZ(game);
 
+  double _vehicleZ(double x, double y, double heading, int layer) => game.city.terrain.vehicleZ(x, y, heading, layer);
+
   double _heightAt(double x, double y, int layer) {
     final ter = game.city.terrain;
     return ter.enabled ? ter.heightAt(x, y, layer) : 0;
@@ -735,7 +737,7 @@ class Scene3D {
       final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2 * (decker ? t.trams.deckerWidthFrac : 1.0);
       for (final c in trams.items) {
         if (!pick.tram(c)) continue;
-        final z = _heightAt(c.x, c.y, c.layer);
+        final z = _vehicleZ(c.x, c.y, c.heading, c.layer);
         if (decker) {
           m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 5.2, const ui.Color(Tokens.colorTramsDeckerBody),
               sunX: ux, sunY: uy);
@@ -788,7 +790,7 @@ class Scene3D {
     }
     for (final b in game.boxes3d?.call() ?? const <Box3>[]) {
       if (!shown(b.layer) || !near(b.x, b.y)) continue;
-      final z = _heightAt(b.x, b.y, b.layer);
+      final z = _vehicleZ(b.x, b.y, b.heading, b.layer);
       carBox(b.x, b.y, z, b.heading, b.hl, b.hw, ui.Color(b.color),
           a: b.alpha, shape: shapes?.cars[b.carId], night: pal.night);
       if (b.ringR > 0) _groundRing(m, b.x, b.y, z + 0.15, b.ringR, b.ringW, ui.Color(b.ringColor), b.alpha);
