@@ -1,8 +1,8 @@
 # Tvář města: ovzduší a světlo
 
-**version: 4** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+**version: 5** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
 plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1),
-F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3), F-242 (zeleň, v4)
+F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3), F-242 (zeleň, v4), F-243 (střechy, v5)
 
 ## Účel
 Každé město má mít vlastní pocit, ne jen vlastní památky. Styly a palety `specs/style.md` zůstávají
@@ -123,6 +123,28 @@ Mění se jen kresba: poloha, poloměr koruny pro hru (`crown_r`), průhlednost 
   barvou `color.city.<id>.blossom`, nejvýš 20 % stromů města (rozhodnutí Ol1na 24. 12.). Plochy zeleně se nemění.
   V noci mají všechny koruny barvu nočního parku jako dosud.
 
+## Střechy (v5)
+Malované střechy, když se kreslí fasády města (atlas je načtený), `look.roof.enabled` a `layout.json` má
+`roofs`. Jinak dosavadní barva `roof` s mapou detailu. Památky a modely se nemění.
+- **V atlasu** jsou pruhy materiálů (`roofs[]`: `id`, `classes`, `weight`, `districts`, `ridge`, `tileM` = délka
+  šířky atlasu v metrech, `stripM` = výška pruhu v metrech, `strip`, `items` = váhy vybavení) a obrázky vybavení
+  shora s průhledností (`items`: `id` → `u0, u1` v podílech šířky, `strip`, `w`, `h` v metrech).
+- **Výběr** jako u fasád (třída, čtvrť, vážený los), ale los bere bity 16–23 `seed`.
+- **Osa střechy** = směr nejdelší strany vnějšího prstence; je-li půdorys v této ose kratší než napříč, osy se
+  prohodí. `p` = metry podél od okraje, `q` = metry napříč od středu.
+- **Hřeben** má střecha s `ridge: true`, bez dvorů, s plochou ≥ `ridge_fill` × plocha opsaného obdélníku a šířkou
+  nejvýš `ridge_max_m`. Strana přivrácená slunci × `ridge_light`, druhá × `ridge_dark`. Atiku nemá.
+- **Kresba:** střešní trojúhelníky se rozříznou na pásy široké `stripM` (se hřebenem od hřebene na obě strany,
+  jinak od okraje) a u hřebene podle něj; `u = p / tileM`, `v` v pruhu podle polohy v pásu. Šířka přes `wide_m`:
+  materiál dvakrát větší. Barva vrcholu = světlo střechy (slunce města, jitter), mapa detailu se nepoužije.
+- **Vybavení** jen na střechách bez hřebene: počet `min(items_building, ⌊plocha / item_area_m2⌋)`, na chunk
+  nejvýš `items_chunk`. Generátor `s = (s · 1664525 + 1013904223) mod 2³²`, začíná `seed`, číslo 0–1 = `s / 2³²`. Na kus se
+  berou čtyři čísla: druh podle vah, `p`, `q` v opsaném obdélníku, natočení po 90°. Kus, jehož kruh opsaný
+  (+ `inset_m`) přesahuje půdorys nebo se kryje s jiným, se vynechá; pokusů je
+  trojnásobek počtu. Úroveň kvality bez textur povrchů kreslí střechy
+  bez vybavení.
+- V noci noční atlas (ztmavené).
+
 ## Hraniční případy
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
@@ -135,3 +157,4 @@ Mění se jen kresba: poloha, poloměr koruny pro hru (`crown_r`), průhlednost 
 - 2 – noc: nádech, podíl a barvy oken, lampy, neonové koruny; podnebí: váhy a vzhled počasí po městech.
 - 3 – malované fasády: atlas města, druhy budov podle výšky, plochy a čtvrti, přízemí, patra a koruna.
 - 4 – zeleň: tvary korun, kvetoucí stromy a světlé kmeny po městech.
+- 5 – střechy: malované materiály, hřeben se stínováním, vybavení.

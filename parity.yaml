@@ -1716,5 +1716,12 @@
   level: P2
   spec: specs/citylook.md@4
   lead: web
+  flutter: done
+  web: done
+- id: F-243
+  name: "Malované střechy: materiály po městech, hřeben se stínováním, vybavení (nádrže, klimatizace, solární panely, bazény)"
+  level: P2
+  spec: specs/citylook.md@5
+  lead: web
   flutter: todo
   web: todo

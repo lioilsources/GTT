@@ -1600,6 +1600,18 @@ look:
     shapes: {nyc: [100, 0, 0, 0, 0, 0, 0], prague: [85, 0, 0, 10, 5, 0, 0], tokyo: [70, 0, 0, 0, 10, 0, 20], moscow: [60, 0, 0, 25, 15, 0, 0], istanbul: [55, 0, 10, 20, 0, 0, 15], rio: [40, 30, 0, 0, 0, 30, 0], hongkong: [45, 15, 0, 0, 0, 40, 0], havana: [40, 40, 0, 0, 0, 0, 20], paris: [100, 0, 0, 0, 0, 0, 0], london: [100, 0, 0, 0, 0, 0, 0], berlin: [90, 0, 0, 0, 10, 0, 0], rome: [45, 0, 35, 20, 0, 0, 0], tehran: [80, 0, 0, 15, 5, 0, 0], jakarta: [35, 30, 0, 0, 0, 35, 0], buenosaires: [75, 5, 0, 0, 0, 0, 20], mexicocity: [70, 10, 0, 0, 10, 0, 10], bangkok: [25, 30, 0, 0, 0, 35, 10], mumbai: [20, 35, 0, 0, 0, 35, 10], sydney: [60, 10, 0, 0, 10, 20, 0], miami: [20, 60, 0, 0, 0, 20, 0], cairo: [40, 45, 0, 0, 0, 0, 15], seoul: [55, 0, 0, 0, 25, 0, 20]}
     pale_trunk: {nyc: 0, prague: 0, tokyo: 0, moscow: 25, istanbul: 0, rio: 0, hongkong: 0, havana: 0, paris: 0, london: 0, berlin: 0, rome: 0, tehran: 0, jakarta: 0, buenosaires: 0, mexicocity: 0, bangkok: 0, mumbai: 0, sydney: 100, miami: 0, cairo: 0, seoul: 0}   # percent of trees with a pale trunk (birch, eucalyptus)
 
+  roof:                         # specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas
+    enabled: true
+    ridge_fill: 0.8             # a roof has a ridge when the footprint fills this much of its box
+    ridge_max_m: 16.0           # and is at most this wide
+    ridge_light: 1.08           # the side to the sun, the other side
+    ridge_dark: 0.86
+    wide_m: 60.0                # a wider roof has the material twice as large (fewer pieces)
+    inset_m: 1.0                # items stay this far from the edge
+    item_area_m2: 45.0          # one item per this much roof
+    items_building: 6
+    items_chunk: 300
+
 # Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 diag:
   perf_ema: 0.05                # EMA weight of a new frame
