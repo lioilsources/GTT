@@ -1,7 +1,8 @@
-import type { TuningLookFacade } from '../gen/tuning';
+import type { TuningLookFacade, TuningLookRoof } from '../gen/tuning';
 import type { BuildingData } from '../world/chunk';
 import type { Rgba } from './palette';
 import type { Tris } from './geometry';
+import type { RoofItem, RoofKind } from './roofs';
 
 /**
  * Painted facades of a city (specs/citylook.md v3 "Fasády"), pure part: the atlas layout, which
@@ -39,6 +40,8 @@ export interface FacadeSet {
   layout: FacadeLayout;
   t: TuningLookFacade;
   districtAt(x: number, y: number): string | null;
+  /** Painted roofs (specs/citylook.md v5), null = the plain roof colour; `items` false on weak devices. */
+  roof: { t: TuningLookRoof; roofs: RoofKind[]; all: Record<string, RoofItem>; items: boolean } | null;
 }
 
 /** Layout of another version or without archetypes = none (the window texture stays). */

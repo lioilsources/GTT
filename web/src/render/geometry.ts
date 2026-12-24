@@ -1,4 +1,5 @@
-import { facadeWalls, plainUv, type FacadeSet } from './facades';
+import { facadeClass, facadeWalls, footprint, plainUv, type FacadeSet } from './facades';
+import { pickRoof, roofItems, roofMesh } from './roofs';
 import { GroundKind } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
@@ -616,7 +617,8 @@ export const NEON_UV = 32 / TEX_SIZE;
  */
 export function buildingTris(c: ChunkData, pal: Palette, tuning: Tuning, out: Tris, relief = true, facades: FacadeSet | null = null): void {
   const H = cameraHeight(tuning);
-  for (const b of c.buildings) building(b, pal, tuning, H, out, relief, facades);
+  const left = { items: tuning.look.roof.itemsChunk };
+  for (const b of c.buildings) building(b, pal, tuning, H, out, relief, facades, left);
 }
 
 const WHITE: Rgba = [1, 1, 1, 1];
@@ -625,7 +627,7 @@ function shade(c: Rgba, k: number): Rgba {
   return [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k), 1];
 }
 
-function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out: Tris, relief: boolean, facades: FacadeSet | null): void {
+function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out: Tris, relief: boolean, facades: FacadeSet | null, left: { items: number }): void {
   // On relief the mass stands on base_z, the lowest terrain under it (specs/terrain.md): the wall
   // on the uphill side reaches below the terrain.
   const zBase = relief ? (b.baseZ ?? 0) : 0;
@@ -666,6 +668,12 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   const roofC = flat ? litRoof(pal.roof!, pal, jitter) : b.landmark > 0 ? shade(base, pal.roofLight * jitter) : litRoof(base, pal, pal.roofLight * jitter);
   const [ru, rv] = facades ? plainUv(facades.layout, false) : [ROOF_UV, ROOF_UV];
   const rb = out.vertexCount;
+  if (facades?.roof && b.landmark <= 0) {
+    paintedRoof(b, facades, facades.roof, pal, jitter, z1, tuning, out, left);
+    const own = neonOf(pal, b), [nx, ny] = plainUv(facades.layout, true);
+    if (own) neonTris(b, pal.nightLook!.neonEdge, z0, z1, own, out, nx, ny);
+    return;
+  }
   // Surface texture (specs/style.md v3): roofs of ordinary buildings; landmarks and the parapet stay plain.
   out.kind = b.landmark > 0 ? SURFACE_NONE : SURFACE_ROOF;
   for (let i = 0; i < b.xy.length / 2; i++) out.vertex(xy[2 * i]!, xy[2 * i + 1]!, z1, roofC, ru, rv);
@@ -675,6 +683,30 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   const neon = neonOf(pal, b);
   const [nu, nv] = facades ? plainUv(facades.layout, true) : [NEON_UV, NEON_UV];
   if (neon) neonTris(b, pal.nightLook!.neonEdge, z0, z1, neon, out, nu, nv);
+}
+
+/** Roof of a building from the atlas (specs/citylook.md v5): material, ridge shading, parapet, items. */
+function paintedRoof(b: BuildingData, set: FacadeSet, roof: NonNullable<FacadeSet['roof']>, pal: Palette, jitter: number, z: number, tuning: Tuning, out: Tris, left: { items: number }): void {
+  const f = footprint(b), H = set.layout.height;
+  const kind = pickRoof(roof.roofs, facadeClass(set.t, f.area, b.height), set.districtAt(f.cx, f.cy), b.seed >>> 0);
+  const m = roofMesh(b, kind, roof.t, pal.sunX, pal.sunY), rb = out.vertexCount;
+  const light = (k: number): Rgba => (pal.night ? shade(WHITE, jitter * k) : litRoof(WHITE, pal, jitter * k));
+  for (let i = 0; i < m.v.length; i += 5) out.vertex(m.v[i]!, m.v[i + 1]!, z, light(m.v[i + 4]!), m.v[i + 2]!, m.v[i + 3]! / H);
+  for (let i = 0; i < m.idx.length; i += 3) out.tri(rb + m.idx[i]!, rb + m.idx[i + 1]!, rb + m.idx[i + 2]!);
+  if (m.ridge) return;
+  const [ru, rv] = plainUv(set.layout, false);
+  if (pal.roofEdge) roofEdgeTris(b, tuning.style.roofEdgeM, z + Z.roofEdgeLift, pal.roofEdge, out, ru, rv);
+  if (!roof.items) return;
+  const c = light(1);
+  for (const o of roofItems(b, kind, roof.all, roof.t, m.box)) {
+    if (left.items-- <= 0) return;
+    const hx = (o.dx * o.item.w) / 2, hy = (o.dy * o.item.w) / 2, wx = (-o.dy * o.item.h) / 2, wy = (o.dx * o.item.h) / 2;
+    const zi = z + Z.roofEdgeLift + 0.04, top = o.item.strip[0] / H, bot = o.item.strip[1] / H;
+    const v0 = out.vertex(o.x - hx - wx, o.y - hy - wy, zi, c, o.item.u0, bot), v1 = out.vertex(o.x + hx - wx, o.y + hy - wy, zi, c, o.item.u1, bot);
+    const v2 = out.vertex(o.x + hx + wx, o.y + hy + wy, zi, c, o.item.u1, top), v3 = out.vertex(o.x - hx + wx, o.y - hy + wy, zi, c, o.item.u0, top);
+    out.tri(v0, v1, v2);
+    out.tri(v0, v2, v3);
+  }
 }
 
 /**

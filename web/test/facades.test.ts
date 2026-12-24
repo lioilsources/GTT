@@ -51,7 +51,7 @@ describe('painted facades', () => {
     const layout: FacadeLayout = { version: 1, width: 512, height: 500, plain: [8, 16], archetypes: all };
     const out = new Tris();
     const b = { xy: new Float32Array([0, 0, 12, 0, 12, 12, 0, 12]), ringEnds: new Int32Array([4]), roof: new Uint16Array(), height: 23, minHeight: 0, seed: 1, wallU: new Float32Array([0, 12, 24, 36]) };
-    facadeWalls(b as never, { layout, t, districtAt: () => null }, 0, 20, () => [1, 1, 1, 1], out);
+    facadeWalls(b as never, { layout, t, districtAt: () => null, roof: null }, 0, 20, () => [1, 1, 1, 1], out);
     expect(out.vertexCount).toBe(4 * 4 * 4);
     for (let i = 1; i < out.uv.length; i += 2) expect(out.uv[i]! * 500).toBeGreaterThanOrEqual(220);
     expect(parseLayout({ ...layout, version: 2 })).toBeNull();

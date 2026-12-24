@@ -56,6 +56,7 @@ import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, chaseView, cockpitFov,
 import { FarRing, SKY_R } from './farRing';
 import { parseLayout, type FacadeSet } from './facades';
 import { sceneHaze, type HazeState } from './hazePlugin';
+import { roofsOf } from './roofs';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
 import { loadSurfaceMap, SurfacePlugin, whiteSurfaceMap, type SurfaceState } from './surfacePlugin';
@@ -651,6 +652,12 @@ export class WorldView {
     this.surfaceLoaded = res.loaded;
   }
 
+  /** Painted roofs of the atlas; items only where the level draws surfaces (specs/citylook.md v5). */
+  private setRoofs(): void {
+    const f = this.facades, t = this.tuning.look.roof, r = f && t.enabled ? roofsOf(f.layout) : null;
+    if (f) f.roof = r ? { t, roofs: r.roofs, all: r.items, items: this.allow.surface } : null;
+  }
+
   private applyWallTextures(night: boolean): void {
     const tex = night ? this.textures.night : this.textures.day;
     this.buildingMat.diffuseTexture = this.buildingMat.emissiveTexture = tex;
@@ -676,8 +683,11 @@ export class WorldView {
     });
     const [day, night] = await Promise.all([load('day'), load('night')]);
     if (!day || !night) return;
+    // Roof items are cut out of the atlas by its alpha.
+    day.hasAlpha = night.hasAlpha = true;
     this.facadeTex = { day, night };
-    this.facades = { layout, t: t.facade, districtAt: (x, y) => this.city.districtAt(x, y) };
+    this.facades = { layout, t: t.facade, districtAt: (x, y) => this.city.districtAt(x, y), roof: null };
+    this.setRoofs();
     this.setNight(this.palette.night);
   }
 
@@ -705,7 +715,9 @@ export class WorldView {
     this.allow = { risograph: q.risograph, castShadow: q.castShadow, surface: q.surface, haze: q.haze };
     this.applyHaze();
     this.applyRisograph();
-    if (shadows) this.setNight(this.palette.night);
+    const items = this.facades?.roof?.items;
+    this.setRoofs();
+    if (shadows || items !== this.facades?.roof?.items) this.setNight(this.palette.night);
   }
 
   /**
