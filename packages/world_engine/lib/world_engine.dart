@@ -13,6 +13,7 @@ export 'src/gpu/model_mesh.dart';
 export 'src/gpu/scene3d.dart';
 export 'src/gpu/world3d.dart';
 export 'src/nature_view.dart';
+export 'src/night_look.dart';
 export 'src/palette.dart';
 export 'src/relief_mesh.dart';
 export 'src/renderer.dart';

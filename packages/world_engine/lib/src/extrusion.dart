@@ -9,6 +9,7 @@ import 'palette.dart';
 import 'style_geometry.dart';
 import 'terrain.dart';
 import 'tuning.dart';
+import 'textures.dart' show neonTexPx;
 
 /// Window texture tiling: one window cell is 4 m wide and 3.2 m tall, 64 px square.
 const double texPxPerMetreU = 16;
@@ -93,8 +94,12 @@ class BuildingBatcher {
     final walls = n; // upper bound of visible walls
     // Style A (specs/style.md v2): flat roof colour plus a parapet band, landmarks excepted.
     final band = pal.flatRoofs && b.landmark == 0 && t.style.roofEdgeM > 0;
-    final needV = walls * 4 + n + (band ? 4 * n : 0);
-    final needI = walls * 6 + b.roof.length + (band ? 6 * n : 0);
+    // Neon crown at night (specs/citylook.md v2): a band down the visible walls and one on the roof.
+    final look = pal.nightLook;
+    final neon = b.planShade >= 0 ? null : look?.neonOf(seed: b.seed, height: b.height, landmark: b.landmark);
+    final bands = (band ? 1 : 0) + (neon != null ? 2 : 0);
+    final needV = walls * 4 + n + 4 * n * bands;
+    final needI = walls * 6 + b.roof.length + 6 * n * bands;
     if (needV > 65535) return;
     if (_nv + needV > 65535) flush(canvas, paint);
     _ensure(needV, needI);
@@ -175,6 +180,30 @@ class BuildingBatcher {
         idx[ni + 5] = nv + 3;
         nv += 4;
         ni += 6;
+        if (neon != null) {
+          final f = math.min(1.0, look!.neonEdge / math.max(b.height - b.minHeight, 0.1));
+          final nc = _shade(neon, 1, alpha);
+          for (final (k, p) in [(0, i), (1, j)]) {
+            final tx = _top[2 * p], ty = _top[2 * p + 1];
+            pos[2 * (nv + k)] = tx + (_bot[2 * p] - tx) * f;
+            pos[2 * (nv + k) + 1] = ty + (_bot[2 * p + 1] - ty) * f;
+            pos[2 * (nv + 3 - k)] = tx;
+            pos[2 * (nv + 3 - k) + 1] = ty;
+          }
+          for (var k = 0; k < 4; k++) {
+            tex[2 * (nv + k)] = neonTexPx;
+            tex[2 * (nv + k) + 1] = neonTexPx;
+            col[nv + k] = nc;
+          }
+          idx[ni] = nv;
+          idx[ni + 1] = nv + 1;
+          idx[ni + 2] = nv + 2;
+          idx[ni + 3] = nv;
+          idx[ni + 4] = nv + 2;
+          idx[ni + 5] = nv + 3;
+          nv += 4;
+          ni += 6;
+        }
       }
       start = end;
     }
@@ -214,10 +243,13 @@ class BuildingBatcher {
       }
       if (textured) _anyRoof = true;
     }
-    if (band) {
+    for (final (width, colour, uv) in [
+      if (band) (t.style.roofEdgeM, pal.roofEdge!, roofTexU),
+      if (neon != null) (look!.neonEdge, neon, neonTexPx),
+    ]) {
       // Inner band points are world metres; project them like the roof (scale s1 about the VP).
-      final inner = roofBandOf(b, t.style.roofEdgeM);
-      final edgeC = _shade(pal.roofEdge!, 1, alpha);
+      final inner = roofBandOf(b, width);
+      final edgeC = _shade(colour, 1, alpha);
       for (var i = 0; i < n; i++) {
         final j = _next(b.ringEnds, i);
         pos[2 * nv] = _top[2 * i];
@@ -229,8 +261,8 @@ class BuildingBatcher {
         pos[2 * nv + 6] = vpX + (inner[4 * i] - vpX) * s1;
         pos[2 * nv + 7] = vpY + (inner[4 * i + 1] - vpY) * s1;
         for (var k = 0; k < 4; k++) {
-          tex[2 * (nv + k)] = roofTexU;
-          tex[2 * (nv + k) + 1] = roofTexV;
+          tex[2 * (nv + k)] = uv;
+          tex[2 * (nv + k) + 1] = uv;
           col[nv + k] = edgeC;
           _tex2[2 * (nv + k)] = _whiteUv;
           _tex2[2 * (nv + k) + 1] = _whiteUv;

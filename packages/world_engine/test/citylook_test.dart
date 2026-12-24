@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:world_engine/world_engine.dart';
@@ -53,5 +54,31 @@ void main() {
     expect(lm.r, closeTo(lm.b, 1e-9));
     expect(p.wet(0.2).air, same(p.air));
     expect(p.wet(0.2).ambient, p.ambient);
+  });
+
+  test('every city has its own night; by day and off nothing changes', () {
+    Palette night(String c) => Palette.nightPalette.withNight(c, tuning.look);
+    for (final c in cities) {
+      expect(night(c).nightLook, isNotNull, reason: c);
+    }
+    expect(night('havana').land, isNot(night('sydney').land));
+    final hav = night('havana');
+    expect(hav.wet(0.1).nightLook, same(hav.nightLook));
+    expect(Palette.day.withNight('rio', tuning.look).nightLook, isNull);
+    final t = load()..look.night.enabled = false;
+    expect(identical(Palette.nightPalette.withNight('rio', t.look), Palette.nightPalette), isTrue);
+  });
+
+  test('glowing windows and neon follow the shares', () {
+    int lit(String c) => FacadeTextures.litWindows(NightLook.of(c, tuning.look)!.lit, math.Random(1)).length;
+    for (final c in cities) {
+      expect(lit(c), greaterThanOrEqualTo(lit('havana')), reason: c);
+      expect(FacadeTextures.litWindows(0.9, math.Random(2)), isNot(contains(0)));
+    }
+    final hk = NightLook.of('hongkong', tuning.look)!;
+    final k = [for (var i = 0; i < 256; i++) i].where((i) => hk.neonOf(seed: i << 24, height: 20, landmark: 0) != null).length;
+    expect(k / 256, closeTo(hk.neonShare, 0.01));
+    expect(hk.neonOf(seed: 0, height: 80, landmark: 0), isNull);
+    expect(hk.neonOf(seed: 0, height: 20, landmark: 2), isNull);
   });
 }

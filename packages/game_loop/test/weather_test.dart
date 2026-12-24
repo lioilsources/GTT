@@ -40,8 +40,8 @@ void main() {
 
     test('config from tuning', () {
       final w = tuning.weather;
-      final c = WeatherConfig.fromTuning(w);
-      expect([...c.weights, c.minS, c.maxS], [w.weightClear, w.weightRain, w.weightFog, w.minS, w.maxS]);
+      final c = WeatherConfig.fromTuning(w, w.weights.nyc);
+      expect([...c.weights, c.minS, c.maxS], [...w.weights.nyc, w.minS, w.maxS]);
     });
 
     test('a tick before the change only counts down and keeps the PRNG', () {
@@ -197,5 +197,22 @@ void main() {
       w.cycle();
       expect(w.kind, WeatherKind.clear);
     });
+  });
+
+  test('climate of each city: weights and looks (specs/citylook.md v2)', () {
+    for (final c in tuning.weather.cities.toJson().keys) {
+      final k = Climate.of(tuning.weather, c);
+      expect(k.weights.length, 3, reason: c);
+      expect(k.rain.name, tuning.weather.rainSkin.toJson()[c], reason: c);
+      expect(k.fog.name, tuning.weather.fogSkin.toJson()[c], reason: c);
+      expect(k.drops(tuning.weather).drops, greaterThan(0), reason: c);
+    }
+    expect(Climate.of(tuning.weather, 'moscow').rain, RainSkin.snow);
+    final seen = <WeatherKind>{};
+    final w = WeatherWorld(tuning.weather, 5, 'cairo')..onChange.add(seen.add);
+    for (var i = 0; i < 20000; i++) {
+      w.update(1);
+    }
+    expect(seen, {WeatherKind.clear, WeatherKind.fog});
   });
 }

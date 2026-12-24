@@ -220,6 +220,7 @@ class Scene3D {
   // The facade textures of the top view as GPU textures (wrapped once).
   late final gpu3.Texture? _dayTex = gpu.texture(game.data.textures.day);
   late final gpu3.Texture? _nightTex = gpu.texture(game.data.textures.night);
+  late final gpu3.Texture? _cityNightTex = gpu.texture(game.data.textures.cityNight ?? game.data.textures.night);
 
   // Surface detail maps (specs/style.md v3), uploaded once per game.
   late final gpu3.Texture? _surfaceTex = gpu.surfaceTexture(game.data.surface);
@@ -347,9 +348,9 @@ class Scene3D {
     farTriangles = inTunnel || _farScenery.isEmpty
         ? 0
         : _farScenery.build(_far, pal, view.pose.eye, car.x, car.y, game.drive.time, horizon, game.city.terrain.terrainAt);
-    final zenith = air?.zenith ?? ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
+    final zenith = pal.zenith;
     final zc = carZ();
-    final facade = night ? _nightTex : _dayTex;
+    final facade = night ? (pal.nightLook == null ? _nightTex : _cityNightTex) : _dayTex;
     if (facade == null) return false;
     final q = game.quality.current;
     final surfaceTex = q.surface ? _surfaceTex : null;

@@ -79,7 +79,7 @@ void main() {
     final t = _tuning().weather;
     const size = ui.Size(200, 300);
     Future<Uint8List> draw(void Function(WeatherPainter p, ui.Canvas c) f) async {
-      final p = WeatherPainter(t, seed: 3);
+      final p = WeatherPainter(t, Climate.of(t, 'nyc'), seed: 3);
       final rec = ui.PictureRecorder();
       final c = ui.Canvas(rec)..drawRect(Offset.zero & size, Paint()..color = const Color(0xFF000000));
       f(p, c);
@@ -189,13 +189,13 @@ void main() {
       final half = g.renderer.palette.asphalt;
       w.update(b, b);
       final wet = g.renderer.palette.asphalt;
-      final k = 1 - tuning.weather.wetDarken;
+      final k = 1 - Climate.of(tuning.weather, g.city.id).drops(tuning.weather).wet;
       expect(wet.r, closeTo(dry.asphalt.r * k, 0.01));
-      expect(half.r, closeTo(dry.asphalt.r * (1 - tuning.weather.wetDarken / 2), 0.01));
+      expect(half.r, closeTo(dry.asphalt.r * (1 - Climate.of(tuning.weather, g.city.id).drops(tuning.weather).wet / 2), 0.01));
       expect(g.renderer.palette.land, dry.land);
       // Night keeps the wet look.
       g.setNight(true);
-      expect(g.renderer.palette.asphalt.r, closeTo(Palette.nightPalette.asphalt.r * k, 0.01));
+      expect(g.renderer.palette.asphalt.r, closeTo(Palette.nightPalette.withNight(g.city.id, tuning.look).asphalt.r * k, 0.01));
       g.setNight(false);
       w.dispose();
       expect(g.drive.gripScale, 1);
