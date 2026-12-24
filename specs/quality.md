@@ -1,6 +1,6 @@
 # Úrovně kvality obrazu (adaptivní)
 
-**version: 2** · P2 (kreslení, hustota kulis a v2 rozpočet CPU; pravidla ani uložení hry se nemění,
+**version: 3** · P2 (kreslení, hustota kulis a v2 rozpočet CPU; pravidla ani uložení hry se nemění,
 proto bez vektorů; v2 „10 fps i na Q0“ iPad 6. gen.) · výkon na slabém zařízení 2026-12 (iPad 6. gen., A10, 2 GB: „dost se seká“) · parita
 F-114 · čísla `content/tuning.yaml` (`quality`)
 
@@ -18,6 +18,7 @@ v `quality.low`, `quality.medium` a `quality.full` tyto položky; plná úroveň
 | `risograph` | risograf (`specs/style.md`) smí běžet; `false` = vypnutý i ve městech, která ho mají |
 | `cast_shadow` | stíny budov (`specs/style.md` v2) smí běžet |
 | `surface` | textury povrchů (`specs/style.md` v3) smí běžet |
+| `haze` | opar města i na blízkém světě (`specs/citylook.md`); `false` = jen v dálce jako dřív |
 | `msaa` | 3D pohledy kreslí s vícevzorkováním (4×), když ho zařízení umí |
 | `dpr_3d` | nejvyšší poměr pixelů 3D obrázku (fyzické px / logické), obrázek se pak roztáhne |
 | `peds` | násobek `pedestrians.max_count` (zaokrouhleno dolů) |
@@ -80,3 +81,4 @@ Platí vše výše; rozdíly dané prohlížečem a Babylon.js:
 ## Změny verzí
 - v1: tři úrovně, rozhodování podle oken FPS, paměť úrovně, ladicí řádek.
 - v2: položky CPU `max_steps`, `substeps`, `peds_every`; pojistka CPU (úroveň −1, `Q0!`).
+- v3: položka `haze` (`specs/citylook.md`), vypíná ji jen pojistka CPU.

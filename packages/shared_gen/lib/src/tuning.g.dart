@@ -111,6 +111,7 @@ class Tuning {
         booths = TuningBooths._(r.sub('booths')),
         style = TuningStyle._(r.sub('style')),
         surface = TuningSurface._(r.sub('surface')),
+        look = TuningLook._(r.sub('look')),
         diag = TuningDiag._(r.sub('diag')),
         quality = TuningQuality._(r.sub('quality')),
         police = TuningPolice._(r.sub('police')),
@@ -264,6 +265,9 @@ class Tuning {
   /// surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   final TuningSurface surface;
 
+  /// The look of each city (specs/citylook.md); colours in design/tokens.json color.city.
+  final TuningLook look;
+
   /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
   final TuningDiag diag;
 
@@ -365,6 +369,7 @@ class Tuning {
         'booths': booths.toJson(),
         'style': style.toJson(),
         'surface': surface.toJson(),
+        'look': look.toJson(),
         'diag': diag.toJson(),
         'quality': quality.toJson(),
         'police': police.toJson(),
@@ -9040,6 +9045,451 @@ class TuningSurfaceRoofTileM {
   static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
 }
 
+/// The look of each city (specs/citylook.md); colours in design/tokens.json color.city.
+class TuningLook {
+  TuningLook._(_R r)
+      : enabled = r.b('enabled'),
+        air = TuningLookAir._(r.sub('air'));
+
+  /// off = the picture without the city look
+  bool enabled;
+
+  /// sky, haze, veil and light; a city missing in haze_k has none of it
+  final TuningLookAir air;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'air': air.toJson(),
+      };
+}
+
+/// sky, haze, veil and light; a city missing in haze_k has none of it
+class TuningLookAir {
+  TuningLookAir._(_R r)
+      : enabled = r.b('enabled'),
+        hazeK = TuningLookAirHazeK._(r.sub('haze_k')),
+        ambient = TuningLookAirAmbient._(r.sub('ambient')),
+        shadowRatio = TuningLookAirShadowRatio._(r.sub('shadow_ratio')),
+        nearStartM = r.d('near_start_m'),
+        nearEndM = r.d('near_end_m'),
+        veil = r.d('veil'),
+        veilInner = r.d('veil_inner'),
+        tint = r.d('tint');
+
+  bool enabled;
+
+  /// how thick the air is, 0..1
+  final TuningLookAirHazeK hazeK;
+
+  /// light of the shaded walls by day, instead of light.day.ambient
+  final TuningLookAirAmbient ambient;
+
+  /// shadow length per metre of building height, instead of style.shadow_ratio
+  final TuningLookAirShadowRatio shadowRatio;
+
+  /// 3D views: the haze starts here at haze_k 1 (500 m at 0)
+  double nearStartM;
+
+  /// and is full here at haze_k 1 (1500 m at 0)
+  double nearEndM;
+
+  /// all views: haze at the screen edge × haze_k
+  double veil;
+
+  /// the veil ramps up from this fraction of the half diagonal
+  double veilInner;
+
+  /// all views: haze over the whole picture × haze_k
+  double tint;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'haze_k': hazeK.toJson(),
+        'ambient': ambient.toJson(),
+        'shadow_ratio': shadowRatio.toJson(),
+        'near_start_m': nearStartM,
+        'near_end_m': nearEndM,
+        'veil': veil,
+        'veil_inner': veilInner,
+        'tint': tint,
+      };
+}
+
+/// how thick the air is, 0..1
+class TuningLookAirHazeK {
+  TuningLookAirHazeK._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul'),
+        rio = r.d('rio'),
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires'),
+        mexicocity = r.d('mexicocity'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai'),
+        sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        cairo = r.d('cairo'),
+        seoul = r.d('seoul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  double rio;
+
+  double hongkong;
+
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
+  double mexicocity;
+
+  double bangkok;
+
+  double mumbai;
+
+  double sydney;
+
+  double miami;
+
+  double cairo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// light of the shaded walls by day, instead of light.day.ambient
+class TuningLookAirAmbient {
+  TuningLookAirAmbient._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul'),
+        rio = r.d('rio'),
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires'),
+        mexicocity = r.d('mexicocity'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai'),
+        sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        cairo = r.d('cairo'),
+        seoul = r.d('seoul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  double rio;
+
+  double hongkong;
+
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
+  double mexicocity;
+
+  double bangkok;
+
+  double mumbai;
+
+  double sydney;
+
+  double miami;
+
+  double cairo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// shadow length per metre of building height, instead of style.shadow_ratio
+class TuningLookAirShadowRatio {
+  TuningLookAirShadowRatio._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul'),
+        rio = r.d('rio'),
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires'),
+        mexicocity = r.d('mexicocity'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai'),
+        sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        cairo = r.d('cairo'),
+        seoul = r.d('seoul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  double rio;
+
+  double hongkong;
+
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
+  double mexicocity;
+
+  double bangkok;
+
+  double mumbai;
+
+  double sydney;
+
+  double miami;
+
+  double cairo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 class TuningDiag {
   TuningDiag._(_R r)
@@ -9138,6 +9588,7 @@ class TuningQualityGuard {
       : risograph = r.b('risograph'),
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
+        haze = r.b('haze'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -9152,6 +9603,8 @@ class TuningQualityGuard {
   bool castShadow;
 
   bool surface;
+
+  bool haze;
 
   bool msaa;
 
@@ -9173,6 +9626,7 @@ class TuningQualityGuard {
         'risograph': risograph,
         'cast_shadow': castShadow,
         'surface': surface,
+        'haze': haze,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -9189,6 +9643,7 @@ class TuningQualityLow {
       : risograph = r.b('risograph'),
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
+        haze = r.b('haze'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -9203,6 +9658,8 @@ class TuningQualityLow {
   bool castShadow;
 
   bool surface;
+
+  bool haze;
 
   bool msaa;
 
@@ -9224,6 +9681,7 @@ class TuningQualityLow {
         'risograph': risograph,
         'cast_shadow': castShadow,
         'surface': surface,
+        'haze': haze,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -9240,6 +9698,7 @@ class TuningQualityMedium {
       : risograph = r.b('risograph'),
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
+        haze = r.b('haze'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -9254,6 +9713,8 @@ class TuningQualityMedium {
   bool castShadow;
 
   bool surface;
+
+  bool haze;
 
   bool msaa;
 
@@ -9275,6 +9736,7 @@ class TuningQualityMedium {
         'risograph': risograph,
         'cast_shadow': castShadow,
         'surface': surface,
+        'haze': haze,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -9291,6 +9753,7 @@ class TuningQualityFull {
       : risograph = r.b('risograph'),
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
+        haze = r.b('haze'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -9305,6 +9768,8 @@ class TuningQualityFull {
   bool castShadow;
 
   bool surface;
+
+  bool haze;
 
   bool msaa;
 
@@ -9326,6 +9791,7 @@ class TuningQualityFull {
         'risograph': risograph,
         'cast_shadow': castShadow,
         'surface': surface,
+        'haze': haze,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,

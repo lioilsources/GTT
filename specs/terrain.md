@@ -285,7 +285,8 @@ gestem (dvojí klepnutí dvěma prsty); výchozí je pohled shora (K1 = A). Rozp
   (tvar kmene a koruny a stromy u oka: `specs/camera.md` v3 „Stromy v 3D pohledech“).
 - **Mlha a obloha:** mlha jen na prstenci a vodní ploše, podíl `((d − 0,5 km) / 1 km)²` oříznutý
   do 0–1, barva `color.world.sky.horizon` (v noci `nightHorizon`); obloha přechodem od horizontu k
-  `color.world.sky.zenith` (`nightZenith`). Shora mlha ani obloha nejsou.
+  `color.world.sky.zenith` (`nightZenith`). Shora mlha ani obloha nejsou. **Ve dne ve městech
+  s vlastním ovzduším platí `specs/citylook.md`** (barvy města, opar přes celý svět, závoj i shora).
 - **Přepínač:** kulaté tlačítko v HUD, dvojí klepnutí dvěma prsty (druhé do 0,35 s)
   a aplikace Nastavení v telefonu (`cameraTopdown` / `cameraChase`). Přepnutí za jízdy je okamžité,
   dlaždice prstence se načítají na pozadí a staví po jedné za snímek. Volba se pamatuje jen ve W v

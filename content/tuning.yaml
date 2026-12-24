@@ -1564,6 +1564,20 @@ surface:                        # surface textures (specs/style.md v3); detail m
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices
 
+# The look of each city (specs/citylook.md); colours in design/tokens.json color.city.
+look:
+  enabled: true                 # off = the picture without the city look
+  air:                          # sky, haze, veil and light; a city missing in haze_k has none of it
+    enabled: true
+    haze_k: {nyc: 0.25, prague: 0.35, tokyo: 0.35, moscow: 0.4, istanbul: 0.4, rio: 0.3, hongkong: 0.6, havana: 0.25, paris: 0.4, london: 0.5, berlin: 0.3, rome: 0.35, tehran: 0.6, jakarta: 0.65, buenosaires: 0.25, mexicocity: 0.45, bangkok: 0.55, mumbai: 0.6, sydney: 0.15, miami: 0.2, cairo: 0.7, seoul: 0.35}   # how thick the air is, 0..1
+    ambient: {nyc: 0.58, prague: 0.64, tokyo: 0.66, moscow: 0.72, istanbul: 0.6, rio: 0.55, hongkong: 0.72, havana: 0.52, paris: 0.7, london: 0.78, berlin: 0.66, rome: 0.56, tehran: 0.6, jakarta: 0.74, buenosaires: 0.6, mexicocity: 0.5, bangkok: 0.68, mumbai: 0.74, sydney: 0.5, miami: 0.56, cairo: 0.7, seoul: 0.62}   # light of the shaded walls by day, instead of light.day.ambient
+    shadow_ratio: {nyc: 0.7, prague: 0.7, tokyo: 0.5, moscow: 0.9, istanbul: 0.65, rio: 0.4, hongkong: 0.45, havana: 0.4, paris: 0.7, london: 0.6, berlin: 0.75, rome: 0.75, tehran: 0.55, jakarta: 0.25, buenosaires: 0.6, mexicocity: 0.5, bangkok: 0.3, mumbai: 0.35, sydney: 0.55, miami: 0.5, cairo: 0.5, seoul: 0.65}   # shadow length per metre of building height, instead of style.shadow_ratio
+    near_start_m: 120.0         # 3D views: the haze starts here at haze_k 1 (500 m at 0)
+    near_end_m: 600.0           # and is full here at haze_k 1 (1500 m at 0)
+    veil: 0.25                  # all views: haze at the screen edge × haze_k
+    veil_inner: 0.25            # the veil ramps up from this fraction of the half diagonal
+    tint: 0.10                  # all views: haze over the whole picture × haze_k
+
 # Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 diag:
   perf_ema: 0.05                # EMA weight of a new frame
@@ -1583,10 +1597,10 @@ quality:
   guard_fps: 20.0              # v2: a window below this at level 0 enters the CPU guard (level −1)
   # v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
   # peds_every = pedestrians update every n-th frame (with the summed dt).
-  guard: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.0, traffic: 0.3, trees: 0.25, max_steps: 2, substeps: 2, peds_every: 3}
-  low: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.4, traffic: 0.6, trees: 0.5, max_steps: 3, substeps: 2, peds_every: 2}
-  medium: {risograph: false, cast_shadow: true, surface: true, msaa: false, dpr_3d: 1.5, peds: 0.7, traffic: 0.8, trees: 0.75, max_steps: 4, substeps: 3, peds_every: 1}
-  full: {risograph: true, cast_shadow: true, surface: true, msaa: true, dpr_3d: 2.0, peds: 1.0, traffic: 1.0, trees: 1.0, max_steps: 6, substeps: 4, peds_every: 1}
+  guard: {risograph: false, cast_shadow: false, surface: false, haze: false, msaa: false, dpr_3d: 1.0, peds: 0.0, traffic: 0.3, trees: 0.25, max_steps: 2, substeps: 2, peds_every: 3}
+  low: {risograph: false, cast_shadow: false, surface: false, haze: true, msaa: false, dpr_3d: 1.0, peds: 0.4, traffic: 0.6, trees: 0.5, max_steps: 3, substeps: 2, peds_every: 2}
+  medium: {risograph: false, cast_shadow: true, surface: true, haze: true, msaa: false, dpr_3d: 1.5, peds: 0.7, traffic: 0.8, trees: 0.75, max_steps: 4, substeps: 3, peds_every: 1}
+  full: {risograph: true, cast_shadow: true, surface: true, haze: true, msaa: true, dpr_3d: 2.0, peds: 1.0, traffic: 1.0, trees: 1.0, max_steps: 6, substeps: 4, peds_every: 1}
 
 police:
   enabled: true

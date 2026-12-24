@@ -1683,3 +1683,10 @@
   lead: flutter
   flutter: done
   web: done
+- id: F-238
+  name: "Ovzduší a světlo města: obloha, opar celého světa, závoj i shora, kontrast, barva slunce a délka stínů po městech"
+  level: P2
+  spec: specs/citylook.md@1
+  lead: web
+  flutter: todo
+  web: todo
