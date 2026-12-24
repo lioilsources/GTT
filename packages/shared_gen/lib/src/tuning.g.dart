@@ -9474,7 +9474,8 @@ class TuningLook {
         air = TuningLookAir._(r.sub('air')),
         night = TuningLookNight._(r.sub('night')),
         facade = TuningLookFacade._(r.sub('facade')),
-        trees = TuningLookTrees._(r.sub('trees'));
+        trees = TuningLookTrees._(r.sub('trees')),
+        roof = TuningLookRoof._(r.sub('roof'));
 
   /// off = the picture without the city look
   bool enabled;
@@ -9491,12 +9492,16 @@ class TuningLook {
   /// specs/citylook.md v4 "Zeleň"
   final TuningLookTrees trees;
 
+  /// specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas
+  final TuningLookRoof roof;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'air': air.toJson(),
         'night': night.toJson(),
         'facade': facade.toJson(),
         'trees': trees.toJson(),
+        'roof': roof.toJson(),
       };
 }
 
@@ -10484,6 +10489,60 @@ class TuningLookTreesPaleTrunk {
       };
 
   static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas
+class TuningLookRoof {
+  TuningLookRoof._(_R r)
+      : enabled = r.b('enabled'),
+        ridgeFill = r.d('ridge_fill'),
+        ridgeMaxM = r.d('ridge_max_m'),
+        ridgeLight = r.d('ridge_light'),
+        ridgeDark = r.d('ridge_dark'),
+        wideM = r.d('wide_m'),
+        insetM = r.d('inset_m'),
+        itemAreaM2 = r.d('item_area_m2'),
+        itemsBuilding = r.i('items_building'),
+        itemsChunk = r.i('items_chunk');
+
+  bool enabled;
+
+  /// a roof has a ridge when the footprint fills this much of its box
+  double ridgeFill;
+
+  /// and is at most this wide
+  double ridgeMaxM;
+
+  /// the side to the sun, the other side
+  double ridgeLight;
+
+  double ridgeDark;
+
+  /// a wider roof has the material twice as large (fewer pieces)
+  double wideM;
+
+  /// items stay this far from the edge
+  double insetM;
+
+  /// one item per this much roof
+  double itemAreaM2;
+
+  int itemsBuilding;
+
+  int itemsChunk;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'ridge_fill': ridgeFill,
+        'ridge_max_m': ridgeMaxM,
+        'ridge_light': ridgeLight,
+        'ridge_dark': ridgeDark,
+        'wide_m': wideM,
+        'inset_m': insetM,
+        'item_area_m2': itemAreaM2,
+        'items_building': itemsBuilding,
+        'items_chunk': itemsChunk,
+      };
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").

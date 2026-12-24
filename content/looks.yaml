@@ -1,4 +1,7 @@
-# Facades of each city (specs/citylook.md "Fasády"), read by tools/art/facade_atlas.py.
+# Look of the buildings of each city (specs/citylook.md "Fasády", "Střechy"), read by tools/art/facade_atlas.py.
+# Side of a roof item seen from above, metres.
+items: {tank_black: 2.2, tank_blue: 2.2, tank_orange: 2.2, ac: 2.4, solar: 5.0, pool: 9.0, laundry: 4.5, plants: 3.0, tarp: 5.0, dish: 1.8}
+
 havana:
   facades:
     - {id: arcade, tint: wall, colors: [0, 1, 2, 3, 5], classes: [low, mid, high, hall], weight: 5, bay_m: 3.4, storey_m: 4.2, storeys: 2, ground_m: 5.2, crown_m: 2.4, cut_y: 302, cut_ground: [20, 440], cut_crown: [40, 300]}

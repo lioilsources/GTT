@@ -8525,6 +8525,8 @@ export class TuningLook {
   readonly facade: TuningLookFacade;
   /** specs/citylook.md v4 "Zeleň" */
   readonly trees: TuningLookTrees;
+  /** specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas */
+  readonly roof: TuningLookRoof;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -8532,6 +8534,7 @@ export class TuningLook {
     this.night = new TuningLookNight(r.sub('night'));
     this.facade = new TuningLookFacade(r.sub('facade'));
     this.trees = new TuningLookTrees(r.sub('trees'));
+    this.roof = new TuningLookRoof(r.sub('roof'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8541,6 +8544,7 @@ export class TuningLook {
       night: this.night.toJson(),
       facade: this.facade.toJson(),
       trees: this.trees.toJson(),
+      roof: this.roof.toJson(),
     };
   }
 }
@@ -9546,6 +9550,54 @@ export class TuningLookTreesPaleTrunk {
   }
 
   static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas */
+export class TuningLookRoof {
+  enabled: boolean;
+  /** a roof has a ridge when the footprint fills this much of its box */
+  ridgeFill: number;
+  /** and is at most this wide */
+  ridgeMaxM: number;
+  /** the side to the sun, the other side */
+  ridgeLight: number;
+  ridgeDark: number;
+  /** a wider roof has the material twice as large (fewer pieces) */
+  wideM: number;
+  /** items stay this far from the edge */
+  insetM: number;
+  /** one item per this much roof */
+  itemAreaM2: number;
+  itemsBuilding: number;
+  itemsChunk: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.ridgeFill = r.d('ridge_fill');
+    this.ridgeMaxM = r.d('ridge_max_m');
+    this.ridgeLight = r.d('ridge_light');
+    this.ridgeDark = r.d('ridge_dark');
+    this.wideM = r.d('wide_m');
+    this.insetM = r.d('inset_m');
+    this.itemAreaM2 = r.d('item_area_m2');
+    this.itemsBuilding = r.i('items_building');
+    this.itemsChunk = r.i('items_chunk');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      ridge_fill: this.ridgeFill,
+      ridge_max_m: this.ridgeMaxM,
+      ridge_light: this.ridgeLight,
+      ridge_dark: this.ridgeDark,
+      wide_m: this.wideM,
+      inset_m: this.insetM,
+      item_area_m2: this.itemAreaM2,
+      items_building: this.itemsBuilding,
+      items_chunk: this.itemsChunk,
+    };
+  }
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

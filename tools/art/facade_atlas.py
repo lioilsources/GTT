@@ -9,15 +9,16 @@ assets/cities/<city>/facade/{day,night}.webp and layout.json. A strip = one pict
   body    4 bays x `storeys` storeys, cut on the period of the windows and on a floor line
   ground  4 bays, the storey standing on the ground
   crown   4 bays, the top of the wall
+  roof    a material seen from above (repeats along the ridge), items of the roofs with alpha
 `tint: wall`: the neutral plaster takes the palette colour, coloured details and dark openings keep theirs.
 Night is made of the day strips: dark walls and round(lit x cells) glowing bays of every body strip."""
 import argparse, json, os, sys
 
 import numpy as np
 import yaml
-from PIL import Image
+from PIL import Image, ImageDraw
 
-W, PAD, BAYS = 512, 8, 4
+W, PAD, BAYS, ITEM = 512, 8, 4, 128
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
 
@@ -110,7 +111,32 @@ def nightly(day, src, conf, look, rng, cells):
     return out
 
 
-def build(city, look, tokens, picks, src):
+def seamless(a, crop=.06):
+    """Repeats both ways: the rolled picture is blended in towards the edges."""
+    c = int(a.shape[0] * crop)
+    a = fit(a[c:-c, c:-c], 512, 512)
+    x = np.abs(np.arange(512) - 255.5) / 255.5
+    k = np.clip((1 - np.maximum.outer(x, x)) / .3, 0, 1)[..., None]
+    return a * k + np.roll(a, (256, 256), (0, 1)) * (1 - k)
+
+
+def cutout(a):
+    """An item on white: RGBA square ITEM px, the white joined to the border is transparent."""
+    white = (a.min(2) > .93)
+    im = Image.fromarray((white * 255).astype(np.uint8)).convert("RGB")
+    h, w = white.shape
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
+        if im.getpixel(p) == (255, 255, 255):
+            ImageDraw.floodfill(im, p, (255, 0, 0))
+    solid = np.any(np.asarray(im) != (255, 0, 0), 2)
+    ys, xs = np.where(solid)
+    cx, cy, r = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, max(np.ptp(xs), np.ptp(ys)) / 2 + 4
+    rgba = np.concatenate([a, solid[..., None].astype(np.float32)], 2)
+    out = Image.fromarray((np.clip(rgba, 0, 1) * 255).round().astype(np.uint8)).crop(tuple(int(v) for v in (cx - r, cy - r, cx + r, cy + r)))
+    return np.asarray(out.resize((ITEM, ITEM), Image.LANCZOS)).astype(np.float32) / 255, w, h
+
+
+def build(city, look, tokens, picks, src, looks_items):
     tk = tokens["color"]["city"][city]
     night = {"tint": rgb(tk["nightTint"]), "a": rgb(tk["nightLitA"]), "b": rgb(tk["nightLitB"])}
     lit = yaml.safe_load(open(os.path.join(ROOT, "content/tuning.yaml")))["look"]["night"]["lit"][city]
@@ -120,6 +146,7 @@ def build(city, look, tokens, picks, src):
 
     def strip(d, n):
         nonlocal y
+        d, n = (s if s.shape[2] == 4 else np.concatenate([s, np.ones(s.shape[:2] + (1,), np.float32)], 2) for s in (d, n))
         pad = lambda s: np.concatenate([np.repeat(s[:1], PAD, 0), s, np.repeat(s[-1:], PAD, 0)])
         days.append(pad(d)); nights.append(pad(n))
         v = [y + PAD, y + PAD + d.shape[0]]
@@ -155,6 +182,30 @@ def build(city, look, tokens, picks, src):
                 v[part] = strip(d, nightly(d, a, conf, night, rng, (rows, lit) if part == "body" else None))
             entry["variants"].append(v)
         layout["archetypes"].append(entry)
+    # Roof materials: the picture twice across the atlas, one strip = one picture high.
+    layout["roofs"], used = [], []
+    for conf in look.get("roofs", []):
+        a = seamless(load(os.path.join(src, city, "roof", f"{conf['id']}_s{picks[city]['roof'][conf['id']]}.png")))
+        if conf.get("turn"):
+            a = np.rot90(a)
+        a = np.concatenate([fit(a, W // 2, W // 2)] * 2, 1)
+        layout["roofs"].append({k: conf[k] for k in ("id", "classes", "weight")} | {
+            "districts": conf.get("districts", []), "ridge": conf.get("ridge", False), "tileM": 2 * conf["size_m"],
+            "stripM": conf["size_m"], "strip": strip(a, a * rgb("#4A4A58") * night["tint"]), "items": conf.get("items", {})})
+        used += [i for i in conf.get("items", {}) if i not in used]
+    # Items: cut out of their white background, four in a row.
+    layout["items"] = {}
+    for at in range(0, len(used), 4):
+        row = np.zeros((ITEM, W, 4), np.float32)
+        for k, name in enumerate(used[at:at + 4]):
+            it, w, h = cutout(load(os.path.join(src, "items", f"{name}_s{picks['items'][name]}.png")))
+            row[:, k * ITEM:(k + 1) * ITEM] = it
+            m = looks_items[name]
+            layout["items"][name] = {"u0": k * ITEM / W, "u1": (k + 1) * ITEM / W, "w": m, "h": m}
+        dark = row.copy(); dark[..., :3] *= rgb("#4A4A58") * night["tint"]
+        v = strip(row, dark)
+        for name in used[at:at + 4]:
+            layout["items"][name]["strip"] = v
     layout["height"] = y
     if y > 8192:
         sys.exit(f"{city}: atlas {y} px tall, over 8192")
@@ -162,7 +213,7 @@ def build(city, look, tokens, picks, src):
     os.makedirs(out, exist_ok=True)
     for name, s in (("day", days), ("night", nights)):
         im = Image.fromarray((np.clip(np.concatenate(s), 0, 1) * 255).round().astype(np.uint8))
-        im.save(os.path.join(out, name + ".webp"), quality=86, method=6)
+        im.save(os.path.join(out, name + ".webp"), quality=86, method=6, exact=True)
     with open(os.path.join(out, "layout.json"), "w") as f:
         json.dump(layout, f, separators=(",", ":"))
         f.write("\n")
@@ -178,7 +229,7 @@ def main():
     tokens = json.load(open(os.path.join(ROOT, "design/tokens.json")))
     picks = json.load(open(os.path.join(ROOT, "tools/art/facades_pick.json")))
     for c in a.cities:
-        build(c, looks[c], tokens, picks, a.src)
+        build(c, looks[c], tokens, picks, a.src, looks["items"])
 
 
 if __name__ == "__main__":
