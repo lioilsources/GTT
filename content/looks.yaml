@@ -252,8 +252,8 @@ mexicocity:
        body: {s: 2511, y: [364, 692]}, ground: {s: 2511, y: [60, 412]}, crown: {solid: "#E8508C"}}
     - {id: deco, tint: wall, colors: [5, 2, 4], classes: [low, mid], weight: 5, bay_m: 3.0, storey_m: 3.3, ground_m: 3.9, crown_m: 1.5,
        body: {s: 2512, y: [500, 728]}, ground: {s: 2512, y: [60, 412]}, crown: {s: 2531, y: [20, 145]}}
-    - {id: glass, tint: none, glow: true, classes: [high, mid], weight: 3, bay_m: 3.8, storey_m: 7.6, storeys: 1, lit_rows: 2, ground_m: 5.0, crown_m: 0.8,
-       body: {s: 2512, y: [164, 532], fade: 0.2}, ground: {s: 2511, y: [60, 400], x: [80, 760], fade: 0.2}, crown: {solid: "#E9BE4A"}}
+    - {id: glass, tint: none, glow: true, classes: [high, mid], weight: 1.5, bay_m: 3.8, storey_m: 7.6, storeys: 1, lit_rows: 2, ground_m: 5.0, crown_m: 0.8,
+       body: {s: 2512, y: [164, 532], fade: 0.5}, ground: {s: 2511, y: [60, 400], x: [80, 760], fade: 0.45}, crown: {solid: "#D8BE78"}}
   roofs:
     - {id: painted, s: 2542, crop: 0.12, fade: 0.35, classes: [low, mid, high, hall], weight: 1, size_m: 6.0, items: {tank_black: 6, laundry: 3, plants: 2, dish: 1}}
 

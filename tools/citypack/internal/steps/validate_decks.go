@@ -11,6 +11,10 @@ import (
 // deckStepMaxM is the largest height step allowed where a bridge or ramp edge meets a node.
 const deckStepMaxM = 0.05
 
+// deckInnerMaxM is the same inside an edge: heights are whole decimetres, so one step of rounding between
+// two near vertices is no jump.
+const deckInnerMaxM = 0.11
+
 // validateDecks checks bridges, ramps and viaducts (every non-tunnel edge off the terrain, also
 // Overture bridges on layer 0): no tree in their footprint on the ground below, and a continuous
 // deck: every edge end at its node's height, no jump inside an edge (two vertices at one place),
@@ -96,7 +100,7 @@ func (e *Env) validateDecks(p *PackData, fail func(string, ...any)) {
 	if nodeStep > deckStepMaxM {
 		fail("deck height steps %.2f m at a node (%s)", nodeStep, nodeAt)
 	}
-	if inner > deckStepMaxM {
+	if inner > deckInnerMaxM {
 		fail("deck height jumps %.2f m inside an edge (%s)", inner, innerAt)
 	}
 	if onRoad > 0 {
