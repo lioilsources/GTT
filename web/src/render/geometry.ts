@@ -105,11 +105,12 @@ export const PIECE_M = 8;
 /**
  * Base height of a vehicle or figure at (x, y) on `layer` (Z.car etc. go on top): a flat pack lifts
  * bridges by deck_lift_m; with terrain it is the given height `z` (a lane's profile) or the height
- * of the terrain or of the nearest edge of that layer, plus ROAD_LIFT.
+ * of the terrain or of the nearest edge of that layer, plus ROAD_LIFT; on overlapping ground roads the
+ * upper one (Terrain.topZ).
  */
 export function baseHeight(terrain: Terrain | null, x: number, y: number, layer: number, deckLift: number, z: number | null = null): number {
   if (!terrain?.enabled) return layer > 0 ? deckLift * layer : 0;
-  return (z ?? terrain.heightAt(x, y, layer)) + VEHICLE_LIFT;
+  return terrain.topZ(x, y, z ?? terrain.heightAt(x, y, layer), layer) + VEHICLE_LIFT;
 }
 
 /** Heights of the flat layers above the ground plane (m); keeps the draw order of METROPOLE_PLAN 6.3. */

@@ -202,8 +202,8 @@ void main() {
           );
           // Every optional HUD element at once, controller active (letter badges).
           g.hud.value = const HudState(
-            street: 'Broadway',
-            district: 'Midtown',
+            street: 'Avenida de los Presidentes (Calle G)',
+            district: 'Plaza de la Revolución',
             carName: 'Car',
             altitudeM: 12,
             gradePct: 3,
@@ -217,6 +217,10 @@ void main() {
           g.pad.active.value = InputDevice.gamepad;
           await tester.pump();
           hudInside('drive');
+          // Dogfooding Havana: a long street name ends before the buttons, the altitude stands over the cash.
+          Rect at(String key) => tester.getRect(find.byKey(ValueKey(key)));
+          expect(at('streetHud').overlaps(at('hudButtons')), isFalse, reason: 'street × buttons');
+          expect(at('terrainHud').inflate(7).overlaps(at('cashHud')), isFalse, reason: 'altitude × cash');
 
           // Police: stars, the offence toast and the Busted card.
           if (g.police.enabled) {

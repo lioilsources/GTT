@@ -29,12 +29,12 @@ cities:
         sha256: d5cf624f24b52db2da1769b6e2e8f8a328cbe7b12ec403cd993e9fed189b63dd
         bytes: 6295186
     havana:
-        version: dcac74d3ae76
-        content: dcac74d3ae765b27f36b1ad66c56071dafd4eb9d886b8949e2c297c52d36c01a
-        tag: city-havana-dcac74d3ae76
-        asset: city-havana-dcac74d3ae76.tar.gz
-        sha256: 8f3f5454c60c6915c36e628911e8047dffe556c4d4d698db8564ff87d6454b8a
-        bytes: 17123542
+        version: 6e3ea0e7a948
+        content: 6e3ea0e7a948cae731e9f38987b2258d0e82d2e1df4b505993a2813b90b05d20
+        tag: city-havana-6e3ea0e7a948
+        asset: city-havana-6e3ea0e7a948.tar.gz
+        sha256: 64d7113475a4f340d7eeed2853dcd7a77f77ae2130bd0c69135dafebd4a16816
+        bytes: 17124893
     hongkong:
         version: 9ca2258b71d0
         content: 9ca2258b71d05aad313b687dd2a56cb90b56c10b4dfceb6c3a32ce525e53d054

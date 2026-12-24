@@ -148,7 +148,18 @@ class RoadMeshes {
     final acc = <int, Map<RoadPass, _Tris>>{};
     _Tris tris(int key, RoadPass p) => (acc[key] ??= {})[p] ??= _Tris();
 
-    for (final e in graph.edges) {
+    // Within a pass later strips cover earlier ones: ground roads from the lowest up, so where they overlap
+    // the upper one shows, on which the vehicles stand (specs/traffic.md v11). Kept edges with heights only.
+    final order = [for (var i = 0; i < graph.edges.length; i++) i];
+    if (relief) {
+      final mean = [for (final e in graph.edges) e.drawLayer == 0 && e.z != null ? e.zAt(e.length / 2) : double.negativeInfinity];
+      order.sort((a, b) {
+        final c = mean[a].compareTo(mean[b]);
+        return c != 0 ? c : a - b;
+      });
+    }
+    for (final oi in order) {
+      final e = graph.edges[oi];
       final layer = e.drawLayer;
       final hw = e.width / 2;
       final carriage = e.kept ? carriageHalfWidth(e, sidewalkM, laneM) : hw;

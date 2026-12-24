@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -176,16 +177,41 @@ List<FacadeBand> wallBands(FacadeArchetype a, FacadeVariant v, double h, {requir
 
 /// The atlas of a loaded city: layout, the day and night picture, the choice per building (cached).
 class FacadeAtlas {
-  FacadeAtlas({required this.layout, required this.t, required this.roofT, required this.day, required this.night, required this.districtAt});
+  FacadeAtlas({
+    required this.layout,
+    required this.t,
+    required this.roofT,
+    required this._day,
+    required this._loadNight,
+    required this.districtAt,
+  });
 
   final FacadeLayout layout;
   final TuningLookFacade t;
   final TuningLookRoof roofT;
-  final ui.Image day, night;
+  final ui.Image _day;
+  final Future<ui.Image?> Function() _loadNight;
+  Future<ui.Image?>? _night;
   final String? Function(double x, double y) districtAt;
 
-  late final ui.Paint dayPaint = _paint(day);
-  late final ui.Paint nightPaint = _paint(night);
+  /// The picture of a side; the night one is decoded when first asked for (memory).
+  Future<ui.Image?> image({required bool night}) {
+    if (!night) return Future.value(_day);
+    return _night ??= _loadNight().then((i) {
+      if (i != null) _nightPaint = _paint(i);
+      return i;
+    });
+  }
+
+  late final ui.Paint _dayPaint = _paint(_day);
+  ui.Paint? _nightPaint;
+
+  /// Paint of the top view; null while the night picture is still loading (then the window texture).
+  ui.Paint? paint({required bool night}) {
+    if (!night) return _dayPaint;
+    if (_night == null) unawaited(image(night: true));
+    return _nightPaint;
+  }
 
   static ui.Paint _paint(ui.Image img) => ui.Paint()
     ..shader = ui.ImageShader(
@@ -208,6 +234,35 @@ class FacadeAtlas {
     final h = math.max(b.height - (onGround ? 0 : b.minHeight), 0.1);
     return (a: a, bands: wallBands(a, a.variants[b.seed % a.variants.length], h, onGround: onGround));
   }
+
+  /// Buildings whose choice and roof are still to be made, by chunk: cutting the roofs of a dense chunk
+  /// takes tens of ms, so the game does it in small steps ([warm]) before the chunk is drawn with them.
+  final _pending = <Object, List<BuildingData>>{};
+
+  void enqueue(Object chunk, Iterable<BuildingData> buildings) => _pending[chunk] = buildings.toList();
+  void forget(Object chunk) => _pending.remove(chunk);
+  bool ready(Object chunk) => !_pending.containsKey(chunk);
+
+  /// Prepares queued buildings for about [budgetUs] microseconds (null = all of them).
+  void warm(double sunX, double sunY, {int? budgetUs}) {
+    if (_pending.isEmpty) return;
+    final sw = Stopwatch()..start();
+    while (_pending.isNotEmpty) {
+      final e = _pending.entries.first;
+      while (e.value.isNotEmpty) {
+        final b = e.value.removeLast();
+        of(b);
+        roofOf(b, sunX, sunY);
+        if (budgetUs != null && sw.elapsedMicroseconds > budgetUs) return;
+      }
+      _pending.remove(e.key);
+    }
+  }
+
+  /// [roofOf] without making it: null also while the chunk waits in [warm] and [lazy] is on (the game).
+  bool lazy = false;
+  ({RoofMesh mesh, List<PlacedItem> items})? roofNow(BuildingData b, double sunX, double sunY) =>
+      lazy && _roofs[b] == null && _pending.isNotEmpty ? null : roofOf(b, sunX, sunY);
 
   final _roofs = Expando<({RoofMesh mesh, List<PlacedItem> items})>();
   double _sunX = double.nan, _sunY = double.nan;
@@ -247,9 +302,9 @@ class FacadeAtlas {
     }
 
     try {
-      final day = await image('day.webp'), night = await image('night.webp');
-      if (day == null || night == null) return null;
-      return FacadeAtlas(layout: layout, t: look.facade, roofT: look.roof, day: day, night: night, districtAt: districtAt);
+      final day = await image('day.webp');
+      if (day == null) return null;
+      return FacadeAtlas(layout: layout, t: look.facade, roofT: look.roof, day: day, loadNight: () => image('night.webp').catchError((_) => null), districtAt: districtAt);
     } catch (_) {
       return null;
     }

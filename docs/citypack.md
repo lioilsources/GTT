@@ -1291,3 +1291,12 @@ Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
   podjezdnou výškou (jen varování).
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, bez čísel a barev linek, X9); spot
   `bukchon_yutnori` (dvůr hanoku v Gahoe-dongu) pro místní minihru yut nori.
+
+## Portály tunelů
+
+Overture dělí silnice jen v křižovatkách, začátek tunelu (`road_flags: is_tunnel`, `between`) může ležet mezi nimi.
+Krok `roads` proto v portálu založí vlastní uzel (dál než 12 m od křižovatky nebo konce). Bez toho byl tunel
+i s nájezdy jeden kus s oběma konci na zemi a stavěl se na povrchu: v Havaně jelo auto po hladině zálivu.
+Opraveno a přestavěno: `havana`. **Přestavět zbývá** (dlouhé tunely na povrchu): `nyc`, `rio`, `istanbul`, `sydney`,
+`cairo`, `hongkong`, `mumbai`, `moscow`, `seoul`, `mexicocity`, `jakarta`, `tehran`, `paris`, `rome`, `tokyo`, `berlin`,
+`london`, `prague`, `buenosaires`.

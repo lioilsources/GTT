@@ -86,6 +86,32 @@ func (s *rawSegment) flag(name string, t float64) bool {
 	return false
 }
 
+// portalMinM: a tunnel end nearer than this to a connector (or an end of the segment) stays there.
+const portalMinM = 12.0
+
+// portals returns where along the segment (0..1) a tunnel starts or ends away from its connectors.
+func (s *rawSegment) portals(total float64) []float64 {
+	var out []float64
+	for _, f := range s.Flags {
+		if len(f.Between) != 2 || !slices.Contains(f.Values, "is_tunnel") {
+			continue
+		}
+		for _, at := range f.Between {
+			near := at*total < portalMinM || (1-at)*total < portalMinM
+			for _, c := range s.Connectors {
+				near = near || math.Abs(c.At-at)*total < portalMinM
+			}
+			for _, o := range out {
+				near = near || math.Abs(o-at)*total < portalMinM
+			}
+			if !near {
+				out = append(out, at)
+			}
+		}
+	}
+	return out
+}
+
 func (s *rawSegment) level(t float64) int {
 	l := 0
 	for _, r := range s.Levels {
@@ -265,6 +291,21 @@ func (e *Env) buildGraph(segs []rawSegment) *workGraph {
 			continue
 		}
 		cons := slices.Clone(s.Connectors)
+		slices.SortFunc(cons, func(a, b struct {
+			ID string  `json:"connector_id"`
+			At float64 `json:"at"`
+		}) int {
+			return cmpF(a.At, b.At)
+		})
+		// The map joins roads at connectors only, a tunnel may start between two of them: a portal becomes
+		// a node too. Else one piece holds the tunnel and its open approaches, both ends on the ground, and
+		// the whole tunnel is built at ground level (Havana bay tunnel).
+		for _, at := range s.portals(total) {
+			cons = append(cons, struct {
+				ID string  `json:"connector_id"`
+				At float64 `json:"at"`
+			}{fmt.Sprintf("%s@%.6f", s.ID, at), at})
+		}
 		slices.SortFunc(cons, func(a, b struct {
 			ID string  `json:"connector_id"`
 			At float64 `json:"at"`

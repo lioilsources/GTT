@@ -101,7 +101,7 @@ class BuildingBatcher {
     final walls = n; // upper bound of visible walls
     // Style A (specs/style.md v2): flat roof colour plus a parapet band, landmarks excepted.
     // Painted roof of the atlas (specs/citylook.md v5): no parapet over a ridge.
-    final painted = _facades?.roofOf(b, pal.sunX, pal.sunY);
+    final painted = _facades?.roofNow(b, pal.sunX, pal.sunY);
     final items = painted != null && _items ? painted.items : const <PlacedItem>[];
     final band = pal.flatRoofs && b.landmark == 0 && t.style.roofEdgeM > 0 && !(painted?.mesh.ridge ?? false);
     // Neon crown at night (specs/citylook.md v2): a band down the visible walls and one on the roof.

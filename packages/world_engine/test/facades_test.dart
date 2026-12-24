@@ -94,4 +94,39 @@ void main() {
     expect(FacadeLayout.parse('{'), isNull);
     expect(halfRgba(Uint8List.fromList(List.filled(4 * 4 * 2, 8)), 4, 2), List.filled(2 * 4, 8));
   });
+
+  test('havana: facades and roofs of a chunk are prepared in steps, then the same as at once', () async {
+    const dir = '../../assets/cities/havana/facade/', root = '../../build/packs/havana/';
+    if (!File('${dir}layout.json').existsSync() || !File('${root}manifest.pb').existsSync()) return;
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final tuning = Tuning.fromYaml(File('../../content/tuning.yaml').readAsStringSync());
+    final city = await City.load(_Pack(root));
+    Future<FacadeAtlas> atlas() async =>
+        (await FacadeAtlas.load((f) async => File('$dir$f').readAsBytes(), tuning.look, city.districtAt))!;
+    final at = city.manifest.chunks.firstWhere(
+      (c) => c.x == (city.startX / city.chunkM).floor() && c.y == (city.startY / city.chunkM).floor(),
+    );
+    final b = prepareChunk(await File('$root${chunkPath(at.x, at.y)}').readAsBytes()).buildings;
+    final steps = (await atlas())..lazy = true, once = await atlas();
+    steps.enqueue('c', b);
+    expect(steps.ready('c'), isFalse);
+    expect(steps.roofNow(b.first, -0.6, 0.8), isNull);
+    var n = 0;
+    while (!steps.ready('c')) {
+      steps.warm(-0.6, 0.8, budgetUs: 200);
+      n++;
+    }
+    expect(n, greaterThan(1));
+    for (final x in b) {
+      final p = steps.roofNow(x, -0.6, 0.8), q = once.roofOf(x, -0.6, 0.8);
+      expect(p?.mesh.v, q?.mesh.v);
+    }
+  });
+}
+
+class _Pack implements PackSource {
+  _Pack(this.root);
+  final String root;
+  @override
+  Future<Uint8List> read(String path) => File('$root$path').readAsBytes();
 }
