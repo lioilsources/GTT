@@ -15,7 +15,8 @@ import type { City } from '../world/model';
 import { TREE_S, type Tree } from '../world/nature';
 import { displayHeight, extrusionScale } from '../world/camera';
 import { Tris } from './geometry';
-import { bridgeShadowTris, CROWN_BASE, crownJitter, crownSolidTris, crownTris, trunkTris, visibleTrees, waterTris } from './natureGeometry';
+import { bridgeShadowTris, crownJitter, crownKindSolidTris, crownKindTris, crownTris, trunkTris, visibleTrees, waterTris } from './natureGeometry';
+import { paleTrunk, TREE_KINDS, TREE_SHAPES, treeKind, treeLook, type TreeLook } from './treeShapes';
 import { rgba, type Palette, type Rgba } from './palette';
 
 /**
@@ -108,7 +109,8 @@ export class NatureView {
   private waterVersion = -1;
   private readonly crownMat: StandardMaterial;
   private readonly trunkMat: StandardMaterial;
-  private crowns: Mesh[] = [];
+  private crowns: (Mesh | null)[] = [];
+  private look: TreeLook | null = null;
   private trunks!: Mesh;
   /** Trunk posts of the chase view (a four-sided prism, unit height); off from above. */
   private posts!: Mesh;
@@ -152,21 +154,25 @@ export class NatureView {
 
   private buildModels(): void {
     const e = this.env, sizes = e.tuning.nature.treeSizes;
-    for (const m of this.crowns) m.dispose();
+    for (const m of this.crowns) m?.dispose();
     this.trunks?.dispose();
     this.leaves?.dispose();
     this.posts?.dispose();
-    this.crowns = [sizes.s, sizes.m, sizes.l].map((s, i) => {
+    // One mesh per shape of the city and size (specs/citylook.md v4), slot = kind × 3 + size.
+    this.look = treeLook(e.city.id, e.tuning.look);
+    this.crowns = TREE_KINDS.flatMap((kind, k) => [sizes.s, sizes.m, sizes.l].map((s, i) => {
+      if (k > 0 && !((this.look?.shares[k] ?? 0) > 0)) return null;
       const t = new Tris();
-      // 3D views (specs/camera.md v3): a double pyramid hanging from the instance at the tree top.
-      if (this.chase) crownSolidTris(s.crownR, this.crownY(i), this.pal, t);
-      else crownTris(i, s.crownR, this.pal, t);
-      const m = e.world(e.mesh(`crowns-${i}`, t, this.crownMat, true, false));
+      // 3D views (specs/camera.md v3): the crown hangs from the instance at the tree top.
+      if (this.chase) crownKindSolidTris(kind, s.crownR, this.crownY(i), this.look, this.pal, t);
+      else if (kind === 'round' && !this.look?.crown) crownTris(i, s.crownR, this.pal, t);
+      else crownKindTris(kind, i, s.crownR, this.look, this.pal, t);
+      const m = e.world(e.mesh(`crowns-${kind}-${i}`, t, this.crownMat, true, false));
       // Crowns go over the ground and buildings by depth, after the opaque world; taller sizes last.
       m.alphaIndex = 10 + i;
       m.alwaysSelectAsActiveMesh = true;
       return m;
-    });
+    }));
     const tt = new Tris();
     trunkTris(e.tuning.nature.trunkRadiusM, this.pal, tt);
     // After the crowns, which do not write depth: the trunk dot stays visible under its crown.
@@ -308,17 +314,19 @@ export class NatureView {
     this.treeY = py;
     const list = visibleTrees(d.nature, px, py, TREE_DRAW_M, Math.round(TREE_MAX * this.treeScale_), (t) => t.size === TREE_S && d.trees.fallen.has(t.key));
     this.instances = list.length;
-    const bySize: Tree[][] = [[], [], []];
-    for (const t of list) bySize[t.size]!.push(t);
+    const bySlot: Tree[][] = this.crowns.map(() => []);
+    for (const t of list) bySlot[TREE_KINDS.indexOf(treeKind(this.look, t.jitter, t.size)) * 3 + t.size]!.push(t);
     this.slots.clear();
     this.faded.clear();
     const trunk = new Float32Array(list.length * 16);
     const posts: number[] = [];
     let ti = 0;
-    for (let s = 0; s < 3; s++) {
-      const trees = bySize[s]!;
+    for (let s = 0; s < bySlot.length; s++) {
+      const m = this.crowns[s], trees = bySlot[s]!;
+      if (!m) continue;
+      const shape = TREE_SHAPES[TREE_KINDS[Math.floor(s / 3)]!];
       const mats = new Float32Array(trees.length * 16), cols = new Float32Array(trees.length * 4);
-      const y = this.crownY(s);
+      const y = this.crownY(s % 3);
       trees.forEach((t, i) => {
         // Rotation from the jitter: the low-poly outline does not repeat.
         const a = (t.jitter * 2.399) % (2 * Math.PI);
@@ -328,25 +336,29 @@ export class NatureView {
         this.slots.set(t.key, { size: s, index: i, tree: t });
         writeMatrix(trunk, ti++, t.x, TRUNK_Z + this.groundAt(t.x, t.y), t.y, 0, 1);
         // 3D views (specs/camera.md v3): the post ends 0.5 m inside the crown base.
-        if (this.chase && (t.x - px) ** 2 + (t.y - py) ** 2 < POST_M * POST_M) posts.push(t.x, this.groundAt(t.x, t.y), t.y, y * CROWN_BASE + 0.5);
+        if (this.chase && (t.x - px) ** 2 + (t.y - py) ** 2 < POST_M * POST_M) posts.push(t.x, this.groundAt(t.x, t.y), t.y, y * shape.bot + (shape.star === 7 ? 0 : 0.5), paleTrunk(this.look, t.jitter) ? 1 : 0);
       });
       this.mats[s] = mats;
       this.cols[s] = cols;
-      const m = this.crowns[s]!;
       m.thinInstanceSetBuffer('matrix', trees.length ? mats : null, 16, false);
       m.thinInstanceSetBuffer('color', trees.length ? cols : null, 4, false);
       m.setEnabled(trees.length > 0);
     }
     this.trunks.thinInstanceSetBuffer('matrix', list.length ? trunk : null, 16, false);
     this.trunks.setEnabled(list.length > 0);
-    const n = posts.length / 4, pm = new Float32Array(n * 16);
+    const n = posts.length / 5, pm = new Float32Array(n * 16), pc = new Float32Array(n * 4);
+    const dark = rgba(tokens.colorGreenTrunk), pale = rgba(tokens.colorGreenTrunkPale);
     for (let i = 0; i < n; i++) {
-      writeMatrix(pm, i, posts[4 * i]!, posts[4 * i + 1]!, posts[4 * i + 2]!, 0, 1);
-      pm[16 * i + 5] = posts[4 * i + 3]!;
+      writeMatrix(pm, i, posts[5 * i]!, posts[5 * i + 1]!, posts[5 * i + 2]!, 0, 1);
+      pm[16 * i + 5] = posts[5 * i + 3]!;
+      // The post mesh has the dark trunk colour; a pale one is that × the ratio.
+      const p = posts[5 * i + 4] === 1 && !this.pal.night;
+      pc.set(p ? [pale[0] / dark[0], pale[1] / dark[1], pale[2] / dark[2], 1] : [1, 1, 1, 1], 4 * i);
     }
     this.posts.thinInstanceSetBuffer('matrix', n ? pm : null, 16, false);
+    this.posts.thinInstanceSetBuffer('color', n ? pc : null, 4, false);
     this.posts.setEnabled(n > 0);
-    this.postData = new Float32Array(posts);
+    this.postData = new Float32Array(posts.filter((_, i) => i % 5 !== 4));
     this.postMats = pm;
     this.postCount = n;
     this.postHidden = new Set();
@@ -358,7 +370,7 @@ export class NatureView {
     const r = d.surface === 'forest' ? t.flow.forest.crownFadeRadiusM : t.nature.crownFade.radiusM;
     const near = new Set<string>();
     for (const tr of d.nature.treesNear(px, py, r, [])) if (this.slots.has(tr.key)) near.add(tr.key);
-    const dirty = [false, false, false];
+    const dirty = this.crowns.map(() => false);
     const set = (key: string, a: number): void => {
       const s = this.slots.get(key);
       if (!s) return;
@@ -368,7 +380,7 @@ export class NatureView {
     for (const k of this.faded) if (!near.has(k)) set(k, 1);
     for (const k of near) if (!this.faded.has(k)) set(k, t.nature.crownFade.alpha);
     this.faded = near;
-    for (let s = 0; s < 3; s++) if (dirty[s] && this.cols[s]!.length) this.crowns[s]!.thinInstanceBufferUpdated('color');
+    for (let s = 0; s < dirty.length; s++) if (dirty[s] && this.cols[s]!.length) this.crowns[s]!.thinInstanceBufferUpdated('color');
   }
 
   /** Crown shake and leaves for new hits (specs/flow.md: zatřesení koruny, listí; P2). */
@@ -386,7 +398,7 @@ export class NatureView {
         this.leafState.push({ x: e.x, y: e.y, z, vx: Math.cos(a) * sp + e.dirX * 3, vy: Math.sin(a) * sp + e.dirY * 3, vz: -z / LEAF_S, t: 0, rot: a });
       }
     }
-    const dirty = [false, false, false];
+    const dirty = this.crowns.map(() => false);
     for (const [k, age] of this.shaking) {
       const s = this.slots.get(k);
       const na = age + dt;
@@ -397,12 +409,12 @@ export class NatureView {
       const done = na >= SHAKE_S;
       const off = done ? 0 : Math.sin(na * 38) * SHAKE_M * (1 - na / SHAKE_S);
       const a = (s.tree.jitter * 2.399) % (2 * Math.PI);
-      writeMatrix(this.mats[s.size]!, s.index, s.tree.x + off, this.crownY(s.size) + this.groundAt(s.tree.x, s.tree.y), s.tree.y + off * 0.6, a, 1);
+      writeMatrix(this.mats[s.size]!, s.index, s.tree.x + off, this.crownY(s.tree.size) + this.groundAt(s.tree.x, s.tree.y), s.tree.y + off * 0.6, a, 1);
       dirty[s.size] = true;
       if (done) this.shaking.delete(k);
       else this.shaking.set(k, na);
     }
-    for (let s = 0; s < 3; s++) if (dirty[s]) this.crowns[s]!.thinInstanceBufferUpdated('matrix');
+    for (let s = 0; s < dirty.length; s++) if (dirty[s]) this.crowns[s]!.thinInstanceBufferUpdated('matrix');
     if (this.leafState.length === 0) {
       if (this.leaves.isEnabled(false)) this.leaves.setEnabled(false);
       return;
@@ -442,7 +454,7 @@ export class NatureView {
 
   dispose(): void {
     this.water?.dispose();
-    for (const m of this.crowns) m.dispose();
+    for (const m of this.crowns) m?.dispose();
     this.trunks.dispose();
     this.leaves.dispose();
     this.posts.dispose();
