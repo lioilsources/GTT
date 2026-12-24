@@ -781,7 +781,8 @@ items:
   - {id: M29-K5, milestone: M29, name: "podnebí: váhy a vzhled počasí po městech", size: M, status: "čeká na Ol1na", started: 2026-12-24T04:10, done: 2026-12-24T05:12,
      evidence: "specs/citylook.md v2 „Podnebí“, vectors/weather.json beze změny, web/test/weather.test.ts, packages/game_loop/test/weather_test.dart; kaluže u lijavce nejsou (jen tmavší vozovka); na Ol1novi: pohled na telefonu"}
   - {id: M29-K6, milestone: M29, name: "zeleň a vzdušná vrstva po městech", size: M, status: wip, started: 2026-12-24T05:50}
-  - {id: M29-K7, milestone: M29, name: "střechy a fasády zbylých 17 měst", size: L, status: todo}
+  - {id: M29-K7, milestone: M29, name: "střechy a fasády zbylých 17 měst", size: L, status: "čeká na Ol1na", started: 2026-12-24T10:25, done: 2026-12-24T17:58,
+     evidence: "content/looks.yaml (22 měst), assets/cities/*/facade, tabule web/scripts/lookBoard.ts --district; na Ol1novi: pohled na telefonu"}
   - {id: M29-K8, milestone: M29, name: "detaily ulice", size: L, status: todo}
   - {id: M29-K9, milestone: M29, name: "akceptace, srovnávací tabule, docs/citylook.md, build testerům", size: M, status: todo}
 

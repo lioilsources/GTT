@@ -1297,6 +1297,10 @@ Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
 Overture dělí silnice jen v křižovatkách, začátek tunelu (`road_flags: is_tunnel`, `between`) může ležet mezi nimi.
 Krok `roads` proto v portálu založí vlastní uzel (dál než 12 m od křižovatky nebo konce). Bez toho byl tunel
 i s nájezdy jeden kus s oběma konci na zemi a stavěl se na povrchu: v Havaně jelo auto po hladině zálivu.
-Opraveno a přestavěno: `havana`. **Přestavět zbývá** (dlouhé tunely na povrchu): `nyc`, `rio`, `istanbul`, `sydney`,
-`cairo`, `hongkong`, `mumbai`, `moscow`, `seoul`, `mexicocity`, `jakarta`, `tehran`, `paris`, `rome`, `tokyo`, `berlin`,
-`london`, `prague`, `buenosaires`.
+Opraveno a přestavěno: `havana`, `berlin`, `london`, `paris`, `rome`, `moscow`, `sydney`, `tehran`, `buenosaires`,
+`istanbul`, `rio`. **Zbývá přestavět:**
+- `mumbai`, `seoul`, `cairo`, `mexicocity`, `nyc`: server GHSL (výšky budov) byl 24. 12. 2026 v odstávce a místo zipu
+  posílal HTML; vadný soubor v `run/citypack/<město>/ghsl/` před dalším pokusem smaž.
+- `tokyo`, `prague`, `nyc`: na čistém klonu chybí podklady modelů v `run/citypack/<město>/raw/models/`.
+- `hongkong`, `jakarta`: mapa se postaví, ale `web/test/bridges.test.ts` najde mosty, ze kterých auto propadne
+  (Cotton Tree Drive; pět mostů v Jakartě). Nezveřejněno.

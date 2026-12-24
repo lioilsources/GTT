@@ -73,3 +73,231 @@ miami:
     - {id: paint, s: 2421, crop: 0.27, classes: [low, mid, hall], weight: 5, size_m: 6.0, items: {ac: 4, plants: 1}}
     - {id: paint, s: 2421, crop: 0.27, classes: [high], weight: 5, size_m: 6.0, items: {pool: 5, ac: 2, plants: 2}}
     - {id: tile, s: 2421, classes: [low], weight: 3, ridge: true, size_m: 3.5}
+
+nyc:
+  facades:
+    - {id: brick, tint: none, classes: [low, mid, hall], weight: 5, bay_m: 2.8, storey_m: 3.6, ground_m: 4.4, crown_m: 1.5,
+       body: {s: 2512, y: [30, 410], fade: 0.25}, ground: {s: 2511, y: [0, 420], fade: 0.25}, crown: {s: 2511, y: [56, 240], x: [72, 950], fade: 0.25}}
+    - {id: limestone, tint: none, classes: [mid, high, hall], weight: 4, bay_m: 3.4, storey_m: 4.0, ground_m: 5.2, crown_m: 2.4,
+       body: {s: 2531, y: [40, 360]}, ground: {s: 2532, y: [100, 440]}, crown: {s: 2531, y: [15, 195]}}
+    - {id: glass, tint: none, glow: true, classes: [high, mid], weight: 3, bay_m: 3.6, storey_m: 4.0, ground_m: 5.4, crown_m: 1.2,
+       body: {s: 2532, y: [345, 690]}, ground: {s: 2532, y: [72, 433], x: [170, 860]}, crown: {solid: "#3A4450"}}
+  roofs:
+    - {id: tar, s: 2542, crop: 0.12, classes: [low, mid, hall], weight: 4, size_m: 6.0, items: {ac: 5, tank_black: 1, plants: 1}}
+    - {id: gravel, s: 2541, crop: 0.2, classes: [mid, high, hall], weight: 4, size_m: 5.0, items: {ac: 5, solar: 1}}
+
+prague:
+  facades:
+    - {id: baroque, tint: wall, colors: [0, 1, 4], classes: [low, mid, hall], weight: 5, bay_m: 3.0, storey_m: 3.8, ground_m: 4.4, crown_m: 1.5,
+       body: {s: 2511, y: [332, 680]}, ground: {s: 2511, y: [60, 440]}, crown: {s: 2511, y: [88, 208], x: [48, 960]}}
+    - {id: artnouveau, tint: wall, colors: [0, 1, 4], classes: [low, mid], weight: 4, bay_m: 3.2, storey_m: 4.0, ground_m: 4.6, crown_m: 1.6,
+       body: {s: 2511, y: [376, 704]}, ground: {s: 2511, y: [72, 432]}, crown: {s: 2511, y: [56, 170], x: [112, 1000]}}
+    - {id: arcade, tint: wall, colors: [0, 2], classes: [low, mid], weight: 6, districts: [Staré Město, Malá Strana, Josefov, Hradčany], bay_m: 3.0, storey_m: 3.5, ground_m: 4.2, crown_m: 1.3,
+       body: {s: 2512, y: [224, 512]}, ground: {s: 2512, y: [50, 392]}, crown: {s: 2511, y: [92, 190], x: [40, 930]}}
+  roofs:
+    - {id: tile, s: 2542, crop: 0.02, classes: [low, mid, high, hall], weight: 1, ridge: true, size_m: 3.6, items: {}}
+
+tokyo:
+  facades:
+    - {id: tile, tint: none, classes: [low, mid, hall], weight: 4, bay_m: 3.0, storey_m: 3.4, ground_m: 4.0, crown_m: 1.4,
+       body: {s: 2512, y: [252, 516]}, ground: {s: 2512, y: [40, 412]}, crown: {s: 2531, y: [75, 190], x: [100, 920]}}
+    - {id: mansion, tint: wall, colors: [3, 0, 1], classes: [low, mid, high], weight: 4, bay_m: 3.4, storey_m: 3.1, ground_m: 3.8, crown_m: 1.6,
+       body: {s: 2512, y: [256, 512]}, ground: {s: 2511, y: [52, 412]}, crown: {s: 2531, y: [60, 230]}}
+    - {id: house, tint: none, classes: [low], weight: 7, districts: [Asakusa, Ueno, Kanda, Tsukiji], bay_m: 2.4, storey_m: 3.4, ground_m: 3.4, crown_m: 1.3,
+       body: {s: 2512, y: [344, 688]}, ground: {s: 2512, y: [30, 424]}, crown: {s: 2532, y: [0, 130]}}
+    - {id: glass, tint: none, glow: true, classes: [mid, high], weight: 4, bay_m: 3.6, storey_m: 7.6, storeys: 1, lit_rows: 2, ground_m: 5.0, crown_m: 1.2,
+       body: {s: 2512, y: [164, 512]}, ground: {s: 2511, y: [0, 392], x: [268, 756], n: 2}, crown: {solid: "#E8EEF2"}}
+  roofs:
+    - {id: tile, s: 2541, crop: 0.06, classes: [low], weight: 3, ridge: true, size_m: 3.6}
+    - {id: concrete, s: 2541, crop: 0.05, classes: [low, mid, high, hall], weight: 4, size_m: 7.0, items: {ac: 6, tank_blue: 1, plants: 1}}
+
+moscow:
+  facades:
+    - {id: stalinist, tint: none, classes: [mid, high, hall], weight: 4, bay_m: 3.4, storey_m: 6.8, storeys: 1, lit_rows: 2, ground_m: 6.0, crown_m: 2.6,
+       body: {s: 2512, y: [224, 526], fade: 0.15}, ground: {s: 2512, y: [52, 432]}, crown: {s: 2532, y: [92, 223], fade: 0.15}}
+    - {id: panel, tint: none, classes: [low, mid], weight: 3, bay_m: 3.2, storey_m: 5.8, storeys: 1, lit_rows: 2, ground_m: 3.2, crown_m: 1.4,
+       body: {s: 2511, y: [284, 584]}, ground: {s: 2512, y: [256, 424]}, crown: {s: 2532, y: [72, 200]}}
+    - {id: classical, tint: none, classes: [low, mid, hall], weight: 4, bay_m: 3.2, storey_m: 4.2, ground_m: 4.6, crown_m: 1.8,
+       body: {s: 2512, y: [256, 512]}, ground: {s: 2512, y: [52, 432]}, crown: {s: 2511, y: [32, 170], x: [110, 930]}}
+    - {id: glass, tint: none, glow: true, classes: [high], weight: 4, bay_m: 3.4, storey_m: 3.8, ground_m: 5.0, crown_m: 1.2,
+       body: {s: 2511, y: [344, 672]}, ground: {s: 2531, y: [0, 432], x: [318, 828]}, crown: {solid: "#C9CDD2"}}
+  roofs:
+    - {id: metal, s: 2542, crop: 0.12, classes: [low, mid, high, hall], weight: 1, ridge: true, size_m: 5.0, items: {ac: 2, dish: 1}}
+
+istanbul:
+  facades:
+    - {id: timber, tint: none, classes: [low], weight: 4, bay_m: 2.6, storey_m: 3.4, ground_m: 3.8, crown_m: 1.5,
+       body: {s: 2511, y: [248, 608]}, ground: {s: 2511, y: [30, 440]}, crown: {s: 2531, y: [33, 190]}}
+    - {id: han, tint: none, classes: [low, mid, hall], weight: 7, districts: [Eminönü, Beyazıt, Sultanahmet, Fatih], bay_m: 3.2, storey_m: 4.2, ground_m: 4.8, crown_m: 1.2,
+       body: {s: 2511, y: [320, 680]}, ground: {s: 2512, y: [30, 412]}, crown: {s: 2512, y: [120, 208], x: [184, 840]}}
+    - {id: pera, tint: wall, colors: [0, 3, 4], classes: [low, mid], weight: 4, bay_m: 3.0, storey_m: 4.0, ground_m: 4.4, crown_m: 1.4,
+       body: {s: 2512, y: [364, 772]}, ground: {s: 2511, y: [52, 420]}, crown: {s: 2511, y: [60, 170], x: [40, 930]}}
+    - {id: concrete, tint: wall, colors: [0, 1, 4], classes: [low, mid, high], weight: 4, bay_m: 3.4, storey_m: 3.2, ground_m: 3.8, crown_m: 1.3,
+       body: {s: 2512, y: [256, 548]}, ground: {s: 2511, y: [172, 440], x: [0, 740]}, crown: {s: 2531, y: [120, 225]}}
+  roofs:
+    - {id: tile, s: 2541, crop: 0.06, classes: [low, mid, hall], weight: 5, ridge: true, size_m: 3.8, items: {dish: 3, solar: 1}}
+    - {id: concrete, of: mumbai, s: 2422, fade: 0.4, classes: [mid, high, hall], weight: 2, size_m: 7.0, items: {dish: 4, tank_blue: 2, laundry: 1}}
+
+rio:
+  facades:
+    - {id: modern, tint: wall, colors: [0, 3, 4], classes: [low, mid, high], weight: 5, bay_m: 3.4, storey_m: 6.4, storeys: 1, lit_rows: 2, ground_m: 4.4, crown_m: 1.2,
+       body: {s: 2512, y: [200, 474]}, ground: {s: 2512, y: [80, 412], x: [80, 960]}, crown: {s: 2532, y: [72, 170]}}
+    - {id: colonial, tint: wall, colors: [1, 2, 0, 5], classes: [low, hall], weight: 5, bay_m: 2.8, storey_m: 4.0, ground_m: 4.4, crown_m: 1.3,
+       body: {s: 2512, y: [352, 688]}, ground: {s: 2512, y: [52, 440]}, crown: {s: 2511, y: [90, 200], x: [80, 900]}}
+    - {id: hillside, tint: none, classes: [low], weight: 9, districts: [Santa Teresa, Saúde, Cosme Velho, Laranjeiras], bay_m: 3.4, storey_m: 3.0, ground_m: 3.0, crown_m: 0.5,
+       body: {s: 2531, pic: crown, y: [177, 426], x: [85, 958]}, ground: {s: 2511, y: [120, 384]}, crown: {solid: "#B9B4AC"}}
+    - {id: glass, tint: none, glow: true, classes: [mid, high], weight: 3, bay_m: 3.4, storey_m: 7.4, storeys: 1, lit_rows: 2, ground_m: 5.0, crown_m: 1.0,
+       body: {s: 2512, y: [172, 526]}, ground: {s: 2511, y: [0, 400], x: [272, 690]}, crown: {solid: "#FAF6EC"}}
+  roofs:
+    - {id: tile, of: havana, s: 2422, classes: [low], weight: 4, ridge: true, size_m: 4.0, items: {tank_blue: 1}}
+    - {id: fibre, s: 2541, crop: 0.05, classes: [low, mid, hall], weight: 2, ridge: true, size_m: 5.0, items: {tank_blue: 5}}
+    - {id: concrete, of: tokyo, s: 2541, crop: 0.05, classes: [mid, high, hall], weight: 4, size_m: 7.0, items: {pool: 2, ac: 3, plants: 3, tank_blue: 2}}
+
+hongkong:
+  facades:
+    - {id: tower, tint: none, classes: [mid, high], weight: 5, bay_m: 2.6, storey_m: 2.9, ground_m: 4.6, crown_m: 1.2,
+       body: {s: 2512, y: [272, 540], fade: 0.15}, ground: {s: 2512, y: [132, 424]}, crown: {s: 2532, y: [52, 150]}}
+    - {id: tonglau, tint: none, classes: [low, mid, hall], weight: 5, bay_m: 2.8, storey_m: 3.2, ground_m: 3.8, crown_m: 1.2,
+       body: {s: 2512, y: [252, 520], fade: 0.15}, ground: {s: 2511, y: [112, 428]}, crown: {s: 2511, y: [85, 180], x: [0, 950]}}
+    - {id: net, tint: none, classes: [low, mid, high], weight: 0.7, bay_m: 3.0, storey_m: 3.2, ground_m: 3.6, crown_m: 0.8,
+       body: {s: 2512, y: [212, 552]}, ground: {s: 2511, y: [192, 412]}, crown: {solid: "#3FA873"}}
+    - {id: glass, tint: none, glow: true, classes: [high, hall], weight: 5, bay_m: 3.6, storey_m: 4.0, ground_m: 5.2, crown_m: 1.2,
+       body: {s: 2532, y: [324, 667], x: [80, 1000], fade: 0.2}, ground: {s: 2532, y: [100, 440]}, crown: {solid: "#C4CCCC"}}
+  roofs:
+    - {id: red, s: 2542, crop: 0.08, classes: [low, mid, hall], weight: 4, size_m: 7.0, items: {tank_blue: 3, ac: 3, laundry: 3, plants: 1}}
+    - {id: concrete, of: mumbai, s: 2422, fade: 0.3, classes: [mid, high, hall], weight: 4, size_m: 7.0, items: {ac: 5, tank_blue: 2}}
+
+paris:
+  facades:
+    - {id: haussmann, tint: none, classes: [low, mid, hall], weight: 8, bay_m: 2.9, storey_m: 6.8, storeys: 1, lit_rows: 2, ground_m: 4.8, crown_m: 3.4,
+       body: {s: 2512, y: [240, 772]}, ground: {s: 2512, y: [52, 432]}, crown: {s: 2511, y: [72, 200]}}
+    - {id: faubourg, tint: wall, colors: [0, 3, 5], classes: [low], weight: 3, bay_m: 2.6, storey_m: 3.4, ground_m: 3.8, crown_m: 2.4,
+       body: {s: 2511, y: [320, 652]}, ground: {s: 2512, y: [72, 400]}, crown: {s: 2511, y: [88, 208], x: [64, 970]}}
+    - {id: modern, tint: none, classes: [high, mid], weight: 1, bay_m: 3.0, storey_m: 3.0, ground_m: 4.2, crown_m: 0.8,
+       body: {s: 2512, y: [212, 500]}, ground: {s: 2512, y: [52, 432]}, crown: {solid: "#F6F0E2"}}
+  roofs:
+    - {id: zinc, s: 2542, crop: 0.12, classes: [low, mid, high, hall], weight: 1, ridge: true, size_m: 5.0, items: {plants: 2, ac: 1}}
+
+london:
+  facades:
+    - {id: terrace, tint: none, classes: [low], weight: 5, bay_m: 2.6, storey_m: 3.5, ground_m: 4.0, crown_m: 1.0,
+       body: {s: 2511, y: [336, 740], fade: 0.35}, ground: {s: 2511, y: [40, 400], fade: 0.2}, crown: {s: 2511, y: [40, 160], x: [128, 930], fade: 0.3}}
+    - {id: victorian, tint: none, classes: [low, mid, hall], weight: 4, bay_m: 3.0, storey_m: 3.6, ground_m: 4.2, crown_m: 1.3,
+       body: {s: 2512, y: [212, 440], fade: 0.35}, ground: {s: 2511, y: [72, 424], fade: 0.3}, crown: {s: 2532, y: [12, 92], fade: 0.35}}
+    - {id: portland, tint: none, classes: [mid, hall], weight: 5, bay_m: 3.6, storey_m: 4.2, ground_m: 5.2, crown_m: 1.6,
+       body: {s: 2532, y: [348, 696]}, ground: {s: 2532, y: [96, 420]}, crown: {s: 2511, y: [24, 120], x: [130, 880], fade: 0.5}}
+    - {id: glass, tint: none, glow: true, classes: [high], weight: 5, bay_m: 3.6, storey_m: 4.0, ground_m: 5.0, crown_m: 1.0,
+       body: {s: 2532, y: [300, 738], x: [138, 918]}, ground: {of: ../sydney/glass, s: 2411, y: [0, 400], fade: 0.3}, crown: {solid: "#C9D2D4"}}
+  roofs:
+    - {id: slate, s: 2541, crop: 0.05, classes: [low, mid, hall], weight: 5, ridge: true, size_m: 3.6}
+    - {id: concrete, of: tokyo, s: 2541, crop: 0.05, fade: 0.3, classes: [mid, high, hall], weight: 3, size_m: 7.0, items: {ac: 6, solar: 1}}
+
+berlin:
+  facades:
+    - {id: altbau, tint: wall, colors: [0, 3, 1, 5], classes: [low, mid, hall], weight: 6, bay_m: 3.0, storey_m: 3.9, ground_m: 4.6, crown_m: 1.5,
+       body: {s: 2511, y: [340, 680]}, ground: {s: 2512, y: [160, 432]}, crown: {s: 2531, y: [40, 150]}}
+    - {id: plattenbau, tint: none, classes: [mid, high], weight: 4, bay_m: 3.2, storey_m: 8.4, storeys: 1, lit_rows: 3, ground_m: 3.4, crown_m: 1.0,
+       body: {s: 2511, y: [172, 604]}, ground: {s: 2511, y: [112, 412]}, crown: {s: 2531, y: [45, 120]}}
+    - {id: bauhaus, tint: none, classes: [low, mid, hall], weight: 2, bay_m: 3.4, storey_m: 3.2, ground_m: 3.6, crown_m: 0.8,
+       body: {s: 2512, y: [232, 506]}, ground: {s: 2511, y: [72, 432]}, crown: {solid: "#F4F4F0"}}
+    - {id: mural, tint: none, classes: [mid], weight: 0.6, bay_m: 4.0, storey_m: 14.0, storeys: 1, lit_rows: 5, ground_m: 3.4, crown_m: 0.8,
+       body: {s: 2511, y: [36, 990], x: [36, 990]}, ground: {s: 2511, y: [40, 424]}, crown: {solid: "#EFE9DC"}}
+  roofs:
+    - {id: tile, of: prague, s: 2541, crop: 0.08, classes: [low, mid], weight: 3, ridge: true, size_m: 3.8}
+    - {id: bitumen, s: 2542, crop: 0.08, classes: [low, mid, high, hall], weight: 4, size_m: 6.0, items: {solar: 3, plants: 3, ac: 2}}
+
+rome:
+  facades:
+    - {id: palazzo, tint: wall, colors: [0, 1, 4], classes: [low, mid, hall], weight: 5, bay_m: 3.2, storey_m: 4.2, ground_m: 4.8, crown_m: 1.5,
+       body: {s: 2512, y: [204, 492]}, ground: {s: 2512, y: [80, 412]}, crown: {s: 2511, y: [100, 210], x: [70, 930]}}
+    - {id: house, tint: wall, colors: [0, 3, 1], classes: [low, mid], weight: 5, bay_m: 2.8, storey_m: 3.5, ground_m: 3.8, crown_m: 1.0,
+       body: {s: 2512, y: [240, 512]}, ground: {s: 2512, y: [72, 424], x: [0, 500], n: 2}, crown: {s: 2532, y: [5, 90]}}
+    - {id: travertine, tint: none, classes: [hall], weight: 4, bay_m: 3.6, storey_m: 5.0, ground_m: 5.6, crown_m: 1.4,
+       body: {s: 2511, y: [296, 648], fade: 0.2}, ground: {s: 2512, y: [40, 392], fade: 0.2}, crown: {s: 2532, y: [40, 125]}}
+  roofs:
+    - {id: tile, s: 2542, crop: 0.02, fade: 0.25, classes: [low, mid, high, hall], weight: 5, ridge: true, size_m: 3.6, items: {plants: 3, dish: 1}}
+
+tehran:
+  facades:
+    - {id: brick, tint: none, classes: [low, mid], weight: 5, bay_m: 3.4, storey_m: 3.5, ground_m: 3.8, crown_m: 1.3,
+       body: {s: 2511, y: [352, 692], fade: 0.15}, ground: {s: 2511, y: [100, 412], fade: 0.15}, crown: {s: 2511, y: [66, 180], x: [120, 940]}}
+    - {id: stone, tint: none, classes: [low, mid, high, hall], weight: 5, bay_m: 3.4, storey_m: 3.3, ground_m: 3.8, crown_m: 1.2,
+       body: {s: 2512, y: [252, 516]}, ground: {s: 2512, y: [170, 392]}, crown: {s: 2532, y: [78, 170]}}
+    - {id: iwan, tint: none, classes: [low, hall], weight: 6, districts: [Bazaar, Arg, Hasan Abad, Baharestan], bay_m: 3.4, storey_m: 4.6, ground_m: 4.8, crown_m: 1.2,
+       body: {s: 2511, y: [350, 690]}, ground: {s: 2511, y: [50, 392]}, crown: {s: 2512, y: [150, 240], x: [120, 920]}}
+    - {id: glass, tint: none, classes: [high, mid], weight: 2, bay_m: 3.4, storey_m: 7.2, storeys: 1, lit_rows: 2, ground_m: 4.6, crown_m: 1.0,
+       body: {s: 2512, y: [184, 552]}, ground: {s: 2511, y: [144, 404], x: [80, 700]}, crown: {solid: "#D9C08C"}}
+  roofs:
+    - {id: plaster, s: 2542, crop: 0.08, classes: [low, mid, high, hall], weight: 1, size_m: 8.0, items: {ac: 6, tank_blue: 2, dish: 3}}
+
+buenosaires:
+  facades:
+    - {id: french, tint: none, classes: [low, mid, hall], weight: 5, bay_m: 3.0, storey_m: 3.8, ground_m: 4.8, crown_m: 3.2,
+       body: {s: 2512, y: [252, 524]}, ground: {s: 2512, y: [50, 400]}, crown: {s: 2511, y: [40, 190]}}
+    - {id: propiedad, tint: wall, colors: [0, 1], classes: [mid, high], weight: 5, bay_m: 3.4, storey_m: 3.1, ground_m: 4.0, crown_m: 1.1,
+       body: {s: 2512, y: [264, 524]}, ground: {s: 2512, y: [190, 424]}, crown: {s: 2532, y: [82, 165], x: [300, 1000]}}
+    - {id: caminito, tint: none, classes: [low, mid, hall], weight: 20, districts: [La Boca, Barracas], bay_m: 2.8, storey_m: 3.2, ground_m: 3.6, crown_m: 1.4,
+       body: {s: 2511, y: [264, 520]}, ground: {s: 2512, y: [84, 412]}, crown: {s: 2531, y: [0, 155]}}
+    - {id: glass, tint: none, glow: true, classes: [high], weight: 12, districts: [Puerto Madero, Retiro], bay_m: 3.6, storey_m: 7.0, storeys: 1, lit_rows: 2, ground_m: 4.8, crown_m: 0.8,
+       body: {s: 2512, y: [192, 508]}, ground: {s: 2512, y: [0, 392]}, crown: {solid: "#FBF6EA"}}
+  roofs:
+    - {id: corrugated, of: sydney, s: 2422, districts: [La Boca, Barracas], classes: [low, hall], weight: 6, ridge: true, size_m: 5.0}
+    - {id: terracotta, s: 2521, crop: 0.05, fade: 0.35, classes: [low, mid, high, hall], weight: 4, size_m: 5.0, items: {plants: 5, tank_blue: 1, ac: 2, pool: 1}}
+
+mexicocity:
+  facades:
+    - {id: tezontle, tint: none, classes: [low, mid, hall], weight: 9, districts: [Centro Histórico, Alameda, Guerrero], bay_m: 3.6, storey_m: 4.6, ground_m: 5.0, crown_m: 1.3,
+       body: {s: 2512, y: [344, 720], fade: 0.25}, ground: {s: 2512, y: [50, 380], fade: 0.25}, crown: {s: 2511, y: [100, 175], x: [112, 920], fade: 0.2}}
+    - {id: barragan, tint: none, classes: [low, hall], weight: 4, bay_m: 3.6, storey_m: 3.6, ground_m: 3.8, crown_m: 0.8,
+       body: {s: 2511, y: [364, 692]}, ground: {s: 2511, y: [60, 412]}, crown: {solid: "#E8508C"}}
+    - {id: deco, tint: wall, colors: [5, 2, 4], classes: [low, mid], weight: 5, bay_m: 3.0, storey_m: 3.3, ground_m: 3.9, crown_m: 1.5,
+       body: {s: 2512, y: [500, 728]}, ground: {s: 2512, y: [60, 412]}, crown: {s: 2531, y: [20, 145]}}
+    - {id: glass, tint: none, glow: true, classes: [high, mid], weight: 1.5, bay_m: 3.8, storey_m: 7.6, storeys: 1, lit_rows: 2, ground_m: 5.0, crown_m: 0.8,
+       body: {s: 2512, y: [164, 532], fade: 0.5}, ground: {s: 2511, y: [60, 400], x: [80, 760], fade: 0.45}, crown: {solid: "#D8BE78"}}
+  roofs:
+    - {id: painted, s: 2542, crop: 0.12, fade: 0.35, classes: [low, mid, high, hall], weight: 1, size_m: 6.0, items: {tank_black: 6, laundry: 3, plants: 2, dish: 1}}
+
+bangkok:
+  facades:
+    - {id: shophouse, tint: wall, colors: [0, 5, 4, 2], classes: [low, mid, hall], weight: 5, bay_m: 2.8, storey_m: 3.5, ground_m: 4.0, crown_m: 1.3,
+       body: {s: 2511, y: [296, 632]}, ground: {s: 2512, y: [72, 424]}, crown: {s: 2511, y: [72, 185], x: [90, 940]}}
+    - {id: teak, tint: none, classes: [low], weight: 5, districts: [Thonburi, Banglamphu, Talat Noi, Rattanakosin], bay_m: 2.8, storey_m: 3.4, ground_m: 3.6, crown_m: 1.2,
+       body: {s: 2511, y: [264, 608]}, ground: {s: 2511, y: [24, 384]}, crown: {s: 2532, y: [0, 110]}}
+    - {id: condo, tint: none, classes: [mid, high], weight: 5, bay_m: 3.4, storey_m: 6.2, storeys: 1, lit_rows: 2, ground_m: 4.4, crown_m: 0.8,
+       body: {s: 2512, y: [196, 490]}, ground: {s: 2512, y: [132, 392]}, crown: {solid: "#F3E6C6"}}
+    - {id: glass, tint: none, glow: true, classes: [high], weight: 4, bay_m: 3.6, storey_m: 3.8, ground_m: 5.0, crown_m: 1.0,
+       body: {of: ../jakarta/glass, s: 2411, y: [38, 342], auto: true, fade: 0.3}, ground: {of: ../jakarta/glass, s: 2411, y: [0, 420], x: [256, 784], fade: 0.3}, crown: {solid: "#EFE8D2"}}
+  roofs:
+    - {id: glazed, s: 2521, crop: 0.05, districts: [Rattanakosin, Wat Saket, Banglamphu, Thonburi], classes: [low, hall], weight: 6, ridge: true, size_m: 3.6}
+    - {id: metal, s: 2541, crop: 0.1, classes: [low, mid, hall], weight: 4, ridge: true, size_m: 5.0, items: {tank_blue: 3, ac: 2}}
+    - {id: concrete, of: tokyo, s: 2541, crop: 0.05, classes: [mid, high, hall], weight: 3, size_m: 7.0, items: {ac: 4, pool: 2, tank_blue: 2, plants: 2}}
+
+cairo:
+  facades:
+    - {id: redbrick, tint: none, classes: [low, mid, high], weight: 6, bay_m: 3.2, storey_m: 3.1, ground_m: 3.6, crown_m: 1.0,
+       body: {s: 2511, y: [384, 696], x: [40, 980], fade: 0.15}, ground: {s: 2511, y: [130, 412]}, crown: {s: 2532, y: [40, 125]}}
+    - {id: khedival, tint: wall, colors: [0, 1, 5], classes: [low, mid, hall], weight: 10, districts: [Downtown, Abdeen, Garden City, Zamalek, Ataba], bay_m: 3.0, storey_m: 4.0, ground_m: 4.8, crown_m: 1.5,
+       body: {s: 2512, y: [350, 724]}, ground: {s: 2511, y: [60, 412]}, crown: {s: 2511, y: [90, 190], x: [60, 940]}}
+    - {id: mashrabiya, tint: none, classes: [low, hall], weight: 12, districts: [Al-Gamaliya, Al-Darb al-Ahmar, Old Cairo, Citadel, Sayyida Zeinab], bay_m: 2.8, storey_m: 3.6, ground_m: 4.0, crown_m: 1.0,
+       body: {s: 2512, y: [360, 706]}, ground: {s: 2512, y: [184, 384]}, crown: {s: 2511, y: [150, 230], x: [190, 850]}}
+    - {id: concrete, tint: wall, colors: [3, 0, 2], classes: [low, mid, high], weight: 5, bay_m: 3.2, storey_m: 3.1, ground_m: 3.7, crown_m: 1.2,
+       body: {s: 2512, y: [312, 594]}, ground: {s: 2511, y: [192, 412]}, crown: {s: 2531, y: [72, 165]}}
+  roofs:
+    - {id: dust, s: 2542, crop: 0.06, classes: [low, mid, high, hall], weight: 1, size_m: 7.0, items: {dish: 7, tank_blue: 2, laundry: 2, plants: 1}}
+
+seoul:
+  facades:
+    - {id: apartment, tint: none, classes: [mid, high], weight: 5, bay_m: 3.6, storey_m: 5.8, storeys: 1, lit_rows: 2, ground_m: 3.8, crown_m: 0.9,
+       body: {s: 2512, y: [192, 530]}, ground: {s: 2511, y: [112, 400]}, crown: {solid: "#F6F6F2"}}
+    - {id: villa, tint: none, classes: [low, mid], weight: 5, bay_m: 3.0, storey_m: 3.1, ground_m: 3.4, crown_m: 0.7,
+       body: {s: 2512, y: [304, 644], fade: 0.25}, ground: {s: 2511, y: [100, 400], fade: 0.25}, crown: {s: 2532, y: [196, 260], x: [60, 980], fade: 0.25}}
+    - {id: hanok, tint: none, classes: [low], weight: 14, districts: [Bukchon, Ikseon-dong, Seochon, Insadong, Waryong-dong], bay_m: 2.6, storey_m: 3.0, ground_m: 3.4, crown_m: 1.0,
+       body: {s: 2511, y: [336, 680]}, ground: {s: 2511, y: [0, 424]}, crown: {s: 2532, y: [85, 190], x: [140, 890]}}
+    - {id: commercial, tint: none, classes: [low, mid], weight: 2, bay_m: 3.4, storey_m: 3.6, ground_m: 3.9, crown_m: 0.8,
+       body: {s: 2512, y: [160, 440], fade: 0.35}, ground: {s: 2511, y: [80, 400]}, crown: {solid: "#E9E6E0"}}
+    - {id: glass, tint: none, glow: true, classes: [high, hall], weight: 4, bay_m: 3.6, storey_m: 4.0, ground_m: 5.0, crown_m: 1.0,
+       body: {s: 2511, y: [348, 672], fade: 0.25}, ground: {s: 2511, y: [130, 392], x: [200, 740]}, crown: {solid: "#F2F4F6"}}
+  roofs:
+    - {id: giwa, s: 2541, crop: 0.08, districts: [Bukchon, Ikseon-dong, Seochon, Insadong, Waryong-dong, Jeong-dong], classes: [low, hall], weight: 12, ridge: true, size_m: 3.6}
+    - {id: green, s: 2542, crop: 0.06, fade: 0.3, classes: [low, mid, hall], weight: 5, size_m: 7.0, items: {tank_blue: 3, ac: 3, plants: 2}}
+    - {id: concrete, of: tokyo, s: 2541, crop: 0.05, classes: [mid, high, hall], weight: 4, size_m: 7.0, items: {ac: 5, solar: 2}}
