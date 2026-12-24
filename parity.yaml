@@ -1711,3 +1711,10 @@
   lead: web
   flutter: todo
   web: todo
+- id: F-242
+  name: "Zeleň po městech: palmy, pinie, cypřiše, jehličnany, široké a kvetoucí koruny, světlé kmeny"
+  level: P2
+  spec: specs/citylook.md@4
+  lead: web
+  flutter: todo
+  web: todo

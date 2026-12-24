@@ -136,6 +136,7 @@
   --color-city-tokyo-neon-1: #3FE0FF;
   --color-city-tokyo-neon-2: #FFFFFF;
   --color-city-tokyo-neon-3: #FF5A4A;
+  --color-city-tokyo-blossom: #F2A9C4;
   --color-city-moscow-land: #EFE4C8;
   --color-city-moscow-water: #3F7FC4;
   --color-city-moscow-park: #5E9E4E;
@@ -218,6 +219,7 @@
   --color-city-istanbul-neon-0: #FF5A4A;
   --color-city-istanbul-neon-1: #FFC46A;
   --color-city-istanbul-neon-2: #5FC8FF;
+  --color-city-istanbul-blossom: #C8559B;
   --color-city-rio-land: #F6EFE0;
   --color-city-rio-water: #1FA3A8;
   --color-city-rio-park: #2F6B47;
@@ -342,6 +344,7 @@
   --color-city-havana-neon-0: #FF5A4A;
   --color-city-havana-neon-1: #FFC46A;
   --color-city-havana-neon-2: #5FC8FF;
+  --color-city-havana-blossom: #E2512F;
   --color-city-paris-land: #EFE8D8;
   --color-city-paris-water: #7E9A8C;
   --color-city-paris-park: #6F8F4E;
@@ -629,6 +632,7 @@
   --color-city-buenosaires-neon-0: #FF5A4A;
   --color-city-buenosaires-neon-1: #FFC46A;
   --color-city-buenosaires-neon-2: #5FC8FF;
+  --color-city-buenosaires-blossom: #A48AD6;
   --color-city-mexicocity-land: #EADCC4;
   --color-city-mexicocity-water: #3F8A8C;
   --color-city-mexicocity-park: #4E7F3E;
@@ -670,6 +674,7 @@
   --color-city-mexicocity-neon-0: #FF5A4A;
   --color-city-mexicocity-neon-1: #FFC46A;
   --color-city-mexicocity-neon-2: #5FC8FF;
+  --color-city-mexicocity-blossom: #A48AD6;
   --color-city-bangkok-land: #EEE4CC;
   --color-city-bangkok-water: #8A6E44;
   --color-city-bangkok-park: #2F7A3A;
@@ -711,6 +716,7 @@
   --color-city-bangkok-neon-0: #FFC93C;
   --color-city-bangkok-neon-1: #FF5FB0;
   --color-city-bangkok-neon-2: #4FE8A0;
+  --color-city-bangkok-blossom: #F2C230;
   --color-city-mumbai-land: #E2DACA;
   --color-city-mumbai-water: #5F7A72;
   --color-city-mumbai-park: #3F6E45;
@@ -752,6 +758,7 @@
   --color-city-mumbai-neon-0: #FF5A4A;
   --color-city-mumbai-neon-1: #FFC46A;
   --color-city-mumbai-neon-2: #5FC8FF;
+  --color-city-mumbai-blossom: #E0452C;
   --color-city-sydney-land: #EDE3C8;
   --color-city-sydney-water: #1F4E79;
   --color-city-sydney-park: #5E7A5A;
@@ -793,6 +800,7 @@
   --color-city-sydney-neon-0: #FF5A4A;
   --color-city-sydney-neon-1: #FFC46A;
   --color-city-sydney-neon-2: #5FC8FF;
+  --color-city-sydney-crown: #7E9A78;
   --color-city-miami-land: #F4F1EA;
   --color-city-miami-water: #2BB3B1;
   --color-city-miami-park: #3F8F4F;
@@ -875,6 +883,7 @@
   --color-city-cairo-neon-0: #FF5A4A;
   --color-city-cairo-neon-1: #FFC46A;
   --color-city-cairo-neon-2: #5FC8FF;
+  --color-city-cairo-blossom: #D9502F;
   --color-city-seoul-land: #ECE8DF;
   --color-city-seoul-water: #4F8FA6;
   --color-city-seoul-park: #3E6B4A;
@@ -916,6 +925,7 @@
   --color-city-seoul-neon-0: #5FA8FF;
   --color-city-seoul-neon-1: #FF5FA0;
   --color-city-seoul-neon-2: #F4FAFF;
+  --color-city-seoul-blossom: #EDC23A;
   --color-world-day-land: #E9E1D2;
   --color-world-day-water: #4F8CC9;
   --color-world-day-park: #79B35F;
@@ -1014,6 +1024,7 @@
   --color-green-grass: #8CC46A;
   --color-green-crown: #4E8F3F;
   --color-green-trunk: #4A3A2C;
+  --color-green-trunk-pale: #D8D2C4;
   --color-green-sand: #E6D3A3;
   --color-facade-day-wall: #FFFFFF;
   --color-facade-day-glass-a: #7D8DA0;

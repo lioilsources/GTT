@@ -116,6 +116,7 @@ abstract final class Tokens {
   static const int colorCityTokyoNightLitB = 0xFFCFE6FF;
   static const int colorCityTokyoNightLamp = 0x48DDE8FF;
   static const List<int> colorCityTokyoNeon = [0xFFFF4FD8, 0xFF3FE0FF, 0xFFFFFFFF, 0xFFFF5A4A];
+  static const int colorCityTokyoBlossom = 0xFFF2A9C4;
   static const int colorCityMoscowLand = 0xFFEFE4C8;
   static const int colorCityMoscowWater = 0xFF3F7FC4;
   static const int colorCityMoscowPark = 0xFF5E9E4E;
@@ -184,6 +185,7 @@ abstract final class Tokens {
   static const int colorCityIstanbulNightLitB = 0xFFFFC46A;
   static const int colorCityIstanbulNightLamp = 0x48FFDF8A;
   static const List<int> colorCityIstanbulNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityIstanbulBlossom = 0xFFC8559B;
   static const int colorCityRioLand = 0xFFF6EFE0;
   static const int colorCityRioWater = 0xFF1FA3A8;
   static const int colorCityRioPark = 0xFF2F6B47;
@@ -286,6 +288,7 @@ abstract final class Tokens {
   static const int colorCityHavanaNightLitB = 0xFFE8A95A;
   static const int colorCityHavanaNightLamp = 0x44FF9C3E;
   static const List<int> colorCityHavanaNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityHavanaBlossom = 0xFFE2512F;
   static const int colorCityParisLand = 0xFFEFE8D8;
   static const int colorCityParisWater = 0xFF7E9A8C;
   static const int colorCityParisPark = 0xFF6F8F4E;
@@ -524,6 +527,7 @@ abstract final class Tokens {
   static const int colorCityBuenosairesNightLitB = 0xFFFFEBC0;
   static const int colorCityBuenosairesNightLamp = 0x48FFDF8A;
   static const List<int> colorCityBuenosairesNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityBuenosairesBlossom = 0xFFA48AD6;
   static const int colorCityMexicocityLand = 0xFFEADCC4;
   static const int colorCityMexicocityWater = 0xFF3F8A8C;
   static const int colorCityMexicocityPark = 0xFF4E7F3E;
@@ -558,6 +562,7 @@ abstract final class Tokens {
   static const int colorCityMexicocityNightLitB = 0xFFFFE8BC;
   static const int colorCityMexicocityNightLamp = 0x48FFB055;
   static const List<int> colorCityMexicocityNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityMexicocityBlossom = 0xFFA48AD6;
   static const int colorCityBangkokLand = 0xFFEEE4CC;
   static const int colorCityBangkokWater = 0xFF8A6E44;
   static const int colorCityBangkokPark = 0xFF2F7A3A;
@@ -592,6 +597,7 @@ abstract final class Tokens {
   static const int colorCityBangkokNightLitB = 0xFFE4F4E4;
   static const int colorCityBangkokNightLamp = 0x48FFDF8A;
   static const List<int> colorCityBangkokNeon = [0xFFFFC93C, 0xFFFF5FB0, 0xFF4FE8A0];
+  static const int colorCityBangkokBlossom = 0xFFF2C230;
   static const int colorCityMumbaiLand = 0xFFE2DACA;
   static const int colorCityMumbaiWater = 0xFF5F7A72;
   static const int colorCityMumbaiPark = 0xFF3F6E45;
@@ -626,6 +632,7 @@ abstract final class Tokens {
   static const int colorCityMumbaiNightLitB = 0xFFF0F4D8;
   static const int colorCityMumbaiNightLamp = 0x48FFB055;
   static const List<int> colorCityMumbaiNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityMumbaiBlossom = 0xFFE0452C;
   static const int colorCitySydneyLand = 0xFFEDE3C8;
   static const int colorCitySydneyWater = 0xFF1F4E79;
   static const int colorCitySydneyPark = 0xFF5E7A5A;
@@ -660,6 +667,7 @@ abstract final class Tokens {
   static const int colorCitySydneyNightLitB = 0xFFCFE2FF;
   static const int colorCitySydneyNightLamp = 0x48DDE8FF;
   static const List<int> colorCitySydneyNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCitySydneyCrown = 0xFF7E9A78;
   static const int colorCityMiamiLand = 0xFFF4F1EA;
   static const int colorCityMiamiWater = 0xFF2BB3B1;
   static const int colorCityMiamiPark = 0xFF3F8F4F;
@@ -728,6 +736,7 @@ abstract final class Tokens {
   static const int colorCityCairoNightLitB = 0xFFD8F2C8;
   static const int colorCityCairoNightLamp = 0x48FFB055;
   static const List<int> colorCityCairoNeon = [0xFFFF5A4A, 0xFFFFC46A, 0xFF5FC8FF];
+  static const int colorCityCairoBlossom = 0xFFD9502F;
   static const int colorCitySeoulLand = 0xFFECE8DF;
   static const int colorCitySeoulWater = 0xFF4F8FA6;
   static const int colorCitySeoulPark = 0xFF3E6B4A;
@@ -762,6 +771,7 @@ abstract final class Tokens {
   static const int colorCitySeoulNightLitB = 0xFFBFDCFF;
   static const int colorCitySeoulNightLamp = 0x48DDE8FF;
   static const List<int> colorCitySeoulNeon = [0xFF5FA8FF, 0xFFFF5FA0, 0xFFF4FAFF];
+  static const int colorCitySeoulBlossom = 0xFFEDC23A;
   static const int colorWorldDayLand = 0xFFE9E1D2;
   static const int colorWorldDayWater = 0xFF4F8CC9;
   static const int colorWorldDayPark = 0xFF79B35F;
@@ -848,6 +858,7 @@ abstract final class Tokens {
   static const int colorGreenGrass = 0xFF8CC46A;
   static const int colorGreenCrown = 0xFF4E8F3F;
   static const int colorGreenTrunk = 0xFF4A3A2C;
+  static const int colorGreenTrunkPale = 0xFFD8D2C4;
   static const int colorGreenSand = 0xFFE6D3A3;
   static const int colorFacadeDayWall = 0xFFFFFFFF;
   static const int colorFacadeDayGlassA = 0xFF7D8DA0;
