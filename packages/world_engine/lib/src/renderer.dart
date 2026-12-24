@@ -20,6 +20,7 @@ import 'style_geometry.dart';
 import 'surface.dart';
 import 'surface_core.dart';
 import 'textures.dart';
+import 'tree_shapes.dart';
 
 /// Per-frame numbers for the FPS overlay.
 class RenderStats {
@@ -206,6 +207,7 @@ class WorldRenderer {
     _roadblocks(canvas, vx, vy, r);
     // 2c. tree trunks on the ground (crowns come after the vehicles)
     if (nature) {
+      _treeBatch.look = TreeLook.of(city.id, tuning.look);
       _treeBatch.collect(city.nature, vx, vy, r, treeCap, treeHidden);
       final tv = _treeBatch.trunks(rel, city.terrain, pal, tuning);
       if (tv != null) {

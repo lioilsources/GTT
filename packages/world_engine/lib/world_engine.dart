@@ -23,3 +23,4 @@ export 'src/streaming.dart';
 export 'src/surface.dart';
 export 'src/surface_core.dart';
 export 'src/textures.dart';
+export 'src/tree_shapes.dart';

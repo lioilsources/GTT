@@ -667,11 +667,13 @@ class Scene3D {
     final camH = t.camera.topdown.heightM;
     // specs/camera.md v3: no trunk within tree_clear_m of the eye (the car drives through soft trees).
     final clear = t.camera.treeClearM;
+    final look = TreeLook.of(game.city.id, t.look);
     for (final tr in _trees) {
       final dx = tr.x - car.x, dy = tr.y - car.y;
       final ex = tr.x - e.x, ey = tr.y - e.y;
       final zg = _heightAt(tr.x, tr.y, 0);
       addTree(m, tr, zg, pal, t, camH,
+          look: look,
           trunk: dx * dx + dy * dy < trunkPostM * trunkPostM && ex * ex + ey * ey >= clear * clear);
     }
   }
