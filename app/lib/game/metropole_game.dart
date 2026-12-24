@@ -268,11 +268,13 @@ class MetropoleGame extends Game {
         drive.addChunk(c.data);
         fleet.addChunk(c.data);
         police.addChunk(c.data);
+        data.facades?.enqueue(c.data, c.data.buildings);
       },
       onUnloaded: (c) {
         fleet.removeChunk(c.data);
         police.removeChunk(c.data);
         drive.removeChunk(c.data);
+        data.facades?.forget(c.data);
       },
     );
     scheme = ControlScheme.create(ControlSchemeId.a, tuning.controls);
@@ -299,7 +301,7 @@ class MetropoleGame extends Game {
     renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
-    renderer.facades = data.facades;
+    renderer.facades = data.facades?..lazy = true;
     _tramsPainter = city.trams.isEmpty
         ? null
         : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id), cityId: city.id);
@@ -491,7 +493,13 @@ class MetropoleGame extends Game {
   /// The game view size in logical pixels (zero before the first resize).
   ui.Size get viewSize => _size;
 
-  Future<void> preload() => streamer.preload(drive.car.x, drive.car.y, drive.car.heading);
+  Future<void> preload() async {
+    await streamer.preload(drive.car.x, drive.car.y, drive.car.heading);
+    data.facades?.warm(basePalette.sunX, basePalette.sunY);
+  }
+
+  /// The facades and roofs of a chunk are prepared (or the city has none).
+  bool facadesReady(LoadedChunk c) => data.facades?.ready(c.data) ?? true;
 
   void setNight(bool v) {
     if (v != night) quality.settle();
@@ -504,10 +512,15 @@ class MetropoleGame extends Game {
   /// risograph filter over the world layer by day. The renderer rebuilds nothing per palette
   /// (colours are applied per draw), so swapping the palette is all a switch needs; a city
   /// switch builds a new game, which lands here from the constructor.
+  late final Palette _dayBase = Palette.forCity(city.id).withAir(city.id, tuning.look);
+  late final Palette _nightBase = Palette.nightPalette.withNight(city.id, tuning.look);
+
+  /// The palette of the city without the wet roads: buildings depend on nothing else.
+  late Palette basePalette;
+
   void _applySkin() {
-    final base = night
-        ? Palette.nightPalette.withNight(city.id, tuning.look)
-        : Palette.forCity(city.id).withAir(city.id, tuning.look);
+    // One palette object per game and side: the 3D meshes are rebuilt when it changes (specs/citylook.md).
+    final base = basePalette = night ? _nightBase : _dayBase;
     renderer.palette = base.wet(_wet / _wetSteps);
     renderer.worldFilter = risographEnabled(tuning.style, city.id, night: night) && quality.current.risograph
         ? _risographFilter()
@@ -555,7 +568,7 @@ class MetropoleGame extends Game {
   /// Wet roads (specs/weather.md): the darkening in [_wetSteps] steps, so a blend rebuilds the
   /// palette a few dozen times, not every frame.
   int _wet = 0;
-  static const _wetSteps = 64;
+  static const _wetSteps = 32;
 
   /// Road, sidewalk and alley colours × (1 − [k]) (`weather.wet_darken` × the rain amount).
   void setWet(double k) {
@@ -902,6 +915,8 @@ class MetropoleGame extends Game {
     t = pf.lap(FrameSection.police, t);
     // Spolu measures its own part (coop); the rest of the hooks is "hooks".
     final coop0 = pf.cur(FrameSection.coop);
+    // New chunks: their facades and roofs a little at a time (specs/citylook.md).
+    data.facades?.warm(basePalette.sunX, basePalette.sunY, budgetUs: 1200);
     afterUpdate?.call(dt);
     t = pf.lap(FrameSection.hooks, t);
     pf.add(FrameSection.hooks, -(pf.cur(FrameSection.coop) - coop0));

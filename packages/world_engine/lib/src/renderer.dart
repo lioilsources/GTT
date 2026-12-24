@@ -265,14 +265,15 @@ class WorldRenderer {
       }
     }
     _visible.sort((a, b) => _dist[b]!.compareTo(_dist[a]!));
-    final fa = facades;
-    final texPaint = fa != null
-        ? (pal.night ? fa.nightPaint : fa.dayPaint)
-        : pal.nightLook != null
-        ? textures.cityNightPaint
-        : pal.night
-        ? textures.nightPaint
-        : textures.dayPaint;
+    final facadePaint = facades?.paint(night: pal.night);
+    final fa = facadePaint == null ? null : facades;
+    final texPaint =
+        facadePaint ??
+        (pal.nightLook != null
+            ? textures.cityNightPaint
+            : pal.night
+            ? textures.nightPaint
+            : textures.dayPaint);
     // Roof textures (specs/style.md v3): not in the tunnel (translucent buildings).
     final roofPaint = inTunnel ? null : _surfacePaint(SurfaceKind.roof, SurfaceKind.roof, null);
     _batcher.begin(

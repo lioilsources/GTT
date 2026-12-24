@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -108,18 +109,31 @@ class World3D {
     }
   }
 
+  /// Its own scope: the closure sent to the isolate must not see the picture or the GPU context.
+  static Future<List<Uint8List>> _mips(Uint8List base, int w, int h) => Isolate.run(() => _smaller(base, w, h, 3));
+
+  static List<Uint8List> _smaller(Uint8List rgba, int w, int h, int levels) {
+    final out = <Uint8List>[];
+    var last = rgba;
+    for (var l = 0; l < levels; l++) {
+      out.add(last = halfRgba(last, w >> l, h >> l));
+    }
+    return out;
+  }
+
   /// The facade atlas (specs/citylook.md v3) with a few mips: more would blend its strips.
-  Future<gpu.Texture?> atlasTexture(ui.Image img) async {
+  Future<gpu.Texture?> atlasTexture(ui.Image? img) async {
+    if (img == null) return null;
     try {
       final data = await img.toByteData(format: ui.ImageByteFormat.rawStraightRgba);
       if (data == null) return null;
-      var w = img.width, h = img.height;
-      final mips = [data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes)];
-      while (_ctx.doesSupportManuallyMippedTextures && mips.length < 4) {
-        mips.add(halfRgba(mips.last, w, h));
-        w ~/= 2;
-        h ~/= 2;
-      }
+      // The smaller levels off the UI isolate: several million pixels.
+      final w = img.width, h = img.height;
+      final base = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      final mips = [
+        base,
+        if (_ctx.doesSupportManuallyMippedTextures) ...await _mips(base, w, h),
+      ];
       final tex = _ctx.createTexture(gpu.StorageMode.hostVisible, img.width, img.height,
           enableRenderTargetUsage: false, mipLevelCount: mips.length);
       for (var l = 0; l < mips.length; l++) {
