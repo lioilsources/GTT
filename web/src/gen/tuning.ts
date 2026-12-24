@@ -8523,12 +8523,15 @@ export class TuningLook {
   readonly night: TuningLookNight;
   /** specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/ */
   readonly facade: TuningLookFacade;
+  /** specs/citylook.md v4 "Zeleň" */
+  readonly trees: TuningLookTrees;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.air = new TuningLookAir(r.sub('air'));
     this.night = new TuningLookNight(r.sub('night'));
     this.facade = new TuningLookFacade(r.sub('facade'));
+    this.trees = new TuningLookTrees(r.sub('trees'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8537,6 +8540,7 @@ export class TuningLook {
       air: this.air.toJson(),
       night: this.night.toJson(),
       facade: this.facade.toJson(),
+      trees: this.trees.toJson(),
     };
   }
 }
@@ -9309,6 +9313,239 @@ export class TuningLookFacade {
       snap_min: this.snapMin,
     };
   }
+}
+
+/** specs/citylook.md v4 "Zeleň" */
+export class TuningLookTrees {
+  enabled: boolean;
+  /** Share of the shapes in percent: [round, palm, umbrella, column, conifer, wide, blossom]. */
+  readonly shapes: TuningLookTreesShapes;
+  /** percent of trees with a pale trunk (birch, eucalyptus) */
+  readonly paleTrunk: TuningLookTreesPaleTrunk;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.shapes = new TuningLookTreesShapes(r.sub('shapes'));
+    this.paleTrunk = new TuningLookTreesPaleTrunk(r.sub('pale_trunk'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      shapes: this.shapes.toJson(),
+      pale_trunk: this.paleTrunk.toJson(),
+    };
+  }
+}
+
+/** Share of the shapes in percent: [round, palm, umbrella, column, conifer, wide, blossom]. */
+export class TuningLookTreesShapes {
+  nyc: number[];
+  prague: number[];
+  tokyo: number[];
+  moscow: number[];
+  istanbul: number[];
+  rio: number[];
+  hongkong: number[];
+  havana: number[];
+  paris: number[];
+  london: number[];
+  berlin: number[];
+  rome: number[];
+  tehran: number[];
+  jakarta: number[];
+  buenosaires: number[];
+  mexicocity: number[];
+  bangkok: number[];
+  mumbai: number[];
+  sydney: number[];
+  miami: number[];
+  cairo: number[];
+  seoul: number[];
+
+  constructor(r: R) {
+    this.nyc = r.il('nyc');
+    this.prague = r.il('prague');
+    this.tokyo = r.il('tokyo');
+    this.moscow = r.il('moscow');
+    this.istanbul = r.il('istanbul');
+    this.rio = r.il('rio');
+    this.hongkong = r.il('hongkong');
+    this.havana = r.il('havana');
+    this.paris = r.il('paris');
+    this.london = r.il('london');
+    this.berlin = r.il('berlin');
+    this.rome = r.il('rome');
+    this.tehran = r.il('tehran');
+    this.jakarta = r.il('jakarta');
+    this.buenosaires = r.il('buenosaires');
+    this.mexicocity = r.il('mexicocity');
+    this.bangkok = r.il('bangkok');
+    this.mumbai = r.il('mumbai');
+    this.sydney = r.il('sydney');
+    this.miami = r.il('miami');
+    this.cairo = r.il('cairo');
+    this.seoul = r.il('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+}
+
+/** percent of trees with a pale trunk (birch, eucalyptus) */
+export class TuningLookTreesPaleTrunk {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.i('nyc');
+    this.prague = r.i('prague');
+    this.tokyo = r.i('tokyo');
+    this.moscow = r.i('moscow');
+    this.istanbul = r.i('istanbul');
+    this.rio = r.i('rio');
+    this.hongkong = r.i('hongkong');
+    this.havana = r.i('havana');
+    this.paris = r.i('paris');
+    this.london = r.i('london');
+    this.berlin = r.i('berlin');
+    this.rome = r.i('rome');
+    this.tehran = r.i('tehran');
+    this.jakarta = r.i('jakarta');
+    this.buenosaires = r.i('buenosaires');
+    this.mexicocity = r.i('mexicocity');
+    this.bangkok = r.i('bangkok');
+    this.mumbai = r.i('mumbai');
+    this.sydney = r.i('sydney');
+    this.miami = r.i('miami');
+    this.cairo = r.i('cairo');
+    this.seoul = r.i('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

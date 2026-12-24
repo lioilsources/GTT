@@ -9473,7 +9473,8 @@ class TuningLook {
       : enabled = r.b('enabled'),
         air = TuningLookAir._(r.sub('air')),
         night = TuningLookNight._(r.sub('night')),
-        facade = TuningLookFacade._(r.sub('facade'));
+        facade = TuningLookFacade._(r.sub('facade')),
+        trees = TuningLookTrees._(r.sub('trees'));
 
   /// off = the picture without the city look
   bool enabled;
@@ -9487,11 +9488,15 @@ class TuningLook {
   /// specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/
   final TuningLookFacade facade;
 
+  /// specs/citylook.md v4 "Zeleň"
+  final TuningLookTrees trees;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'air': air.toJson(),
         'night': night.toJson(),
         'facade': facade.toJson(),
+        'trees': trees.toJson(),
       };
 }
 
@@ -10236,6 +10241,249 @@ class TuningLookFacade {
         'hall_max_h_m': hallMaxHM,
         'snap_min': snapMin,
       };
+}
+
+/// specs/citylook.md v4 "Zeleň"
+class TuningLookTrees {
+  TuningLookTrees._(_R r)
+      : enabled = r.b('enabled'),
+        shapes = TuningLookTreesShapes._(r.sub('shapes')),
+        paleTrunk = TuningLookTreesPaleTrunk._(r.sub('pale_trunk'));
+
+  bool enabled;
+
+  /// Share of the shapes in percent: [round, palm, umbrella, column, conifer, wide, blossom].
+  final TuningLookTreesShapes shapes;
+
+  /// percent of trees with a pale trunk (birch, eucalyptus)
+  final TuningLookTreesPaleTrunk paleTrunk;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'shapes': shapes.toJson(),
+        'pale_trunk': paleTrunk.toJson(),
+      };
+}
+
+/// Share of the shapes in percent: [round, palm, umbrella, column, conifer, wide, blossom].
+class TuningLookTreesShapes {
+  TuningLookTreesShapes._(_R r)
+      : nyc = r.il('nyc'),
+        prague = r.il('prague'),
+        tokyo = r.il('tokyo'),
+        moscow = r.il('moscow'),
+        istanbul = r.il('istanbul'),
+        rio = r.il('rio'),
+        hongkong = r.il('hongkong'),
+        havana = r.il('havana'),
+        paris = r.il('paris'),
+        london = r.il('london'),
+        berlin = r.il('berlin'),
+        rome = r.il('rome'),
+        tehran = r.il('tehran'),
+        jakarta = r.il('jakarta'),
+        buenosaires = r.il('buenosaires'),
+        mexicocity = r.il('mexicocity'),
+        bangkok = r.il('bangkok'),
+        mumbai = r.il('mumbai'),
+        sydney = r.il('sydney'),
+        miami = r.il('miami'),
+        cairo = r.il('cairo'),
+        seoul = r.il('seoul');
+
+  List<int> nyc;
+
+  List<int> prague;
+
+  List<int> tokyo;
+
+  List<int> moscow;
+
+  List<int> istanbul;
+
+  List<int> rio;
+
+  List<int> hongkong;
+
+  List<int> havana;
+
+  List<int> paris;
+
+  List<int> london;
+
+  List<int> berlin;
+
+  List<int> rome;
+
+  List<int> tehran;
+
+  List<int> jakarta;
+
+  List<int> buenosaires;
+
+  List<int> mexicocity;
+
+  List<int> bangkok;
+
+  List<int> mumbai;
+
+  List<int> sydney;
+
+  List<int> miami;
+
+  List<int> cairo;
+
+  List<int> seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+}
+
+/// percent of trees with a pale trunk (birch, eucalyptus)
+class TuningLookTreesPaleTrunk {
+  TuningLookTreesPaleTrunk._(_R r)
+      : nyc = r.i('nyc'),
+        prague = r.i('prague'),
+        tokyo = r.i('tokyo'),
+        moscow = r.i('moscow'),
+        istanbul = r.i('istanbul'),
+        rio = r.i('rio'),
+        hongkong = r.i('hongkong'),
+        havana = r.i('havana'),
+        paris = r.i('paris'),
+        london = r.i('london'),
+        berlin = r.i('berlin'),
+        rome = r.i('rome'),
+        tehran = r.i('tehran'),
+        jakarta = r.i('jakarta'),
+        buenosaires = r.i('buenosaires'),
+        mexicocity = r.i('mexicocity'),
+        bangkok = r.i('bangkok'),
+        mumbai = r.i('mumbai'),
+        sydney = r.i('sydney'),
+        miami = r.i('miami'),
+        cairo = r.i('cairo'),
+        seoul = r.i('seoul');
+
+  int nyc;
+
+  int prague;
+
+  int tokyo;
+
+  int moscow;
+
+  int istanbul;
+
+  int rio;
+
+  int hongkong;
+
+  int havana;
+
+  int paris;
+
+  int london;
+
+  int berlin;
+
+  int rome;
+
+  int tehran;
+
+  int jakarta;
+
+  int buenosaires;
+
+  int mexicocity;
+
+  int bangkok;
+
+  int mumbai;
+
+  int sydney;
+
+  int miami;
+
+  int cairo;
+
+  int seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").

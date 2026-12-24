@@ -70,6 +70,8 @@ nebo vodě; nad limitem chunku se rovnoměrně proředí (každý k-tý v pořad
   crown, trunk, sand}` jsou společné všem městům. Paleta města smí měnit jen světlost a sytost
   v rozsahu ±12 % (klíče `color.city.<id>.water`, `park` zůstávají jako odstín pro starší kreslení
   `ground`, nové kreslení vody a zeleně bere `color.water`/`color.green`).
+- **Koruny stromů** smí mít tvar podle města a nejvýš 20 % jich smí kvést barvou města
+  (`specs/citylook.md` „Zeleň“, rozhodnutí Ol1na 24. 12. 2026); plochy zeleně zůstávají společné.
 - **Vyhrazené rozsahy** (HSL, jen pro barvy se sytostí ≥ 0,25 a světlostí 0,12–0,92): modrá
   vody = odstín 185–240°, zelená = 75–165°. Žádný povrch, fasáda, střecha, silnice ani prvek UI
   světa nesmí do nich padnout. Výjimka: průhledné stíny (alfa < 0,8) a texty/ikony HUD.

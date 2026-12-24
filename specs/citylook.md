@@ -1,8 +1,8 @@
 # Tvář města: ovzduší a světlo
 
-**version: 3** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+**version: 4** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
 plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1),
-F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3)
+F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3), F-242 (zeleň, v4)
 
 ## Účel
 Každé město má mít vlastní pocit, ne jen vlastní památky. Styly a palety `specs/style.md` zůstávají
@@ -99,6 +99,30 @@ Jinak (i než se načtou) kreslí klient dosavadní texturu oken.
 - Modely památek, jejich střešní plány a vzdálený prstenec se nemění.
 - Vzory v noci: svítí `look.night.lit` polí těla, vybraných při výrobě atlasu.
 
+## Zeleň (v4)
+Tvary stromů po městech, když `look.enabled` a `look.trees.enabled`; jinak všude dnešní koruna (`round`).
+Mění se jen kresba: poloha, poloměr koruny pro hru (`crown_r`), průhlednost u auta i náraz zůstávají.
+- **Losování:** `p = ((jitter · 37 + velikost · 11) mod 64) · 100 / 64` jde podíly `look.trees.shapes.<id>` v pořadí
+  `round, palm, umbrella, column, conifer, wide, blossom`. Kmen je světlý (`color.green.trunkPale`), když
+  `((jitter · 29 + 7) mod 64) · 100 / 64 < pale_trunk.<id>`. Strom tak vypadá pořád stejně.
+- **Koruna** je rotační těleso o 6 stranách: spodek, nejširší místo a vrchol v podílech zobrazené výšky
+  stromu, poloměr v podílech `crown_r`:
+
+| tvar | spodek | nejširší | poloměr | vrchol | shora |
+|---|---|---|---|---|---|
+| `round`, `blossom` | 0,35 | 0,6425 | 1 | 1 | dnešní kruh |
+| `umbrella` (pinie) | 0,78 | 0,86 | 1,1 | 1 | kruh × 1,1 |
+| `column` (cypřiš, topol) | 0,08 | 0,35 | 0,38 | 1,15 | kruh × 0,38 |
+| `conifer` | 0,12 | 0,2 | 0,72 | 1,15 | osmicípá hvězda × 0,72 |
+| `wide` (banyán, fíkovník) | 0,35 | 0,6 | 1,2 | 0,85 | kruh × 1,2 |
+| `palm` | – | – | 0,85 | 1 | sedm listů |
+
+- **Palma:** kmen do 0,96 výšky, 7 listů od vrcholu ke špičkám ve výšce 0,8 a vzdálenosti 0,85 `crown_r`,
+  list je kosočtverec široký 0,22 `crown_r`. Shora tatáž hvězda listů v rovině koruny.
+- **Barvy:** `color.green.crown`, město smí mít vlastní `color.city.<id>.crown` (Sydney šedozelená); `blossom`
+  barvou `color.city.<id>.blossom`, nejvýš 20 % stromů města (rozhodnutí Ol1na 24. 12.). Plochy zeleně se nemění.
+  V noci mají všechny koruny barvu nočního parku jako dosud.
+
 ## Hraniční případy
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
@@ -110,3 +134,4 @@ Jinak (i než se načtou) kreslí klient dosavadní texturu oken.
 - 1 – ovzduší a světlo: obloha, opar celého světa, závoj, `ambient`, barva slunce, délka stínů.
 - 2 – noc: nádech, podíl a barvy oken, lampy, neonové koruny; podnebí: váhy a vzhled počasí po městech.
 - 3 – malované fasády: atlas města, druhy budov podle výšky, plochy a čtvrti, přízemí, patra a koruna.
+- 4 – zeleň: tvary korun, kvetoucí stromy a světlé kmeny po městech.
