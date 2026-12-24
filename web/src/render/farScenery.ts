@@ -11,7 +11,7 @@ import type { Tuning, TuningModelsCableway, TuningModelsSilhouette } from '../ge
 import { cablePoint, cablewaySpans, cabinPoses, distanceScale, hazeAt, pullScale, silhouetteReach, type CablePoint, type CableSpan } from '../world/cableway';
 import type { CablewayData, SilhouetteData } from '../world/models';
 import { Tris } from './geometry';
-import { rgba, type Palette, type Rgba } from './palette';
+import { horizonColor, rgba, type Palette, type Rgba } from './palette';
 import { WORLD_LAYER } from './risograph';
 
 /**
@@ -36,11 +36,6 @@ export function faceLight(pal: Palette, nx: number, ny: number, nz: number): num
   const wall = pal.ambient + (1 - pal.ambient) * (nh > 1e-9 ? Math.max(0, (nx * pal.sunX + ny * pal.sunY) / nh) : 0);
   const t = Math.abs(nz) / nl;
   return (1 - t) * wall + t * pal.roofLight;
-}
-
-/** The chase view's horizon (fog) colour of the palette (farRing.ts fogColor, from the tokens). */
-export function horizonColor(pal: Palette): Rgba {
-  return rgba(pal.night ? tokens.colorWorldSkyNightHorizon : tokens.colorWorldSkyHorizon);
 }
 
 function material(name: string, scene: Scene, cull: boolean): StandardMaterial {

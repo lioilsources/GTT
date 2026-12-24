@@ -5,6 +5,7 @@ export interface QualityLevel {
   readonly risograph: boolean;
   readonly castShadow: boolean;
   readonly surface: boolean;
+  readonly haze: boolean;
   /** Ignored by client W (specs/quality.md "Klient W"). */
   readonly msaa: boolean;
   readonly dpr3d: number;
@@ -19,7 +20,7 @@ export interface QualityLevel {
 /** The CPU guard (level −1), then levels 0–2. */
 export function qualityLevels(q: TuningQuality): QualityLevel[] {
   return [q.guard, q.low, q.medium, q.full].map((l) => ({
-    risograph: l.risograph, castShadow: l.castShadow, surface: l.surface, msaa: l.msaa, dpr3d: l.dpr3d,
+    risograph: l.risograph, castShadow: l.castShadow, surface: l.surface, haze: l.haze, msaa: l.msaa, dpr3d: l.dpr3d,
     peds: l.peds, traffic: l.traffic, trees: l.trees, maxSteps: l.maxSteps, substeps: l.substeps, pedsEvery: l.pedsEvery,
   }));
 }

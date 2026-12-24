@@ -32,7 +32,7 @@ import { drapedGreenTris, drapedGroundTris, meshHeight, renderHeights, shadeFact
 import { shadowScale, TERRAIN_SPEC } from '../drive/slope';
 import { coneShows, headlightCone, LAMP_GLOW_SCALE, lampGlows } from './nightLights';
 import { TERRAIN_N } from '../world/chunk';
-import { cityInks, cityPalette, dayPalette, nightPalette, rgba, type Palette, type Rgba } from './palette';
+import { cityInks, cityPalette, dayPalette, nightPalette, rgba, withAir, type Palette, type Rgba } from './palette';
 import {
   DEPTH_LAYER, DYNAMIC_LAYERS, RISOGRAPH_FRAGMENT, RISOGRAPH_UNIFORMS, WORLD_LAYER, cityFlag, mainCameraMask, risographOn, risographUniforms,
 } from './risograph';
@@ -54,6 +54,7 @@ import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
 import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, chaseView, cockpitFov, cockpitPose, cockpitShift, lookPitch, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
+import { sceneHaze, type HazeState } from './hazePlugin';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
 import { loadSurfaceMap, SurfacePlugin, whiteSurfaceMap, type SurfaceState } from './surfacePlugin';
@@ -249,6 +250,7 @@ export class WorldView {
   palette: Palette = dayPalette;
   /** Day palette of the loaded city (specs/style.md); a city switch reloads the page (specs/cities.md). */
   readonly dayPalette: Palette;
+  private readonly haze: HazeState;
   readonly stats: RenderStats = { chunks: 0, drawCalls: 0, triangles: 0 };
 
   private readonly H: number;
@@ -385,7 +387,9 @@ export class WorldView {
     top.fovMode = TargetCamera.FOVMODE_HORIZONTAL_FIXED;
     top.minZ = cam.minZ;
     top.maxZ = cam.maxZ;
-    this.dayPalette = cityPalette(city.id);
+    this.dayPalette = withAir(cityPalette(city.id), city.id, tuning.look);
+    // Before the first material: every standard material of the scene follows the city haze.
+    this.haze = sceneHaze(scene);
     this.palette = this.dayPalette;
 
     this.flatMat = this.unlit('flat');
@@ -653,17 +657,32 @@ export class WorldView {
   }
 
   /** What the picture quality level allows (specs/quality.md); all true = as before. */
-  private allow = { risograph: true, castShadow: true, surface: true };
+  private allow = { risograph: true, castShadow: true, surface: true, haze: true };
 
   /**
    * Applies a quality level: the risograph at once, surfaces from the next frame, cast shadows by
    * rebuilding the chunks (specs/quality.md "Klient W").
    */
-  setQuality(q: { risograph: boolean; castShadow: boolean; surface: boolean }): void {
+  setQuality(q: { risograph: boolean; castShadow: boolean; surface: boolean; haze: boolean }): void {
     const shadows = q.castShadow !== this.allow.castShadow;
-    this.allow = { risograph: q.risograph, castShadow: q.castShadow, surface: q.surface };
+    this.allow = { risograph: q.risograph, castShadow: q.castShadow, surface: q.surface, haze: q.haze };
+    this.applyHaze();
     this.applyRisograph();
     if (shadows) this.setNight(this.palette.night);
+  }
+
+  /**
+   * Fog of the 3D views: with the city's air (specs/citylook.md) over the whole world, else only on
+   * the far ring and the water plane (the near world ends before that fog starts).
+   */
+  private applyHaze(): void {
+    const air = this.palette.air, near = this.allow.haze;
+    const start = air && near ? air.start : FOG_START_M, end = air && near ? air.end : FOG_END_M;
+    const c = this.ring.fogColor;
+    this.ring.setFogRange(start, end);
+    this.nature.setFog(this.chaseOn ? start : 1e6, this.chaseOn ? end : 2e6, c);
+    Object.assign(this.haze, { on: this.chaseOn && !!air && near, start, end });
+    this.haze.color = [c.r, c.g, c.b];
   }
 
   setWet(f: number): void {
@@ -701,7 +720,7 @@ export class WorldView {
     this.parkedVersion = -1;
     this.nature.setPalette(this.palette);
     this.ring.setPalette(this.palette);
-    if (this.chaseOn) this.nature.setFog(FOG_START_M, FOG_END_M, this.ring.fogColor);
+    this.applyHaze();
   }
 
   // ---------- chunks
@@ -792,7 +811,7 @@ export class WorldView {
       if (pal.castShadow && sl > 1e-6 && this.allow.castShadow && cityFlag(this.tuning.style.castShadow, this.city.id, pal.night)) {
         const zAt = this.relief ? (x: number, y: number): number => this.city.terrain.terrainAt(x, y) ?? 0 : null;
         for (const b of planBuildings(m, this.relief)) {
-          buildingShadow(b, shadowLength(b.height, this.tuning), -pal.sunX / sl, -pal.sunY / sl, Z.castShadow + (zAt ? DRAPE_LIFT + 0.3 : 0), pal.castShadow, sh, zAt);
+          buildingShadow(b, shadowLength(b.height, this.tuning, pal), -pal.sunX / sl, -pal.sunY / sl, Z.castShadow + (zAt ? DRAPE_LIFT + 0.3 : 0), pal.castShadow, sh, zAt);
         }
       }
       let shadows: Mesh | null = null;
@@ -1449,11 +1468,10 @@ export class WorldView {
       c.fovMode = TargetCamera.FOVMODE_HORIZONTAL_FIXED;
       c.unfreezeProjectionMatrix();
     }
-    // Fog only on the far ring and the water plane: the near world ends before the fog starts.
     // The cockpit eye sits in the car: nothing stands between it and the car to fade.
     this.fade.on = chase && !cockpit;
     this.nature.setChase(chase);
-    this.nature.setFog(chase ? FOG_START_M : 1e6, chase ? FOG_END_M : 2e6, this.ring.fogColor);
+    this.applyHaze();
     this.rig.project = chase ? (x, y, z, w, h) => this.projectChase(x, y, z, w, h) : null;
     if (!chase) this.pose = null;
   }
@@ -1493,6 +1511,7 @@ export class WorldView {
     }
     const lift = this.carRoot.position.y;
     this.fade.eye = [p.eye.x, p.eye.z, p.eye.y];
+    this.haze.eye = this.fade.eye;
     this.fade.car = [car.x, lift + 1, car.y];
     cam.getViewMatrix(true).multiplyToRef(cam.getProjectionMatrix(true), this.viewProj);
   }
