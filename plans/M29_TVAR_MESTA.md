@@ -6,7 +6,7 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 | Fáze | Obsah | Stav |
 |---|---|---|
 | K0 | specifikace, technika fasád na Havaně, vzorek obrázků | rozpracováno; do Ol1nova slova ke vzorku se další obrázky nevyrábějí |
-| K1 | ovzduší a světlo, 22 měst (F-238) | rozpracováno |
+| K1 | ovzduší a světlo, 22 měst (F-238) | hotovo (W i F), čeká na Ol1nův pohled na telefonu; tabule `web/scripts/lookBoard.ts` |
 | K2, K3 | střechy a fasády, pilot (Sydney, Bombaj, Jakarta, Miami, Havana), pak style check | čeká na schválení vzorku |
 | K4–K6 | noc, podnebí, zeleň a vzdušná vrstva, 22 měst | na řadě po K1 |
 | K7 | střechy a fasády zbylých 17 měst | po style checku |
@@ -19,3 +19,11 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 - K1: `look.haze_max` se nezavádí. Blízký svět končí dřív, než opar dosáhne 0,85, a strop jen na něm
   by udělal šev proti vzdálenému prstenci.
 - K1: barvu slunce neberou modely památek (materiály mají vlastní barvy).
+
+## Vzorek K0 (Havana, 24. 12.)
+- Generuje se na **L40S** (rozhodnutí Ol1na), okno přes `qctl`; Qwen-Image fp8, 24 kroků, 22 s na obrázek.
+- Fasáda `arcade`: režim `tint: wall` funguje, dělení podle sytosti dá čisté masky a jeden obrázek slouží
+  všem barvám zdí. Krémové šambrány drží práh sytosti 0,055–0,105, tmavé otvory práh jasu 0,3.
+- Model nedrží počet pater ani dělení na okraj: dlaždice se řeže po zpracování podle periody polí
+  (autokorelace) a na linii římsy. `body` proto stačí 4 pole × 1 patro.
+- Střecha shora: zadání s „flat roof terrace“ kreslí perspektivu; nové zadání popisuje dlažbu, ne střechu.
