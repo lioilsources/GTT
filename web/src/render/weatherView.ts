@@ -7,8 +7,8 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Scene } from '@babylonjs/core/scene';
 
-import { tokens } from '../gen/tokens';
-import type { TuningWeather } from '../gen/tuning';
+import type { TuningWeather, TuningWeatherRainSkinsRain } from '../gen/tuning';
+import { fogColor, rainColor, type Climate } from '../weather/climate';
 import { rgba, type Air } from './palette';
 import { DYNAMIC_LAYERS } from './risograph';
 
@@ -47,6 +47,7 @@ uniform float fogCenter;
 uniform float fogEdge;
 uniform float fogInner;
 uniform float rainLen;
+uniform float rainHalfW;
 uniform float rainScroll;
 uniform float rainSin;
 uniform float rainCos;
@@ -73,7 +74,7 @@ void main(void) {
     float cx = (cell.x + 0.2 + 0.6 * h.x) * cellW;
     float y0 = (cell.y + h.y * (1.0 - rainLen / cellH)) * cellH;
     float along = (q.y - y0) / rainLen;
-    float halfW = 0.6 * dpr;
+    float halfW = rainHalfW * dpr;
     float dx = abs(q.x - cx);
     float line = 1.0 - smoothstep(halfW, halfW + 1.0, dx);
     float inside = step(0.0, along) * step(along, 1.0);
@@ -99,7 +100,7 @@ ShaderStore.ShadersStore['weatherVertexShader'] = WEATHER_VERTEX;
 ShaderStore.ShadersStore['weatherFragmentShader'] = WEATHER_FRAGMENT;
 
 const FLOATS = [
-  'dpr', 'rain', 'fog', 'fogCenter', 'fogEdge', 'fogInner', 'rainLen', 'rainScroll', 'rainSin', 'rainCos', 'cellW', 'cellH',
+  'dpr', 'rain', 'fog', 'fogCenter', 'fogEdge', 'fogInner', 'rainLen', 'rainHalfW', 'rainScroll', 'rainSin', 'rainCos', 'cellW', 'cellH',
 ] as const;
 
 export class WeatherView {
@@ -112,7 +113,10 @@ export class WeatherView {
   /** Cell size for the last render size (recomputed only when the size changes). */
   private cells = { w: 0, h: 0, dpr: 0, cw: 1, ch: 1 };
 
-  constructor(scene: Scene, readonly t: TuningWeather) {
+  private readonly skin: TuningWeatherRainSkinsRain;
+
+  constructor(scene: Scene, readonly t: TuningWeather, climate: Climate) {
+    this.skin = t.rainSkins[climate.rain];
     const mat = (this.mat = new ShaderMaterial('weather', scene, 'weather', {
       attributes: ['position'],
       uniforms: ['resolution', 'rainColor', 'fogColor', 'airColor', 'airVeil', ...FLOATS],
@@ -122,19 +126,20 @@ export class WeatherView {
     mat.disableDepthWrite = true;
     mat.depthFunction = Constants.ALWAYS;
     mat.alphaMode = Constants.ALPHA_COMBINE;
-    const rc = rgba(tokens.colorWeatherRain), fc = rgba(tokens.colorWeatherFog);
+    const rc = rgba(rainColor(climate)), fc = rgba(fogColor(climate));
     mat.setColor4('rainColor', new Color4(rc[0], rc[1], rc[2], rc[3]));
     mat.setColor4('fogColor', new Color4(fc[0], fc[1], fc[2], fc[3]));
     mat.setVector2('resolution', this.res);
     mat.setColor4('airColor', this.airColor);
     mat.setVector2('airVeil', this.airVeil);
-    const a = (t.rainAngleDeg * Math.PI) / 180;
+    const a = (this.skin.angleDeg * Math.PI) / 180;
     mat.setFloat('rainSin', Math.sin(a));
     mat.setFloat('rainCos', Math.cos(a));
+    mat.setFloat('rainHalfW', this.skin.widthPx * 0.6);
     mat.setFloat('fogCenter', t.fogCenterAlpha);
     mat.setFloat('fogEdge', t.fogEdgeAlpha);
     mat.setFloat('fogInner', t.fogInner);
-    for (const k of FLOATS) if (!['rainSin', 'rainCos', 'fogCenter', 'fogEdge', 'fogInner'].includes(k)) mat.setFloat(k, 0);
+    for (const k of FLOATS) if (!['rainSin', 'rainCos', 'rainHalfW', 'fogCenter', 'fogEdge', 'fogInner'].includes(k)) mat.setFloat(k, 0);
 
     const m = (this.mesh = new Mesh('weather', scene));
     const vd = new VertexData();
@@ -164,16 +169,16 @@ export class WeatherView {
     this.airVeil.set(air ? air.veil : 0, air ? air.veilInner : 0);
     if (this.mesh.isEnabled() !== on) this.mesh.setEnabled(on);
     if (!on) return;
-    const t = this.t, mat = this.mat;
-    const len = t.rainLenPx * dpr;
+    const t = this.skin, mat = this.mat;
+    const len = t.lenPx * dpr;
     const c = this.cells;
     if (c.w !== w || c.h !== h || c.dpr !== dpr) {
-      const r = rainCells(w, h, t.rainDrops, len);
+      const r = rainCells(w, h, t.drops, len);
       Object.assign(c, { w, h, dpr, cw: r.cw, ch: r.ch });
     }
     const cw = c.cw, ch = c.ch;
     // Wrapped scroll keeps float precision; every 1024 rows the streaks reshuffle once.
-    this.scroll = (this.scroll + Math.max(0, dt) * t.rainSpeedPxS * dpr) % (ch * 1024);
+    this.scroll = (this.scroll + Math.max(0, dt) * t.speedPxS * dpr) % (ch * 1024);
     this.res.set(w, h);
     mat.setFloat('dpr', dpr);
     mat.setFloat('rain', rain);

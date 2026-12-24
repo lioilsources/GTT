@@ -1,4 +1,5 @@
 import type { TuningWeather } from '../gen/tuning';
+import { climateOf, type Climate } from './climate';
 import { weatherConfig, weatherKinds, WeatherRules, type WeatherKind, type WeatherState } from './rules';
 
 /**
@@ -14,8 +15,11 @@ export class WeatherWorld {
   onChange: Array<(k: WeatherKind) => void> = [];
   private acc = 0;
 
-  constructor(readonly t: TuningWeather, seed: number) {
-    this.state = this.rules.init(weatherConfig(t), seed >>> 0);
+  readonly climate: Climate;
+
+  constructor(readonly t: TuningWeather, seed: number, cityId = 'nyc') {
+    this.climate = climateOf(t, cityId);
+    this.state = this.rules.init(weatherConfig(t, this.climate.weights), seed >>> 0);
   }
 
   get kind(): WeatherKind {
@@ -61,11 +65,6 @@ export class WeatherWorld {
   }
 }
 
-/** Toast key of a kind (i18n `weatherClear` / `weatherRain` / `weatherFog`). */
-export function weatherToastKey(k: WeatherKind): 'weatherClear' | 'weatherRain' | 'weatherFog' {
-  return k === 'rain' ? 'weatherRain' : k === 'fog' ? 'weatherFog' : 'weatherClear';
-}
-
 /** Fog alpha at a normalised distance from the screen centre (1 = half the diagonal). */
 export function fogAlpha(t: TuningWeather, d: number): number {
   const e = Math.max(0, Math.min(1, (d - t.fogInner) / Math.max(1 - t.fogInner, 1e-6)));
@@ -73,7 +72,7 @@ export function fogAlpha(t: TuningWeather, d: number): number {
   return t.fogCenterAlpha + (t.fogEdgeAlpha - t.fogCenterAlpha) * s;
 }
 
-/** Wet road colour factor: 1 − wet_darken × rain weight. */
-export function wetFactor(t: TuningWeather, rain: number): number {
-  return 1 - t.wetDarken * Math.max(0, Math.min(1, rain));
+/** Wet road colour factor: 1 − wet × rain weight (wet = `weather.rain_skins.<skin>.wet`). */
+export function wetFactor(wet: number, rain: number): number {
+  return 1 - wet * Math.max(0, Math.min(1, rain));
 }

@@ -4,7 +4,7 @@ import type { Tuning } from '../gen/tuning';
 import type { BuildingData, ChunkData } from '../world/chunk';
 import { chunkKey, type City, type RoadEdge, type RoadGraph, type TrackGraph } from '../world/model';
 import { extrusionScale, displayHeight, cameraHeight } from '../world/camera';
-import { groundColor, rgba, type Palette, type Rgba, litRoof, litWall } from './palette';
+import { groundColor, rgba, type Palette, type Rgba, litRoof, litWall, neonOf } from './palette';
 import { cityFlag } from './risograph';
 import { TERRAIN_SPEC } from '../drive/slope';
 import type { Terrain } from '../world/terrain';
@@ -606,6 +606,8 @@ export const TEX_SIZE = 256;
 const U_PER_M = 16 / TEX_SIZE;
 const V_PER_M = 20 / TEX_SIZE;
 const ROOF_UV = 2 / TEX_SIZE;
+/** Middle of the first window of the night texture: a white speck, so a neon band keeps its colour. */
+export const NEON_UV = 32 / TEX_SIZE;
 
 /**
  * Building masses of one chunk in true 3D at the display height z = H·(1 − 1/s(h)) (DUALSTACK 6.2),
@@ -664,13 +666,15 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   out.kind = SURFACE_NONE;
   for (let k = 0; k + 2 < b.roof.length; k += 3) out.tri(rb + b.roof[k]!, rb + b.roof[k + 1]!, rb + b.roof[k + 2]!);
   if (flat) roofEdgeTris(b, tuning.style.roofEdgeM, z1 + Z.roofEdgeLift, pal.roofEdge!, out);
+  const neon = neonOf(pal, b);
+  if (neon) neonTris(b, pal.nightLook!.neonEdge, z0, z1, neon, out);
 }
 
 /**
  * Parapet band (specs/style.md v2 "Střechy"): along every ring edge a strip [w] wide on the inner
  * side (left of the edge: rings are CCW outer, CW courtyards). Corners need not meet exactly.
  */
-export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, out: Tris): void {
+export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, out: Tris, uv = ROOF_UV): void {
   if (w <= 0) return;
   const xy = b.xy;
   let start = 0;
@@ -681,12 +685,32 @@ export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, o
       const len = Math.hypot(bx - ax, by - ay);
       if (len < 0.05) continue;
       const nx = (-(by - ay) / len) * w, ny = ((bx - ax) / len) * w;
-      const v0 = out.vertex(ax, ay, h, col, ROOF_UV, ROOF_UV);
-      const v1 = out.vertex(bx, by, h, col, ROOF_UV, ROOF_UV);
-      const v2 = out.vertex(bx + nx, by + ny, h, col, ROOF_UV, ROOF_UV);
-      const v3 = out.vertex(ax + nx, ay + ny, h, col, ROOF_UV, ROOF_UV);
+      const v0 = out.vertex(ax, ay, h, col, uv, uv);
+      const v1 = out.vertex(bx, by, h, col, uv, uv);
+      const v2 = out.vertex(bx + nx, by + ny, h, col, uv, uv);
+      const v3 = out.vertex(ax + nx, ay + ny, h, col, uv, uv);
       out.tri(v0, v1, v2);
       out.tri(v0, v2, v3);
+    }
+    start = end;
+  }
+}
+
+/** Glowing crown at night (specs/citylook.md "Neon"): a band [w] wide on the roof and down the walls. */
+export function neonTris(b: BuildingData, w: number, z0: number, z1: number, col: Rgba, out: Tris): void {
+  roofEdgeTris(b, w, z1 + Z.roofEdgeLift, col, out, NEON_UV);
+  const xy = b.xy, zb = Math.max(z0, z1 - w);
+  let start = 0;
+  for (const end of b.ringEnds) {
+    for (let i = start; i < end; i++) {
+      const j = i + 1 < end ? i + 1 : start;
+      const ax = xy[2 * i]!, ay = xy[2 * i + 1]!, bx = xy[2 * j]!, by = xy[2 * j + 1]!, len = Math.hypot(bx - ax, by - ay);
+      if (len < 0.05) continue;
+      // A little in front of the wall.
+      const ox = ((by - ay) / len) * 0.08, oy = (-(bx - ax) / len) * 0.08;
+      const v0 = out.vertex(ax + ox, ay + oy, zb, col, NEON_UV, NEON_UV), v1 = out.vertex(bx + ox, by + oy, zb, col, NEON_UV, NEON_UV);
+      const v2 = out.vertex(bx + ox, by + oy, z1, col, NEON_UV, NEON_UV), v3 = out.vertex(ax + ox, ay + oy, z1, col, NEON_UV, NEON_UV);
+      out.idx.push(v0, v2, v1, v0, v3, v2);
     }
     start = end;
   }

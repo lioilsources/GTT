@@ -10,7 +10,8 @@ import { h } from '../minigames/dom';
 import { WeatherView } from '../render/weatherView';
 import type { WorldView } from '../render/worldView';
 import { isWeatherKind, weatherActive, type WeatherKind } from './rules';
-import { WeatherWorld, weatherToastKey, wetFactor } from './weather';
+import { climateOf, weatherText } from './climate';
+import { WeatherWorld, wetFactor } from './weather';
 
 export { WeatherWorld } from './weather';
 
@@ -45,20 +46,22 @@ const ICONS: Record<WeatherKind, string> = {
   fog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8c3-2 6 2 9 0s6 2 9 0M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/></svg>',
 };
 
+const SNOW_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>';
+
 export function installWeather(env: WeatherEnv): WeatherFeature {
   const { tuning, t, drive, view } = env;
-  const wt = tuning.weather;
+  const wt = tuning.weather, climate = climateOf(wt, env.cityId);
   const draw = (l: WeatherView, rain: number, fog: number, dt: number): void => {
     const eng = view.engine;
     l.update(rain, fog, dt, eng.getRenderWidth(), eng.getRenderHeight(), 1 / eng.getHardwareScalingLevel(), drive.car.layer < 0 ? null : (view.palette.air ?? null));
   };
   if (!weatherActive(wt, env.cityId)) {
     drive.gripScale = 1;
-    const veil = new WeatherView(view.scene, wt);
+    const veil = new WeatherView(view.scene, wt, climate);
     return { world: null, update: (_s, dt) => draw(veil, 0, 0, dt), set() {} };
   }
-  const world = new WeatherWorld(wt, env.seed ?? (Math.random() * 0xffffffff) >>> 0);
-  const layer = new WeatherView(view.scene, wt);
+  const world = new WeatherWorld(wt, env.seed ?? (Math.random() * 0xffffffff) >>> 0, env.cityId);
+  const layer = new WeatherView(view.scene, wt, climate);
 
   const icon = h('div.pill', { id: 'weather-icon' });
   const toast = h('div.pill', { id: 'weather-toast', hidden: true });
@@ -66,17 +69,18 @@ export function installWeather(env: WeatherEnv): WeatherFeature {
   document.body.append(toast);
   const showIcon = (k: WeatherKind): void => {
     // ui/weather_<kind>.png (specs/art.md v3) in the HUD text colour, else the inline SVG.
-    const path = art().uiIcon(`weather_${k}`);
-    icon.innerHTML = ICONS[k];
+    const snow = k === 'rain' && climate.rain === 'snow';
+    const path = snow ? null : art().uiIcon(`weather_${k}`);
+    icon.innerHTML = snow ? SNOW_ICON : ICONS[k];
     if (path) icon.replaceChildren(artIcon(path, 'weather-icon-art', () => showIcon(world.kind)));
-    icon.title = t(weatherToastKey(k));
+    icon.title = t(weatherText(climate, k));
     icon.setAttribute('aria-label', icon.title);
   };
   showIcon(world.kind);
   let toastS = 0;
   world.onChange.push((k) => {
     showIcon(k);
-    toast.textContent = t(weatherToastKey(k));
+    toast.textContent = t(weatherText(climate, k));
     toast.hidden = false;
     toastS = tuning.nav.toastS;
   });
@@ -93,7 +97,7 @@ export function installWeather(env: WeatherEnv): WeatherFeature {
       drive.gripScale = world.grip;
       world.fade(dt);
       const b = world.blend;
-      view.setWet(wetFactor(wt, b.rain));
+      view.setWet(wetFactor(wt.rainSkins[climate.rain].wet, b.rain));
       draw(layer, b.rain, b.fog, dt);
       if (toastS > 0 && (toastS -= dt) <= 0) toast.hidden = true;
     },

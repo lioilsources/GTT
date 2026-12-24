@@ -22,6 +22,15 @@ export interface Air {
   shadowRatio: number;
 }
 
+/** Night of a city (specs/citylook.md v2 "Noc"). */
+export interface NightLook {
+  zenith: Rgba; horizon: Rgba;
+  /** Share of glowing windows and their colours (hex). */
+  lit: number; litA: string; litB: string;
+  lamp: Rgba;
+  neon: Rgba[]; neonShare: number; neonMaxH: number; neonEdge: number;
+}
+
 /** World colours and lighting from design/tokens.json (port of world_engine palette.dart). */
 export interface Palette {
   land: Rgba; water: Rgba; park: Rgba; plaza: Rgba; pedestrian: Rgba; rail: Rgba;
@@ -39,6 +48,8 @@ export interface Palette {
   sun?: Rgba;
   /** The city's air; absent = the shared sky and no veil (night, unknown city, look off). */
   air?: Air;
+  /** The city's own night; absent = the shared one. */
+  nightLook?: NightLook;
   night: boolean;
 }
 
@@ -133,6 +144,33 @@ export function withAir(p: Palette, cityId: string, look: TuningLook): Palette {
   };
 }
 
+/** The night palette of [cityId]: the shared one × `nightTint`, with its windows, lamps and neon. */
+export function withNight(p: Palette, cityId: string, look: TuningLook): Palette {
+  const n = look.night, lit = n.lit.get(cityId), share = n.neonShare.get(cityId);
+  if (!look.enabled || !n.enabled || !p.night || lit === undefined || share === undefined) return p;
+  const tk = tokens as unknown as Record<string, unknown>, pre = cityTokenPrefix(cityId);
+  const [tintHex, litA, litB, lamp] = ['NightTint', 'NightLitA', 'NightLitB', 'NightLamp'].map((k) => tk[pre + k]);
+  const neon = tk[`${pre}Neon`];
+  if (typeof tintHex !== 'string' || typeof litA !== 'string' || typeof litB !== 'string' || typeof lamp !== 'string' || !Array.isArray(neon)) return p;
+  const t = rgba(tintHex), mul = (c: Rgba): Rgba => [c[0] * t[0], c[1] * t[1], c[2] * t[2], c[3]];
+  const c = Object.fromEntries(CITY_KEYS.map((k) => [k, mul(p[k])])) as Record<(typeof CITY_KEYS)[number], Rgba>;
+  return {
+    ...p, ...c, shadow: p.shadow, facades: p.facades.map(mul),
+    nightLook: {
+      zenith: mul(rgba(tokens.colorWorldSkyNightZenith)), horizon: mul(rgba(tokens.colorWorldSkyNightHorizon)),
+      lit, litA, litB, lamp: rgba(lamp),
+      neon: (neon as string[]).map((h) => rgba(h)), neonShare: share, neonMaxH: n.neonMaxHM, neonEdge: n.neonEdgeM,
+    },
+  };
+}
+
+/** Neon colour of a building's crown at night, null = none (specs/citylook.md "Neon"). */
+export function neonOf(pal: Palette, b: { seed: number; height: number; landmark: number }): Rgba | null {
+  const n = pal.nightLook;
+  if (!n || n.neon.length === 0 || b.landmark > 0 || b.height >= n.neonMaxH) return null;
+  return ((b.seed >>> 24) & 255) / 256 < n.neonShare ? n.neon[(b.seed >>> 0) % n.neon.length]! : null;
+}
+
 /** Wall colour [c] facing (nx, ny): ambient plus the sunlit part in the sun's colour, × [k]. */
 export function litWall(c: Rgba, pal: Palette, nx: number, ny: number, k = 1): Rgba {
   const lit = (1 - pal.ambient) * Math.max(0, nx * pal.sunX + ny * pal.sunY), s = pal.sun;
@@ -165,5 +203,5 @@ export function groundColor(p: Palette, k: GroundKind): Rgba {
 
 /** The colour the distance fades to in the 3D views: the city's haze, else the shared horizon. */
 export function horizonColor(pal: Palette): Rgba {
-  return pal.air?.haze ?? rgba(pal.night ? tokens.colorWorldSkyNightHorizon : tokens.colorWorldSkyHorizon);
+  return pal.air?.haze ?? pal.nightLook?.horizon ?? rgba(pal.night ? tokens.colorWorldSkyNightHorizon : tokens.colorWorldSkyHorizon);
 }
