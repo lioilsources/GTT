@@ -137,7 +137,8 @@ describe.skipIf(!existsSync(join(pack, 'manifest.pb')))('Rio hill routes (specs/
     for (const ei of route.edges) {
       const e = city.graph.edges[ei]!;
       expect(e.kept, `${e.name} #${ei} kept`).toBe(true);
-      expect(e.stairs || e.tunnel, `${e.name} #${ei} drivable`).toBe(false);
+      // Estrada do Corcovado has a real 26 m tunnel; a long one would not be a hill road.
+      expect(e.stairs || (e.tunnel && e.length > 40), `${e.name} #${ei} drivable`).toBe(false);
     }
     expect(route.length).toBeGreaterThan(800);
   });
