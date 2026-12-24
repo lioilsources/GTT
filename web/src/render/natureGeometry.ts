@@ -3,6 +3,7 @@ import { tokens } from '../gen/tokens';
 import type { City } from '../world/model';
 import type { NatureChunk, NatureMap, NaturePiece, Tree } from '../world/nature';
 import { rgba, type Palette, type Rgba } from './palette';
+import { crownRim, TREE_SHAPES, type TreeKind, type TreeLook } from './treeShapes';
 import { Tris } from './geometry';
 
 /**
@@ -208,6 +209,46 @@ export function crownSolidTris(r: number, top: number, pal: Palette, out: Tris):
   }
   for (let k = 0; k < segs; k++) {
     const a = ring + k, b = ring + ((k + 1) % segs);
+    out.tri(topV, a, b);
+    out.tri(botV, b, a);
+  }
+}
+
+/** Crown colour of a kind: night park, blossom, the city's own green or the shared one (specs/citylook.md v4). */
+function crownBase(kind: TreeKind, look: TreeLook | null, pal: Palette): Rgba {
+  if (pal.night) return pal.park;
+  return (kind === 'blossom' ? look?.blossom : look?.crown) ?? rgba(tokens.colorGreenCrown);
+}
+
+/** A crown of [kind] from above: a fan to its rim (stars for palms and conifers), lit as crownTris. */
+export function crownKindTris(kind: TreeKind, size: number, crownR: number, look: TreeLook | null, pal: Palette, out: Tris): void {
+  const base = crownBase(kind, look, pal);
+  const shade = (k: number): Rgba => [Math.min(1, base[0] * k), Math.min(1, base[1] * k), Math.min(1, base[2] * k), 1];
+  const sl = Math.hypot(pal.sunX, pal.sunY) || 1, ux = pal.sunX / sl, uy = pal.sunY / sl, r = TREE_SHAPES[kind].r * crownR;
+  const off = TREE_SHAPES[kind].star ? 0 : r * 0.25;
+  const c = out.vertex(ux * off, uy * off, 0.3 * r, shade(1.18));
+  const rim = crownRim(kind, crownR, CROWN_SEGS[size] ?? 9), first = out.vertexCount;
+  for (const p of rim) {
+    const ca = Math.cos(p.a), sa = Math.sin(p.a);
+    out.vertex(p.r * ca, p.r * sa, 0, shade(0.85 + 0.12 * (ca * ux + sa * uy)));
+  }
+  for (let i = 0; i < rim.length; i++) out.tri(c, first + i, first + ((i + 1) % rim.length));
+}
+
+/** A crown of [kind] in the 3D views, hanging from the instance at the tree top (z 0 = height 1). */
+export function crownKindSolidTris(kind: TreeKind, crownR: number, top: number, look: TreeLook | null, pal: Palette, out: Tris): void {
+  const base = crownBase(kind, look, pal), s = TREE_SHAPES[kind];
+  const shade = (k: number): Rgba => [Math.min(1, base[0] * k), Math.min(1, base[1] * k), Math.min(1, base[2] * k), 1];
+  const sl = Math.hypot(pal.sunX, pal.sunY), ux = sl > 1e-6 ? pal.sunX / sl : 0, uy = sl > 1e-6 ? pal.sunY / sl : 0;
+  const z = (f: number): number => (f - 1) * top;
+  const topV = out.vertex(0, 0, z(s.top), shade(1.15)), botV = out.vertex(0, 0, z(s.bot), shade(0.7));
+  const rim = crownRim(kind, crownR, 6), first = out.vertexCount;
+  for (const p of rim) {
+    const ca = Math.cos(p.a), sa = Math.sin(p.a);
+    out.vertex(p.r * ca, p.r * sa, z(p.z), shade(0.82 + 0.18 * (ca * ux + sa * uy)));
+  }
+  for (let k = 0; k < rim.length; k++) {
+    const a = first + k, b = first + ((k + 1) % rim.length);
     out.tri(topV, a, b);
     out.tri(botV, b, a);
   }
