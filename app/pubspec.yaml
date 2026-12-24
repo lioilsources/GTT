@@ -212,6 +212,9 @@ flutter:
     # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
+    # Painted facades (specs/citylook.md v3) of the cities in the app; the others come in their bundles.
+    - assets/shared/assets/cities/nyc/facade/
+    - assets/shared/assets/cities/prague/facade/
     - assets/shared/assets/souvenirs/
     # Lotería card pictures (specs/minigames/loteria.md)
     - assets/shared/assets/minigames/loteria/
