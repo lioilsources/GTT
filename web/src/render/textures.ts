@@ -4,7 +4,8 @@ import type { Scene } from '@babylonjs/core/scene';
 
 import { tokens } from '../gen/tokens';
 import { Prng } from '../rules/prng';
-import { TEX_SIZE } from './geometry';
+import { NEON_UV, TEX_SIZE } from './geometry';
+import type { NightLook } from './palette';
 
 function lerpHex(a: string, b: string, t: number): string {
   const pa = parseInt(a.slice(1, 7), 16), pb = parseInt(b.slice(1, 7), 16);
@@ -17,20 +18,23 @@ function lerpHex(a: string, b: string, t: number): string {
  * world_engine textures.dart). White wall pixels keep the vertex colour, windows darken it;
  * at night some windows glow. Window pattern is presentation (P2).
  */
-export function facadeTexture(scene: Scene, night: boolean): Texture {
+export function facadeTexture(scene: Scene, night: boolean, look?: NightLook): Texture {
   const tex = new DynamicTexture(night ? 'facade-night' : 'facade-day', TEX_SIZE, scene, true, Texture.TRILINEAR_SAMPLINGMODE);
   const c = tex.getContext() as CanvasRenderingContext2D;
   const rnd = new Prng(night ? 7 : 3);
   const unit = (): number => rnd.nextU32() / 4294967296;
   const cell = TEX_SIZE / 4;
+  // The city's own night (specs/citylook.md): exactly round(16 × lit) glowing windows, the first one dark.
+  const lit = look ? litWindows(look.lit, unit) : null;
+  const litA = look?.litA ?? tokens.colorFacadeNightLitA, litB = look?.litB ?? tokens.colorFacadeNightLitB;
   c.fillStyle = night ? tokens.colorFacadeNightWall : tokens.colorFacadeDayWall;
   c.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
   for (let i = 0; i < 4; i++) {
     for (let j = 0; j < 4; j++) {
       const x = i * cell + 12, y = j * cell + 14, w = cell - 24, h = cell - 26;
       if (night) {
-        c.fillStyle = unit() < 0.45
-          ? lerpHex(tokens.colorFacadeNightLitA, tokens.colorFacadeNightLitB, unit() * 0.4)
+        c.fillStyle = (lit ? lit[i * 4 + j]! : unit() < 0.45)
+          ? lerpHex(litA, litB, unit() * (look ? 1 : 0.4))
           : tokens.colorFacadeNightDark;
       } else {
         c.fillStyle = lerpHex(tokens.colorFacadeDayGlassA, tokens.colorFacadeDayGlassB, unit());
@@ -42,10 +46,26 @@ export function facadeTexture(scene: Scene, night: boolean): Texture {
       }
     }
   }
+  if (look) {
+    // A white speck in the first window: neon bands take their full colour from it (NEON_UV).
+    c.fillStyle = '#FFFFFF';
+    c.fillRect(NEON_UV * TEX_SIZE - 1, NEON_UV * TEX_SIZE - 1, 2, 2);
+  }
   tex.update(false);
   tex.wrapU = Texture.WRAP_ADDRESSMODE;
   tex.wrapV = Texture.WRAP_ADDRESSMODE;
   return tex;
+}
+
+/** Which of the 16 windows glow: round(16 × share) of them, never the first (it carries the neon speck). */
+export function litWindows(share: number, unit: () => number): boolean[] {
+  const order = Array.from({ length: 15 }, (_, i) => i + 1);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(unit() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  const on = new Set(order.slice(0, Math.round(16 * share)));
+  return Array.from({ length: 16 }, (_, i) => on.has(i));
 }
 
 /**

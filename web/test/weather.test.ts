@@ -8,7 +8,9 @@ import { Tuning } from '../src/gen/tuning';
 import { rulesModules } from '../src/rules/vectors';
 import { rainCells } from '../src/render/weatherView';
 import { isWeatherKind, weatherActive, weatherConfig, WeatherRules, type WeatherAction, type WeatherConfig } from '../src/weather/rules';
-import { fogAlpha, weatherToastKey, WeatherWorld, wetFactor } from '../src/weather/weather';
+import { climateOf, weatherText } from '../src/weather/climate';
+import { cityIdValues } from '../src/gen/ids';
+import { fogAlpha, WeatherWorld, wetFactor } from '../src/weather/weather';
 
 const root = join(__dirname, '..', '..');
 const tuning = Tuning.fromJson(parse(readFileSync(join(root, 'content', 'tuning.yaml'), 'utf8')));
@@ -53,7 +55,7 @@ describe('weather rules (specs/weather.md P0)', () => {
 
   it('set: any kind, same kind renews the gap, unknown kind is illegal', () => {
     const r = new WeatherRules();
-    const s0 = r.init(weatherConfig(tuning.weather), 5);
+    const s0 = r.init(weatherConfig(tuning.weather, [6, 3, 2]), 5);
     const s1 = r.apply(s0, { ...P, op: 'set', kind: 'clear' });
     expect(s1.kind).toBe('clear');
     expect(s1.changes).toBe(1);
@@ -120,20 +122,34 @@ describe('weather in the world (P1)', () => {
   });
 
   it('wet roads darken to 1 − wet_darken', () => {
-    expect(wetFactor(wt, 0)).toBe(1);
-    expect(wetFactor(wt, 1)).toBeCloseTo(1 - wt.wetDarken);
+    expect(wetFactor(0.18, 0)).toBe(1);
+    expect(wetFactor(0.18, 1)).toBeCloseTo(0.82);
   });
 
   it('rain cells hold about rain_drops streaks, each longer than a streak', () => {
-    const w = 1170, h = 2532, len = wt.rainLenPx * 3;
-    const { cw, ch } = rainCells(w, h, wt.rainDrops, len);
-    expect((w * h) / (cw * ch)).toBeCloseTo(wt.rainDrops, 0);
+    const w = 1170, h = 2532, r = wt.rainSkins.rain, len = r.lenPx * 3;
+    const { cw, ch } = rainCells(w, h, r.drops, len);
+    expect((w * h) / (cw * ch)).toBeCloseTo(r.drops, 0);
     expect(ch).toBeGreaterThan(len);
   });
 
-  it('toast keys', () => {
-    expect(weatherToastKey('clear')).toBe('weatherClear');
-    expect(weatherToastKey('rain')).toBe('weatherRain');
-    expect(weatherToastKey('fog')).toBe('weatherFog');
+  it('every city has weights and a look with its own text', () => {
+    expect(weatherText(climateOf(wt, 'moscow'), 'rain')).toBe('weatherSnow');
+    expect(weatherText(climateOf(wt, 'cairo'), 'fog')).toBe('weatherDust');
+    expect(weatherText(climateOf(wt, 'nyc'), 'clear')).toBe('weatherClear');
+    for (const c of cityIdValues) {
+      const k = climateOf(wt, c);
+      expect(k.weights.length, c).toBe(3);
+      expect(k.weights[0] + k.weights[1] + k.weights[2], c).toBeGreaterThan(0);
+      expect(k.rain, c).toBe(wt.rainSkin[c]);
+      expect(k.fog, c).toBe(wt.fogSkin[c]);
+    }
+  });
+
+  it('it never rains in Cairo', () => {
+    const w = new WeatherWorld(wt, 5, 'cairo'), seen = new Set<string>();
+    w.onChange.push((k) => seen.add(k));
+    for (let i = 0; i < 20_000; i++) w.update(1);
+    expect([...seen].sort()).toEqual(['clear', 'fog']);
   });
 });

@@ -7,7 +7,8 @@ import { parse } from 'yaml';
 import { cityIdValues } from '../src/gen/ids';
 import { Tuning } from '../src/gen/tuning';
 import { shadowLength } from '../src/render/geometry';
-import { cityPalette, dayPalette, horizonColor, litRoof, litWall, nightPalette, rgba, withAir } from '../src/render/palette';
+import { litWindows } from '../src/render/textures';
+import { cityPalette, dayPalette, horizonColor, litRoof, litWall, nightPalette, neonOf, rgba, withAir, withNight } from '../src/render/palette';
 
 /** specs/citylook.md v1 (F-238): air and light per city. */
 const load = (): Tuning => Tuning.fromJson(parse(readFileSync(join(__dirname, '..', '..', 'content', 'tuning.yaml'), 'utf8')));
@@ -56,5 +57,32 @@ describe('city air', () => {
     expect(shadowLength(10, tuning, pal('jakarta'))).toBeCloseTo(2.5, 9);
     expect(shadowLength(10, tuning, pal('moscow'))).toBeCloseTo(9, 9);
     expect(shadowLength(10, tuning, dayPalette)).toBeCloseTo(10 * tuning.style.shadowRatio, 9);
+  });
+});
+
+describe('city night', () => {
+  const night = (c: string): ReturnType<typeof withNight> => withNight(nightPalette, c, tuning.look);
+  it('every city has its own night; off or by day nothing changes', () => {
+    for (const c of cityIdValues) expect(night(c).nightLook, c).toBeDefined();
+    expect(night('havana').land).not.toEqual(night('sydney').land);
+    expect(withNight(dayPalette, 'rio', tuning.look)).toBe(dayPalette);
+    const t = load();
+    t.look.night.enabled = false;
+    expect(withNight(nightPalette, 'rio', t.look)).toBe(nightPalette);
+  });
+  it('Havana has the fewest glowing windows; the first window stays dark', () => {
+    const n = (c: string): number => litWindows(tuning.look.night.lit.get(c)!, () => 0.3).filter(Boolean).length;
+    for (const c of cityIdValues) expect(n(c), c).toBeGreaterThanOrEqual(n('havana'));
+    expect(n('hongkong')).toBe(10);
+    expect(litWindows(0.9, () => 0.7)[0]).toBe(false);
+  });
+  it('neon: the share of low buildings by the seed, never towers and landmarks', () => {
+    const p = night('hongkong');
+    let k = 0;
+    for (let i = 0; i < 256; i++) if (neonOf(p, { seed: (i << 24) >>> 0, height: 20, landmark: 0 })) k++;
+    expect(k / 256).toBeCloseTo(tuning.look.night.neonShare.get('hongkong')!, 1);
+    expect(neonOf(p, { seed: 0, height: 80, landmark: 0 })).toBeNull();
+    expect(neonOf(p, { seed: 0, height: 20, landmark: 3 })).toBeNull();
+    expect(neonOf(night('havana'), { seed: 0, height: 20, landmark: 0 })).toBeNull();
   });
 });

@@ -180,7 +180,7 @@ export class FarRing {
 
   private applyColors(): void {
     const air = this.pal.air;
-    const z = air ? air.zenith : rgba(this.pal.night ? tokens.colorWorldSkyNightZenith : tokens.colorWorldSkyZenith);
+    const z = air ? air.zenith : this.pal.nightLook ? this.pal.nightLook.zenith : rgba(this.pal.night ? tokens.colorWorldSkyNightZenith : tokens.colorWorldSkyZenith);
     const f = this.fogColor;
     this.skyMat.setColor3('haze', f);
     this.skyMat.setColor3('horizon', air ? new Color3(air.horizon[0], air.horizon[1], air.horizon[2]) : f);

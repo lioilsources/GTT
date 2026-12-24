@@ -26,9 +26,9 @@ export type WeatherAction =
   | { by: 'player'; op: 'tick' }
   | { by: 'player'; op: 'set'; kind: WeatherKind };
 
-/** Config from tuning (`weather.weight_*`, `min_s`, `max_s`). */
-export function weatherConfig(t: TuningWeather): WeatherConfig {
-  return { weights: [t.weightClear, t.weightRain, t.weightFog], minS: t.minS, maxS: t.maxS };
+/** Config from tuning (`min_s`, `max_s`) and the weights of the city (specs/citylook.md). */
+export function weatherConfig(t: TuningWeather, weights: [number, number, number]): WeatherConfig {
+  return { weights, minS: t.minS, maxS: t.maxS };
 }
 
 /** `weather.enabled` and `weather.cities.<city>`; an unknown city has no weather. */
