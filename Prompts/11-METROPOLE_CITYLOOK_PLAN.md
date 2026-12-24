@@ -1,8 +1,8 @@
 # METROPOLE_CITYLOOK_PLAN.md
 
-**Stav:** nový milník **M29 – Tvář města**. Doplňuje plány 00–10; kde se liší, platí tento.
+**Stav:** nový milník **M29 – Tvář města**. Doplňuje plány 00–10; kde se liší, platí tento. Odpovědi Ol1na z 24. 12. jsou zapracované (kap. 13).
 **Datum:** 2026-12-24
-**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 13: otevřené otázky pro Ol1na (dokud nerozhodne, platí default). Uzavřená rozhodnutí starších plánů neotvírej (hlavně styly A–W ze `specs/style.md`, R7, R9, R10 a pravidla výkonu); jedinou výjimku tvoří T10.
+**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 13: odpovědi Ol1na. Uzavřená rozhodnutí starších plánů neotvírej (hlavně styly A–W ze `specs/style.md`, R7, R9, R10 a pravidla výkonu); jedinou výjimku tvoří T10.
 
 ---
 
@@ -12,6 +12,7 @@
 - Nahradit je vzhledem typickým pro dané město: **textury budov, barvy a „barva ovzduší“**. Města v těch zemích mají úplně jiný pocit a má to být znát.
 - Čím dalším odlišit Sydney od Bombaje a Jakartu od Miami a Havany?
 - Připravit **rozdílový look pro všechna města, která jsou teď v appce** (22 měst z `metro.yaml` → `bundle_cities`).
+- **Odpovědi Ol1na (2026-12-24):** fasády a střechy jako **malované obrázky z generátoru**, ne kreslené kódem; kvetoucí stromy ano; Moskva má místo deště padající sníh, bez sněhové pokrývky; neformální zástavba ke vzhledu patří; pilot na pěti městech, zbytek až po Ol1nově pohledu.
 
 ## 2. Co je dnes všude stejné (zjištěno v kódu)
 
@@ -33,20 +34,20 @@ Odlišné už je: paleta `color.city.<id>` (země, voda, silnice, 5–6 barev fa
 | # | Rozhodnutí | Proč |
 |---|---|---|
 | T1 | **Stávající palety a styly A–W zůstávají základ.** Plán přidává vrstvy nad ně a plní sliby „vlastní efekt až s vyšší verzí“ ze `specs/style.md`. | Uzavřená rozhodnutí; palety prošly výběrem Ol1na. |
-| T2 | **Fasády a střechy se kreslí kódem z receptů**, ne z generovaných obrázků. Recept = data ve sdíleném souboru, oba klienti z něj kreslí totéž. | Drží plochý styl hry, nic se nestahuje, žádné nápisy (R10), F a W nemůžou driftovat. Otázka 1. |
-| T3 | **Balíčky měst se nemění.** Druh budovy počítá klient čistou funkcí z výšky, plochy půdorysu, čtvrti a `wall_seed`. | Přepečení a nové vydání 22 balíčků by blokovalo všechno ostatní. |
+| T2 | **Fasády a střechy jsou malované obrázky z generátoru** (rozhodnutí Ol1na), vyráběné stejnou cestou jako dosavadní grafika (kap. 4.9). Oba klienti načítají tytéž soubory. Město nebo druh budovy bez obrázku má dnešní texturu oken. | Ol1n chce malovaný vzhled, ne plochý vzor z kódu. Stejné soubory = F a W se nemůžou rozejít. |
+| T3 | **Formát map města (`citypack`) se nemění.** Druh budovy počítá klient čistou funkcí z výšky, plochy půdorysu, čtvrti a `wall_seed`. Obrázky jdou do balíčku města ke stažení stejně jako dnes povrchy (`specs/cities.md`), města tedy dostanou novou verzi balíčku. | Přepečení map 22 měst by blokovalo všechno ostatní; přidání obrázků do balíčku je zavedený postup. |
 | T4 | **Pořadí podle toho, co je kde vidět** (kap. 4.1): shora dělají město střechy, stromy, stíny a ovzduší; stěny rozhodují Za autem a z Kokpitu. | Hlavní pohled je shora; stěny tam zabírají málo. |
 | T5 | **Směr slunce se nemění.** Po městech se mění délka a barva stínů, kontrast a teplota světla. | Azimut 315° je upečený ve stínování terénu a střech modelů (`specs/terrain.md`, `specs/models.md`). |
 | T6 | **Ovzduší = obloha a opar v dálce (3D), závoj a nádech (všechny pohledy), světlo.** Jeden průchod sdílený s počasím. | „Barva ovzduší“ ze zadání; shora dnes mlha ani obloha nejsou. |
 | T7 | **Noc po městech:** společná noční paleta × nádech města, vlastní podíl a barvy svítících oken, barva lamp, neon. | Havana je v noci tmavá, Hongkong svítí. |
 | T8 | **Podnebí beze změny pravidel P0:** druhy zůstávají `clear`, `rain`, `fog`; po městech se mění váhy (vstup `config`) a **vzhled druhu** (mrholení, lijavec, sníh; mořská mlha, smog, prach). Přilnavost a vektory se nemění. | `vectors/weather.json` zůstane platný. |
 | T9 | **Stromy: tvar koruny a příměsi po městech** se losují z bitů stromu v balíčku; kolize a umístění se nemění. | Palma nebo pinie je shora poznat hned. |
-| T10 | **Kvetoucí koruny** (růžová, fialová, žlutá, červená) smí mít nejvýš `look.blossom_max` (20 %) stromů města. Plochy parků zůstávají ve společné zelené. | Mění pravidlo `specs/nature.md`, že barvy zeleně jsou všude stejné. Otázka 2; bez souhlasu se nedělá. |
-| T11 | **Nejdřív pilot na pěti městech**, která Ol1n jmenoval: Sydney, Bombaj, Jakarta, Miami, Havana. Srovnávací tabule → Ol1nův style check → zbylých 17. Ovzduší (K1) jde hned pro všech 22, je levné. | Zavedený postup style checku; recepty se po pilotu změní. |
+| T10 | **Kvetoucí koruny** (růžová, fialová, žlutá, červená) smí mít nejvýš `look.blossom_max` (20 %) stromů města. Plochy parků zůstávají ve společné zelené. | Mění pravidlo `specs/nature.md`, že barvy zeleně jsou všude stejné; Ol1n souhlasil (kap. 13). |
+| T11 | **Nejdřív pilot na pěti městech**, která Ol1n jmenoval: Sydney, Bombaj, Jakarta, Miami, Havana. Srovnávací tabule → Ol1nův style check → zbylých 17. Ovzduší (K1) jde hned pro všech 22, je levné. | Zavedený postup style checku; zadání obrázků se po pilotu změní. |
 | T12 | **Každá vrstva jde vypnout** (`look.enabled`, `look.<vrstva>.cities.<id>`, úrovně `quality`). Vypnuto = přesně dnešní obraz. | Ladění, slabá zařízení, návrat při potížích. |
 | T13 | **Žádné nápisy, číslice, loga ani značky** na ničem (R10). Cedule a tabule jsou jen barevné plochy. Žádné postavy na výzdobě, žádné napodobování domorodého umění, žádné náboženské symboly mimo modely památek, které ve hře už jsou. | R10 a poznámky u stylů T, W. |
-| T14 | **Neformální zástavba je materiál a barva** (holá cihla, vlnitý plech, plachta), bez karikatury a bez lidí. | Patří k tváři města; otázka 4. |
-| T15 | Čísla v `content/tuning.yaml` → `look`, barvy v `design/tokens.json` → `color.city.<id>`, texty v `i18n/`, recepty v `content/looks.yaml`. Kód až po `specs/citylook.md`. | Invarianty repa. |
+| T14 | **Neformální zástavba je materiál a barva** (holá cihla, vlnitý plech, plachta), bez karikatury a bez lidí. | Patří k tváři města; Ol1n souhlasil (kap. 13). |
+| T15 | Čísla v `content/tuning.yaml` → `look`, barvy v `design/tokens.json` → `color.city.<id>`, texty v `i18n/`, popis vzhledu města v `content/looks.yaml`, obrázky v `assets/cities/<id>/`. Kód až po `specs/citylook.md`. | Invarianty repa. |
 
 ## 4. Vrstvy vzhledu
 
@@ -63,7 +64,7 @@ Odlišné už je: paleta `color.city.<id>` (země, voda, silnice, 5–6 barev fa
 
 ### 4.2 Fasády
 
-**Rodiny.** Dvanáct rodin stěn; město si vybere 3–5 a nastaví parametry a barvy. Dnešní textura odpovídá rodině `panel` a zůstává jako záloha pro město bez receptu.
+**Rodiny.** Dvanáct rodin stěn; město si vybere 3–5. Rodina je zadání pro obrázek (co má na stěně být), ne kód. Dnešní textura oken zůstává jako záloha pro město nebo druh budovy bez obrázku.
 
 | id | Rodina | Hlavní prvky |
 |---|---|---|
@@ -80,9 +81,9 @@ Odlišné už je: paleta `color.city.<id>` (země, voda, silnice, 5–6 barev fa
 | `stone` | kámen s oblouky | kvádry, pruhy kamene, obloukové otvory, mřížované arkýře |
 | `sheet` | plech a hala | vlnitý plech v barevných polích, vrata; i sklady a haly kdekoli |
 
-**Tři pásy stěny.** Stěna stojící na zemi (`min_height = 0`) má **přízemí** (`ground_m`, výlohy, podloubí, rustika), **tělo** (pole `bay_m` × patro `storey_m`, opakuje se) a **korunu** (`crown_m`, římsa, atika, mansarda). Budova nižší než `ground_m + storey_m + crown_m` má jen tělo. Části budov nad zemí (`min_height > 0`) mají tělo a korunu.
+**Tři pásy stěny.** Stěna stojící na zemi (`min_height = 0`) má **přízemí** (`ground_m`, výlohy, podloubí, rustika), **tělo** (pole `bay_m` × patro `storey_m`, opakuje se) a **korunu** (`crown_m`, římsa, atika, mansarda). Budova nižší než `ground_m + storey_m + crown_m` má jen tělo. Části budov nad zemí (`min_height > 0`) mají tělo a korunu. Každý archetyp má tři obrázky: `body` (opakuje se oběma směry; 4 pole × 4 patra, aby opakování nebilo do očí), `ground` a `crown` (opakují se jen vodorovně).
 
-**Dvě vrstvy barvy.** `base`: šedotónová, násobí barvu stěny jako dnes (spáry, stíny, tmavé sklo). `accent`: prvky s vlastní barvou (okenice, rámy, markýzy, tabule) v barvě z tokenů × osvětlení stěny, ne × barva stěny. V noci třetí vrstva `lit` (svítící okna, kap. 4.5).
+**Barva stěny.** Archetyp má jeden ze dvou režimů. `tint: none` (cihla, kámen, sklo, plech, dřevo): obrázek se kreslí ve vlastních barvách, jen × osvětlení stěny a jitter budovy. `tint: wall` (omítka): obrázek je namalovaný na neutrální světlé zdi a nástroj `tools/art/facade_layers.py` z něj udělá vrstvu `base` (jas zdi, násobí barvu z palety jako dnes) a vrstvu `accent` (okenice, rámy, markýzy a jiné barevné prvky s vlastní barvou a alfou, podle sytosti pixelu). Jeden obrázek tak slouží všem barvám fasád města. **OVĚŘ** na vzorku v K0, že dělení podle sytosti dává čisté masky; když ne, `tint: wall` se nepoužije a omítkový archetyp dostane 2–3 obrázky v barvách palety. V noci samostatný obrázek `body_night` (kap. 4.5).
 
 **Výběr druhu budovy** (čistá funkce, stejná ve F i W, test se sdílenými příklady):
 
@@ -90,7 +91,7 @@ Odlišné už je: paleta `color.city.<id>` (země, voda, silnice, 5–6 barev fa
 a      = plocha vnějšího prstence půdorysu (m²), h = height_m
 třída  = hall, když a ≥ look.hall_area_m2 a h ≤ look.hall_max_h_m
          jinak low (h < look.low_m) | mid | high (h ≥ look.high_m)
-okruh  = archetypy čtvrti, ve které leží střed půdorysu (manifest.districts), když je recept má;
+okruh  = archetypy čtvrti, ve které leží střed půdorysu (manifest.districts), když je `looks.yaml` má;
          jinak archetypy města
 výběr  = vážený los (`weight`) mezi archetypy okruhu s danou třídou, číslo (wall_seed >> 24) & 255
 barva  = barvy archetypu [wall_seed mod počet]       (dnes: celá paleta `facades`)
@@ -102,14 +103,15 @@ Památky (`landmark > 0`) a modely se nemění. Jitter a posun `u` berou dál bi
 - F 3D (`packages/world_engine/shaders/world.frag`): totéž. **OVĚŘ**, jestli Flutter GPU umí pole textur; jinak atlas s ručním opakováním a okrajem proti prosakování.
 - F shora (`canvas.drawVertices` s `ImageShader`, budovy řazené odzadu): jeden shader na tah. **OVĚŘ** `FragmentShader` na `drawVertices`. Záloha: shora jedna textura těla (nejčastější rodina města) bez pásů; pásy a víc rodin jen ve 3D.
 - Nejmenší přijatelný výsledek: W vše; F 3D vše; F shora aspoň jedna textura těla na město a celé střechy.
+- Obrázky se načítají z balíčku města. Dokud nejsou načtené nebo chybí v `assets/index.json`, kreslí se dnešní textura.
 
 ### 4.3 Střechy
 
-**Materiály:** `tar` (asfaltový pás), `concrete` (světlý beton), `paint` (natřená: zelená, bílá, rudohnědá), `tile` (tašky: pálené, šedé, tmavé, glazované, břidlice), `seam` (falcovaný plech, zinek), `corrugated` (vlnitý plech: stříbrný, rezavý, barevný), záplaty `tarp` (plachty). Materiál se losuje jako druh budovy (třída + váhy v receptu města).
+**Materiály:** `tar` (asfaltový pás), `concrete` (světlý beton), `paint` (natřená: zelená, bílá, rudohnědá), `tile` (tašky: pálené, šedé, tmavé, glazované, břidlice), `seam` (falcovaný plech, zinek), `corrugated` (vlnitý plech: stříbrný, rezavý, barevný), záplaty `tarp` (plachty). Každý materiál je bezešvý obrázek shora v plných barvách (dnes je střecha barva palety × šedá mapa detailu); jitter budovy a `roofLight` se násobí dál. Materiál se losuje jako druh budovy (třída + váhy v `looks.yaml`).
 
-**Sedlová střecha jako stínování.** Bez nové geometrie: `tile`, `seam` a `corrugated` dostanou na budově s jednoduchým půdorysem dvoubarevný přechod přes hřeben. Podmínky: žádné dvory, plocha ÷ plocha opsaného orientovaného obdélníku ≥ `look.ridge_fill` (0,8), kratší strana ≤ `look.ridge_max_m` (16 m). UV střechy je pak orientované podle delší strany: `u` napříč (0 = okap, 0,5 = hřeben, 1 = okap), `v` podél v metrech. Ostatní budovy mají materiál bez hřebene ve světovém UV jako dnes.
+**Sedlová střecha jako stínování.** Bez nové geometrie: `tile`, `seam` a `corrugated` dostanou na budově s jednoduchým půdorysem stínování přes hřeben, které se násobí na obrázek: strana ke slunci × `look.ridge_light`, odvrácená × `look.ridge_dark`. Podmínky: žádné dvory, plocha ÷ plocha opsaného orientovaného obdélníku ≥ `look.ridge_fill` (0,8), kratší strana ≤ `look.ridge_max_m` (16 m). UV střechy je pak orientované podle delší strany: `u` napříč (0 = okap, 0,5 = hřeben, 1 = okap), `v` podél v metrech. Ostatní budovy mají materiál bez hřebene ve světovém UV jako dnes.
 
-**Vybavení.** Ploché tvary ležící na střeše (kruh, obdélník) s malým stínem: `tank` (nádrž: dřevěná, černá, modrá, oranžová, žlutá), `ac`, `dish` (satelit), `cooler` (chladič vzduchu), `solar`, `pool`, `chimney` (řada komínků), `antenna`, `plants`, `laundry`, `loft` (holubník), `skylight`. Umístění seedem budovy uvnitř půdorysu zmenšeného o `look.roof_inset_m`, počet podle plochy, strop `look.roof_items_building` a `look.roof_items_chunk`. Památky a modely nic nedostanou.
+**Vybavení.** Malované obrázky shora s průhledným pozadím (jako sprity aut), ležící na střeše, společný atlas `assets/roofs/items/`: `tank` (nádrž: dřevěná, černá, modrá, oranžová, žlutá), `ac`, `dish` (satelit), `cooler` (chladič vzduchu), `solar`, `pool`, `chimney` (řada komínků), `antenna`, `plants`, `laundry`, `loft` (holubník), `skylight`. Umístění seedem budovy uvnitř půdorysu zmenšeného o `look.roof_inset_m`, počet podle plochy, strop `look.roof_items_building` a `look.roof_items_chunk`. Památky a modely nic nedostanou.
 
 ### 4.4 Ovzduší a světlo
 
@@ -124,7 +126,7 @@ Barvy `color.city.<id>.{skyZenith, skyHorizon, haze, tint, sun}`, čísla `look.
 
 `color.city.<id>.{nightTint, nightLitA, nightLitB, nightLamp, neon[]}`, čísla `look.night.<id>`.
 - Noční paleta = `color.world.night` × `nightTint` (jemně: modrá, jantarová, zelenošedá).
-- Okna: podíl svítících `lit` (dnes 0,45 všude) a barvy `nightLitA…B`; vzor stálý ze seedu.
+- Okna: noční obrázek archetypu `body_night` (tatáž fasáda v noci; podíl svítících oken `lit` a barvy `nightLitA…B` jsou zadání pro obrázek). Pro budovy bez obrázku platí `lit` a barvy v dnešní noční textuře (dnes 0,45 všude).
 - Lampy: záře barvou `nightLamp` (sodíková oranžová, zlatá, bílá).
 - Neon: `neon_share` budov třídy `low` a `mid` dostane svítící linku na koruně nebo svítící tabule v barvách `neon[]`. Bez textu.
 
@@ -145,9 +147,24 @@ Jedna levná vrstva instancí jako kapky deště, jen za jasna: ptáci (`glide` 
 
 Detaily ulice (poslední fáze, jen z dat, která klient má): dráty na sloupech podél úzkých ulic, tabule bez textu vyložené nad chodník, šňůry praporků přes ulici, markýzy a slunečníky nad chodníkem, barvy oblečení chodců (masky spritů už jsou).
 
+### 4.9 Výroba obrázků
+
+Cesta je stejná jako u dosavadní grafiky: `tools/art/make_<dávka>.py` vypíše zadání (JSONL), `tools/art/run_board.py` je pošle do ComfyUI (Qwen-Image), skript `post_…` obrázky zpracuje. Model, prompty a seedy zapiš do `assets/LICENSES.md`. GPU na SPARKu jen přes broker (skill `spark-job`, `sparkctl`); adresa stroje do repa nepatří (`COMFY_BASE` z prostředí).
+
+- **Styl:** každé město ve svém stylu ze `specs/style.md` (řetězce stylů A, C, D a E už jsou v `make_tex1.py` a `make_cities2.py`; ostatní odvoď z popisu stylu). Barvy palety města jmenuj v promptu hex kódy jako `make_tex1.py`.
+- **Fasáda:** čelní pohled bez perspektivy, rovné ploché světlo, bez oblohy, země, lidí, aut a stromů, bezešvá. `body` 1024² → 512², `ground` a `crown` 1024 × 256 → 512 × 128. Noční `body_night` ze stejného zadání a seedu s dovětkem o noci a svítících oknech.
+- **Střecha:** pohled kolmo shora, bezešvá, 1024² → 512², jako dnešní `roof.png`.
+- **Vybavení střech:** jeden předmět shora na jednobarevném pozadí, pozadí pryč přes `run_rmbg.py`, výsledek 128².
+- **Bez textu:** v promptu i negativním promptu jako v `make_cities2.py` (žádné nápisy, písmena, číslice, znaky, loga, vlajky). Každý hotový obrázek prohlédni; s čímkoli, co vypadá jako písmo nebo značka, ho vyhoď a vygeneruj znovu.
+- **Výběr:** dva až tři seedy na obrázek, vybraný zapiš do `tools/art/<dávka>_pick.json` (vzor `havana_pick.json`).
+- **Bezešvost:** zpracování jako `seamless()` v `post_fix2.py`, kontrola náhledem 2 × 2. U fasád musí mřížka oken sedět na okraj dlaždice, jinak se okno na švu rozpůlí.
+- **Velikost:** PNG s paletou 256 barev; město nejvýš `look.bundle_max_mb` (kap. 11).
+- **Nejdřív vzorek:** jeden archetyp a jedna střecha (K0), ukázat Ol1novi, teprve pak dávky.
+- R9 se netýká: obrázky jsou hotové soubory, za běhu se nic negeneruje.
+
 ## 5. Rozdílový look: 22 měst
 
-Barvy vycházejí z palety města; nové odstíny přidej do `color.city.<id>`. Čísla ovzduší, noci, počasí a zeleně jsou v kap. 7. U čtvrtí **OVĚŘ** jména v `content/cities/<id>/districts.yaml`.
+Karta města je zároveň zadání pro obrázky (kap. 4.9). Barvy vycházejí z palety města; nové odstíny přidej do `color.city.<id>`. Čísla ovzduší, noci, počasí a zeleně jsou v kap. 7. U čtvrtí **OVĚŘ** jména v `content/cities/<id>/districts.yaml`.
 
 ### New York (A)
 - **Fasády:** `brick` (cihlové činžáky, požární schodiště přes okna, římsa nahoře, schody ke vchodu), `deco` (předválečné věže: svislé kamenné pilíře, ustupující patra), `glass`, `sheet` (sklady).
@@ -192,7 +209,7 @@ Barvy vycházejí z palety města; nové odstíny přidej do `color.city.<id>`. 
 - **Tři znamení:** vlnitá promenáda · modré nádrže na holé cihle · palmy.
 
 ### Hongkong (H)
-- **Fasády:** `slab` (štíhlé obytné věže: arkýřová okna, tečka klimatizace pod každým), `shophouse` (klece a sušáky před okny, přízemí s roletami), `glass`; 4 % budov zabalených do zelené sítě lešení.
+- **Fasády:** `slab` (štíhlé obytné věže: arkýřová okna, tečka klimatizace pod každým), `shophouse` (klece a sušáky před okny, přízemí s roletami), `glass`; 4 % budov zabalených do zelené sítě lešení (vlastní archetyp).
 - **Střechy:** `paint` rudohnědá a zelená, klimatizace.
 - **Vzduch a noc:** bílý vlhký opar, nízký kontrast, obzor mizí brzy; v noci nejvíc neonu (purpurová, červená, azurová, zelená) a stěny rozsvícených oken.
 - **Zeleň a ulice:** banyány; tabule bez textu vyložené nad ulici, vidět i shora.
@@ -220,7 +237,7 @@ Barvy vycházejí z palety města; nové odstíny přidej do `color.city.<id>`. 
 - **Tři znamení:** cihla s bílými okny · komínky · šedé nebe.
 
 ### Berlín (L)
-- **Fasády:** `stucco` (Altbau: pět pater, štuk, vysoká okna), `panel` (barevné balkonové panely), `plane` (bílá omítka, pásová okna), `glass`; 3 % budov má na nejkratší stěně velkou abstraktní barevnou malbu bez textu.
+- **Fasády:** `stucco` (Altbau: pět pater, štuk, vysoká okna), `panel` (barevné balkonové panely), `plane` (bílá omítka, pásová okna), `glass`; 3 % budov třídy `mid` má hladkou stěnu s velkou abstraktní barevnou malbou bez textu (vlastní archetyp rodiny `plane`).
 - **Střechy:** `tar` šedá se světlíky, `tile` červená na Altbau, pár zelených střech.
 - **Vzduch a noc:** chladné neutrální světlo, čistý vzduch; noc střídmá, pár zelených a růžových neonů.
 - **Zeleň a ulice:** lípy v řadách (světlejší zeleň).
@@ -390,12 +407,13 @@ Města ve stejné skupině se musí lišit aspoň ve **třech** sloupcích. `met
 | cairo | 8 / 0 / 3 | – | dust | 0,40 | oranžová | 0,06 | palm 45, round 40; červená 15 |
 | seoul | 6 / 3 / 1 | rain | fog | 0,65 | bílá | 0,25 | round 55, conifer 25; žlutá 20 |
 
-**Společná čísla `look`:** `low_m` 12, `high_m` 45, `hall_area_m2` 1500, `hall_max_h_m` 14, `ridge_fill` 0,8, `ridge_max_m` 16, `roof_inset_m` 1,5, `roof_items_building` 6, `roof_items_chunk` 300, `haze_max` 0,85, `blossom_max` 0,20, `min_air_delta` (určí K1 podle tabule), `fx_max` 60 instancí vzdušné vrstvy, `tex_px` 256 (128 na slabém zařízení).
+**Společná čísla `look`:** `low_m` 12, `high_m` 45, `hall_area_m2` 1500, `hall_max_h_m` 14, `ridge_fill` 0,8, `ridge_max_m` 16, `roof_inset_m` 1,5, `roof_items_building` 6, `roof_items_chunk` 300, `haze_max` 0,85, `blossom_max` 0,20, `min_air_delta` (určí K1 podle tabule), `fx_max` 60 instancí vzdušné vrstvy, `tex_px` 512 (256 na slabém zařízení), `ridge_light` 1,08, `ridge_dark` 0,88, `bundle_max_mb` 3.
 
 ## 8. Data a místa v repu
 
 - **`specs/citylook.md`** (nová, v1): vše z kap. 4; `specs/style.md` v4 na ni odkáže a změní větu o barvě fasády; `specs/world.md` (stěny, noc), `specs/weather.md` v2 (váhy po městech, vzhledy; P0 beze změny), `specs/nature.md` a `specs/camera.md` (tvary korun), `specs/terrain.md` (obloha, mlha), `specs/quality.md` (nové klíče úrovní).
-- **`content/looks.yaml`**: jeden blok na město (archetypy fasád, střechy, vybavení, stromy, vzdušná vrstva, detaily ulice). Barvy jen odkazem na token. **OVĚŘ**, jak je do `metro gen` a `metro validate` zapojený `content/car_shapes.yaml`, a udělej to stejně.
+- **`content/looks.yaml`**: jeden blok na město (archetypy fasád, střechy, vybavení, stromy, vzdušná vrstva, detaily ulice). Archetyp: rodina, třídy, váha, čtvrti, režim barvy, barvy z palety a rozměry v metrech (`tile_w_m`, `tile_h_m`, `ground_m`, `crown_m`). Barvy jen odkazem na token. **OVĚŘ**, jak je do `metro gen` a `metro validate` zapojený `content/car_shapes.yaml`, a udělej to stejně.
+- **Obrázky:** `assets/cities/<id>/facade/<archetyp>/{body,ground,crown}.png` a `body_night.png`, u `tint: wall` po zpracování `…_base.png` a `…_accent.png`; `assets/cities/<id>/roof/<materiál>.png`; `assets/roofs/items/<druh>_<n>.png`. Zapiš je do `assets/index.json`, do seznamu souborů balíčku města (`specs/cities.md`) a do `assets/LICENSES.md`. Nové verze balíčků: `metro bundles publish` a `city_bundles.lock`.
 - **`design/tokens.json`** → `color.city.<id>`: nové klíče z kap. 4.4, 4.5 a akcenty fasád a střech; `color.weather.<skin>`. **OVĚŘ** pravidla `metro validate` pro klíče `color.city.*` a rozsahy odstínů vody a zeleně; nové klíče tam doplň.
 - **`content/tuning.yaml`** → `look` (společná čísla, přepínače po městech a vrstvách), `weather.weights`, `quality.*`.
 - **`i18n/`**: nové texty počasí. **`parity.yaml`**: nové položky od F-238, jedna na fázi.
@@ -406,15 +424,15 @@ Města ve stejné skupině se musí lišit aspoň ve **třech** sloupcích. `met
 
 | Fáze | Co | Města | Hotovo, když |
 |---|---|---|---|
-| K0 | `specs/citylook.md`, schéma `looks.yaml`, validace, generování. Zkouška techniky fasád (tři pásy, dvě vrstvy, víc rodin) na Havaně v obou klientech a všech pohledech, s měřením. | Havana | Technika je vybraná a zapsaná v `plans/M29_TVAR_MESTA.md` s naměřenými časy snímku. |
+| K0 | `specs/citylook.md`, schéma `looks.yaml`, validace, generování. Zkouška techniky fasád (tři pásy, oba režimy barvy, víc rodin) na Havaně v obou klientech a všech pohledech, s měřením. **Vzorek obrázků:** jeden archetyp Havany (`arcade`: `body`, `ground`, `crown`) a jeden materiál střechy, poslat Ol1novi. | Havana | Technika je vybraná a zapsaná v `plans/M29_TVAR_MESTA.md` s naměřenými časy snímku. Vzorek má Ol1n; do jeho slova se další obrázky nevyrábějí, K1 běží dál. |
 | K1 | Ovzduší a světlo (4.4). | všech 22 | Tabule „vzduch“: stejný záběr Za autem a shora ve 22 městech; přepínač vrací dnešní obraz. |
-| K2 | Střechy (4.3). | pilot 5 | Shora je pět pilotních měst rozeznat bez památek. |
-| K3 | Fasády (4.2). | pilot 5 | Za autem a z Kokpitu má každé pilotní město 3–5 rodin se třemi pásy. |
-| — | **Style check:** tabule pilotu (kap. 10) Ol1novi. Mezitím pokračuj K4–K6, na tabuli nezávisí. | | Ol1n tabuli viděl; změny receptů zapsané. |
+| K2 | Střechy (4.3) včetně obrázků materiálů a vybavení. | pilot 5 | Shora je pět pilotních měst rozeznat bez památek. |
+| K3 | Fasády (4.2) včetně obrázků. | pilot 5 | Za autem a z Kokpitu má každé pilotní město 3–5 rodin se třemi pásy. |
+| — | **Style check:** tabule pilotu (kap. 10) Ol1novi. Mezitím pokračuj K4–K6, na tabuli nezávisí. | | Ol1n tabuli viděl; změny zapsané v `looks.yaml` a v zadání obrázků. |
 | K4 | Noc po městech (4.5). | všech 22 | Noční tabule: Havana nejtmavší, Hongkong a Tokio nejsvítivější. |
 | K5 | Podnebí (4.6). | všech 22 | `vectors/weather.json` beze změny prochází; nové vzhledy a texty v obou klientech. |
 | K6 | Zeleň (4.7) a vzdušná vrstva (4.8, první odstavec). | všech 22 | Tvary korun shora i ve 3D; ptáci, plátky, pára, sprška, třpyt podle karet. |
-| K7 | Střechy a fasády pro zbylých 17 měst podle karet a výsledku style checku. | 17 | Všech 22 měst má recept; `metro validate` hlídá skupiny z kap. 6. |
+| K7 | Střechy a fasády pro zbylých 17 měst podle karet a výsledku style checku; obrázky po skupinách z kap. 6, jedna dávka na skupinu. | 17 | Všech 22 měst má popis a obrázky; `metro validate` hlídá skupiny z kap. 6. |
 | K8 | Detaily ulice (4.8, druhý odstavec): dráty, tabule, praporky, markýzy, slunečníky, oblečení chodců, žlutá čára u obrubníku, kanálky, promenáda. | podle karet | Každý detail má přepínač a drží rozpočet. |
 | K9 | Akceptace (kap. 10), `docs/citylook.md` s tabulí, build testerům. | | Kap. 10 splněná. |
 
@@ -429,29 +447,32 @@ Po K1 a po K3 vydej build testerům (bez dotazu, `~/.claude/shared/stores.md`).
 5. **Výkon:** kap. 11.
 6. **Vypnutí:** `look.enabled: false` dá obraz shodný s dneškem (porovnání snímků před a po ve W).
 7. Gate repa zelená, parita F-238+ hotová v obou klientech.
+8. **Obrázky:** žádný nemá text, číslice ani logo; dlaždice navazují (náhled 2 × 2); balíček města přibral nejvýš `look.bundle_max_mb`.
 
 ## 11. Výkon a vypínání
 
 - Rozpočet jako u textur povrchů (`specs/style.md` v3): čas snímku p99 na referenčních telefonech nejvýš o 10 % horší než s `look.enabled: false`, 60 fps drží, 120 Hz tam, kde držel dřív. Měř stávajícím benchem (`specs/bench.md`).
 - Žádný nový průchod přes celou obrazovku kromě závoje a nádechu, a ten sdílí průchod s počasím.
-- Textury fasád a střech se kreslí jednou při načtení města; paměť GPU nejvýš 8 MB na město. Jiné město = staré textury se uvolní.
+- Obrázky fasád a střech se načítají s městem, noční sada až při prvním přepnutí na noc. Paměť GPU nejvýš 32 MB na město při `tex_px` 512 a 8 MB při 256. Jiné město = staré textury se uvolní.
+- Na disku nejvýš 3 MB na město (`look.bundle_max_mb`), všech 22 měst do 60 MB.
 - Vybavení střech a vzdušná vrstva jsou instance se stropy z kap. 7; nic se nealokuje za snímek.
-- Úrovně `quality`: `low` vypíná vybavení střech, vzdušnou vrstvu, vrstvu `accent` a detaily ulice a bere `tex_px` 128; `medium` vypíná detaily ulice; pojistka CPU vypíná i opar na blízkém světě.
+- Úrovně `quality`: `low` vypíná vybavení střech, vzdušnou vrstvu, vrstvu `accent` a detaily ulice a bere `tex_px` 256; `medium` vypíná detaily ulice; pojistka CPU vypíná i opar na blízkém světě.
 
 ## 12. Mimo tento plán (náměty na později)
 
 - **Zvuk města:** racci, cikády, klaksony, zvonky tramvají jako tichý podkres po městech.
 - **Sněhová pokrývka** v Moskvě (bílé střechy a parky), roční doby, soumrak jako třetí denní doba.
 - **Skutečné sedlové střechy** jako geometrie a nová data budov v balíčku (druh, materiál střechy z Overture).
-- **Malované textury** z generátoru (viz otázka 1).
 - Hustota provozu, podíl skútrů a troubení po městech; tvary lamp a mobiliáře.
 
-## 13. Otevřené otázky pro Ol1na
+## 13. Odpovědi Ol1na (2026-12-24)
 
-Dokud Ol1n neodpoví, platí první volba; výjimkou je otázka 2.
+| # | Otázka | Odpověď |
+|---|---|---|
+| 1 | Fasády a střechy kreslené kódem, nebo malované obrázky z generátoru? | **Obrázky z generátoru** (T2, kap. 4.9). |
+| 2 | Smí mít část stromů barvu květů? | **Ano** (T10). |
+| 3 | Moskva: déšť kreslený jako sníh? | **Jen padající vločky.** Sněhová pokrývka ne (kap. 12). |
+| 4 | Neformální zástavba jako součást vzhledu? | **Ano** (T14). |
+| 5 | Pilot na pěti městech a zbytek až po Ol1nově pohledu? | **Ano** (T11). |
 
-1. Fasády a střechy kreslené kódem v plochém stylu hry, nebo malované obrázky z generátoru? **a) kódem** / b) obrázky.
-2. Smí mít část stromů barvu květů (růžová v Tokiu, fialová v Buenos Aires, žlutá v Soulu), i když dnes je zeleň ve všech městech stejná? **ano** / ne. Do odpovědi se kvetoucí koruny nedělají.
-3. Moskva: déšť kreslený jako sníh? **a) jen padající vločky** / b) i bílé střechy a parky / c) nechat déšť.
-4. Neformální zástavba jako součást vzhledu (holá cihla na svazích Ria, modré plachty v Bombaji, cihla ve skeletu v Káhiře)? **ano** / ne.
-5. Pilot na pěti městech (Sydney, Bombaj, Jakarta, Miami, Havana) a teprve po tvém pohledu zbytek? **ano** / ne, rovnou všechna.
+Na Ol1na čekají už jen dvě věci z fází: vzorek obrázků z K0 a style check po K3.
