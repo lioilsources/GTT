@@ -1,3 +1,4 @@
+import { facadeWalls, plainUv, type FacadeSet } from './facades';
 import { GroundKind } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
@@ -613,16 +614,18 @@ export const NEON_UV = 32 / TEX_SIZE;
  * Building masses of one chunk in true 3D at the display height z = H·(1 − 1/s(h)) (DUALSTACK 6.2),
  * so a camera at H straight above gives the same image as the 2.5D extrusion of client F.
  */
-export function buildingTris(c: ChunkData, pal: Palette, tuning: Tuning, out: Tris, relief = true): void {
+export function buildingTris(c: ChunkData, pal: Palette, tuning: Tuning, out: Tris, relief = true, facades: FacadeSet | null = null): void {
   const H = cameraHeight(tuning);
-  for (const b of c.buildings) building(b, pal, tuning, H, out, relief);
+  for (const b of c.buildings) building(b, pal, tuning, H, out, relief, facades);
 }
+
+const WHITE: Rgba = [1, 1, 1, 1];
 
 function shade(c: Rgba, k: number): Rgba {
   return [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k), 1];
 }
 
-function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out: Tris, relief: boolean): void {
+function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out: Tris, relief: boolean, facades: FacadeSet | null): void {
   // On relief the mass stands on base_z, the lowest terrain under it (specs/terrain.md): the wall
   // on the uphill side reaches below the terrain.
   const zBase = relief ? (b.baseZ ?? 0) : 0;
@@ -633,8 +636,10 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   const uOff = ((b.seed >> 16) & 0xff) / TEX_SIZE;
   const vBot = b.minHeight * V_PER_M, vTop = b.height * V_PER_M;
   const xy = b.xy;
+  // Painted facades (specs/citylook.md v3): the wall colour is in the atlas, the vertex carries the light.
+  if (facades) facadeWalls(b, facades, z0, z1, (nx, ny) => (pal.night ? shade(WHITE, jitter) : litWall(WHITE, pal, nx, ny, jitter)), out);
   let start = 0;
-  for (const end of b.ringEnds) {
+  for (const end of facades ? [] : b.ringEnds) {
     for (let i = start; i < end; i++) {
       const j = i + 1 < end ? i + 1 : start;
       const ax = xy[2 * i]!, ay = xy[2 * i + 1]!, bx = xy[2 * j]!, by = xy[2 * j + 1]!;
@@ -659,22 +664,24 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   // Style A (specs/style.md v2): a flat light roof with a parapet band; landmarks keep v1.
   const flat = b.landmark <= 0 && pal.roof !== undefined && pal.roofEdge !== undefined;
   const roofC = flat ? litRoof(pal.roof!, pal, jitter) : b.landmark > 0 ? shade(base, pal.roofLight * jitter) : litRoof(base, pal, pal.roofLight * jitter);
+  const [ru, rv] = facades ? plainUv(facades.layout, false) : [ROOF_UV, ROOF_UV];
   const rb = out.vertexCount;
   // Surface texture (specs/style.md v3): roofs of ordinary buildings; landmarks and the parapet stay plain.
   out.kind = b.landmark > 0 ? SURFACE_NONE : SURFACE_ROOF;
-  for (let i = 0; i < b.xy.length / 2; i++) out.vertex(xy[2 * i]!, xy[2 * i + 1]!, z1, roofC, ROOF_UV, ROOF_UV);
+  for (let i = 0; i < b.xy.length / 2; i++) out.vertex(xy[2 * i]!, xy[2 * i + 1]!, z1, roofC, ru, rv);
   out.kind = SURFACE_NONE;
   for (let k = 0; k + 2 < b.roof.length; k += 3) out.tri(rb + b.roof[k]!, rb + b.roof[k + 1]!, rb + b.roof[k + 2]!);
-  if (flat) roofEdgeTris(b, tuning.style.roofEdgeM, z1 + Z.roofEdgeLift, pal.roofEdge!, out);
+  if (flat) roofEdgeTris(b, tuning.style.roofEdgeM, z1 + Z.roofEdgeLift, pal.roofEdge!, out, ru, rv);
   const neon = neonOf(pal, b);
-  if (neon) neonTris(b, pal.nightLook!.neonEdge, z0, z1, neon, out);
+  const [nu, nv] = facades ? plainUv(facades.layout, true) : [NEON_UV, NEON_UV];
+  if (neon) neonTris(b, pal.nightLook!.neonEdge, z0, z1, neon, out, nu, nv);
 }
 
 /**
  * Parapet band (specs/style.md v2 "Střechy"): along every ring edge a strip [w] wide on the inner
  * side (left of the edge: rings are CCW outer, CW courtyards). Corners need not meet exactly.
  */
-export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, out: Tris, uv = ROOF_UV): void {
+export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, out: Tris, tu = ROOF_UV, tv = tu): void {
   if (w <= 0) return;
   const xy = b.xy;
   let start = 0;
@@ -685,10 +692,10 @@ export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, o
       const len = Math.hypot(bx - ax, by - ay);
       if (len < 0.05) continue;
       const nx = (-(by - ay) / len) * w, ny = ((bx - ax) / len) * w;
-      const v0 = out.vertex(ax, ay, h, col, uv, uv);
-      const v1 = out.vertex(bx, by, h, col, uv, uv);
-      const v2 = out.vertex(bx + nx, by + ny, h, col, uv, uv);
-      const v3 = out.vertex(ax + nx, ay + ny, h, col, uv, uv);
+      const v0 = out.vertex(ax, ay, h, col, tu, tv);
+      const v1 = out.vertex(bx, by, h, col, tu, tv);
+      const v2 = out.vertex(bx + nx, by + ny, h, col, tu, tv);
+      const v3 = out.vertex(ax + nx, ay + ny, h, col, tu, tv);
       out.tri(v0, v1, v2);
       out.tri(v0, v2, v3);
     }
@@ -697,8 +704,8 @@ export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, o
 }
 
 /** Glowing crown at night (specs/citylook.md "Neon"): a band [w] wide on the roof and down the walls. */
-export function neonTris(b: BuildingData, w: number, z0: number, z1: number, col: Rgba, out: Tris): void {
-  roofEdgeTris(b, w, z1 + Z.roofEdgeLift, col, out, NEON_UV);
+export function neonTris(b: BuildingData, w: number, z0: number, z1: number, col: Rgba, out: Tris, tu = NEON_UV, tv = tu): void {
+  roofEdgeTris(b, w, z1 + Z.roofEdgeLift, col, out, tu, tv);
   const xy = b.xy, zb = Math.max(z0, z1 - w);
   let start = 0;
   for (const end of b.ringEnds) {
@@ -708,8 +715,8 @@ export function neonTris(b: BuildingData, w: number, z0: number, z1: number, col
       if (len < 0.05) continue;
       // A little in front of the wall.
       const ox = ((by - ay) / len) * 0.08, oy = (-(bx - ax) / len) * 0.08;
-      const v0 = out.vertex(ax + ox, ay + oy, zb, col, NEON_UV, NEON_UV), v1 = out.vertex(bx + ox, by + oy, zb, col, NEON_UV, NEON_UV);
-      const v2 = out.vertex(bx + ox, by + oy, z1, col, NEON_UV, NEON_UV), v3 = out.vertex(ax + ox, ay + oy, z1, col, NEON_UV, NEON_UV);
+      const v0 = out.vertex(ax + ox, ay + oy, zb, col, tu, tv), v1 = out.vertex(bx + ox, by + oy, zb, col, tu, tv);
+      const v2 = out.vertex(bx + ox, by + oy, z1, col, tu, tv), v3 = out.vertex(ax + ox, ay + oy, z1, col, tu, tv);
       out.idx.push(v0, v2, v1, v0, v3, v2);
     }
     start = end;
