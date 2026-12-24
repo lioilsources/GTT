@@ -769,7 +769,8 @@ items:
      evidence: "P0 damage/hp/hit a nárazy v aiPos (vectors/race.json), W #804/#815, F #810/#820: tělesa jezdců, derby lidí Spolu, pruh poškození, přeškrtnutí ve věži, toasty, sestřely, trofeje Demolice a Bez škrábnutí (#818, #819); scénář scenarios/race/derby_wreck v obou klientech; R6 doladil poškození (dmg_per_dms 3)"}
   # ---------- M29 – Tvář města (plans/M29_TVAR_MESTA.md, Prompts/11)
   - {id: M29-K0, milestone: M29, name: "specifikace citylook, technika fasád na Havaně, vzorek obrázků pro Ol1na", size: L, status: wip, started: 2026-12-24T03:05}
-  - {id: M29-K1, milestone: M29, name: "ovzduší a světlo, všech 22 měst (F-238)", size: M, status: wip, started: 2026-12-24T03:05}
+  - {id: M29-K1, milestone: M29, name: "ovzduší a světlo, všech 22 měst (F-238)", size: M, status: "čeká na Ol1na", started: 2026-12-24T03:05, done: 2026-12-24T04:10,
+     evidence: "specs/citylook.md v1, web/test/citylook.test.ts, packages/world_engine/test/citylook_test.dart; srovnávací tabule web/scripts/lookBoard.ts (s --off obraz bez tváře města); na Ol1novi: pohled na telefonu, čas snímku na telefonech neměřen"}
   - {id: M29-K2, milestone: M29, name: "střechy: materiály, sedlové stínování, vybavení (pilot 5 měst)", size: L, status: todo}
   - {id: M29-K3, milestone: M29, name: "fasády z obrázků, tři pásy (pilot 5 měst)", size: L, status: todo}
   - {id: M29-K4, milestone: M29, name: "noc po městech", size: M, status: todo}
