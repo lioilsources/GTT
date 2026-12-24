@@ -25,10 +25,10 @@ packs:
         sha256: 2d522089e9aae5272f36794d44888813999cc7b19ea8413cb22865e6b3251b2f
         overture_release: 2026-11-18.0
     havana:
-        version: 52eed426ddfb
-        tag: pack-havana-52eed426ddfb
-        asset: havana-52eed426ddfb.tar.gz
-        sha256: 52eed426ddfbb2c7f7b0307fcdefe597d1c70e9b63ab85f83d6f4adfc0557549
+        version: 5538d6ea607b
+        tag: pack-havana-5538d6ea607b
+        asset: havana-5538d6ea607b.tar.gz
+        sha256: 5538d6ea607b72f2737de45a8b2ed73eaef1d0aeb629809bd7520272dcbbf7e1
         overture_release: 2026-11-18.0
     hongkong:
         version: ecc14fe4db98
