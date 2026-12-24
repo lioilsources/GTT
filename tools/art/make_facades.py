@@ -2,9 +2,9 @@
 """GTT facades, roof materials and roof items (plan 11 ch. 4.9, specs/citylook.md): JSONL for run_board.py.
 Three pieces per archetype: body (upper storeys), ground and crown; roof materials and items seen from
 straight above. Style strings and palettes follow specs/style.md; no text, numbers, logos, flags or people (R10).
-  python3 make_facades.py havana_sample | pilot | roofs | items | rest
+  python3 make_facades.py havana_sample | pilot | roofs | items | rest | fix
 Seeds: Havana sample 2401-2403, pilot 2411-2412, roofs 2421-2422, items 2431-2432,
-the other 17 cities 2511-2512 and their roofs 2521-2522. Picked pictures and cuts: content/looks.yaml."""
+the other 17 cities 2511-2512 and their roofs 2521-2522, repairs 2531-2532 and 2541-2542. Picked pictures and cuts: content/looks.yaml."""
 import json, sys
 
 FLAT = ("flat even neutral lighting, no cast shadows, straight-on orthographic elevation, perfectly vertical and "
@@ -311,6 +311,39 @@ REST_ROOFS = {
 }
 
 
+FIX_CROWNS = ["nyc/limestone", "tokyo/tile", "tokyo/mansion", "tokyo/house", "moscow/stalinist", "moscow/panel", "istanbul/timber",
+              "istanbul/concrete", "rio/modern", "rio/hillside", "hongkong/tower", "london/victorian", "berlin/altbau", "berlin/plattenbau",
+              "rome/house", "rome/travertine", "tehran/stone", "buenosaires/propiedad", "buenosaires/caminito", "mexicocity/deco",
+              "bangkok/teak", "cairo/redbrick", "cairo/concrete", "seoul/villa", "seoul/hanok"]
+FIX_WALLS = {
+ "nyc/limestone": "only pale cream limestone and dark blue-grey windows, no brick, no red",
+ "nyc/glass": "only blue-grey glass and dark steel, no brick, no red",
+ "london/portland": "only pale grey-white stone and dark windows, no brick, no yellow, no red",
+ "london/glass": "only cool green-grey glass and silver metal, no brick, no yellow, no red",
+ "hongkong/glass": "only silver-grey metal and jade green glass, no pink",
+ "moscow/glass": "only dark blue glass, copper-tinted glass and silver metal, no orange wall",
+}
+FIX_ROOFS = {
+ "nyc/tar": "dark grey tar roofing felt in wide straight strips with thin silver seams and a few square patches",
+ "nyc/gravel": "fine pale grey gravel, even, with a few darker stones",
+ "prague/tile": "overlapping rows of flat red-orange clay roof tiles with rounded lower ends, straight horizontal rows",
+ "tokyo/concrete": "smooth pale grey painted concrete with thin straight square joints",
+ "tokyo/tile": "overlapping rows of blue-grey glazed curved roof tiles, straight horizontal rows",
+ "moscow/metal": "grey painted sheet metal with straight vertical standing seams and a few small rust spots",
+ "istanbul/tile": "overlapping rows of weathered brown and orange curved clay roof tiles running straight from top to bottom",
+ "rio/fibre": "pale grey corrugated sheets with straight vertical waves, a few darker sheets",
+ "hongkong/red": "dull red-brown painted concrete with worn paler patches and thin square joints",
+ "paris/zinc": "blue-grey zinc sheets with straight vertical standing seams, slightly varied tones",
+ "london/slate": "dark blue-grey slate tiles in straight overlapping horizontal rows",
+ "berlin/bitumen": "mid grey bitumen felt in wide straight vertical strips with thin dark seams",
+ "rome/tile": "overlapping rows of old curved clay roof tiles running straight from top to bottom, ochre, pink and brown tones",
+ "tehran/plaster": "smooth pale sand-coloured mud plaster with fine cracks",
+ "mexicocity/painted": "brick-red painted concrete with worn pale patches and thin square joints",
+ "bangkok/metal": "corrugated metal sheets with straight vertical ridges in faded green and grey with rust spots",
+ "cairo/dust": "dusty beige concrete with fine sand and thin square joints",
+ "seoul/green": "bright green painted waterproof coating on flat concrete with worn paler patches and thin straight joints",
+ "seoul/giwa": "overlapping rows of dark grey curved clay roof tiles running straight from top to bottom",
+}
 WALL_WORDS = "the plaster wall is a plain neutral very light grey, only the listed details have colour"
 NEG_REST = NEG + ", pennant, flagpole, tower, spire, water, boat, sidewalk, kerb, hex code, colour code"
 CROWN = ("wide flat frontal strip of the uppermost edge of a wall only, one long straight band of the same height across the "
@@ -352,6 +385,23 @@ def main():
             emit(f"{city}/roof/{mat}", 1024, 1024, (2521, 2522),
                  f"flat repeating wallpaper pattern filling the whole square and continuing past every edge: {text}. Seen exactly "
                  f"from the front, even neutral lighting, no shadows, no depth, no border. Style: painted flat vector illustration, {REST_STYLE[city]}.", TOP_NEG)
+    elif what == "fix":
+        plain = f"painted flat vector illustration, flat colour fills, {PAINTED}"
+        # A row of windows under the edge keeps the picture frontal; only the top part is used.
+        for key in FIX_CROWNS:
+            tint, subject, body, ground, crown = REST[key]
+            wall = f"; {WALL_WORDS}" if tint == "wall" else ""
+            emit(f"{key}/crown", 1024, 512, (2531, 2532),
+                 f"straight frontal elevation of the top storey and the roof edge of {subject}, repeating to the left and right: at the "
+                 f"bottom one row of four equal windows ({body}), above them {crown}{wall}. Style: {plain}. {NOSIGN}. {FLAT}.", NEG_REST)
+        for key, colours in FIX_WALLS.items():
+            tint, subject, body, ground, crown = REST[key]
+            emit(f"{key}/body", 1024, 1024, (2531, 2532), f"{B} {subject}: {GRID}; {body}; {colours}. Style: {plain}. {NOSIGN}. {FLAT}.", NEG_REST)
+            emit(f"{key}/ground", 1024, 512, (2531, 2532), f"{G} {subject}: exactly four equal bays; {ground}; {colours}. Style: {plain}. {NOSIGN}. {FLAT}.", NEG_REST)
+        for key, text in FIX_ROOFS.items():
+            emit(key.replace("/", "/roof/"), 1024, 1024, (2541, 2542),
+                 f"seamless tileable flat surface pattern, a plain material swatch filling the whole square edge to edge: {text}. "
+                 f"Orthographic flat texture seen exactly from the front, even neutral lighting, no shadows, no depth. Style: {plain}.", TOP_NEG + ", frame, border, picture in picture, plants, palm")
     elif what == "items":
         for key, text in ITEMS.items():
             emit(f"items/{key}", 1024, 1024, (2431, 2432),
