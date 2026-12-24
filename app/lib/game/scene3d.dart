@@ -340,13 +340,14 @@ class Scene3D {
     _buildDynamic(pal, cockpit: cockpit, inTunnel: inTunnel);
     _marks(car.x + fx * _marksM * 0.3, car.y + fy * _marksM * 0.3);
     final night = pal.night;
-    final horizon = ui.Color(night ? Tokens.colorWorldSkyNightHorizon : Tokens.colorWorldSkyHorizon);
+    final air = pal.air;
+    final horizon = pal.horizon;
     _far.clear();
     // Not in a tunnel; the top view never comes here.
     farTriangles = inTunnel || _farScenery.isEmpty
         ? 0
         : _farScenery.build(_far, pal, view.pose.eye, car.x, car.y, game.drive.time, horizon, game.city.terrain.terrainAt);
-    final zenith = ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
+    final zenith = air?.zenith ?? ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
     final zc = carZ();
     final facade = night ? _nightTex : _dayTex;
     if (facade == null) return false;
@@ -357,6 +358,9 @@ class Scene3D {
       view: view,
       car: P3(car.x, car.y, zc + 1),
       fogColor: horizon,
+      // The city's haze lies over the whole world (specs/citylook.md), else only on the far ring.
+      fogStart: air != null && q.haze ? air.start : fogStartM,
+      fogEnd: air != null && q.haze ? air.end : fogEndM,
       fade: !cockpit,
       ground: ground,
       stacks: stacks,
@@ -397,7 +401,9 @@ class Scene3D {
     if (inTunnel) {
       canvas.drawRect(Offset.zero & size, _sky..shader = null..color = const ui.Color(Tokens.colorWorldTunnelShade).withValues(alpha: 1));
     } else {
-      _sky.shader = ui.Gradient.linear(Offset.zero, Offset(0, hy), [zenith, horizon]);
+      _sky.shader = air == null
+          ? ui.Gradient.linear(Offset.zero, Offset(0, hy), [zenith, horizon])
+          : ui.Gradient.linear(Offset.zero, Offset(0, hy), [zenith, air.horizon, horizon], const [0, 0.88, 1]);
       canvas.drawRect(Offset.zero & size, _sky);
     }
     canvas.drawImageRect(
@@ -461,7 +467,7 @@ class Scene3D {
       // Style A cast shadows as from above (specs/style.md v2, "Šikmé pohledy"), by day only.
       castShadows: shadowColor == null
           ? const []
-          : c.shadows(dirX: sd.$1, dirY: sd.$2, ratio: t.style.shadowRatio, maxM: t.style.shadowMaxM),
+          : c.shadows(dirX: sd.$1, dirY: sd.$2, ratio: pal.air?.shadowRatio ?? t.style.shadowRatio, maxM: t.style.shadowMaxM),
       castShadowColor: shadowColor,
     );
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);

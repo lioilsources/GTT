@@ -2,6 +2,7 @@
 library;
 
 export 'core.dart';
+export 'src/air.dart';
 export 'src/asset_source.dart';
 export 'src/camera.dart';
 export 'src/extrusion.dart';
