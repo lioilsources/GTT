@@ -1725,3 +1725,10 @@
   lead: web
   flutter: done
   web: done
+- id: F-244
+  name: "Vozidla stojí na vyšší z překrytých silnic, zaparkovaná auta na silnici"
+  level: P2
+  spec: specs/traffic.md@11
+  lead: flutter
+  flutter: todo
+  web: todo
