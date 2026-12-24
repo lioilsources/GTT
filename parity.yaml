@@ -1704,3 +1704,10 @@
   lead: web
   flutter: done
   web: done
+- id: F-241
+  name: "Malované fasády měst: atlas, druhy budov podle výšky, plochy a čtvrti, přízemí, patra a koruna, noční okna"
+  level: P2
+  spec: specs/citylook.md@3
+  lead: web
+  flutter: todo
+  web: todo

@@ -772,7 +772,7 @@ items:
   - {id: M29-K1, milestone: M29, name: "ovzduší a světlo, všech 22 měst (F-238)", size: M, status: "čeká na Ol1na", started: 2026-12-24T03:05, done: 2026-12-24T03:33,
      evidence: "specs/citylook.md v1, web/test/citylook.test.ts, packages/world_engine/test/citylook_test.dart; srovnávací tabule web/scripts/lookBoard.ts (s --off obraz bez tváře města); na Ol1novi: pohled na telefonu, čas snímku na telefonech neměřen"}
   - {id: M29-K2, milestone: M29, name: "střechy: materiály, sedlové stínování, vybavení (pilot 5 měst)", size: L, status: todo}
-  - {id: M29-K3, milestone: M29, name: "fasády z obrázků, tři pásy (pilot 5 měst)", size: L, status: todo}
+  - {id: M29-K3, milestone: M29, name: "fasády z obrázků, tři pásy (pilot 5 měst)", size: L, status: wip, started: 2026-12-24T05:25}
   - {id: M29-K4, milestone: M29, name: "noc po městech", size: M, status: "čeká na Ol1na", started: 2026-12-24T04:10, done: 2026-12-24T05:12,
      evidence: "specs/citylook.md v2 „Noc“, web/test/citylook.test.ts, packages/world_engine/test/citylook_test.dart, noční tabule web/scripts/lookBoard.ts --night; vzdálené domy v noci už nejsou krémově světlé; na Ol1novi: pohled na telefonu"}
   - {id: M29-K5, milestone: M29, name: "podnebí: váhy a vzhled počasí po městech", size: M, status: "čeká na Ol1na", started: 2026-12-24T04:10, done: 2026-12-24T05:12,

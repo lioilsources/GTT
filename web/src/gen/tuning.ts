@@ -8521,11 +8521,14 @@ export class TuningLook {
   readonly air: TuningLookAir;
   /** specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night */
   readonly night: TuningLookNight;
+  /** specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/ */
+  readonly facade: TuningLookFacade;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.air = new TuningLookAir(r.sub('air'));
     this.night = new TuningLookNight(r.sub('night'));
+    this.facade = new TuningLookFacade(r.sub('facade'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8533,6 +8536,7 @@ export class TuningLook {
       enabled: this.enabled,
       air: this.air.toJson(),
       night: this.night.toJson(),
+      facade: this.facade.toJson(),
     };
   }
 }
@@ -9272,6 +9276,39 @@ export class TuningLookNightNeonShare {
   }
 
   static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/ */
+export class TuningLookFacade {
+  enabled: boolean;
+  /** height classes: low under this, high from high_m, mid between */
+  lowM: number;
+  highM: number;
+  /** a wide low building is a hall */
+  hallAreaM2: number;
+  hallMaxHM: number;
+  /** a wall at least this many bays long gets a whole number of bays */
+  snapMin: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.lowM = r.d('low_m');
+    this.highM = r.d('high_m');
+    this.hallAreaM2 = r.d('hall_area_m2');
+    this.hallMaxHM = r.d('hall_max_h_m');
+    this.snapMin = r.d('snap_min');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      low_m: this.lowM,
+      high_m: this.highM,
+      hall_area_m2: this.hallAreaM2,
+      hall_max_h_m: this.hallMaxHM,
+      snap_min: this.snapMin,
+    };
+  }
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

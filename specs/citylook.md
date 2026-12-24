@@ -1,8 +1,8 @@
 # Tvář města: ovzduší a světlo
 
-**version: 2** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+**version: 3** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
 plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1),
-F-239 (noc, v2), F-240 (podnebí, v2)
+F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3)
 
 ## Účel
 Každé město má mít vlastní pocit, ne jen vlastní památky. Styly a palety `specs/style.md` zůstávají
@@ -73,6 +73,32 @@ Pravidla P0 (`specs/weather.md`) a vektory se nemění: druhy zůstávají `clea
   má v HUD vlastní ikonu vločky, ostatní dosavadní ikony.
 - Město s vahami, kde je nenulové jen `clear`, zůstává po celou dobu jasné (zatím žádné).
 
+## Fasády (v3)
+Malované fasády města místo společné mřížky oken. Platí ve dne i v noci, když `look.enabled` a
+`look.facade.enabled` a balíček má `assets/cities/<id>/facade/{layout.json, day.webp, night.webp}`.
+Jinak (i než se načtou) kreslí klient dosavadní texturu oken.
+- **Atlas** vyrábí `tools/art/facade_atlas.py` z `content/looks.yaml`, palety a vybraných obrázků
+  (`tools/art/facades_pick.json`). Je to jedna textura: vodorovně se opakuje
+  (`u` = délka po stěně), svisle leží nad sebou **pruhy** s 8 px okrajem. Barva zdi je už namalovaná,
+  barva vrcholu nese jen osvětlení (`ambient`, slunce města, jitter), v noci jen jitter.
+- **`layout.json`** (`version` 1): `width`, `height` (px), `plain` (pruh, kde levá polovina je bílá: střechy,
+  atiky, neon; pravá polovina je v noci tmavá stěna) a `archetypes[]`: `id`, `classes`, `weight`, `districts`,
+  `tileM` (délka celé šířky v metrech), `bays` (polí na šířku), `bodyM`, `groundM`, `crownM` a `variants[]` =
+  barvy, každá s pruhy `body`, `ground`, `crown` jako `[v0, v1]` v px shora.
+- **Výběr** (čistá funkce, oba klienti stejně, `web/test/facades.test.ts` a `facades_test.dart` mají stejné příklady):
+  `a` = plocha vnějšího prstence, `h` = výška. Třída `hall`, když `a ≥ hall_area_m2` a `h ≤ hall_max_h_m`,
+  jinak `low` (`h < low_m`), `high` (`h ≥ high_m`), `mid`. Kandidáti = archetypy s touto třídou, jejichž `districts`
+  je prázdné nebo obsahuje čtvrť středu půdorysu (`manifest.districts`); bez kandidátů všechny archetypy bez
+  čtvrti, jinak první. Los `r = ((seed >> 24) & 255) · Σ váhy / 256` jde kandidáty popořadě. Barva =
+  `variants[seed mod počet]`. Stejně se vybere i památka bez modelu.
+- **Stěna** odshora: koruna `crownM`, tělo, přízemí `groundM` (jen část stojící na zemi, `min_height ≤ 0,5`).
+  Stěna nižší než `groundM + crownM + bodyM / 2` má jen tělo. Tělo se opakuje `max(1, round(výška / bodyM))`×
+  a roztáhne se na celý počet. Hranice pruhů leží na zobrazené výšce ve stejném poměru jako na skutečné.
+- **Vodorovně:** pole široké `tileM / bays`. Stěna dlouhá aspoň `snap_min` pole má celý počet polí
+  `max(1, round(délka / pole))` a začíná polem `(seed >> 16) & 3`; kratší (oblouky, zkosení) navazuje podle délky.
+- Modely památek, jejich střešní plány a vzdálený prstenec se nemění.
+- Vzory v noci: svítí `look.night.lit` polí těla, vybraných při výrobě atlasu.
+
 ## Hraniční případy
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
@@ -83,3 +109,4 @@ Pravidla P0 (`specs/weather.md`) a vektory se nemění: druhy zůstávají `clea
 ## Změny verzí
 - 1 – ovzduší a světlo: obloha, opar celého světa, závoj, `ambient`, barva slunce, délka stínů.
 - 2 – noc: nádech, podíl a barvy oken, lampy, neonové koruny; podnebí: váhy a vzhled počasí po městech.
+- 3 – malované fasády: atlas města, druhy budov podle výšky, plochy a čtvrti, přízemí, patra a koruna.
