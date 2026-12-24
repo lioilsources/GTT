@@ -12,6 +12,7 @@ import 'palette.dart';
 import 'relief_mesh.dart';
 import 'terrain.dart';
 import 'tuning.dart';
+import 'tree_shapes.dart';
 
 /// Water and green from above for client F (specs/nature.md "Vykreslení shora", P2): green fills by
 /// class, water by class with the shore band and the bank line, trunks on the ground and crowns at
@@ -242,6 +243,9 @@ class TreeBatch {
 
   int drawn = 0;
 
+  /// Shapes of the city (specs/citylook.md v4); null = round crowns.
+  TreeLook? look;
+
   /// Trees within [radius] of the vanishing point, at most [cap] (the nearest), without [hidden].
   void collect(NatureMap nature, double vx, double vy, double radius, int cap, bool Function(Tree)? hidden) {
     _trees.clear();
@@ -321,7 +325,7 @@ class TreeBatch {
     Tuning t,
   ) {
     if (_order.isEmpty) return null;
-    final base = pal.night ? pal.park : const ui.Color(Tokens.colorGreenCrown);
+    final bases = [for (final k in TreeKind.values) pal.night ? pal.park : TreeLook.crownColor(look, k)];
     final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
     final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
     final fadeR = t.nature.crownFade.radiusM, woodR = t.flow.forest.crownFadeRadiusM;
@@ -329,14 +333,16 @@ class TreeBatch {
     final maxR = math.max(fadeR, woodR);
     var nv = 0, ni = 0;
     for (final i in _order) {
-      final s = _trees[i].size;
-      nv += crownSegs[s] + 1;
-      ni += 3 * crownSegs[s];
+      final tr = _trees[i];
+      final n = TreeLook.kindOf(look, tr.jitter, tr.size).rimCount(crownSegs[tr.size]);
+      nv += n + 1;
+      ni += 3 * n;
     }
     nv = math.min(nv, 65535);
     final pos = Float32List(2 * nv), cols = Int32List(nv);
     final idx = Uint16List(ni);
     var v = 0, q = 0;
+    var base = bases[0];
     int shade(double k, (double, double, double) j, int a) {
       int ch(double c, double m) => (c * 255 * k * m).clamp(0, 255).toInt();
       return a << 24 | ch(base.r, j.$1) << 16 | ch(base.g, j.$2) << 8 | ch(base.b, j.$3);
@@ -344,7 +350,9 @@ class TreeBatch {
 
     for (final i in _order) {
       final tr = _trees[i];
-      final segs = crownSegs[tr.size];
+      final kind = TreeLook.kindOf(look, tr.jitter, tr.size);
+      final segs = kind.rimCount(crownSegs[tr.size]);
+      base = bases[kind.index];
       if (v + segs + 1 > nv) break;
       final (cr, h) = _size(tr.size, t);
       final zg = relief.on ? (terrain?.terrainAt(tr.x, tr.y) ?? 0) : 0.0;
@@ -362,16 +370,19 @@ class TreeBatch {
       }
       final j = crownJitter(tr.jitter);
       final c = v;
+      final off = kind.star == 0 ? rr * kind.r * 0.25 : 0.0;
       // Lit centre towards the sun, darker rim lit where it faces the sun.
-      pos[2 * v] = cx + ux * rr * 0.25;
-      pos[2 * v + 1] = cy + uy * rr * 0.25;
+      pos[2 * v] = cx + ux * off;
+      pos[2 * v + 1] = cy + uy * off;
       cols[v] = shade(1.18, j, a);
       v++;
       for (var k = 0; k < segs; k++) {
-        final ang = k * 2 * math.pi / segs;
+        final p = kind.rim(k, rr, segs);
+        // Stars turn with the tree, so palms in a row do not all point the same way.
+        final ang = kind.star == 0 ? p.a : p.a + tr.jitter * 0.1;
         final ca = math.cos(ang), sa = math.sin(ang);
-        pos[2 * v] = cx + rr * ca;
-        pos[2 * v + 1] = cy + rr * sa;
+        pos[2 * v] = cx + p.r * ca;
+        pos[2 * v + 1] = cy + p.r * sa;
         cols[v] = shade(0.85 + 0.12 * (ca * ux + sa * uy), j, a);
         idx[q++] = c;
         idx[q++] = c + 1 + k;

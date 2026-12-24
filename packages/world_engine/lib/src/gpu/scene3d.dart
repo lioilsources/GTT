@@ -22,6 +22,7 @@ import '../tuning.dart';
 import 'mesh3.dart';
 import '../facades.dart';
 import '../textures.dart' show neonTexPx;
+import '../tree_shapes.dart';
 
 /// Static 3D meshes of one chunk (specs/camera.md v2 "Klient F (3D)"): built once per chunk and
 /// palette, uploaded to the GPU by world3d.dart.
@@ -433,7 +434,8 @@ void addDeckSkirts(Mesh3 m, LoadedChunk c, RoadGraph graph, Palette pal) {
   };
 }
 
-/// One tree: a trunk post (when [trunk]) and a crown as a double pyramid of 6 sides.
+/// One tree: a trunk post (when [trunk]) and a crown between its lowest and top point round a rim of 6
+/// sides, or a star for palms and conifers (specs/citylook.md v4, [look] of the city).
 void addTree(
   Mesh3 m,
   Tree tr,
@@ -443,30 +445,34 @@ void addTree(
   double camH, {
   required bool trunk,
   double alpha = 1,
+  TreeLook? look,
 }) {
   final (cr, h) = treeSize(tr.size, t);
   final top = zg + displayHeight(h, t, camH);
-  final crownBot = zg + (top - zg) * 0.35;
-  final mid = crownBot + (top - crownBot) * 0.45;
+  final kind = TreeLook.kindOf(look, tr.jitter, tr.size);
+  final crownBot = zg + (top - zg) * kind.bot;
   final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
   final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
   if (trunk) {
-    final tc = pal.night ? pal.land : const ui.Color(Tokens.colorGreenTrunk);
+    final tc = pal.night
+        ? pal.land
+        : ui.Color(TreeLook.paleTrunk(look, tr.jitter) ? Tokens.colorGreenTrunkPale : Tokens.colorGreenTrunk);
     // specs/camera.md v3: a thinner post than the collision radius.
     final r = t.nature.trunkDrawRadiusM;
-    m.box(tr.x, tr.y, zg, 0, r, r, crownBot - zg + 0.5, tc, sunX: ux, sunY: uy, a: alpha);
+    m.box(tr.x, tr.y, zg, 0, r, r, crownBot - zg + (kind == TreeKind.palm ? 0 : 0.5), tc, sunX: ux, sunY: uy, a: alpha);
   }
-  final base = pal.night ? pal.park : const ui.Color(Tokens.colorGreenCrown);
+  final base = pal.night ? pal.park : TreeLook.crownColor(look, kind);
   final j = crownJitter(tr.jitter);
-  const segs = 6;
-  final topV = m.vert(tr.x, tr.y, top, 0, base.r * j.$1 * 1.15, base.g * j.$2 * 1.15, base.b * j.$3 * 1.15, alpha);
+  final segs = kind.rimCount(6);
+  final topV = m.vert(tr.x, tr.y, zg + (top - zg) * kind.top, 0, base.r * j.$1 * 1.15, base.g * j.$2 * 1.15, base.b * j.$3 * 1.15, alpha);
   final botV = m.vert(tr.x, tr.y, crownBot, 0, base.r * j.$1 * 0.7, base.g * j.$2 * 0.7, base.b * j.$3 * 0.7, alpha);
   final ring = m.vertexCount;
   for (var k = 0; k < segs; k++) {
-    final a = k * 2 * math.pi / segs + tr.jitter * 0.1;
+    final p = kind.rim(k, cr, segs);
+    final a = p.a + tr.jitter * 0.1;
     final ca = math.cos(a), sa = math.sin(a);
     final l = 0.82 + 0.18 * (ca * ux + sa * uy);
-    m.vert(tr.x + cr * ca, tr.y + cr * sa, mid, 0, base.r * j.$1 * l, base.g * j.$2 * l, base.b * j.$3 * l, alpha);
+    m.vert(tr.x + p.r * ca, tr.y + p.r * sa, zg + (top - zg) * p.z, 0, base.r * j.$1 * l, base.g * j.$2 * l, base.b * j.$3 * l, alpha);
   }
   for (var k = 0; k < segs; k++) {
     final a = ring + k, b = ring + (k + 1) % segs;
