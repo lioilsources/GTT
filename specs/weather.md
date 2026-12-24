@@ -18,7 +18,7 @@ config: {weights: [clear, rain, fog], minS, maxS}
 state:  {kind, left, changes, rng}
 ```
 - `weights` – celočíselné váhy ≥ 0 druhů v pevném pořadí `clear`, `rain`, `fog` (z tuningu
-  `weather.weight_clear`, `weight_rain`, `weight_fog`).
+  `weather.weights.<id>`; váhy a vzhled počasí po městech: `specs/citylook.md` „Podnebí“).
 - `minS ≤ maxS` – rozsah trvání jednoho počasí v sekundách (`weather.min_s`, `weather.max_s`).
 - `kind` – `clear`, `rain` nebo `fog`. `left` – sekundy do další změny. `changes` – počet změn
   od `init` (tikem i akcí `set`). `rng` – stav PRNG (`specs/prng.md`).

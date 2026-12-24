@@ -1,7 +1,8 @@
 # Tvář města: ovzduší a světlo
 
-**version: 1** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
-plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1)
+**version: 2** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1),
+F-239 (noc, v2), F-240 (podnebí, v2)
 
 ## Účel
 Každé město má mít vlastní pocit, ne jen vlastní památky. Styly a palety `specs/style.md` zůstávají
@@ -15,7 +16,7 @@ zeleň a detaily ulice přijdou ve vyšších verzích (`plans/M29_TVAR_MESTA.md
 ## Kdy platí
 - Jen ve **dne**, když `look.enabled` a `look.air.enabled` a město je v `look.air.haze_k` a má
   všechny čtyři barvy. Jinak přesně dnešní obraz (`color.world.sky`, `light.day`,
-  `style.shadow_ratio`, bez závoje). Noc se ve v1 nemění.
+  `style.shadow_ratio`, bez závoje). Noc má vlastní pravidla („Noc“ níže).
 - `h = look.air.haze_k.<id>` (0–1) říká, jak hustý vzduch město má.
 
 ## Obloha a opar (3D pohledy)
@@ -46,6 +47,31 @@ V tunelu závoj není. Déšť a mlha z počasí ho nemění.
 - **Délka stínů** = `look.air.shadow_ratio.<id>` místo `style.shadow_ratio`; strop `shadow_max_m` platí.
 - **Směr slunce se nemění** (azimut 315° je upečený ve stínování terénu a střech).
 
+## Noc (v2)
+Platí v noci, když `look.enabled` a `look.night.enabled` a město je v `look.night.lit` a má barvy
+`color.city.<id>.{nightTint, nightLitA, nightLitB, nightLamp, neon}`. Jinak společná noc.
+- **Nádech:** barvy `color.world.night` (včetně fasád, `land`, vody) a noční oblohy × `nightTint` po složkách.
+- **Okna:** noční textura oken svítí podílem `lit` (z 16 oken textury nejbližší celé číslo) v barvách od
+  `nightLitA` do `nightLitB`. Vzor je stálý, mezi klienty se nemusí shodovat.
+- **Lampy:** záře barvou `nightLamp` místo `color.props.lampGlow`.
+- **Neon:** budova (ne památka ani model) nižší než `neon_max_h_m` s `((wall_seed >> 24) & 255) / 256 <
+  neon_share` má podél koruny svítící pás barvy `neon[wall_seed mod počet]`: na střeše dovnitř a na
+  stěně dolů, obojí široké `neon_edge_m`. Bez textu a bez blikání. Barva svítí naplno, bez osvětlení stěny.
+- Závoj a opar z v1 v noci nejsou.
+
+## Podnebí (v2)
+Pravidla P0 (`specs/weather.md`) a vektory se nemění: druhy zůstávají `clear`, `rain`, `fog`, liší se jen jejich váhy a
+**vzhled**. Přilnavost za deště platí pro každý vzhled stejně.
+- **Déšť** kreslí `weather.rain_skins.<weather.rain_skin.<id>>` (`drops`, `len_px`, `width_px`,
+  `speed_px_s`, `angle_deg`; `wet` = ztmavení vozovky místo dřívějšího `wet_darken`): `rain`, `drizzle`
+  (mrholení), `downpour` (lijavec), `snow` (padající vločky barvou `color.weather.snow`, vozovka se
+  neztmaví, sníh na zemi neleží).
+- **Mlha** má barvu podle `weather.fog_skin.<id>`: `fog` → `color.weather.fog`, `sea`, `smog`, `dust`,
+  `haze` → `fogSea`, `fogSmog`, `fogDust`, `fogHaze`. Krytí stejné.
+- **Toast** podle vzhledu: `weatherRain|Drizzle|Downpour|Snow`, `weatherFog|Sea|Smog|Dust|Haze`. Sníh
+  má v HUD vlastní ikonu vločky, ostatní dosavadní ikony.
+- Město s vahami, kde je nenulové jen `clear`, zůstává po celou dobu jasné (zatím žádné).
+
 ## Hraniční případy
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
@@ -55,3 +81,4 @@ V tunelu závoj není. Déšť a mlha z počasí ho nemění.
 
 ## Změny verzí
 - 1 – ovzduší a světlo: obloha, opar celého světa, závoj, `ambient`, barva slunce, délka stínů.
+- 2 – noc: nádech, podíl a barvy oken, lampy, neonové koruny; podnebí: váhy a vzhled počasí po městech.

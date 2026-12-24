@@ -6943,10 +6943,16 @@ export class TuningTravel {
 export class TuningWeather {
   enabled: boolean;
   readonly cities: TuningWeatherCities;
-  /** weighted draw of the next kind (never the current one) */
+  /** until both clients read `weights` (then removed) */
   weightClear: number;
   weightRain: number;
   weightFog: number;
+  /** Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2). */
+  readonly weights: TuningWeatherWeights;
+  /** how rain looks: one of rain_skins */
+  readonly rainSkin: TuningWeatherRainSkin;
+  /** how fog looks: fog, sea, smog, dust, haze */
+  readonly fogSkin: TuningWeatherFogSkin;
   /** one weather lasts min_s..max_s game seconds */
   minS: number;
   maxS: number;
@@ -6954,12 +6960,14 @@ export class TuningWeather {
   rainGrip: number;
   /** visual cross-fade on a change */
   blendS: number;
+  /** until both clients read `rain_skins` (then removed), with the four below */
   rainDrops: number;
   rainLenPx: number;
   rainSpeedPxS: number;
   rainAngleDeg: number;
-  /** road, sidewalk and alley colour × (1 − this) when wet */
   wetDarken: number;
+  /** drops on the screen, their length, width and fall; wet = road colour × (1 − this) */
+  readonly rainSkins: TuningWeatherRainSkins;
   fogCenterAlpha: number;
   fogEdgeAlpha: number;
   /** fog ramps up from this fraction of the half diagonal */
@@ -6971,6 +6979,9 @@ export class TuningWeather {
     this.weightClear = r.i('weight_clear');
     this.weightRain = r.i('weight_rain');
     this.weightFog = r.i('weight_fog');
+    this.weights = new TuningWeatherWeights(r.sub('weights'));
+    this.rainSkin = new TuningWeatherRainSkin(r.sub('rain_skin'));
+    this.fogSkin = new TuningWeatherFogSkin(r.sub('fog_skin'));
     this.minS = r.i('min_s');
     this.maxS = r.i('max_s');
     this.rainGrip = r.d('rain_grip');
@@ -6980,6 +6991,7 @@ export class TuningWeather {
     this.rainSpeedPxS = r.d('rain_speed_px_s');
     this.rainAngleDeg = r.d('rain_angle_deg');
     this.wetDarken = r.d('wet_darken');
+    this.rainSkins = new TuningWeatherRainSkins(r.sub('rain_skins'));
     this.fogCenterAlpha = r.d('fog_center_alpha');
     this.fogEdgeAlpha = r.d('fog_edge_alpha');
     this.fogInner = r.d('fog_inner');
@@ -6992,6 +7004,9 @@ export class TuningWeather {
       weight_clear: this.weightClear,
       weight_rain: this.weightRain,
       weight_fog: this.weightFog,
+      weights: this.weights.toJson(),
+      rain_skin: this.rainSkin.toJson(),
+      fog_skin: this.fogSkin.toJson(),
       min_s: this.minS,
       max_s: this.maxS,
       rain_grip: this.rainGrip,
@@ -7001,6 +7016,7 @@ export class TuningWeather {
       rain_speed_px_s: this.rainSpeedPxS,
       rain_angle_deg: this.rainAngleDeg,
       wet_darken: this.wetDarken,
+      rain_skins: this.rainSkins.toJson(),
       fog_center_alpha: this.fogCenterAlpha,
       fog_edge_alpha: this.fogEdgeAlpha,
       fog_inner: this.fogInner,
@@ -7081,6 +7097,380 @@ export class TuningWeatherCities {
       miami: this.miami,
       cairo: this.cairo,
       seoul: this.seoul,
+    };
+  }
+}
+
+/** Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2). */
+export class TuningWeatherWeights {
+  nyc: number[];
+  prague: number[];
+  tokyo: number[];
+  moscow: number[];
+  istanbul: number[];
+  rio: number[];
+  hongkong: number[];
+  havana: number[];
+  paris: number[];
+  london: number[];
+  berlin: number[];
+  rome: number[];
+  tehran: number[];
+  jakarta: number[];
+  buenosaires: number[];
+  mexicocity: number[];
+  bangkok: number[];
+  mumbai: number[];
+  sydney: number[];
+  miami: number[];
+  cairo: number[];
+  seoul: number[];
+
+  constructor(r: R) {
+    this.nyc = r.il('nyc');
+    this.prague = r.il('prague');
+    this.tokyo = r.il('tokyo');
+    this.moscow = r.il('moscow');
+    this.istanbul = r.il('istanbul');
+    this.rio = r.il('rio');
+    this.hongkong = r.il('hongkong');
+    this.havana = r.il('havana');
+    this.paris = r.il('paris');
+    this.london = r.il('london');
+    this.berlin = r.il('berlin');
+    this.rome = r.il('rome');
+    this.tehran = r.il('tehran');
+    this.jakarta = r.il('jakarta');
+    this.buenosaires = r.il('buenosaires');
+    this.mexicocity = r.il('mexicocity');
+    this.bangkok = r.il('bangkok');
+    this.mumbai = r.il('mumbai');
+    this.sydney = r.il('sydney');
+    this.miami = r.il('miami');
+    this.cairo = r.il('cairo');
+    this.seoul = r.il('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+}
+
+/** how rain looks: one of rain_skins */
+export class TuningWeatherRainSkin {
+  nyc: string;
+  prague: string;
+  tokyo: string;
+  moscow: string;
+  istanbul: string;
+  rio: string;
+  hongkong: string;
+  havana: string;
+  paris: string;
+  london: string;
+  berlin: string;
+  rome: string;
+  tehran: string;
+  jakarta: string;
+  buenosaires: string;
+  mexicocity: string;
+  bangkok: string;
+  mumbai: string;
+  sydney: string;
+  miami: string;
+  cairo: string;
+  seoul: string;
+
+  constructor(r: R) {
+    this.nyc = r.s('nyc');
+    this.prague = r.s('prague');
+    this.tokyo = r.s('tokyo');
+    this.moscow = r.s('moscow');
+    this.istanbul = r.s('istanbul');
+    this.rio = r.s('rio');
+    this.hongkong = r.s('hongkong');
+    this.havana = r.s('havana');
+    this.paris = r.s('paris');
+    this.london = r.s('london');
+    this.berlin = r.s('berlin');
+    this.rome = r.s('rome');
+    this.tehran = r.s('tehran');
+    this.jakarta = r.s('jakarta');
+    this.buenosaires = r.s('buenosaires');
+    this.mexicocity = r.s('mexicocity');
+    this.bangkok = r.s('bangkok');
+    this.mumbai = r.s('mumbai');
+    this.sydney = r.s('sydney');
+    this.miami = r.s('miami');
+    this.cairo = r.s('cairo');
+    this.seoul = r.s('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+}
+
+/** how fog looks: fog, sea, smog, dust, haze */
+export class TuningWeatherFogSkin {
+  nyc: string;
+  prague: string;
+  tokyo: string;
+  moscow: string;
+  istanbul: string;
+  rio: string;
+  hongkong: string;
+  havana: string;
+  paris: string;
+  london: string;
+  berlin: string;
+  rome: string;
+  tehran: string;
+  jakarta: string;
+  buenosaires: string;
+  mexicocity: string;
+  bangkok: string;
+  mumbai: string;
+  sydney: string;
+  miami: string;
+  cairo: string;
+  seoul: string;
+
+  constructor(r: R) {
+    this.nyc = r.s('nyc');
+    this.prague = r.s('prague');
+    this.tokyo = r.s('tokyo');
+    this.moscow = r.s('moscow');
+    this.istanbul = r.s('istanbul');
+    this.rio = r.s('rio');
+    this.hongkong = r.s('hongkong');
+    this.havana = r.s('havana');
+    this.paris = r.s('paris');
+    this.london = r.s('london');
+    this.berlin = r.s('berlin');
+    this.rome = r.s('rome');
+    this.tehran = r.s('tehran');
+    this.jakarta = r.s('jakarta');
+    this.buenosaires = r.s('buenosaires');
+    this.mexicocity = r.s('mexicocity');
+    this.bangkok = r.s('bangkok');
+    this.mumbai = r.s('mumbai');
+    this.sydney = r.s('sydney');
+    this.miami = r.s('miami');
+    this.cairo = r.s('cairo');
+    this.seoul = r.s('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+}
+
+/** drops on the screen, their length, width and fall; wet = road colour × (1 − this) */
+export class TuningWeatherRainSkins {
+  readonly rain: TuningWeatherRainSkinsRain;
+  readonly drizzle: TuningWeatherRainSkinsDrizzle;
+  readonly downpour: TuningWeatherRainSkinsDownpour;
+  readonly snow: TuningWeatherRainSkinsSnow;
+
+  constructor(r: R) {
+    this.rain = new TuningWeatherRainSkinsRain(r.sub('rain'));
+    this.drizzle = new TuningWeatherRainSkinsDrizzle(r.sub('drizzle'));
+    this.downpour = new TuningWeatherRainSkinsDownpour(r.sub('downpour'));
+    this.snow = new TuningWeatherRainSkinsSnow(r.sub('snow'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rain: this.rain.toJson(),
+      drizzle: this.drizzle.toJson(),
+      downpour: this.downpour.toJson(),
+      snow: this.snow.toJson(),
+    };
+  }
+}
+
+export class TuningWeatherRainSkinsRain {
+  drops: number;
+  lenPx: number;
+  widthPx: number;
+  speedPxS: number;
+  angleDeg: number;
+  wet: number;
+
+  constructor(r: R) {
+    this.drops = r.i('drops');
+    this.lenPx = r.d('len_px');
+    this.widthPx = r.d('width_px');
+    this.speedPxS = r.d('speed_px_s');
+    this.angleDeg = r.d('angle_deg');
+    this.wet = r.d('wet');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      drops: this.drops,
+      len_px: this.lenPx,
+      width_px: this.widthPx,
+      speed_px_s: this.speedPxS,
+      angle_deg: this.angleDeg,
+      wet: this.wet,
+    };
+  }
+}
+
+export class TuningWeatherRainSkinsDrizzle {
+  drops: number;
+  lenPx: number;
+  widthPx: number;
+  speedPxS: number;
+  angleDeg: number;
+  wet: number;
+
+  constructor(r: R) {
+    this.drops = r.i('drops');
+    this.lenPx = r.d('len_px');
+    this.widthPx = r.d('width_px');
+    this.speedPxS = r.d('speed_px_s');
+    this.angleDeg = r.d('angle_deg');
+    this.wet = r.d('wet');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      drops: this.drops,
+      len_px: this.lenPx,
+      width_px: this.widthPx,
+      speed_px_s: this.speedPxS,
+      angle_deg: this.angleDeg,
+      wet: this.wet,
+    };
+  }
+}
+
+export class TuningWeatherRainSkinsDownpour {
+  drops: number;
+  lenPx: number;
+  widthPx: number;
+  speedPxS: number;
+  angleDeg: number;
+  wet: number;
+
+  constructor(r: R) {
+    this.drops = r.i('drops');
+    this.lenPx = r.d('len_px');
+    this.widthPx = r.d('width_px');
+    this.speedPxS = r.d('speed_px_s');
+    this.angleDeg = r.d('angle_deg');
+    this.wet = r.d('wet');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      drops: this.drops,
+      len_px: this.lenPx,
+      width_px: this.widthPx,
+      speed_px_s: this.speedPxS,
+      angle_deg: this.angleDeg,
+      wet: this.wet,
+    };
+  }
+}
+
+export class TuningWeatherRainSkinsSnow {
+  drops: number;
+  lenPx: number;
+  widthPx: number;
+  speedPxS: number;
+  angleDeg: number;
+  wet: number;
+
+  constructor(r: R) {
+    this.drops = r.i('drops');
+    this.lenPx = r.d('len_px');
+    this.widthPx = r.d('width_px');
+    this.speedPxS = r.d('speed_px_s');
+    this.angleDeg = r.d('angle_deg');
+    this.wet = r.d('wet');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      drops: this.drops,
+      len_px: this.lenPx,
+      width_px: this.widthPx,
+      speed_px_s: this.speedPxS,
+      angle_deg: this.angleDeg,
+      wet: this.wet,
     };
   }
 }
@@ -8155,16 +8545,20 @@ export class TuningLook {
   enabled: boolean;
   /** sky, haze, veil and light; a city missing in haze_k has none of it */
   readonly air: TuningLookAir;
+  /** specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night */
+  readonly night: TuningLookNight;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.air = new TuningLookAir(r.sub('air'));
+    this.night = new TuningLookNight(r.sub('night'));
   }
 
   toJson(): Record<string, unknown> {
     return {
       enabled: this.enabled,
       air: this.air.toJson(),
+      night: this.night.toJson(),
     };
   }
 }
@@ -8482,6 +8876,300 @@ export class TuningLookAirAmbient {
 
 /** shadow length per metre of building height, instead of style.shadow_ratio */
 export class TuningLookAirShadowRatio {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+    this.rio = r.d('rio');
+    this.hongkong = r.d('hongkong');
+    this.havana = r.d('havana');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.berlin = r.d('berlin');
+    this.rome = r.d('rome');
+    this.tehran = r.d('tehran');
+    this.jakarta = r.d('jakarta');
+    this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night */
+export class TuningLookNight {
+  enabled: boolean;
+  /** share of windows that glow */
+  readonly lit: TuningLookNightLit;
+  /** share of buildings up to neon_max_h_m with a glowing edge */
+  readonly neonShare: TuningLookNightNeonShare;
+  neonMaxHM: number;
+  /** width of the glowing band on the roof and down the wall */
+  neonEdgeM: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.lit = new TuningLookNightLit(r.sub('lit'));
+    this.neonShare = new TuningLookNightNeonShare(r.sub('neon_share'));
+    this.neonMaxHM = r.d('neon_max_h_m');
+    this.neonEdgeM = r.d('neon_edge_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      lit: this.lit.toJson(),
+      neon_share: this.neonShare.toJson(),
+      neon_max_h_m: this.neonMaxHM,
+      neon_edge_m: this.neonEdgeM,
+    };
+  }
+}
+
+/** share of windows that glow */
+export class TuningLookNightLit {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+    this.rio = r.d('rio');
+    this.hongkong = r.d('hongkong');
+    this.havana = r.d('havana');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.berlin = r.d('berlin');
+    this.rome = r.d('rome');
+    this.tehran = r.d('tehran');
+    this.jakarta = r.d('jakarta');
+    this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** share of buildings up to neon_max_h_m with a glowing edge */
+export class TuningLookNightNeonShare {
   nyc: number;
   prague: number;
   tokyo: number;

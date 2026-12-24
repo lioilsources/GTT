@@ -477,6 +477,13 @@ export type MessageKey =
   | "weatherClear"
   | "weatherRain"
   | "weatherFog"
+  | "weatherSnow"
+  | "weatherDrizzle"
+  | "weatherDownpour"
+  | "weatherSmog"
+  | "weatherDust"
+  | "weatherHaze"
+  | "weatherSea"
   | "garageTabCars"
   | "garageTabTuning"
   | "garageTabLooks"
@@ -3174,6 +3181,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     weatherClear: "Vyjasnilo se",
     weatherRain: "Prší – silnice klouže",
     weatherFog: "Padla mlha",
+    weatherSnow: "Sněží – silnice klouže",
+    weatherDrizzle: "Mrholí – silnice klouže",
+    weatherDownpour: "Lijavec – silnice klouže",
+    weatherSmog: "Padl smog",
+    weatherDust: "Zvedl se prach",
+    weatherHaze: "Zvedl se vlhký opar",
+    weatherSea: "Od moře jde mlha",
     garageTabCars: "Auta",
     garageTabTuning: "Tuning",
     garageTabLooks: "Vzhled",
@@ -5869,6 +5883,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     weatherClear: "The sky clears up",
     weatherRain: "Rain – the road is slippery",
     weatherFog: "Fog rolls in",
+    weatherSnow: "Snow – the road is slippery",
+    weatherDrizzle: "Drizzle – the road is slippery",
+    weatherDownpour: "Downpour – the road is slippery",
+    weatherSmog: "Smog settles in",
+    weatherDust: "Dust fills the air",
+    weatherHaze: "A humid haze rises",
+    weatherSea: "Fog rolls in from the sea",
     garageTabCars: "Cars",
     garageTabTuning: "Tuning",
     garageTabLooks: "Looks",
