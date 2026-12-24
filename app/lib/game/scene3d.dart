@@ -143,6 +143,9 @@ class _ChunkGpu {
 
   /// Cast shadows baked into [stack] (the quality level allowed them, specs/quality.md).
   bool? shadows;
+
+  /// Buildings built for the painted facade atlas.
+  bool atlas = false;
   GpuMesh? ground;
   GpuStack? stack;
   GpuStack? bridges;
@@ -221,6 +224,24 @@ class Scene3D {
   late final gpu3.Texture? _dayTex = gpu.texture(game.data.textures.day);
   late final gpu3.Texture? _nightTex = gpu.texture(game.data.textures.night);
   late final gpu3.Texture? _cityNightTex = gpu.texture(game.data.textures.cityNight ?? game.data.textures.night);
+
+  // Painted facades (specs/citylook.md v3): uploaded once per game; until both pictures are there,
+  // buildings are built with the window texture.
+  gpu3.Texture? _atlasDay, _atlasNight;
+  bool _atlasAsked = false;
+
+  FacadeAtlas? get _facades => _atlasDay == null || _atlasNight == null ? null : game.data.facades;
+
+  void _loadAtlas() {
+    final a = game.data.facades;
+    if (_atlasAsked || a == null) return;
+    _atlasAsked = true;
+    unawaited(() async {
+      final day = await gpu.atlasTexture(a.day), night = await gpu.atlasTexture(a.night);
+      _atlasDay = day;
+      _atlasNight = night;
+    }());
+  }
 
   // Surface detail maps (specs/style.md v3), uploaded once per game.
   late final gpu3.Texture? _surfaceTex = gpu.surfaceTexture(game.data.surface);
@@ -356,6 +377,7 @@ class Scene3D {
     final surfaceTex = q.surface ? _surfaceTex : null;
     final frame = Frame3(
       facade: facade,
+      walls: night ? _atlasNight : _atlasDay,
       view: view,
       car: P3(car.x, car.y, zc + 1),
       fogColor: horizon,
@@ -431,7 +453,7 @@ class Scene3D {
     final todo = <_ChunkGpu>[];
     for (final c in live) {
       final g = _chunks.putIfAbsent(c, () => _ChunkGpu(c));
-      if (!identical(g.pal, pal) || !identical(g.roads, roads) || g.shadows != _shadowsAllowed) todo.add(g);
+      if (!identical(g.pal, pal) || !identical(g.roads, roads) || g.shadows != _shadowsAllowed || g.atlas != (_facades != null)) todo.add(g);
     }
     if (todo.isEmpty) return;
     double dist(_ChunkGpu g) {
@@ -446,6 +468,7 @@ class Scene3D {
       if (na != nb) return na - nb;
       return dist(a).compareTo(dist(b));
     });
+    _loadAtlas();
     for (final g in todo.take(_buildsPerFrame)) {
       _build(g, pal, roads);
     }
@@ -455,6 +478,9 @@ class Scene3D {
     final c = g.chunk;
     final nature = game.city.nature.enabled;
     g.shadows = _shadowsAllowed;
+    final facades = _facades;
+    g.atlas = facades != null;
+    GpuMesh walls(Mesh3 m) => gpu.upload(m)..atlas = facades != null;
     final shadowColor = _shadowsAllowed && castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
     final sd = shadowDirection(pal.sunX, pal.sunY);
     final gr = buildGround(
@@ -473,7 +499,7 @@ class Scene3D {
     );
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);
     final bm = Mesh3(8192, 24576);
-    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM);
+    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM, facades: facades);
     // Buildings replaced by a model (hidden from the main mesh) in their own mesh per model.
     final replaced = <int, GpuMesh>{};
     if (c.hidden.isNotEmpty) {
@@ -482,8 +508,8 @@ class Scene3D {
         final set = models[i].replaces[c.key];
         if (set == null || set.isEmpty) continue;
         final rm = Mesh3(1024, 3072);
-        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM);
-        if (!rm.isEmpty) replaced[i] = gpu.upload(rm);
+        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM, facades: facades);
+        if (!rm.isEmpty) replaced[i] = walls(rm);
       }
     }
     g
@@ -493,7 +519,7 @@ class Scene3D {
       ..stack = gr.stack.mesh.isEmpty ? null : gpu.uploadStack(gr.stack)
       ..bridges = gr.bridges.mesh.isEmpty ? null : gpu.uploadStack(gr.bridges)
       ..skirts = gr.skirts.isEmpty ? null : gpu.upload(gr.skirts)
-      ..buildings = bm.isEmpty ? null : gpu.upload(bm)
+      ..buildings = bm.isEmpty ? null : walls(bm)
       ..replaced = replaced
       ..tunnel = switch (buildTunnel(c, roads, pal)) {
         final m? => gpu.upload(m),

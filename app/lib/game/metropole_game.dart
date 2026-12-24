@@ -56,6 +56,7 @@ class GameAssets {
     required this.textures,
     this.risograph,
     this.shapes,
+    this.facades,
     SurfaceMaps? surface,
   }) : surface = surface ?? SurfaceMaps.none(),
        tuningBaseline = tuning.flatten(),
@@ -78,6 +79,9 @@ class GameAssets {
 
   /// Surface detail maps of the city (specs/style.md v3), none where the app bundles none.
   final SurfaceMaps surface;
+
+  /// Painted facades of the city, null without an atlas.
+  final FacadeAtlas? facades;
 
   /// Values as loaded, so the tuning panel can export only what was changed.
   final Map<String, Object> tuningBaseline;
@@ -106,6 +110,7 @@ class GameAssets {
     final surface = await _loadSurface(city.id, tuning);
     return GameAssets(
       surface: surface,
+      facades: await _loadFacades(results[0] as City, tuning),
       city: results[0] as City,
       source: source,
       tuning: tuning,
@@ -135,6 +140,16 @@ class GameAssets {
     }
     return maps;
   }
+
+  /// Painted facades `assets/cities/<city>/facade/` (specs/citylook.md v3); null where the city has none.
+  static Future<FacadeAtlas?> _loadFacades(City city, Tuning t) => FacadeAtlas.load((file) async {
+    try {
+      final d = await cityAssets.load('${shared}assets/cities/${city.id}/facade/$file');
+      return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
+    } catch (_) {
+      return null;
+    }
+  }, t.look, city.districtAt);
 
   static Future<CarShapes?> _loadShapes() async {
     try {
@@ -284,6 +299,7 @@ class MetropoleGame extends Game {
     renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
+    renderer.facades = data.facades;
     _tramsPainter = city.trams.isEmpty
         ? null
         : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id), cityId: city.id);
