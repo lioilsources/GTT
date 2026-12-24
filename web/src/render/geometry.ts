@@ -4,7 +4,7 @@ import type { Tuning } from '../gen/tuning';
 import type { BuildingData, ChunkData } from '../world/chunk';
 import { chunkKey, type City, type RoadEdge, type RoadGraph, type TrackGraph } from '../world/model';
 import { extrusionScale, displayHeight, cameraHeight } from '../world/camera';
-import { groundColor, rgba, type Palette, type Rgba } from './palette';
+import { groundColor, rgba, type Palette, type Rgba, litRoof, litWall } from './palette';
 import { cityFlag } from './risograph';
 import { TERRAIN_SPEC } from '../drive/slope';
 import type { Terrain } from '../world/terrain';
@@ -641,8 +641,9 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
       if (len < 0.05) continue;
       // Outward normal (rings are CCW outer, CW holes).
       const nx = ey / len, ny = -ex / len;
-      const light = pal.ambient + (1 - pal.ambient) * Math.max(0, nx * pal.sunX + ny * pal.sunY);
-      const col = shade(base, light * jitter);
+      const col = b.landmark > 0
+        ? shade(base, (pal.ambient + (1 - pal.ambient) * Math.max(0, nx * pal.sunX + ny * pal.sunY)) * jitter)
+        : litWall(base, pal, nx, ny, jitter);
       const u0 = uOff + b.wallU[i]! * U_PER_M, u1 = u0 + len * U_PER_M;
       const v0 = out.vertex(ax, ay, z0, col, u0, vBot);
       const v1 = out.vertex(bx, by, z0, col, u1, vBot);
@@ -655,7 +656,7 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   }
   // Style A (specs/style.md v2): a flat light roof with a parapet band; landmarks keep v1.
   const flat = b.landmark <= 0 && pal.roof !== undefined && pal.roofEdge !== undefined;
-  const roofC = flat ? shade(pal.roof!, jitter) : shade(base, pal.roofLight * jitter);
+  const roofC = flat ? litRoof(pal.roof!, pal, jitter) : b.landmark > 0 ? shade(base, pal.roofLight * jitter) : litRoof(base, pal, pal.roofLight * jitter);
   const rb = out.vertexCount;
   // Surface texture (specs/style.md v3): roofs of ordinary buildings; landmarks and the parapet stay plain.
   out.kind = b.landmark > 0 ? SURFACE_NONE : SURFACE_ROOF;
@@ -691,9 +692,9 @@ export function roofEdgeTris(b: BuildingData, w: number, h: number, col: Rgba, o
   }
 }
 
-/** Cast shadow length (specs/style.md v2): min(height × shadow_ratio, shadow_max_m). */
-export function shadowLength(height: number, tuning: Tuning): number {
-  return Math.max(0, Math.min(height * tuning.style.shadowRatio, tuning.style.shadowMaxM));
+/** Cast shadow length (specs/style.md v2, specs/citylook.md): min(height × the city's ratio, shadow_max_m). */
+export function shadowLength(height: number, tuning: Tuning, pal?: Palette): number {
+  return Math.max(0, Math.min(height * (pal?.air?.shadowRatio ?? tuning.style.shadowRatio), tuning.style.shadowMaxM));
 }
 
 /**
@@ -710,7 +711,7 @@ export function castShadowTris(
   const sx = -pal.sunX / sl, sy = -pal.sunY / sl;
   for (const b of c.buildings) {
     if (b.minHeight > 0) continue;
-    buildingShadow(b, shadowLength(b.height, tuning), sx, sy, Z.castShadow + (zAt ? DRAPE_LIFT + 0.3 : 0), col, out, zAt);
+    buildingShadow(b, shadowLength(b.height, tuning, pal), sx, sy, Z.castShadow + (zAt ? DRAPE_LIFT + 0.3 : 0), col, out, zAt);
   }
 }
 

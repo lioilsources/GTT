@@ -1,3 +1,4 @@
+import { FOG_END_M, FOG_START_M } from './palette';
 import type { TuningCameraChase, TuningCameraCockpit } from '../gen/tuning';
 
 /**
@@ -37,8 +38,7 @@ export function cameraGlyph(m: CameraMode): string {
 
 /** Far ring radius, fog start and end (m, specs/terrain.md; the fog ramps in squared). */
 export const RING_M = 1500;
-export const FOG_START_M = 500;
-export const FOG_END_M = 1500;
+export { FOG_END_M, FOG_START_M };
 /** Chase view: the driven car is a box this tall, its top drawing on the roof (hop roll in 3D). */
 export const CHASE_BODY_M = 1.2;
 /** Chase view: traffic, pedestrians and roads are kept this far around the car (m). */

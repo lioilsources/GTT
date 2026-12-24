@@ -9,7 +9,7 @@ import type { Scene } from '@babylonjs/core/scene';
 
 import { tokens } from '../gen/tokens';
 import type { TuningWeather } from '../gen/tuning';
-import { rgba } from './palette';
+import { rgba, type Air } from './palette';
 import { DYNAMIC_LAYERS } from './risograph';
 
 /**
@@ -52,6 +52,8 @@ uniform float rainSin;
 uniform float rainCos;
 uniform float cellW;
 uniform float cellH;
+uniform vec4 airColor;
+uniform vec2 airVeil;
 
 vec2 hash2(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
@@ -78,14 +80,17 @@ void main(void) {
     // Head at the bottom (leading edge), tail fading upwards.
     ra = rainColor.a * line * inside * (1.0 - 0.7 * along) * rain;
   }
+  float r = length(p - 0.5 * resolution) / (0.5 * length(resolution));
+  // Veil of the city's air (specs/citylook.md) under the fog and the rain.
+  float va = airColor.a + airVeil.x * smoothstep(airVeil.y, 1.0, r);
   float fa = 0.0;
   if (fog > 0.0) {
-    float d = length(p - 0.5 * resolution) / (0.5 * length(resolution));
-    fa = mix(fogCenter, fogEdge, smoothstep(fogInner, 1.0, d)) * fogColor.a * fog;
+    fa = mix(fogCenter, fogEdge, smoothstep(fogInner, 1.0, r)) * fogColor.a * fog;
   }
-  float a = ra + fa * (1.0 - ra);
+  float wa = ra + fa * (1.0 - ra);
+  float a = wa + va * (1.0 - wa);
   if (a <= 0.0) discard;
-  vec3 c = (rainColor.rgb * ra + fogColor.rgb * fa * (1.0 - ra)) / a;
+  vec3 c = (rainColor.rgb * ra + fogColor.rgb * fa * (1.0 - ra) + airColor.rgb * va * (1.0 - wa)) / a;
   gl_FragColor = vec4(c, a);
 }
 `;
@@ -101,6 +106,8 @@ export class WeatherView {
   private readonly mesh: Mesh;
   private readonly mat: ShaderMaterial;
   private readonly res = new Vector2(1, 1);
+  private readonly airColor = new Color4(0, 0, 0, 0);
+  private readonly airVeil = new Vector2(0, 0);
   private scroll = 0;
   /** Cell size for the last render size (recomputed only when the size changes). */
   private cells = { w: 0, h: 0, dpr: 0, cw: 1, ch: 1 };
@@ -108,7 +115,7 @@ export class WeatherView {
   constructor(scene: Scene, readonly t: TuningWeather) {
     const mat = (this.mat = new ShaderMaterial('weather', scene, 'weather', {
       attributes: ['position'],
-      uniforms: ['resolution', 'rainColor', 'fogColor', ...FLOATS],
+      uniforms: ['resolution', 'rainColor', 'fogColor', 'airColor', 'airVeil', ...FLOATS],
       needAlphaBlending: true,
     }));
     mat.backFaceCulling = false;
@@ -119,6 +126,8 @@ export class WeatherView {
     mat.setColor4('rainColor', new Color4(rc[0], rc[1], rc[2], rc[3]));
     mat.setColor4('fogColor', new Color4(fc[0], fc[1], fc[2], fc[3]));
     mat.setVector2('resolution', this.res);
+    mat.setColor4('airColor', this.airColor);
+    mat.setVector2('airVeil', this.airVeil);
     const a = (t.rainAngleDeg * Math.PI) / 180;
     mat.setFloat('rainSin', Math.sin(a));
     mat.setFloat('rainCos', Math.cos(a));
@@ -146,10 +155,13 @@ export class WeatherView {
 
   /**
    * Per frame: weights 0..1 of rain and fog, frame dt (s), render size in physical pixels and the
-   * device pixel ratio. Clear (both 0) disables the quad, so clear weather costs no draw call.
+   * device pixel ratio, the air of the city (null = none). Nothing to draw disables the quad.
    */
-  update(rain: number, fog: number, dt: number, w: number, h: number, dpr: number): void {
-    const on = rain > 0 || fog > 0;
+  update(rain: number, fog: number, dt: number, w: number, h: number, dpr: number, air: Air | null = null): void {
+    const on = rain > 0 || fog > 0 || (air !== null && air.tint + air.veil > 0);
+    if (air) this.airColor.set(air.haze[0], air.haze[1], air.haze[2], air.tint);
+    else this.airColor.a = 0;
+    this.airVeil.set(air ? air.veil : 0, air ? air.veilInner : 0);
     if (this.mesh.isEnabled() !== on) this.mesh.setEnabled(on);
     if (!on) return;
     const t = this.t, mat = this.mat;
