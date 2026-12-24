@@ -1211,7 +1211,8 @@ export class WorldView {
   private updateCar(car: Car): void {
     // Relief: the body at z (specs/terrain.md "Skok"); flat pack: bridges at deck_lift_m.
     const j = this.drive.jump;
-    const lift = this.relief ? j.z + VEHICLE_LIFT : car.layer > 0 ? this.tuning.layers.deckLiftM * car.layer : 0;
+    // On the ground it stands on the upper of overlapping roads, as traffic does (specs/traffic.md v11).
+    const lift = this.relief ? (j.airborne ? j.z : this.city.terrain.topZ(car.x, car.y, j.z, car.layer)) + VEHICLE_LIFT : car.layer > 0 ? this.tuning.layers.deckLiftM * car.layer : 0;
     this.carRoot.position.set(car.x, lift + Z.car, car.y);
     // Babylon rotates about +Y clockwise seen from above; world headings are CCW.
     this.carRoot.rotation.y = -car.heading;
