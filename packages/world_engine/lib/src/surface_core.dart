@@ -151,3 +151,17 @@ List<Uint8List> mipChainRgba(Uint8List rgba, int size) {
   }
   return out;
 }
+
+/// [rgba] (w × h) at half the size: every pixel the mean of 2 × 2.
+Uint8List halfRgba(Uint8List rgba, int w, int h) {
+  final w2 = w ~/ 2, h2 = h ~/ 2, out = Uint8List(w2 * h2 * 4);
+  for (var y = 0; y < h2; y++) {
+    for (var x = 0; x < w2; x++) {
+      final a = 4 * (2 * y * w + 2 * x), b = a + 4 * w, o = 4 * (y * w2 + x);
+      for (var k = 0; k < 4; k++) {
+        out[o + k] = (rgba[a + k] + rgba[a + 4 + k] + rgba[b + k] + rgba[b + 4 + k] + 2) >> 2;
+      }
+    }
+  }
+  return out;
+}

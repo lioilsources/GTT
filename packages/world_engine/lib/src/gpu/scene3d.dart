@@ -20,6 +20,7 @@ import '../surface_core.dart';
 import '../terrain.dart';
 import '../tuning.dart';
 import 'mesh3.dart';
+import '../facades.dart';
 import '../textures.dart' show neonTexPx;
 
 /// Static 3D meshes of one chunk (specs/camera.md v2 "Klient F (3D)"): built once per chunk and
@@ -239,6 +240,11 @@ Mesh3? buildTunnel(LoadedChunk c, RoadMeshes roads, Palette pal) {
 /// Bridge decks get a thickness: the deck edge drops this far (m) under the road surface.
 const double deckThicknessM = 1.2;
 
+ui.Color _nightWall(ui.Color c) {
+  const w = ui.Color(Tokens.colorFacadeNightWall);
+  return ui.Color.from(alpha: c.a, red: c.r * w.r, green: c.g * w.g, blue: c.b * w.b);
+}
+
 /// Building masses of [buildings]: walls from the foot (base_z, or the displayed min height) to
 /// base_z + the displayed height, lit by the palette's sun; flat roofs.
 void addBuildings(
@@ -248,7 +254,12 @@ void addBuildings(
   Tuning t,
   double camH, {
   double Function(BuildingData b)? baseOf,
+  FacadeAtlas? facades,
 }) {
+  final layout = facades?.layout;
+  // A plain texel: of the window texture, or the white one of the atlas (at night roofs are dimmed here).
+  final pu = layout == null ? Mesh3.plainU : 0.25, pv = layout == null ? Mesh3.plainU : layout.plainY / layout.height;
+  ui.Color dim(ui.Color c) => layout != null && pal.night ? _nightWall(c) : c;
   for (final b in buildings) {
     final n = b.vertexCount;
     if (n < 3) continue;
@@ -276,6 +287,22 @@ void addBuildings(
         final nx = ey / len, ny = -ex / len;
         final l = pal.wallLight(nx, ny, landmark: b.landmark > 0);
         final r = base.r * l.r * jitter, g = base.g * l.g * jitter, bb = base.b * l.b * jitter;
+        if (facades != null && !plan) {
+          final own = facades.of(b);
+          final (a0, a1) = facadeU(own.a, facades.t, len, b.wallU[i], b.seed);
+          final n = pal.night;
+          final lr = (n ? 1 : l.r) * jitter, lg = (n ? 1 : l.g) * jitter, lb = (n ? 1 : l.b) * jitter;
+          for (final q in own.bands) {
+            final z0 = foot + (top - foot) * q.f0, z1 = foot + (top - foot) * q.f1;
+            final vb = q.strip.bottom / layout!.height, vt = q.strip.top / layout.height;
+            final w0 = m.vert(ax, ay, z0, 0, lr, lg, lb, 1, a0, vb);
+            final w1 = m.vert(bx, by, z0, 0, lr, lg, lb, 1, a1, vb);
+            final w2 = m.vert(bx, by, z1, 0, lr, lg, lb, 1, a1, vt);
+            final w3 = m.vert(ax, ay, z1, 0, lr, lg, lb, 1, a0, vt);
+            m.quad(w0, w1, w2, w3);
+          }
+          continue;
+        }
         final u0 = plan ? Mesh3.plainU : (uOff + b.wallU[i] * texPxPerMetreU) / 256;
         final u1 = plan ? Mesh3.plainU : u0 + len * texPxPerMetreU / 256;
         final v0 = m.vert(ax, ay, foot, 0, r, g, bb, 1, u0, vBot);
@@ -299,11 +326,12 @@ void addBuildings(
       rc = b.landmark > 0 ? base : pal.sunny(base);
       rl = pal.roofLight * jitter;
     }
+    final roofC = dim(rc);
     final rb = m.vertexCount;
     // A plain roof carries the roof texture (specs/style.md v3), landmarks and roof plans do not.
-    final ru = plan || b.landmark > 0 ? Mesh3.plainU : surfaceU(SurfaceKind.roof);
+    final ru = plan || b.landmark > 0 ? pu : surfaceU(SurfaceKind.roof);
     for (var i = 0; i < n; i++) {
-      m.vert(xy[2 * i], xy[2 * i + 1], top, 0, rc.r * rl, rc.g * rl, rc.b * rl, 1, ru);
+      m.vert(xy[2 * i], xy[2 * i + 1], top, 0, roofC.r * rl, roofC.g * rl, roofC.b * rl, 1, ru, pv);
     }
     final roof = b.roof;
     for (var k = 0; k + 2 < roof.length; k += 3) {
@@ -311,10 +339,10 @@ void addBuildings(
     }
     // Style A parapet (specs/style.md v2 "Střechy"): a roofEdge band inside the outline, a little
     // over the roof; landmarks and roof plans have none.
-    if (flat && !plan && t.style.roofEdgeM > 0) addRoofBand(m, b, top + roofBandLiftM, pal.roofEdge!, t.style.roofEdgeM);
+    if (flat && !plan && t.style.roofEdgeM > 0) addRoofBand(m, b, top + roofBandLiftM, dim(pal.roofEdge!), t.style.roofEdgeM, pu, pv);
     final look = pal.nightLook;
     final neon = plan ? null : look?.neonOf(seed: b.seed, height: b.height, landmark: b.landmark);
-    if (neon != null) addNeon(m, b, foot, top, neon, look!.neonEdge);
+    if (neon != null) addNeon(m, b, foot, top, neon, look!.neonEdge, layout == null ? neonTexPx / 256 : pu, layout == null ? neonTexPx / 256 : pv);
   }
 }
 
@@ -322,17 +350,17 @@ void addBuildings(
 const double roofBandLiftM = 0.05;
 
 /// Parapet band of [b] at height [z]: per footprint edge the quad (a, b, b', a') of [roofBandOf].
-void addRoofBand(Mesh3 m, BuildingData b, double z, ui.Color c, double w, [double uv = Mesh3.plainU]) {
+void addRoofBand(Mesh3 m, BuildingData b, double z, ui.Color c, double w, [double tu = Mesh3.plainU, double tv = Mesh3.plainU]) {
   final xy = b.xy;
   final inner = roofBandOf(b, w);
   var start = 0;
   for (final end in b.ringEnds) {
     for (var i = start; i < end; i++) {
       final j = i + 1 < end ? i + 1 : start;
-      final v0 = m.vert(xy[2 * i], xy[2 * i + 1], z, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v1 = m.vert(xy[2 * j], xy[2 * j + 1], z, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v2 = m.vert(inner[4 * i + 2], inner[4 * i + 3], z, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v3 = m.vert(inner[4 * i], inner[4 * i + 1], z, 0, c.r, c.g, c.b, 1, uv, uv);
+      final v0 = m.vert(xy[2 * i], xy[2 * i + 1], z, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v1 = m.vert(xy[2 * j], xy[2 * j + 1], z, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v2 = m.vert(inner[4 * i + 2], inner[4 * i + 3], z, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v3 = m.vert(inner[4 * i], inner[4 * i + 1], z, 0, c.r, c.g, c.b, 1, tu, tv);
       m.quad(v0, v1, v2, v3);
     }
     start = end;
@@ -340,9 +368,8 @@ void addRoofBand(Mesh3 m, BuildingData b, double z, ui.Color c, double w, [doubl
 }
 
 /// Glowing crown at night (specs/citylook.md v2 "Neon"): a band [w] wide on the roof and down the walls.
-void addNeon(Mesh3 m, BuildingData b, double foot, double top, ui.Color c, double w) {
-  const uv = neonTexPx / 256;
-  addRoofBand(m, b, top + roofBandLiftM, c, w, uv);
+void addNeon(Mesh3 m, BuildingData b, double foot, double top, ui.Color c, double w, double tu, double tv) {
+  addRoofBand(m, b, top + roofBandLiftM, c, w, tu, tv);
   final xy = b.xy, z0 = math.max(foot, top - w);
   var start = 0;
   for (final end in b.ringEnds) {
@@ -353,10 +380,10 @@ void addNeon(Mesh3 m, BuildingData b, double foot, double top, ui.Color c, doubl
       if (len < 0.05) continue;
       // A little in front of the wall.
       final ox = (by - ay) / len * 0.08, oy = -(bx - ax) / len * 0.08;
-      final v0 = m.vert(ax + ox, ay + oy, z0, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v1 = m.vert(bx + ox, by + oy, z0, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v2 = m.vert(bx + ox, by + oy, top, 0, c.r, c.g, c.b, 1, uv, uv);
-      final v3 = m.vert(ax + ox, ay + oy, top, 0, c.r, c.g, c.b, 1, uv, uv);
+      final v0 = m.vert(ax + ox, ay + oy, z0, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v1 = m.vert(bx + ox, by + oy, z0, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v2 = m.vert(bx + ox, by + oy, top, 0, c.r, c.g, c.b, 1, tu, tv);
+      final v3 = m.vert(ax + ox, ay + oy, top, 0, c.r, c.g, c.b, 1, tu, tv);
       m.quad(v0, v1, v2, v3);
     }
     start = end;

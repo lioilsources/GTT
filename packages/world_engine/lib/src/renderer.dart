@@ -6,6 +6,7 @@ import 'package:shared_gen/shared_gen.dart';
 import 'camera.dart';
 import 'chunk.dart';
 import 'extrusion.dart';
+import 'facades.dart';
 import 'model.dart';
 import 'models.dart';
 import 'nature.dart';
@@ -70,6 +71,9 @@ class WorldRenderer {
   final ChunkStreamer streamer;
   final Tuning tuning;
   final FacadeTextures textures;
+
+  /// Painted facades of the city (specs/citylook.md v3); null = the window textures.
+  FacadeAtlas? facades;
   Palette palette = Palette.day;
 
   /// Surface detail maps of the city (specs/style.md v3); none = plain colours.
@@ -259,10 +263,18 @@ class WorldRenderer {
       }
     }
     _visible.sort((a, b) => _dist[b]!.compareTo(_dist[a]!));
-    final texPaint = pal.night ? textures.nightPaint : textures.dayPaint;
+    final fa = facades;
+    final texPaint = fa != null
+        ? (pal.night ? fa.nightPaint : fa.dayPaint)
+        : pal.nightLook != null
+        ? textures.cityNightPaint
+        : pal.night
+        ? textures.nightPaint
+        : textures.dayPaint;
     // Roof textures (specs/style.md v3): not in the tunnel (translucent buildings).
     final roofPaint = inTunnel ? null : _surfacePaint(SurfaceKind.roof, SurfaceKind.roof, null);
     _batcher.begin(
+      facades: fa,
       roofPaint: roofPaint,
       roofWhiteUv: surfaceWhiteTexels / 2 * surfaceTileM(tuning, city.id, SurfaceKind.roof) / math.max(1, surface.size),
     );
