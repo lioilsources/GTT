@@ -5,11 +5,11 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 
 | Fáze | Obsah | Stav |
 |---|---|---|
-| K0 | specifikace, technika fasád na Havaně, vzorek obrázků | rozpracováno; do Ol1nova slova ke vzorku se další obrázky nevyrábějí |
+| K0 | specifikace, technika fasád na Havaně, vzorek obrázků | hotovo, vzorek schválený 24. 12. |
 | K1 | ovzduší a světlo, 22 měst (F-238) | hotovo (W i F), čeká na Ol1nův pohled na telefonu; tabule `web/scripts/lookBoard.ts` |
-| K2, K3 | střechy a fasády, pilot (Sydney, Bombaj, Jakarta, Miami, Havana), pak style check | čeká na schválení vzorku |
+| K2, K3 | střechy a fasády (F-241, F-243), pilot Sydney, Bombaj, Jakarta, Miami, Havana | hotovo, čeká na style check |
 | K4, K5 | noc a podnebí, 22 měst (F-239, F-240) | hotovo (W i F), čeká na Ol1nův pohled |
-| K6 | zeleň a vzdušná vrstva, 22 měst | na řadě |
+| K6 | zeleň po městech (F-242) hotová; ptáci, plátky, pára, sprška a třpyt zbývají | rozpracováno |
 | K7 | střechy a fasády zbylých 17 měst | po style checku |
 | K8, K9 | detaily ulice, akceptace | |
 
@@ -31,3 +31,13 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 - Model nedrží počet pater ani dělení na okraj: dlaždice se řeže po zpracování podle periody polí
   (autokorelace) a na linii římsy. `body` proto stačí 4 pole × 1 patro.
 - Střecha shora: zadání s „flat roof terrace“ kreslí perspektivu; nové zadání popisuje dlažbu, ne střechu.
+
+## Atlas města (K2, K3)
+- Místo vrstev `base` / `accent` a pole textur se vše předem složí a obarví do **jednoho vysokého obrázku**
+  (512 px na šířku): vodorovně se opakuje, pruhy leží nad sebou. Žádný další tah ani průchod; 3D shader F
+  jen nově respektuje průhlednost (vybavení střech).
+- Nový archetyp: zadání v `tools/art/make_facades.py`, obrázky z L40S, výběr a řezy v `content/looks.yaml`, pak
+  `tools/art/facade_atlas.py <město>`, `metro bundles publish`.
+- Každý obrázek prohlédnout: z 108 fasádních obrázků vypadly kusy s vlaječkami, nápisy (i hex kódy barev
+  z promptu) a koruny v perspektivě. Do dalších promptů barvy slovy, ne hex kódy, a koruny jako „flat strip“.
+- CPU snímku aplikace na Macu (Havana, shora): 0,93 ms s fasádami i střechami, 0,74 ms bez; telefon neměřen.

@@ -55,6 +55,7 @@ s omezující licencí (Illustrious-XL).
 
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
+| `cities/{havana,sydney,mumbai,jakarta,miami}/facade/*.webp` | Qwen-Image (fp8), ComfyUI + `tools/art/facade_atlas.py` (řez, barvení, noc, vybavení střech kreslené kódem) | Apache 2.0 | vlastní dílo projektu GTT | dávka gtt-roof-batch2 (L40S), 24. 12. 2026, seedy 2401–2403, 2411–2412, 2421–2422; prompty `tools/art/make_facades.py`, vybrané kusy a řezy `content/looks.yaml` |
 | `cities/prague/{cobblestone,mosaic_sidewalk,roof_tiles}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | dávka tex1, seedy 403, 401, 402 (`tools/art/make_tex1.py`), 512², bezešvé (roll + prolnutí) |
 | `cities/nyc/asphalt.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 413 (`tools/art/make_fix2.py`), 512², bezešvé (`tools/art/post_fix2.py`) |
 | `cities/nyc/{sidewalk_concrete,roof_tar}.png` | vlastní skript (`tools/art/proc_tex.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 511 a 512, 512² bezešvé |
