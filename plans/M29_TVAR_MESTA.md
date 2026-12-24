@@ -1,0 +1,21 @@
+# M29 – Tvář města (pod-plán)
+
+Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap. 13). Spec:
+`specs/citylook.md`. Postup v každé fázi: `shared/…` → `web/…` a `flutter/…` → parita.
+
+| Fáze | Obsah | Stav |
+|---|---|---|
+| K0 | specifikace, technika fasád na Havaně, vzorek obrázků | rozpracováno; do Ol1nova slova ke vzorku se další obrázky nevyrábějí |
+| K1 | ovzduší a světlo, 22 měst (F-238) | rozpracováno |
+| K2, K3 | střechy a fasády, pilot (Sydney, Bombaj, Jakarta, Miami, Havana), pak style check | čeká na schválení vzorku |
+| K4–K6 | noc, podnebí, zeleň a vzdušná vrstva, 22 měst | na řadě po K1 |
+| K7 | střechy a fasády zbylých 17 měst | po style checku |
+| K8, K9 | detaily ulice, akceptace | |
+
+## Odchylky od plánu
+- K1: **nádech** (kap. 4.4) se kreslí jako rovnoměrné přimíchání barvy oparu ve stejném průchodu
+  jako závoj, ne jako násobení. Násobení světlou barvou při síle do 0,10 mění obraz nejvýš o 2–3 %,
+  nebylo by vidět.
+- K1: `look.haze_max` se nezavádí. Blízký svět končí dřív, než opar dosáhne 0,85, a strop jen na něm
+  by udělal šev proti vzdálenému prstenci.
+- K1: barvu slunce neberou modely památek (materiály mají vlastní barvy).

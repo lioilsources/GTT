@@ -6,7 +6,7 @@
 # reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
 # Dropped scope: M0 point 5 (Flutter web build) – replaced by D1, see docs/m0.md.
 
-milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28]
+milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29]
 
 items:
   # ---------- M0 – Hračka (scope)
@@ -767,6 +767,17 @@ items:
      evidence: "web/test/raceTune.test.ts (51 tratí, 3 piloti, úrovně 1–5 × 24 seedů): top_dms L1 260→230, L2 300→285; okno po vítězi jen s 2+ lidmi a max(45 s, 25 % času vítěze) (specs/race.md v2, raceworld.md v4, vektory race v2), time_cap_s 600→900, derby dmg_per_dms 4→3, race_solo_pct 50→70; W snímek p99 9,4 ms s 8 auty ve 3 městech a pohledech; oprava car-shapes v Praze; na Ol1novi: dogfooding (plans/M28_ZAVODY.md R6)"}
   - {id: M28-R7, milestone: M28, name: "srážky (derby): op damage, nárazy v aiPos, fyzika, HUD poškození, sestřely", size: L, status: hotovo, started: 2026-12-19T00:50, done: 2026-12-19T10:30,
      evidence: "P0 damage/hp/hit a nárazy v aiPos (vectors/race.json), W #804/#815, F #810/#820: tělesa jezdců, derby lidí Spolu, pruh poškození, přeškrtnutí ve věži, toasty, sestřely, trofeje Demolice a Bez škrábnutí (#818, #819); scénář scenarios/race/derby_wreck v obou klientech; R6 doladil poškození (dmg_per_dms 3)"}
+  # ---------- M29 – Tvář města (plans/M29_TVAR_MESTA.md, Prompts/11)
+  - {id: M29-K0, milestone: M29, name: "specifikace citylook, technika fasád na Havaně, vzorek obrázků pro Ol1na", size: L, status: wip, started: 2026-12-24T03:05}
+  - {id: M29-K1, milestone: M29, name: "ovzduší a světlo, všech 22 měst (F-238)", size: M, status: wip, started: 2026-12-24T03:05}
+  - {id: M29-K2, milestone: M29, name: "střechy: materiály, sedlové stínování, vybavení (pilot 5 měst)", size: L, status: todo}
+  - {id: M29-K3, milestone: M29, name: "fasády z obrázků, tři pásy (pilot 5 měst)", size: L, status: todo}
+  - {id: M29-K4, milestone: M29, name: "noc po městech", size: M, status: todo}
+  - {id: M29-K5, milestone: M29, name: "podnebí: váhy a vzhled počasí po městech", size: M, status: todo}
+  - {id: M29-K6, milestone: M29, name: "zeleň a vzdušná vrstva po městech", size: M, status: todo}
+  - {id: M29-K7, milestone: M29, name: "střechy a fasády zbylých 17 měst", size: L, status: todo}
+  - {id: M29-K8, milestone: M29, name: "detaily ulice", size: L, status: todo}
+  - {id: M29-K9, milestone: M29, name: "akceptace, srovnávací tabule, docs/citylook.md, build testerům", size: M, status: todo}
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:

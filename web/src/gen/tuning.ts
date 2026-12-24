@@ -167,6 +167,8 @@ export class Tuning {
   readonly style: TuningStyle;
   /** surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/ */
   readonly surface: TuningSurface;
+  /** The look of each city (specs/citylook.md); colours in design/tokens.json color.city. */
+  readonly look: TuningLook;
   /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */
   readonly diag: TuningDiag;
   /** Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before). */
@@ -266,6 +268,7 @@ export class Tuning {
     this.booths = new TuningBooths(r.sub('booths'));
     this.style = new TuningStyle(r.sub('style'));
     this.surface = new TuningSurface(r.sub('surface'));
+    this.look = new TuningLook(r.sub('look'));
     this.diag = new TuningDiag(r.sub('diag'));
     this.quality = new TuningQuality(r.sub('quality'));
     this.police = new TuningPolice(r.sub('police'));
@@ -330,6 +333,7 @@ export class Tuning {
       booths: this.booths.toJson(),
       style: this.style.toJson(),
       surface: this.surface.toJson(),
+      look: this.look.toJson(),
       diag: this.diag.toJson(),
       quality: this.quality.toJson(),
       police: this.police.toJson(),
@@ -8145,6 +8149,469 @@ export class TuningSurfaceRoofTileM {
   static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
 }
 
+/** The look of each city (specs/citylook.md); colours in design/tokens.json color.city. */
+export class TuningLook {
+  /** off = the picture without the city look */
+  enabled: boolean;
+  /** sky, haze, veil and light; a city missing in haze_k has none of it */
+  readonly air: TuningLookAir;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.air = new TuningLookAir(r.sub('air'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      air: this.air.toJson(),
+    };
+  }
+}
+
+/** sky, haze, veil and light; a city missing in haze_k has none of it */
+export class TuningLookAir {
+  enabled: boolean;
+  /** how thick the air is, 0..1 */
+  readonly hazeK: TuningLookAirHazeK;
+  /** light of the shaded walls by day, instead of light.day.ambient */
+  readonly ambient: TuningLookAirAmbient;
+  /** shadow length per metre of building height, instead of style.shadow_ratio */
+  readonly shadowRatio: TuningLookAirShadowRatio;
+  /** 3D views: the haze starts here at haze_k 1 (500 m at 0) */
+  nearStartM: number;
+  /** and is full here at haze_k 1 (1500 m at 0) */
+  nearEndM: number;
+  /** all views: haze at the screen edge × haze_k */
+  veil: number;
+  /** the veil ramps up from this fraction of the half diagonal */
+  veilInner: number;
+  /** all views: haze over the whole picture × haze_k */
+  tint: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.hazeK = new TuningLookAirHazeK(r.sub('haze_k'));
+    this.ambient = new TuningLookAirAmbient(r.sub('ambient'));
+    this.shadowRatio = new TuningLookAirShadowRatio(r.sub('shadow_ratio'));
+    this.nearStartM = r.d('near_start_m');
+    this.nearEndM = r.d('near_end_m');
+    this.veil = r.d('veil');
+    this.veilInner = r.d('veil_inner');
+    this.tint = r.d('tint');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      haze_k: this.hazeK.toJson(),
+      ambient: this.ambient.toJson(),
+      shadow_ratio: this.shadowRatio.toJson(),
+      near_start_m: this.nearStartM,
+      near_end_m: this.nearEndM,
+      veil: this.veil,
+      veil_inner: this.veilInner,
+      tint: this.tint,
+    };
+  }
+}
+
+/** how thick the air is, 0..1 */
+export class TuningLookAirHazeK {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+    this.rio = r.d('rio');
+    this.hongkong = r.d('hongkong');
+    this.havana = r.d('havana');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.berlin = r.d('berlin');
+    this.rome = r.d('rome');
+    this.tehran = r.d('tehran');
+    this.jakarta = r.d('jakarta');
+    this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** light of the shaded walls by day, instead of light.day.ambient */
+export class TuningLookAirAmbient {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+    this.rio = r.d('rio');
+    this.hongkong = r.d('hongkong');
+    this.havana = r.d('havana');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.berlin = r.d('berlin');
+    this.rome = r.d('rome');
+    this.tehran = r.d('tehran');
+    this.jakarta = r.d('jakarta');
+    this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
+/** shadow length per metre of building height, instead of style.shadow_ratio */
+export class TuningLookAirShadowRatio {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+  rio: number;
+  hongkong: number;
+  havana: number;
+  paris: number;
+  london: number;
+  berlin: number;
+  rome: number;
+  tehran: number;
+  jakarta: number;
+  buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
+  cairo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+    this.rio = r.d('rio');
+    this.hongkong = r.d('hongkong');
+    this.havana = r.d('havana');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.berlin = r.d('berlin');
+    this.rome = r.d('rome');
+    this.tehran = r.d('tehran');
+    this.jakarta = r.d('jakarta');
+    this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+      rio: this.rio,
+      hongkong: this.hongkong,
+      havana: this.havana,
+      paris: this.paris,
+      london: this.london,
+      berlin: this.berlin,
+      rome: this.rome,
+      tehran: this.tehran,
+      jakarta: this.jakarta,
+      buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
+      cairo: this.cairo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      case 'rio':
+        return this.rio;
+      case 'hongkong':
+        return this.hongkong;
+      case 'havana':
+        return this.havana;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'berlin':
+        return this.berlin;
+      case 'rome':
+        return this.rome;
+      case 'tehran':
+        return this.tehran;
+      case 'jakarta':
+        return this.jakarta;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'cairo':
+        return this.cairo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
+}
+
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */
 export class TuningDiag {
   /** EMA weight of a new frame */
@@ -8238,6 +8705,7 @@ export class TuningQualityGuard {
   risograph: boolean;
   castShadow: boolean;
   surface: boolean;
+  haze: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -8251,6 +8719,7 @@ export class TuningQualityGuard {
     this.risograph = r.b('risograph');
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
+    this.haze = r.b('haze');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -8266,6 +8735,7 @@ export class TuningQualityGuard {
       risograph: this.risograph,
       cast_shadow: this.castShadow,
       surface: this.surface,
+      haze: this.haze,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -8282,6 +8752,7 @@ export class TuningQualityLow {
   risograph: boolean;
   castShadow: boolean;
   surface: boolean;
+  haze: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -8295,6 +8766,7 @@ export class TuningQualityLow {
     this.risograph = r.b('risograph');
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
+    this.haze = r.b('haze');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -8310,6 +8782,7 @@ export class TuningQualityLow {
       risograph: this.risograph,
       cast_shadow: this.castShadow,
       surface: this.surface,
+      haze: this.haze,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -8326,6 +8799,7 @@ export class TuningQualityMedium {
   risograph: boolean;
   castShadow: boolean;
   surface: boolean;
+  haze: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -8339,6 +8813,7 @@ export class TuningQualityMedium {
     this.risograph = r.b('risograph');
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
+    this.haze = r.b('haze');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -8354,6 +8829,7 @@ export class TuningQualityMedium {
       risograph: this.risograph,
       cast_shadow: this.castShadow,
       surface: this.surface,
+      haze: this.haze,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -8370,6 +8846,7 @@ export class TuningQualityFull {
   risograph: boolean;
   castShadow: boolean;
   surface: boolean;
+  haze: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -8383,6 +8860,7 @@ export class TuningQualityFull {
     this.risograph = r.b('risograph');
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
+    this.haze = r.b('haze');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -8398,6 +8876,7 @@ export class TuningQualityFull {
       risograph: this.risograph,
       cast_shadow: this.castShadow,
       surface: this.surface,
+      haze: this.haze,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,

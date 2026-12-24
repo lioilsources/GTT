@@ -130,7 +130,8 @@ nevzniká, protože barvy a čísla mají svá místa.
   pedestrian, rail, sidewalk, asphalt, alley, marking, centerLine, bridgeDeck, bridgeEdge,
   tunnel, landmark, facades) a navíc `shadow` (barva s alfou).
 - Ve **dne** klient kreslí svět paletou města (`id` z manifestu balíčku). Světla (`light.day`:
-  roofLight, slunce, ambient) zůstávají společná. Město bez `color.city.<id>` = `color.world.day`.
+  roofLight, slunce, ambient) zůstávají společná. Ovzduší a světlo města (obloha, opar,
+  `ambient`, barva slunce, délka stínů) přidává `specs/citylook.md`. Město bez `color.city.<id>` = `color.world.day`.
 - **Noc** zůstává v1 společná (`color.world.night`), skin se v noci neuplatní.
 - Fasáda budovy: `facades[seed mod len]` jako dosud, památka `landmark`. Střecha = fasáda ×
   `roofLight` jako dosud.
