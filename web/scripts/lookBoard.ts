@@ -1,6 +1,6 @@
 // Comparison board of the city look (specs/citylook.md, plan 11 ch. 10).
 // Usage: npm run build && npx tsx scripts/lookBoard.ts --out <dir> [--cities a,b] [--views topdown,chase]
-//        [--url <preview>] [--off] [--night] [--weather rain|fog]
+//        [--url <preview>] [--off] [--night] [--weather rain|fog] [--district]
 // Every city at its start in the same views (?debug, HUD hidden), one PNG each plus board_<view>.png
 // with all of them. --off adds ?look=0: the picture without the city look, for before and after.
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -24,6 +24,13 @@ const flags = `${process.argv.includes('--off') ? '&look=0' : ''}${arg('weather'
 const night = process.argv.includes('--night');
 const tag = `${process.argv.includes('--off') ? '_off' : ''}${night ? '_night' : ''}${arg('weather') ? `_${arg('weather')}` : ''}`;
 const W = 400, H = 300;
+
+const DISTRICT: Record<string, string> = {
+  nyc: 'West Village', prague: 'Staré Město', tokyo: 'Asakusa', moscow: 'Tverskoy', istanbul: 'Beyoğlu', rio: 'Copacabana', hongkong: 'Mong Kok',
+  havana: 'Centro Habana', paris: 'Opéra', london: 'Soho', berlin: 'Prenzlauer Berg', rome: 'Trastevere', tehran: 'Bazaar', jakarta: 'Kota Tua',
+  buenosaires: 'La Boca', mexicocity: 'Centro Histórico', bangkok: 'Yaowarat', mumbai: 'Girgaon', sydney: 'Surry Hills', miami: 'Flamingo / Lummus',
+  cairo: 'Al-Gamaliya', seoul: 'Bukchon',
+};
 
 type M = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -53,6 +60,27 @@ async function main(): Promise<void> {
       }, undefined, { timeout: 90_000 });
       await page.addStyleTag({ content: 'body > *:not(canvas):not(:has(canvas)), #hud { visibility: hidden !important; }' });
       if (night) await page.evaluate(() => document.getElementById('btn-night')?.click());
+      // --district: a street in the middle of the city's typical district instead of the start.
+      if (process.argv.includes('--district')) {
+        const at = await page.evaluate((name) => {
+          const m = (window as unknown as M).metro as M, d = m.city.districts.find((x: M) => x.name === name);
+          if (!d) return null;
+          let cx = 0, cy = 0;
+          const n = d.ring.length / 2;
+          for (let i = 0; i < n; i++) { cx += d.ring[2 * i] / n; cy += d.ring[2 * i + 1] / n; }
+          let best: M | null = null, bd = Infinity;
+          for (const e of m.city.graph.edges) {
+            if (!e.kept || e.bridge || e.tunnel || e.length < 60 || e.width > 27) continue;
+            const x = e.pts[0], y = e.pts[1], q = Math.hypot(x - cx, y - cy);
+            if (q < bd && m.city.districtAt(x, y) === name) { bd = q; best = e; }
+          }
+          if (!best) return null;
+          const p = best.pts;
+          return m.teleport((p[0] + p[2]) / 2, (p[1] + p[3]) / 2, Math.atan2(p[3] - p[1], p[2] - p[0])).then(() => name);
+        }, DISTRICT[city] ?? '');
+        if (!at) console.log(city, 'no street in', DISTRICT[city]);
+        await page.waitForTimeout(4000);
+      }
       for (const v of views) {
         await page.evaluate((m) => ((window as unknown as M).metro as M).setCamera(m), v);
         await page.waitForTimeout(3500);
