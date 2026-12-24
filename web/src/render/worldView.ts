@@ -32,7 +32,7 @@ import { drapedGreenTris, drapedGroundTris, meshHeight, renderHeights, shadeFact
 import { shadowScale, TERRAIN_SPEC } from '../drive/slope';
 import { coneShows, headlightCone, LAMP_GLOW_SCALE, lampGlows } from './nightLights';
 import { TERRAIN_N } from '../world/chunk';
-import { cityInks, cityPalette, dayPalette, nightPalette, rgba, withAir, type Palette, type Rgba } from './palette';
+import { cityInks, cityPalette, dayPalette, nightPalette, rgba, withAir, withNight, type Palette, type Rgba } from './palette';
 import {
   DEPTH_LAYER, DYNAMIC_LAYERS, RISOGRAPH_FRAGMENT, RISOGRAPH_UNIFORMS, WORLD_LAYER, cityFlag, mainCameraMask, risographOn, risographUniforms,
 } from './risograph';
@@ -250,6 +250,7 @@ export class WorldView {
   palette: Palette = dayPalette;
   /** Day palette of the loaded city (specs/style.md); a city switch reloads the page (specs/cities.md). */
   readonly dayPalette: Palette;
+  private readonly nightPalette: Palette;
   private readonly haze: HazeState;
   readonly stats: RenderStats = { chunks: 0, drawCalls: 0, triangles: 0 };
 
@@ -388,6 +389,7 @@ export class WorldView {
     top.minZ = cam.minZ;
     top.maxZ = cam.maxZ;
     this.dayPalette = withAir(cityPalette(city.id), city.id, tuning.look);
+    this.nightPalette = withNight(nightPalette, city.id, tuning.look);
     // Before the first material: every standard material of the scene follows the city haze.
     this.haze = sceneHaze(scene);
     this.palette = this.dayPalette;
@@ -411,7 +413,7 @@ export class WorldView {
     this.shadowMat = this.unlit('cast-shadows');
     this.shadowMat.forceDepthWrite = true;
     this.shadowMat.depthFunction = Constants.LESS;
-    this.textures = { day: facadeTexture(scene, false), night: facadeTexture(scene, true) };
+    this.textures = { day: facadeTexture(scene, false), night: facadeTexture(scene, true, this.nightPalette.nightLook) };
     this.buildingMat.diffuseTexture = this.textures.day;
     this.buildingMat.emissiveTexture = this.textures.day;
     this.modelStoneMat = this.unlit('model-stone');
@@ -439,7 +441,7 @@ export class WorldView {
     this.carRoot = new TransformNode('car', scene);
     this.buildCar(drive.car);
     for (const k of propKinds) this.propMeshes.set(k, this.propMesh(k));
-    this.lampGlow = this.mesh('lamp-glow', discTris(LAMP_GLOW_SCALE, 0.02, rgba(tokens.colorPropsLampGlow)), this.flatMat, true, false);
+    this.lampGlow = this.mesh('lamp-glow', discTris(LAMP_GLOW_SCALE, 0.02, this.nightPalette.nightLook?.lamp ?? rgba(tokens.colorPropsLampGlow)), this.flatMat, true, false);
     this.lampGlow.setEnabled(false);
     this.bollardH = displayHeight(extrusionScale(tuning.zones.bollardHeightM, tuning), this.H);
     this.bollardMesh = this.makeBollardMesh();
@@ -693,7 +695,7 @@ export class WorldView {
   }
 
   setNight(night: boolean): void {
-    this.palette = night ? nightPalette : this.dayPalette;
+    this.palette = night ? this.nightPalette : this.dayPalette;
     this.applyClearColor();
     this.applyRisograph();
     const tex = night ? this.textures.night : this.textures.day;

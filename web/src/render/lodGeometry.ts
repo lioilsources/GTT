@@ -105,7 +105,12 @@ function scaled(c: Rgba, k: number): Rgba {
 
 /** Mass colour: blocks in the facade colours, wood and parkland in the green tokens (night: the night park). */
 function massColor(kind: LodKind, i: number, pal: Palette): Rgba {
-  if (kind === LodKind.LOD_BLOCK) return pal.facades[i % pal.facades.length]!;
+  if (kind === LodKind.LOD_BLOCK) {
+    const c = pal.facades[i % pal.facades.length]!;
+    // At night the near walls are × the dark wall of the window texture; far blocks have no texture.
+    const w = pal.nightLook ? rgba(tokens.colorFacadeNightWall) : null;
+    return w ? [c[0] * w[0], c[1] * w[1], c[2] * w[2], 1] : c;
+  }
   if (pal.night) return scaled(pal.park, kind === LodKind.LOD_WOOD ? 0.8 : 1);
   return rgba(kind === LodKind.LOD_WOOD ? tokens.colorGreenWood : tokens.colorGreenParkland);
 }
