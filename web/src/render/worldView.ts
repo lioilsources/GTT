@@ -6,7 +6,7 @@ import { ShaderStore } from '@babylonjs/core/Engines/shaderStore';
 import { PostProcess } from '@babylonjs/core/PostProcesses/postProcess';
 import type { SubMesh } from '@babylonjs/core/Meshes/subMesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import type { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
@@ -54,6 +54,7 @@ import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
 import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, chaseView, cockpitFov, cockpitPose, cockpitShift, lookPitch, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
+import { parseLayout, type FacadeSet } from './facades';
 import { sceneHaze, type HazeState } from './hazePlugin';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
@@ -277,6 +278,10 @@ export class WorldView {
   /** Which detail maps (road, sidewalk, roof) are loaded; none until `loadSurface`. */
   private surfaceLoaded: boolean[] = [false, false, false];
   private readonly buildingMat: StandardMaterial;
+  /** Ordinary buildings: the painted facades of the city, else the window texture (landmark models keep it). */
+  private readonly wallMat: StandardMaterial;
+  private facades: FacadeSet | null = null;
+  private facadeTex: { day: Texture; night: Texture } | null = null;
   private readonly shadowMat: StandardMaterial;
   private readonly textures: { day: Texture; night: Texture };
   /** Landmark model stone walls and roofs (specs/models.md v2 "Fasáda"); window walls use buildingMat. */
@@ -407,6 +412,7 @@ export class WorldView {
     this.rig.zAt = this.relief ? (x, y) => city.terrain.terrainAt(x, y) ?? this.rig.z : null;
     this.roadMat = this.unlit('roads');
     this.buildingMat = this.unlit('buildings');
+    this.wallMat = this.unlit('walls');
     // Cast shadows must not add up where they overlap (specs/style.md v2): all shadow triangles
     // lie in one plane and write depth, and a fragment at equal depth fails LESS, so each pixel
     // is darkened once. Drawn first among the alpha meshes (alphaIndex), so cars and peds blend over it.
@@ -414,8 +420,7 @@ export class WorldView {
     this.shadowMat.forceDepthWrite = true;
     this.shadowMat.depthFunction = Constants.LESS;
     this.textures = { day: facadeTexture(scene, false), night: facadeTexture(scene, true, this.nightPalette.nightLook) };
-    this.buildingMat.diffuseTexture = this.textures.day;
-    this.buildingMat.emissiveTexture = this.textures.day;
+    this.applyWallTextures(false);
     this.modelStoneMat = this.unlit('model-stone');
     this.modelRoofMat = this.unlit('model-roofs');
     this.modelTextures = {
@@ -428,11 +433,11 @@ export class WorldView {
     // Bridge decks: the road look, own material for the occluder fade of the chase view.
     this.bridgeMat = this.unlit('bridges');
     // Occluding buildings and decks fade in the chase view, also in the risograph's depth pass (the car shows through).
-    for (const m of [this.buildingMat, this.modelStoneMat, this.modelRoofMat, this.bridgeMat, this.depthMat]) new OccluderFadePlugin(m, this.fade);
+    for (const m of [this.buildingMat, this.wallMat, this.modelStoneMat, this.modelRoofMat, this.bridgeMat, this.depthMat]) new OccluderFadePlugin(m, this.fade);
     const gradOk = engine.isWebGPU || (engine as unknown as { webGLVersion?: number }).webGLVersion === 2;
     if (gradOk && surfaceCityOn(tuning.surface, city.id)) {
       const st: SurfaceState = (this.surface = { u: this.surfaceFrame(), map: whiteSurfaceMap(scene) });
-      for (const m of [this.roadMat, this.bridgeMat, this.buildingMat]) new SurfacePlugin(m, st);
+      for (const m of [this.roadMat, this.bridgeMat, this.buildingMat, this.wallMat]) new SurfacePlugin(m, st);
     }
     this.roadGeo = buildRoads(city, tuning, this.palette);
 
@@ -605,11 +610,11 @@ export class WorldView {
     const vd = new VertexData();
     vd.positions = new Float32Array(t.pos);
     vd.colors = new Float32Array(t.col);
-    if (mat === this.buildingMat || mat === this.modelStoneMat || mat === this.modelRoofMat) vd.uvs = new Float32Array(t.uv);
+    if (mat === this.buildingMat || mat === this.wallMat || mat === this.modelStoneMat || mat === this.modelRoofMat) vd.uvs = new Float32Array(t.uv);
     vd.indices = t.vertexCount > 65535 ? new Uint32Array(t.idx) : new Uint16Array(t.idx);
     vd.applyToMesh(m, false);
     // Surface kind per vertex (specs/style.md v3), only on meshes with a textured surface.
-    if (this.surface && (mat === this.roadMat || mat === this.bridgeMat || mat === this.buildingMat) && t.surf.some((k) => k > 0)) {
+    if (this.surface && (mat === this.roadMat || mat === this.bridgeMat || mat === this.buildingMat || mat === this.wallMat) && t.surf.some((k) => k > 0)) {
       m.setVerticesData(SURFACE_ATTRIBUTE, new Float32Array(t.surf), false, 1);
     }
     m.material = mat;
@@ -644,6 +649,36 @@ export class WorldView {
     st.map.dispose();
     st.map = res.map;
     this.surfaceLoaded = res.loaded;
+  }
+
+  private applyWallTextures(night: boolean): void {
+    const tex = night ? this.textures.night : this.textures.day;
+    this.buildingMat.diffuseTexture = this.buildingMat.emissiveTexture = tex;
+    const own = this.facades && this.facadeTex ? this.facadeTex[night ? 'night' : 'day'] : tex;
+    this.wallMat.diffuseTexture = this.wallMat.emissiveTexture = own;
+  }
+
+  /**
+   * Painted facades of the city (specs/citylook.md v3): the atlas layout and its two images; walls keep
+   * the window texture until all of it is there, then the near chunks are rebuilt once.
+   */
+  async loadFacades(index: { has(path: string): boolean }): Promise<void> {
+    const t = this.tuning.look, dir = `cities/${this.city.id}/facade`;
+    if (!t.enabled || !t.facade.enabled || !index.has(`${dir}/layout.json`)) return;
+    const base = `${ASSET_BASE_URL}assets/${dir}/`;
+    const layout = await fetch(`${base}layout.json`).then((r) => (r.ok ? r.json() : null), () => null).then(parseLayout);
+    if (!layout || layout.height > this.engine.getCaps().maxTextureSize) return;
+    const load = (n: string): Promise<Texture | null> => new Promise((done) => {
+      const x = new Texture(`${base}${n}.webp`, this.scene, false, false, Texture.TRILINEAR_SAMPLINGMODE, () => done(x), () => done(null));
+      x.wrapU = Texture.WRAP_ADDRESSMODE;
+      x.wrapV = Texture.CLAMP_ADDRESSMODE;
+      x.anisotropicFilteringLevel = 4;
+    });
+    const [day, night] = await Promise.all([load('day'), load('night')]);
+    if (!day || !night) return;
+    this.facadeTex = { day, night };
+    this.facades = { layout, t: t.facade, districtAt: (x, y) => this.city.districtAt(x, y) };
+    this.setNight(this.palette.night);
   }
 
   /** Surface uniforms of this frame: night, 3D eye (fade), tunnel; read from tuning each frame (debug panel). */
@@ -698,9 +733,7 @@ export class WorldView {
     this.palette = night ? this.nightPalette : this.dayPalette;
     this.applyClearColor();
     this.applyRisograph();
-    const tex = night ? this.textures.night : this.textures.day;
-    this.buildingMat.diffuseTexture = tex;
-    this.buildingMat.emissiveTexture = tex;
+    this.applyWallTextures(night);
     this.applyModelTextures(night);
     for (const c of this.chunks.values()) this.disposeChunk(c.meshes);
     this.disposeModels(null);
@@ -758,7 +791,7 @@ export class WorldView {
     }
     const kept = replacedSets.length === 0 ? c : { ...c, buildings: c.buildings.filter((_, j) => !replacedSets.some(([, set]) => set.has(j))) };
     const b = new Tris();
-    buildingTris(kept, this.palette, this.tuning, b, this.relief);
+    buildingTris(kept, this.palette, this.tuning, b, this.relief, this.facades);
     const sh = new Tris();
     // Cast shadows lie on the terrain: its height (own grid as fallback at the chunk's edge).
     const step = this.city.chunkM / (TERRAIN_N - 1);
@@ -772,7 +805,7 @@ export class WorldView {
     for (const [i, set] of replacedSets) {
       const part = { ...c, buildings: c.buildings.filter((_, j) => set.has(j)) };
       const rb = new Tris();
-      buildingTris(part, this.palette, this.tuning, rb, this.relief);
+      buildingTris(part, this.palette, this.tuning, rb, this.relief, this.facades);
       const rs = new Tris();
       if (castShadows) castShadowTris(part, this.palette, this.tuning, rs, zAt);
       let rsm: Mesh | null = null;
@@ -780,7 +813,7 @@ export class WorldView {
         rsm = this.world(this.mesh(`replaced-shadows-${key}-${i}`, rs, this.shadowMat, true), false);
         rsm.alphaIndex = 0;
       }
-      replaced.set(i, { buildings: rb.empty ? null : this.world(this.mesh(`replaced-${key}-${i}`, rb, this.buildingMat), true), shadows: rsm });
+      replaced.set(i, { buildings: rb.empty ? null : this.world(this.mesh(`replaced-${key}-${i}`, rb, this.wallMat), true), shadows: rsm });
     }
     let shadows: Mesh | null = null;
     if (!sh.empty) {
@@ -790,7 +823,7 @@ export class WorldView {
     return {
       terrain: ter.empty ? null : this.world(this.mesh(`terrain-${key}`, ter, this.terrainMat), false),
       flat: flat.empty ? null : this.world(this.mesh(`ground-${key}`, flat, this.flatMat), false),
-      buildings: b.empty ? null : this.world(this.mesh(`buildings-${key}`, b, this.buildingMat), true),
+      buildings: b.empty ? null : this.world(this.mesh(`buildings-${key}`, b, this.wallMat), true),
       shadows,
       replaced,
     };
@@ -1588,7 +1621,7 @@ export class WorldView {
       this.inTunnel = tunnel;
       this.tunnelShade.setEnabled(tunnel);
       for (const r of this.roads.values()) r.tunnel?.setEnabled(tunnel);
-      for (const m of [this.buildingMat, this.modelStoneMat, this.modelRoofMat]) m.alpha = tunnel ? 90 / 255 : 1;
+      for (const m of [this.buildingMat, this.wallMat, this.modelStoneMat, this.modelRoofMat]) m.alpha = tunnel ? 90 / 255 : 1;
       this.updateTopMask();
       if (!tunnel) this.tunnelGroups(false);
     }
