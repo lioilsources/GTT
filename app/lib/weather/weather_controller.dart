@@ -18,8 +18,9 @@ class WeatherController {
     final t = tuning;
     if (!weatherOn(t, game.city.id)) return;
     final s = seed ?? math.Random().nextInt(1 << 32);
-    final w = world = WeatherWorld(t, s);
-    painter = WeatherPainter(t, seed: s);
+    final w = world = WeatherWorld(t, s, game.city.id);
+    painter = WeatherPainter(t, w.climate, seed: s);
+    _wet = w.climate.drops(t).wet;
     w.onChange.add(_onChange);
     _prevUpdate = game.afterUpdate;
     _prevOver = game.paintOverWorld;
@@ -45,6 +46,10 @@ class WeatherController {
   /// The change toast (`weatherClear` / `weatherRain` / `weatherFog`), null when hidden.
   final toast = ValueNotifier<WeatherKind?>(null);
   double _toastS = 0;
+  double _wet = 0;
+
+  /// How the weather looks here (icon and texts); New York's when weather is off.
+  Climate get climate => world?.climate ?? Climate.of(tuning, game.city.id);
 
   /// Game seconds for the falling streaks (they stand with the world while paused).
   double _clock = 0;
@@ -68,7 +73,7 @@ class WeatherController {
     if (w == null) return;
     w.update(stepDt);
     _clock += stepDt;
-    game.setWet(tuning.wetDarken * w.mix.rain);
+    game.setWet(_wet * w.mix.rain);
     if (_toastS > 0 && (_toastS -= dt) <= 0) toast.value = null;
   }
 

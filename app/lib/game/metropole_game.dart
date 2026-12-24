@@ -95,7 +95,6 @@ class GameAssets {
       City.load(source),
       rootBundle.loadString('${shared}content/tuning.yaml'),
       Future.wait([for (final c in CarId.values) rootBundle.loadString('${shared}content/cars/${c.id}.json')]),
-      FacadeTextures.create(),
       _loadRisograph(),
       _loadShapes(),
     ]);
@@ -112,9 +111,9 @@ class GameAssets {
       tuning: tuning,
       car: cars[car.id]!,
       cars: cars,
-      textures: results[3] as FacadeTextures,
-      risograph: results[4] as ui.FragmentProgram?,
-      shapes: results[5] as CarShapes?,
+      textures: await FacadeTextures.create(NightLook.of(city.id, tuning.look)),
+      risograph: results[3] as ui.FragmentProgram?,
+      shapes: results[4] as CarShapes?,
     );
   }
 
@@ -490,7 +489,9 @@ class MetropoleGame extends Game {
   /// (colours are applied per draw), so swapping the palette is all a switch needs; a city
   /// switch builds a new game, which lands here from the constructor.
   void _applySkin() {
-    final base = night ? Palette.nightPalette : Palette.forCity(city.id).withAir(city.id, tuning.look);
+    final base = night
+        ? Palette.nightPalette.withNight(city.id, tuning.look)
+        : Palette.forCity(city.id).withAir(city.id, tuning.look);
     renderer.palette = base.wet(_wet / _wetSteps);
     renderer.worldFilter = risographEnabled(tuning.style, city.id, night: night) && quality.current.risograph
         ? _risographFilter()
@@ -1096,7 +1097,7 @@ class MetropoleGame extends Game {
     // Rails are 3D geometry there (scene3d.dart); the stops stay marks.
     _tramsPainter?.paintStops(canvas, x, y, r);
     paintSkids(canvas, drive.skids, drive.skidZ, drive.car.halfWidth * 0.32, vpX: x, vpY: y, radius: r);
-    paintProps(canvas, drive.propsNear(x, y, r), night: night);
+    paintProps(canvas, drive.propsNear(x, y, r), night: night, glow: renderer.palette.nightLook?.lamp);
     _bollards.paint(canvas, drive.zones.bollards, tuning, vpX: x, vpY: y, radius: r);
     final tr = drive.traffic;
     if (tr != null && drive.car.layer >= 0) paintTrafficLights(canvas, tr, x, y, r, tuning.traffic);
@@ -1143,7 +1144,7 @@ class MetropoleGame extends Game {
         _tramsPainter?.paintTracks(c, layer, camera.x, camera.y, r);
         if (layer == 0) {
           paintSkids(c, drive.skids, drive.skidZ, car.halfWidth * 0.32, vpX: camera.x, vpY: camera.y, radius: r);
-          paintProps(c, drive.propsNear(car.x, car.y, r), night: night);
+          paintProps(c, drive.propsNear(car.x, car.y, r), night: night, glow: renderer.palette.nightLook?.lamp);
           _bollards.paint(c, drive.zones.bollards, tuning, vpX: camera.x, vpY: camera.y, radius: r);
           paintParked(
             c,

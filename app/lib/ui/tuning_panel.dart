@@ -309,8 +309,8 @@ class _TuningPanelState extends State<_TuningPanel> {
               if (widget.weather?.kind.value case final kind?)
                 OutlinedButton.icon(
                   key: const ValueKey('weatherCycle'),
-                  icon: Icon(weatherIcon(kind), size: 16),
-                  label: Text(weatherText(l, kind)),
+                  icon: Icon(weatherIcon(kind, widget.weather!.climate), size: 16),
+                  label: Text(weatherText(l, kind, widget.weather!.climate)),
                   onPressed: () => setState(() => widget.weather!.cycle()),
                 ),
               if (widget.onResetSave case final reset?)
