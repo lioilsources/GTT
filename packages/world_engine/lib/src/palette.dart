@@ -5,6 +5,7 @@ import 'package:shared_gen/citypack_pb.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import 'air.dart';
+import 'night_look.dart';
 
 /// World colours and lighting, read from design/tokens.json through shared_gen.
 class Palette {
@@ -37,6 +38,7 @@ class Palette {
     this.roofEdge,
     this.castShadow,
     this.air,
+    this.nightLook,
   });
 
   final Color land, water, park, plaza, rail, pedestrian, sidewalk, asphalt, alley, marking, centerLine;
@@ -74,6 +76,42 @@ class Palette {
   /// The city's air and light (specs/citylook.md); null = the shared sky, white sun, no veil.
   final Air? air;
 
+  /// The city's own night (specs/citylook.md v2); null = the shared one.
+  final NightLook? nightLook;
+
+  /// The night palette of [cityId]: every colour × its tint; itself by day or without a city night.
+  Palette withNight(String cityId, TuningLook look) {
+    final n = night ? NightLook.of(cityId, look) : null;
+    if (n == null) return this;
+    final t = n.tinted;
+    return Palette._(
+      land: t(land),
+      water: t(water),
+      park: t(park),
+      plaza: t(plaza),
+      rail: t(rail),
+      pedestrian: t(pedestrian),
+      sidewalk: t(sidewalk),
+      asphalt: t(asphalt),
+      alley: t(alley),
+      marking: t(marking),
+      centerLine: t(centerLine),
+      bridgeDeck: t(bridgeDeck),
+      bridgeEdge: t(bridgeEdge),
+      tunnel: t(tunnel),
+      facades: [for (final c in facades) t(c)],
+      landmark: t(landmark),
+      modelRoof: modelRoof,
+      roofLight: roofLight,
+      sunX: sunX,
+      sunY: sunY,
+      ambient: ambient,
+      night: true,
+      shadow: shadow,
+      nightLook: n,
+    );
+  }
+
   /// The palette with the air of [cityId]; itself when the city has none or the look is off.
   Palette withAir(String cityId, TuningLook look) {
     final a = night ? null : Air.of(cityId, look);
@@ -94,8 +132,11 @@ class Palette {
   }
 
   /// The colour the distance fades to in the 3D views.
-  Color get horizon =>
-      air?.haze ?? Color(night ? Tokens.colorWorldSkyNightHorizon : Tokens.colorWorldSkyHorizon);
+  Color get horizon => air?.haze ?? _sky(Tokens.colorWorldSkyNightHorizon, Tokens.colorWorldSkyHorizon);
+
+  Color get zenith => air?.zenith ?? _sky(Tokens.colorWorldSkyNightZenith, Tokens.colorWorldSkyZenith);
+
+  Color _sky(int dark, int light) => night ? (nightLook?.tinted(Color(dark)) ?? Color(dark)) : Color(light);
 
   /// Style A flat roofs: both `roof` and `roofEdge` are set (otherwise roofs stay v1).
   bool get flatRoofs => roof != null && roofEdge != null;
@@ -138,6 +179,7 @@ class Palette {
     roofEdge: roofEdge,
     castShadow: castShadow,
     air: air ?? this.air,
+    nightLook: nightLook,
   );
 
   Color ground(GroundKind k) => switch (k) {

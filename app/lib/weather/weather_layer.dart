@@ -7,17 +7,29 @@ import '../l10n/app_localizations.dart';
 import 'weather_controller.dart';
 
 /// Icon of a kind (specs/weather.md "HUD"): clear = sun, rain = drop, fog = waves.
-IconData weatherIcon(WeatherKind k) => switch (k) {
+IconData weatherIcon(WeatherKind k, [Climate? c]) => switch (k) {
   WeatherKind.clear => Icons.wb_sunny,
+  WeatherKind.rain when c?.rain == RainSkin.snow => Icons.ac_unit,
   WeatherKind.rain => Icons.water_drop,
   WeatherKind.fog => Icons.waves,
 };
 
 /// The change toast text of a kind.
-String weatherText(AppLocalizations l, WeatherKind k) => switch (k) {
+String weatherText(AppLocalizations l, WeatherKind k, Climate c) => switch (k) {
   WeatherKind.clear => l.weatherClear,
-  WeatherKind.rain => l.weatherRain,
-  WeatherKind.fog => l.weatherFog,
+  WeatherKind.rain => switch (c.rain) {
+    RainSkin.rain => l.weatherRain,
+    RainSkin.drizzle => l.weatherDrizzle,
+    RainSkin.downpour => l.weatherDownpour,
+    RainSkin.snow => l.weatherSnow,
+  },
+  WeatherKind.fog => switch (c.fog) {
+    FogSkin.fog => l.weatherFog,
+    FogSkin.sea => l.weatherSea,
+    FogSkin.smog => l.weatherSmog,
+    FogSkin.dust => l.weatherDust,
+    FogSkin.haze => l.weatherHaze,
+  },
 };
 
 /// Weather HUD over the world: the small kind icon next to the other HUD pills and the change toast.
@@ -50,11 +62,12 @@ class WeatherLayer extends StatelessWidget {
                     ),
                     // ui/weather_<kind>.png (specs/art.md v3) in the icon colour, else today's icon.
                     child: ArtIcon(
-                      'weather_${k.name}',
+                      // Snow has no art yet: its own fallback icon.
+                      k == WeatherKind.rain && weather.climate.rain == RainSkin.snow ? 'weather_snow' : 'weather_${k.name}',
                       size: Tokens.fontHud,
                       color: const Color(Tokens.colorWeatherIcon),
                       fallback: Icon(
-                        weatherIcon(k),
+                        weatherIcon(k, weather.climate),
                         key: ValueKey('weatherIcon.${k.name}'),
                         size: Tokens.fontHud,
                         color: const Color(Tokens.colorWeatherIcon),
@@ -77,13 +90,13 @@ class WeatherLayer extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              weatherIcon(t),
+                              weatherIcon(t, weather.climate),
                               size: Tokens.fontHudSmall,
                               color: const Color(Tokens.colorWeatherIcon),
                             ),
                             const SizedBox(width: Tokens.spaceSm),
                             Text(
-                              weatherText(l, t),
+                              weatherText(l, t, weather.climate),
                               style: const TextStyle(
                                 color: Color(Tokens.colorUiText),
                                 fontSize: Tokens.fontHudSmall,

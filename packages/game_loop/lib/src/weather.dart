@@ -16,8 +16,8 @@ WeatherKind? weatherKindOf(Object? name) => switch (name) {
 class WeatherConfig {
   const WeatherConfig({required this.weights, required this.minS, required this.maxS});
 
-  factory WeatherConfig.fromTuning(TuningWeather t) =>
-      WeatherConfig(weights: List.unmodifiable([t.weightClear, t.weightRain, t.weightFog]), minS: t.minS, maxS: t.maxS);
+  factory WeatherConfig.fromTuning(TuningWeather t, List<int> weights) =>
+      WeatherConfig(weights: List.unmodifiable(weights), minS: t.minS, maxS: t.maxS);
 
   factory WeatherConfig.fromJson(Map<String, Object?> j) => WeatherConfig(
     weights: List.unmodifiable((j['weights'] as List).cast<int>()),
@@ -154,6 +154,63 @@ class WeatherRules extends MgRules<WeatherState, WeatherAction, Map<String, Obje
 
 // ---------- in the world (specs/weather.md P1)
 
+enum RainSkin { rain, drizzle, downpour, snow }
+
+enum FogSkin { fog, sea, smog, dust, haze }
+
+/// Climate of a city (specs/citylook.md v2 "Podnebí"): weights of clear, rain and fog and how rain
+/// and fog look. An unknown city has the weights of New York with plain rain and fog.
+class Climate {
+  const Climate({required this.weights, required this.rain, required this.fog});
+
+  factory Climate.of(TuningWeather t, String cityId) {
+    T skin<T extends Enum>(List<T> all, Object? name) =>
+        all.firstWhere((v) => v.name == name, orElse: () => all.first);
+    return Climate(
+      weights: ((t.weights.toJson()[cityId] as List?) ?? t.weights.nyc).cast<int>(),
+      rain: skin(RainSkin.values, t.rainSkin.toJson()[cityId]),
+      fog: skin(FogSkin.values, t.fogSkin.toJson()[cityId]),
+    );
+  }
+
+  final List<int> weights;
+  final RainSkin rain;
+  final FogSkin fog;
+
+  /// Numbers of the falling drops or flakes.
+  ({int drops, double len, double width, double speed, double angle, double wet}) drops(TuningWeather t) {
+    final s = t.rainSkins;
+    return switch (rain) {
+      RainSkin.rain => _drops(s.rain.toJson()),
+      RainSkin.drizzle => _drops(s.drizzle.toJson()),
+      RainSkin.downpour => _drops(s.downpour.toJson()),
+      RainSkin.snow => _drops(s.snow.toJson()),
+    };
+  }
+
+  static ({int drops, double len, double width, double speed, double angle, double wet}) _drops(Map<String, Object?> j) {
+    double d(String k) => (j[k]! as num).toDouble();
+    return (
+      drops: (j['drops']! as num).toInt(),
+      len: d('len_px'),
+      width: d('width_px'),
+      speed: d('speed_px_s'),
+      angle: d('angle_deg'),
+      wet: d('wet'),
+    );
+  }
+
+  int get rainColor => rain == RainSkin.snow ? Tokens.colorWeatherSnow : Tokens.colorWeatherRain;
+
+  int get fogColor => switch (fog) {
+    FogSkin.fog => Tokens.colorWeatherFog,
+    FogSkin.sea => Tokens.colorWeatherFogSea,
+    FogSkin.smog => Tokens.colorWeatherFogSmog,
+    FogSkin.dust => Tokens.colorWeatherFogDust,
+    FogSkin.haze => Tokens.colorWeatherFogHaze,
+  };
+}
+
 /// Whether the module runs in [cityId]: `weather.enabled` and `weather.cities.<city>`.
 bool weatherOn(TuningWeather t, String cityId) => t.enabled && t.cities.toJson()[cityId] == true;
 
@@ -204,11 +261,14 @@ class WeatherMix {
 
 /// The weather of one session: state, the game clock, the blend and change events. Nothing is saved.
 class WeatherWorld {
-  WeatherWorld(this.tuning, int seed) {
-    state = rules.start(WeatherConfig.fromTuning(tuning), seed);
+  WeatherWorld(this.tuning, int seed, [String cityId = 'nyc']) : climate = Climate.of(tuning, cityId) {
+    state = rules.start(WeatherConfig.fromTuning(tuning, climate.weights), seed);
   }
 
   final TuningWeather tuning;
+
+  /// How the weather of the city looks (specs/citylook.md v2).
+  final Climate climate;
   final rules = WeatherRules();
   late WeatherState state;
   final mix = WeatherMix();
