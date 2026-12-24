@@ -773,8 +773,8 @@ items:
      evidence: "specs/citylook.md v1, web/test/citylook.test.ts, packages/world_engine/test/citylook_test.dart; srovnávací tabule web/scripts/lookBoard.ts (s --off obraz bez tváře města); na Ol1novi: pohled na telefonu, čas snímku na telefonech neměřen"}
   - {id: M29-K2, milestone: M29, name: "střechy: materiály, sedlové stínování, vybavení (pilot 5 měst)", size: L, status: todo}
   - {id: M29-K3, milestone: M29, name: "fasády z obrázků, tři pásy (pilot 5 měst)", size: L, status: todo}
-  - {id: M29-K4, milestone: M29, name: "noc po městech", size: M, status: todo}
-  - {id: M29-K5, milestone: M29, name: "podnebí: váhy a vzhled počasí po městech", size: M, status: todo}
+  - {id: M29-K4, milestone: M29, name: "noc po městech", size: M, status: wip, started: 2026-12-24T04:10}
+  - {id: M29-K5, milestone: M29, name: "podnebí: váhy a vzhled počasí po městech", size: M, status: wip, started: 2026-12-24T04:10}
   - {id: M29-K6, milestone: M29, name: "zeleň a vzdušná vrstva po městech", size: M, status: todo}
   - {id: M29-K7, milestone: M29, name: "střechy a fasády zbylých 17 měst", size: L, status: todo}
   - {id: M29-K8, milestone: M29, name: "detaily ulice", size: L, status: todo}

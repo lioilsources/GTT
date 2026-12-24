@@ -7718,6 +7718,9 @@ class TuningWeather {
         weightClear = r.i('weight_clear'),
         weightRain = r.i('weight_rain'),
         weightFog = r.i('weight_fog'),
+        weights = TuningWeatherWeights._(r.sub('weights')),
+        rainSkin = TuningWeatherRainSkin._(r.sub('rain_skin')),
+        fogSkin = TuningWeatherFogSkin._(r.sub('fog_skin')),
         minS = r.i('min_s'),
         maxS = r.i('max_s'),
         rainGrip = r.d('rain_grip'),
@@ -7727,6 +7730,7 @@ class TuningWeather {
         rainSpeedPxS = r.d('rain_speed_px_s'),
         rainAngleDeg = r.d('rain_angle_deg'),
         wetDarken = r.d('wet_darken'),
+        rainSkins = TuningWeatherRainSkins._(r.sub('rain_skins')),
         fogCenterAlpha = r.d('fog_center_alpha'),
         fogEdgeAlpha = r.d('fog_edge_alpha'),
         fogInner = r.d('fog_inner');
@@ -7735,12 +7739,21 @@ class TuningWeather {
 
   final TuningWeatherCities cities;
 
-  /// weighted draw of the next kind (never the current one)
+  /// until both clients read `weights` (then removed)
   int weightClear;
 
   int weightRain;
 
   int weightFog;
+
+  /// Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2).
+  final TuningWeatherWeights weights;
+
+  /// how rain looks: one of rain_skins
+  final TuningWeatherRainSkin rainSkin;
+
+  /// how fog looks: fog, sea, smog, dust, haze
+  final TuningWeatherFogSkin fogSkin;
 
   /// one weather lasts min_s..max_s game seconds
   int minS;
@@ -7753,6 +7766,7 @@ class TuningWeather {
   /// visual cross-fade on a change
   double blendS;
 
+  /// until both clients read `rain_skins` (then removed), with the four below
   int rainDrops;
 
   double rainLenPx;
@@ -7761,8 +7775,10 @@ class TuningWeather {
 
   double rainAngleDeg;
 
-  /// road, sidewalk and alley colour × (1 − this) when wet
   double wetDarken;
+
+  /// drops on the screen, their length, width and fall; wet = road colour × (1 − this)
+  final TuningWeatherRainSkins rainSkins;
 
   double fogCenterAlpha;
 
@@ -7777,6 +7793,9 @@ class TuningWeather {
         'weight_clear': weightClear,
         'weight_rain': weightRain,
         'weight_fog': weightFog,
+        'weights': weights.toJson(),
+        'rain_skin': rainSkin.toJson(),
+        'fog_skin': fogSkin.toJson(),
         'min_s': minS,
         'max_s': maxS,
         'rain_grip': rainGrip,
@@ -7786,6 +7805,7 @@ class TuningWeather {
         'rain_speed_px_s': rainSpeedPxS,
         'rain_angle_deg': rainAngleDeg,
         'wet_darken': wetDarken,
+        'rain_skins': rainSkins.toJson(),
         'fog_center_alpha': fogCenterAlpha,
         'fog_edge_alpha': fogEdgeAlpha,
         'fog_inner': fogInner,
@@ -7884,6 +7904,442 @@ class TuningWeatherCities {
         'miami': miami,
         'cairo': cairo,
         'seoul': seoul,
+      };
+}
+
+/// Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2).
+class TuningWeatherWeights {
+  TuningWeatherWeights._(_R r)
+      : nyc = r.il('nyc'),
+        prague = r.il('prague'),
+        tokyo = r.il('tokyo'),
+        moscow = r.il('moscow'),
+        istanbul = r.il('istanbul'),
+        rio = r.il('rio'),
+        hongkong = r.il('hongkong'),
+        havana = r.il('havana'),
+        paris = r.il('paris'),
+        london = r.il('london'),
+        berlin = r.il('berlin'),
+        rome = r.il('rome'),
+        tehran = r.il('tehran'),
+        jakarta = r.il('jakarta'),
+        buenosaires = r.il('buenosaires'),
+        mexicocity = r.il('mexicocity'),
+        bangkok = r.il('bangkok'),
+        mumbai = r.il('mumbai'),
+        sydney = r.il('sydney'),
+        miami = r.il('miami'),
+        cairo = r.il('cairo'),
+        seoul = r.il('seoul');
+
+  List<int> nyc;
+
+  List<int> prague;
+
+  List<int> tokyo;
+
+  List<int> moscow;
+
+  List<int> istanbul;
+
+  List<int> rio;
+
+  List<int> hongkong;
+
+  List<int> havana;
+
+  List<int> paris;
+
+  List<int> london;
+
+  List<int> berlin;
+
+  List<int> rome;
+
+  List<int> tehran;
+
+  List<int> jakarta;
+
+  List<int> buenosaires;
+
+  List<int> mexicocity;
+
+  List<int> bangkok;
+
+  List<int> mumbai;
+
+  List<int> sydney;
+
+  List<int> miami;
+
+  List<int> cairo;
+
+  List<int> seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+}
+
+/// how rain looks: one of rain_skins
+class TuningWeatherRainSkin {
+  TuningWeatherRainSkin._(_R r)
+      : nyc = r.s('nyc'),
+        prague = r.s('prague'),
+        tokyo = r.s('tokyo'),
+        moscow = r.s('moscow'),
+        istanbul = r.s('istanbul'),
+        rio = r.s('rio'),
+        hongkong = r.s('hongkong'),
+        havana = r.s('havana'),
+        paris = r.s('paris'),
+        london = r.s('london'),
+        berlin = r.s('berlin'),
+        rome = r.s('rome'),
+        tehran = r.s('tehran'),
+        jakarta = r.s('jakarta'),
+        buenosaires = r.s('buenosaires'),
+        mexicocity = r.s('mexicocity'),
+        bangkok = r.s('bangkok'),
+        mumbai = r.s('mumbai'),
+        sydney = r.s('sydney'),
+        miami = r.s('miami'),
+        cairo = r.s('cairo'),
+        seoul = r.s('seoul');
+
+  String nyc;
+
+  String prague;
+
+  String tokyo;
+
+  String moscow;
+
+  String istanbul;
+
+  String rio;
+
+  String hongkong;
+
+  String havana;
+
+  String paris;
+
+  String london;
+
+  String berlin;
+
+  String rome;
+
+  String tehran;
+
+  String jakarta;
+
+  String buenosaires;
+
+  String mexicocity;
+
+  String bangkok;
+
+  String mumbai;
+
+  String sydney;
+
+  String miami;
+
+  String cairo;
+
+  String seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+}
+
+/// how fog looks: fog, sea, smog, dust, haze
+class TuningWeatherFogSkin {
+  TuningWeatherFogSkin._(_R r)
+      : nyc = r.s('nyc'),
+        prague = r.s('prague'),
+        tokyo = r.s('tokyo'),
+        moscow = r.s('moscow'),
+        istanbul = r.s('istanbul'),
+        rio = r.s('rio'),
+        hongkong = r.s('hongkong'),
+        havana = r.s('havana'),
+        paris = r.s('paris'),
+        london = r.s('london'),
+        berlin = r.s('berlin'),
+        rome = r.s('rome'),
+        tehran = r.s('tehran'),
+        jakarta = r.s('jakarta'),
+        buenosaires = r.s('buenosaires'),
+        mexicocity = r.s('mexicocity'),
+        bangkok = r.s('bangkok'),
+        mumbai = r.s('mumbai'),
+        sydney = r.s('sydney'),
+        miami = r.s('miami'),
+        cairo = r.s('cairo'),
+        seoul = r.s('seoul');
+
+  String nyc;
+
+  String prague;
+
+  String tokyo;
+
+  String moscow;
+
+  String istanbul;
+
+  String rio;
+
+  String hongkong;
+
+  String havana;
+
+  String paris;
+
+  String london;
+
+  String berlin;
+
+  String rome;
+
+  String tehran;
+
+  String jakarta;
+
+  String buenosaires;
+
+  String mexicocity;
+
+  String bangkok;
+
+  String mumbai;
+
+  String sydney;
+
+  String miami;
+
+  String cairo;
+
+  String seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+}
+
+/// drops on the screen, their length, width and fall; wet = road colour × (1 − this)
+class TuningWeatherRainSkins {
+  TuningWeatherRainSkins._(_R r)
+      : rain = TuningWeatherRainSkinsRain._(r.sub('rain')),
+        drizzle = TuningWeatherRainSkinsDrizzle._(r.sub('drizzle')),
+        downpour = TuningWeatherRainSkinsDownpour._(r.sub('downpour')),
+        snow = TuningWeatherRainSkinsSnow._(r.sub('snow'));
+
+  final TuningWeatherRainSkinsRain rain;
+
+  final TuningWeatherRainSkinsDrizzle drizzle;
+
+  final TuningWeatherRainSkinsDownpour downpour;
+
+  final TuningWeatherRainSkinsSnow snow;
+
+  Map<String, Object> toJson() => {
+        'rain': rain.toJson(),
+        'drizzle': drizzle.toJson(),
+        'downpour': downpour.toJson(),
+        'snow': snow.toJson(),
+      };
+}
+
+class TuningWeatherRainSkinsRain {
+  TuningWeatherRainSkinsRain._(_R r)
+      : drops = r.i('drops'),
+        lenPx = r.d('len_px'),
+        widthPx = r.d('width_px'),
+        speedPxS = r.d('speed_px_s'),
+        angleDeg = r.d('angle_deg'),
+        wet = r.d('wet');
+
+  int drops;
+
+  double lenPx;
+
+  double widthPx;
+
+  double speedPxS;
+
+  double angleDeg;
+
+  double wet;
+
+  Map<String, Object> toJson() => {
+        'drops': drops,
+        'len_px': lenPx,
+        'width_px': widthPx,
+        'speed_px_s': speedPxS,
+        'angle_deg': angleDeg,
+        'wet': wet,
+      };
+}
+
+class TuningWeatherRainSkinsDrizzle {
+  TuningWeatherRainSkinsDrizzle._(_R r)
+      : drops = r.i('drops'),
+        lenPx = r.d('len_px'),
+        widthPx = r.d('width_px'),
+        speedPxS = r.d('speed_px_s'),
+        angleDeg = r.d('angle_deg'),
+        wet = r.d('wet');
+
+  int drops;
+
+  double lenPx;
+
+  double widthPx;
+
+  double speedPxS;
+
+  double angleDeg;
+
+  double wet;
+
+  Map<String, Object> toJson() => {
+        'drops': drops,
+        'len_px': lenPx,
+        'width_px': widthPx,
+        'speed_px_s': speedPxS,
+        'angle_deg': angleDeg,
+        'wet': wet,
+      };
+}
+
+class TuningWeatherRainSkinsDownpour {
+  TuningWeatherRainSkinsDownpour._(_R r)
+      : drops = r.i('drops'),
+        lenPx = r.d('len_px'),
+        widthPx = r.d('width_px'),
+        speedPxS = r.d('speed_px_s'),
+        angleDeg = r.d('angle_deg'),
+        wet = r.d('wet');
+
+  int drops;
+
+  double lenPx;
+
+  double widthPx;
+
+  double speedPxS;
+
+  double angleDeg;
+
+  double wet;
+
+  Map<String, Object> toJson() => {
+        'drops': drops,
+        'len_px': lenPx,
+        'width_px': widthPx,
+        'speed_px_s': speedPxS,
+        'angle_deg': angleDeg,
+        'wet': wet,
+      };
+}
+
+class TuningWeatherRainSkinsSnow {
+  TuningWeatherRainSkinsSnow._(_R r)
+      : drops = r.i('drops'),
+        lenPx = r.d('len_px'),
+        widthPx = r.d('width_px'),
+        speedPxS = r.d('speed_px_s'),
+        angleDeg = r.d('angle_deg'),
+        wet = r.d('wet');
+
+  int drops;
+
+  double lenPx;
+
+  double widthPx;
+
+  double speedPxS;
+
+  double angleDeg;
+
+  double wet;
+
+  Map<String, Object> toJson() => {
+        'drops': drops,
+        'len_px': lenPx,
+        'width_px': widthPx,
+        'speed_px_s': speedPxS,
+        'angle_deg': angleDeg,
+        'wet': wet,
       };
 }
 
@@ -9049,7 +9505,8 @@ class TuningSurfaceRoofTileM {
 class TuningLook {
   TuningLook._(_R r)
       : enabled = r.b('enabled'),
-        air = TuningLookAir._(r.sub('air'));
+        air = TuningLookAir._(r.sub('air')),
+        night = TuningLookNight._(r.sub('night'));
 
   /// off = the picture without the city look
   bool enabled;
@@ -9057,9 +9514,13 @@ class TuningLook {
   /// sky, haze, veil and light; a city missing in haze_k has none of it
   final TuningLookAir air;
 
+  /// specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night
+  final TuningLookNight night;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'air': air.toJson(),
+        'night': night.toJson(),
       };
 }
 
@@ -9368,6 +9829,287 @@ class TuningLookAirAmbient {
 /// shadow length per metre of building height, instead of style.shadow_ratio
 class TuningLookAirShadowRatio {
   TuningLookAirShadowRatio._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul'),
+        rio = r.d('rio'),
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires'),
+        mexicocity = r.d('mexicocity'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai'),
+        sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        cairo = r.d('cairo'),
+        seoul = r.d('seoul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  double rio;
+
+  double hongkong;
+
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
+  double mexicocity;
+
+  double bangkok;
+
+  double mumbai;
+
+  double sydney;
+
+  double miami;
+
+  double cairo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night
+class TuningLookNight {
+  TuningLookNight._(_R r)
+      : enabled = r.b('enabled'),
+        lit = TuningLookNightLit._(r.sub('lit')),
+        neonShare = TuningLookNightNeonShare._(r.sub('neon_share')),
+        neonMaxHM = r.d('neon_max_h_m'),
+        neonEdgeM = r.d('neon_edge_m');
+
+  bool enabled;
+
+  /// share of windows that glow
+  final TuningLookNightLit lit;
+
+  /// share of buildings up to neon_max_h_m with a glowing edge
+  final TuningLookNightNeonShare neonShare;
+
+  double neonMaxHM;
+
+  /// width of the glowing band on the roof and down the wall
+  double neonEdgeM;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'lit': lit.toJson(),
+        'neon_share': neonShare.toJson(),
+        'neon_max_h_m': neonMaxHM,
+        'neon_edge_m': neonEdgeM,
+      };
+}
+
+/// share of windows that glow
+class TuningLookNightLit {
+  TuningLookNightLit._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul'),
+        rio = r.d('rio'),
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires'),
+        mexicocity = r.d('mexicocity'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai'),
+        sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        cairo = r.d('cairo'),
+        seoul = r.d('seoul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  double rio;
+
+  double hongkong;
+
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
+  double mexicocity;
+
+  double bangkok;
+
+  double mumbai;
+
+  double sydney;
+
+  double miami;
+
+  double cairo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+        'rio': rio,
+        'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
+        'mexicocity': mexicocity,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+        'sydney': sydney,
+        'miami': miami,
+        'cairo': cairo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        'rio' => rio,
+        'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
+        'mexicocity' => mexicocity,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        'sydney' => sydney,
+        'miami' => miami,
+        'cairo' => cairo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// share of buildings up to neon_max_h_m with a glowing edge
+class TuningLookNightNeonShare {
+  TuningLookNightNeonShare._(_R r)
       : nyc = r.d('nyc'),
         prague = r.d('prague'),
         tokyo = r.d('tokyo'),

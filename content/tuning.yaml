@@ -1483,18 +1483,27 @@ travel:
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
   cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true, cairo: true, seoul: true}
-  weight_clear: 6               # weighted draw of the next kind (never the current one)
+  weight_clear: 6               # until both clients read `weights` (then removed)
   weight_rain: 3
   weight_fog: 2
+  # Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2).
+  weights: {nyc: [6, 3, 1], prague: [5, 3, 2], tokyo: [5, 4, 1], moscow: [4, 4, 2], istanbul: [5, 3, 2], rio: [6, 3, 1], hongkong: [4, 4, 3], havana: [7, 2, 0], paris: [4, 4, 1], london: [3, 5, 2], berlin: [5, 3, 1], rome: [8, 2, 0], tehran: [7, 1, 2], jakarta: [4, 5, 1], buenosaires: [7, 3, 0], mexicocity: [6, 3, 1], bangkok: [5, 4, 1], mumbai: [3, 6, 1], sydney: [8, 2, 0], miami: [7, 3, 0], cairo: [8, 0, 3], seoul: [6, 3, 1]}
+  rain_skin: {nyc: rain, prague: rain, tokyo: rain, moscow: snow, istanbul: rain, rio: downpour, hongkong: downpour, havana: downpour, paris: drizzle, london: drizzle, berlin: rain, rome: rain, tehran: rain, jakarta: downpour, buenosaires: rain, mexicocity: rain, bangkok: downpour, mumbai: downpour, sydney: rain, miami: downpour, cairo: rain, seoul: rain}   # how rain looks: one of rain_skins
+  fog_skin: {nyc: fog, prague: fog, tokyo: haze, moscow: fog, istanbul: sea, rio: haze, hongkong: haze, havana: fog, paris: fog, london: fog, berlin: fog, rome: fog, tehran: smog, jakarta: haze, buenosaires: fog, mexicocity: smog, bangkok: haze, mumbai: haze, sydney: fog, miami: fog, cairo: dust, seoul: fog}   # how fog looks: fog, sea, smog, dust, haze
   min_s: 180                    # one weather lasts min_s..max_s game seconds
   max_s: 480
   rain_grip: 0.8                # player car grip multiplier in rain
   blend_s: 4.0                  # visual cross-fade on a change
-  rain_drops: 220
+  rain_drops: 220               # until both clients read `rain_skins` (then removed), with the four below
   rain_len_px: 18.0
   rain_speed_px_s: 1400.0
   rain_angle_deg: 12.0
-  wet_darken: 0.18              # road, sidewalk and alley colour × (1 − this) when wet
+  wet_darken: 0.18
+  rain_skins:                   # drops on the screen, their length, width and fall; wet = road colour × (1 − this)
+    rain: {drops: 220, len_px: 18.0, width_px: 1.0, speed_px_s: 1400.0, angle_deg: 12.0, wet: 0.18}
+    drizzle: {drops: 140, len_px: 9.0, width_px: 1.0, speed_px_s: 900.0, angle_deg: 6.0, wet: 0.14}
+    downpour: {drops: 420, len_px: 30.0, width_px: 1.4, speed_px_s: 2000.0, angle_deg: 16.0, wet: 0.3}
+    snow: {drops: 200, len_px: 3.5, width_px: 3.5, speed_px_s: 110.0, angle_deg: 20.0, wet: 0.0}
   fog_center_alpha: 0.12
   fog_edge_alpha: 0.7
   fog_inner: 0.25               # fog ramps up from this fraction of the half diagonal
@@ -1577,6 +1586,13 @@ look:
     veil: 0.25                  # all views: haze at the screen edge × haze_k
     veil_inner: 0.25            # the veil ramps up from this fraction of the half diagonal
     tint: 0.10                  # all views: haze over the whole picture × haze_k
+
+  night:                        # specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night
+    enabled: true
+    lit: {nyc: 0.55, prague: 0.3, tokyo: 0.6, moscow: 0.5, istanbul: 0.4, rio: 0.4, hongkong: 0.65, havana: 0.2, paris: 0.4, london: 0.4, berlin: 0.35, rome: 0.3, tehran: 0.45, jakarta: 0.45, buenosaires: 0.45, mexicocity: 0.45, bangkok: 0.5, mumbai: 0.45, sydney: 0.5, miami: 0.45, cairo: 0.4, seoul: 0.65}   # share of windows that glow
+    neon_share: {nyc: 0.05, prague: 0.0, tokyo: 0.3, moscow: 0.03, istanbul: 0.03, rio: 0.05, hongkong: 0.35, havana: 0.0, paris: 0.0, london: 0.03, berlin: 0.06, rome: 0.0, tehran: 0.08, jakarta: 0.08, buenosaires: 0.06, mexicocity: 0.08, bangkok: 0.15, mumbai: 0.04, sydney: 0.04, miami: 0.25, cairo: 0.06, seoul: 0.25}   # share of buildings up to neon_max_h_m with a glowing edge
+    neon_max_h_m: 45.0
+    neon_edge_m: 0.7            # width of the glowing band on the roof and down the wall
 
 # Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 diag:

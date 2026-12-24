@@ -1690,3 +1690,17 @@
   lead: web
   flutter: done
   web: done
+- id: F-239
+  name: "Noc po městech: nádech, podíl a barvy svítících oken, barva lamp, neonové koruny domů"
+  level: P2
+  spec: specs/citylook.md@2
+  lead: web
+  flutter: todo
+  web: todo
+- id: F-240
+  name: "Podnebí měst: váhy počasí a jeho vzhled (mrholení, lijavec, sníh; mořská mlha, smog, prach, opar) s texty"
+  level: P2
+  spec: specs/citylook.md@2
+  lead: web
+  flutter: todo
+  web: todo
