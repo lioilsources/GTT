@@ -90,7 +90,7 @@ class _LoopLayerState extends State<LoopLayer> {
                 Positioned(
                   left: 12,
                   bottom: 92,
-                  child: _Pill(text: l.cashHud(loop.game.fleet.state.cash), color: const Color(Tokens.colorLoopCash)),
+                  child: _Pill(key: const ValueKey('cashHud'), text: l.cashHud(loop.game.fleet.state.cash), color: const Color(Tokens.colorLoopCash)),
                 ),
               if (spot != null && o == null)
                 Positioned(
@@ -134,7 +134,7 @@ class _LoopLayerState extends State<LoopLayer> {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.text, required this.color});
+  const _Pill({super.key, required this.text, required this.color});
   final String text;
   final Color color;
 

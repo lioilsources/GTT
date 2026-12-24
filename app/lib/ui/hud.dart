@@ -86,10 +86,12 @@ class Hud extends StatelessWidget {
                   Positioned(
                     top: 8,
                     left: 12,
-                    right: 12,
+                    // Landscape: the label ends before the row of round buttons, a long name is cut.
+                    right: MediaQuery.orientationOf(context) == Orientation.landscape ? 240 : 12,
                     child: IgnorePointer(
                       child: Center(
                         child: _Pill(
+                          key: const ValueKey('streetHud'),
                           child: Text(
                             [street + tag, ?s.district].join('  ·  '),
                             maxLines: 1,
@@ -124,7 +126,8 @@ class Hud extends StatelessWidget {
                 if (s.altitudeM case final alt? when shown)
                   Positioned(
                     left: 12,
-                    bottom: 104,
+                    // Over the cash label of LoopLayer (bottom 92).
+                    bottom: 132,
                     child: IgnorePointer(
                       child: _Pill(
                         child: Text(
@@ -270,6 +273,7 @@ class Hud extends StatelessWidget {
                     right: 8,
                     top: 4,
                     child: Row(
+                      key: const ValueKey('hudButtons'),
                       children: [
                         if (radioButton case final r?) ...[
                           _Badged(label: badge('radio_toggle'), child: r),
@@ -327,7 +331,7 @@ class Hud extends StatelessWidget {
 typedef _Badged = PadBadged;
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.child, this.color = const Color(Tokens.colorUiPill)});
+  const _Pill({super.key, required this.child, this.color = const Color(Tokens.colorUiPill)});
   final Widget child;
   final Color color;
 
