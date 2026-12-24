@@ -360,6 +360,7 @@ class WorldRenderer {
     if (color == null || !castShadowAllowed || !castShadowOn(tuning.style, city.id, night: pal.night)) return;
     final (dx, dy) = shadowDirection(pal.sunX, pal.sunY);
     final st = tuning.style;
+    final ratio = pal.air?.shadowRatio ?? st.shadowRatio;
     final cm = city.chunkM;
     // A shadow is drawn with its building's chunk, so look up to one shadow length further.
     final reach = r + st.shadowMaxM;
@@ -369,7 +370,7 @@ class WorldRenderer {
       final ex = math.max(0.0, math.max(x0 - vx, vx - (x0 + cm)));
       final ey = math.max(0.0, math.max(y0 - vy, vy - (y0 + cm)));
       if (ex * ex + ey * ey > reach * reach) continue;
-      final meshes = c.shadows(dirX: dx, dirY: dy, ratio: st.shadowRatio, maxM: st.shadowMaxM);
+      final meshes = c.shadows(dirX: dx, dirY: dy, ratio: ratio, maxM: st.shadowMaxM);
       if (meshes.isEmpty) continue;
       if (!open) {
         canvas.saveLayer(null, _shadowLayer..color = ui.Color.fromARGB((color.a * 255).round(), 0, 0, 0));
@@ -381,7 +382,7 @@ class WorldRenderer {
       }
     }
     // Roof plans cast the shadows of the buildings they hide (prisms up to height_m).
-    final shadowKey = (dx, dy, st.shadowRatio, st.shadowMaxM);
+    final shadowKey = (dx, dy, ratio, st.shadowMaxM);
     for (final m in _models) {
       final ex = m.cx - vx, ey = m.cy - vy;
       final far = reach + m.radius;

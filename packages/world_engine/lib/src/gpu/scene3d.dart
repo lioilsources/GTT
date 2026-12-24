@@ -248,8 +248,6 @@ void addBuildings(
   double camH, {
   double Function(BuildingData b)? baseOf,
 }) {
-  final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
-  final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
   for (final b in buildings) {
     final n = b.vertexCount;
     if (n < 3) continue;
@@ -275,8 +273,8 @@ void addBuildings(
         final len = math.sqrt(ex * ex + ey * ey);
         if (len < 0.05) continue;
         final nx = ey / len, ny = -ex / len;
-        final light = (pal.ambient + (1 - pal.ambient) * math.max(0.0, nx * ux + ny * uy)) * jitter;
-        final r = base.r * light, g = base.g * light, bb = base.b * light;
+        final l = pal.wallLight(nx, ny, landmark: b.landmark > 0);
+        final r = base.r * l.r * jitter, g = base.g * l.g * jitter, bb = base.b * l.b * jitter;
         final u0 = plan ? Mesh3.plainU : (uOff + b.wallU[i] * texPxPerMetreU) / 256;
         final u1 = plan ? Mesh3.plainU : u0 + len * texPxPerMetreU / 256;
         final v0 = m.vert(ax, ay, foot, 0, r, g, bb, 1, u0, vBot);
@@ -294,10 +292,10 @@ void addBuildings(
       rc = pal.modelRoof;
       rl = 0.7 + 0.1 * b.planShade;
     } else if (flat) {
-      rc = pal.roof!;
+      rc = pal.sunny(pal.roof!);
       rl = jitter;
     } else {
-      rc = base;
+      rc = b.landmark > 0 ? base : pal.sunny(base);
       rl = pal.roofLight * jitter;
     }
     final rb = m.vertexCount;
@@ -529,8 +527,6 @@ Mesh3 buildLodTile(Lod l, Palette pal, Tuning t, double camH, {required double g
       m.tri(wb + w.idx[q], wb + w.idx[q + 1], wb + w.idx[q + 2]);
     }
   }
-  final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
-  final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
   for (var mi = 0; mi < l.masses.length; mi++) {
     final ms = l.masses[mi];
     final xy = Float32List.fromList([for (final v in ms.rings) v / 10]);
@@ -555,8 +551,8 @@ Mesh3 buildLodTile(Lod l, Palette pal, Tuning t, double camH, {required double g
         final ex = bx - ax, ey = by - ay, len = math.sqrt(ex * ex + ey * ey);
         if (len < 0.05) continue;
         final nx = ey / len, ny = -ex / len;
-        final light = pal.ambient + (1 - pal.ambient) * math.max(0.0, nx * ux + ny * uy);
-        final r = col.r * light, g = col.g * light, bb = col.b * light;
+        final l = pal.wallLight(nx, ny);
+        final r = col.r * l.r, g = col.g * l.g, bb = col.b * l.b;
         final v0 = m.vert(ax, ay, z0, 0, r, g, bb);
         final v1 = m.vert(bx, by, z0, 0, r, g, bb);
         final v2 = m.vert(bx, by, z1, 0, r, g, bb);
@@ -566,7 +562,7 @@ Mesh3 buildLodTile(Lod l, Palette pal, Tuning t, double camH, {required double g
       start = end;
     }
     final top = ms.kind == LodKind.LOD_BLOCK
-        ? (pal.roof ?? _scaled(col, pal.roofLight))
+        ? pal.sunny(pal.roof ?? _scaled(col, pal.roofLight))
         : _scaled(col, 1.08);
     final rb = m.vertexCount;
     for (var i = 0; i < count; i++) {

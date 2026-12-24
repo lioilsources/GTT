@@ -12,6 +12,7 @@ class QualityLevel {
     required this.risograph,
     required this.castShadow,
     required this.surface,
+    required this.haze,
     required this.msaa,
     required this.dpr3d,
     required this.peds,
@@ -22,7 +23,7 @@ class QualityLevel {
     this.pedsEvery = 1,
   });
 
-  final bool risograph, castShadow, surface, msaa;
+  final bool risograph, castShadow, surface, haze, msaa;
   final double dpr3d, peds, traffic, trees;
 
   /// v2: fixed physics steps per frame at most, Box2D sub-steps, pedestrians every n-th frame.
@@ -34,6 +35,7 @@ class QualityLevel {
       risograph: q.guard.risograph,
       castShadow: q.guard.castShadow,
       surface: q.guard.surface,
+      haze: q.guard.haze,
       msaa: q.guard.msaa,
       dpr3d: q.guard.dpr3d,
       peds: q.guard.peds,
@@ -47,6 +49,7 @@ class QualityLevel {
       risograph: q.low.risograph,
       castShadow: q.low.castShadow,
       surface: q.low.surface,
+      haze: q.low.haze,
       msaa: q.low.msaa,
       dpr3d: q.low.dpr3d,
       peds: q.low.peds,
@@ -60,6 +63,7 @@ class QualityLevel {
       risograph: q.medium.risograph,
       castShadow: q.medium.castShadow,
       surface: q.medium.surface,
+      haze: q.medium.haze,
       msaa: q.medium.msaa,
       dpr3d: q.medium.dpr3d,
       peds: q.medium.peds,
@@ -73,6 +77,7 @@ class QualityLevel {
       risograph: q.full.risograph,
       castShadow: q.full.castShadow,
       surface: q.full.surface,
+      haze: q.full.haze,
       msaa: q.full.msaa,
       dpr3d: q.full.dpr3d,
       peds: q.full.peds,

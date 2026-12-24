@@ -15,6 +15,7 @@ import 'package:game_loop/game_loop.dart' show CarLook;
 import 'package:meta_progress/meta_progress.dart';
 import 'package:world_engine/world_engine.dart';
 
+import 'paint/air_painter.dart';
 import 'paint/bollards_painter.dart';
 import 'paint/car_painter.dart';
 import 'paint/night_lights.dart' show coneJumpGapM;
@@ -489,7 +490,7 @@ class MetropoleGame extends Game {
   /// (colours are applied per draw), so swapping the palette is all a switch needs; a city
   /// switch builds a new game, which lands here from the constructor.
   void _applySkin() {
-    final base = night ? Palette.nightPalette : Palette.forCity(city.id);
+    final base = night ? Palette.nightPalette : Palette.forCity(city.id).withAir(city.id, tuning.look);
     renderer.palette = base.wet(_wet / _wetSteps);
     renderer.worldFilter = risographEnabled(tuning.style, city.id, night: night) && quality.current.risograph
         ? _risographFilter()
@@ -504,6 +505,8 @@ class MetropoleGame extends Game {
 
   /// Runtime switches (specs/diag.md v2 "Přepínače výkonu"), shared by the app run.
   final PerfSwitches perf = perfSwitches;
+
+  final _airVeil = AirPainter();
 
   int _pedsFrame = 0;
   double _pedsDt = 0;
@@ -1217,6 +1220,8 @@ class MetropoleGame extends Game {
   }
 
   void _paintOverlays(ui.Canvas canvas) {
+    // The veil of the city's air lies under rain and fog (specs/citylook.md); not in a tunnel.
+    if (drive.car.layer >= 0) _airVeil.paint(canvas, _size, renderer.palette.air);
     paintOverWorld?.call(canvas, _size);
     _natureLabels.paint(canvas, _size, city.nature, camera, tuning);
     _streetLabels(canvas);

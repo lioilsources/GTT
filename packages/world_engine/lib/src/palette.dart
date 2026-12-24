@@ -1,7 +1,10 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:shared_gen/citypack_pb.dart';
 import 'package:shared_gen/shared_gen.dart';
+
+import 'air.dart';
 
 /// World colours and lighting, read from design/tokens.json through shared_gen.
 class Palette {
@@ -33,6 +36,7 @@ class Palette {
     this.roof,
     this.roofEdge,
     this.castShadow,
+    this.air,
   });
 
   final Color land, water, park, plaza, rail, pedestrian, sidewalk, asphalt, alley, marking, centerLine;
@@ -67,6 +71,32 @@ class Palette {
   /// Building cast shadow on the ground (with alpha); null = no cast shadows.
   final Color? castShadow;
 
+  /// The city's air and light (specs/citylook.md); null = the shared sky, white sun, no veil.
+  final Air? air;
+
+  /// The palette with the air of [cityId]; itself when the city has none or the look is off.
+  Palette withAir(String cityId, TuningLook look) {
+    final a = night ? null : Air.of(cityId, look);
+    return a == null ? this : _copy(ambient: a.ambient, air: a);
+  }
+
+  /// Light of a wall facing (nx, ny) per channel: ambient plus the sunlit part in the sun's colour.
+  ({double r, double g, double b}) wallLight(double nx, double ny, {bool landmark = false}) {
+    final lit = (1 - ambient) * math.max(0.0, nx * sunX + ny * sunY);
+    final s = landmark ? null : air?.sun;
+    return (r: ambient + lit * (s?.r ?? 1), g: ambient + lit * (s?.g ?? 1), b: ambient + lit * (s?.b ?? 1));
+  }
+
+  /// An ordinary roof of colour [c] in the sun's colour.
+  Color sunny(Color c) {
+    final s = air?.sun;
+    return s == null ? c : Color.from(alpha: c.a, red: c.r * s.r, green: c.g * s.g, blue: c.b * s.b);
+  }
+
+  /// The colour the distance fades to in the 3D views.
+  Color get horizon =>
+      air?.haze ?? Color(night ? Tokens.colorWorldSkyNightHorizon : Tokens.colorWorldSkyHorizon);
+
   /// Style A flat roofs: both `roof` and `roofEdge` are set (otherwise roofs stay v1).
   bool get flatRoofs => roof != null && roofEdge != null;
 
@@ -76,36 +106,39 @@ class Palette {
     if (k <= 0) return this;
     final f = (1 - k).clamp(0.0, 1.0);
     Color dark(Color c) => Color.from(alpha: c.a, red: c.r * f, green: c.g * f, blue: c.b * f);
-    return Palette._(
-      land: land,
-      water: water,
-      park: park,
-      plaza: plaza,
-      rail: rail,
-      pedestrian: pedestrian,
-      sidewalk: dark(sidewalk),
-      asphalt: dark(asphalt),
-      alley: dark(alley),
-      marking: marking,
-      centerLine: centerLine,
-      bridgeDeck: bridgeDeck,
-      bridgeEdge: bridgeEdge,
-      tunnel: tunnel,
-      facades: facades,
-      landmark: landmark,
-      modelRoof: modelRoof,
-      roofLight: roofLight,
-      sunX: sunX,
-      sunY: sunY,
-      ambient: ambient,
-      night: night,
-      shadow: shadow,
-      inks: inks,
-      roof: roof,
-      roofEdge: roofEdge,
-      castShadow: castShadow,
-    );
+    return _copy(sidewalk: dark(sidewalk), asphalt: dark(asphalt), alley: dark(alley));
   }
+
+  Palette _copy({Color? sidewalk, Color? asphalt, Color? alley, double? ambient, Air? air}) => Palette._(
+    land: land,
+    water: water,
+    park: park,
+    plaza: plaza,
+    rail: rail,
+    pedestrian: pedestrian,
+    sidewalk: sidewalk ?? this.sidewalk,
+    asphalt: asphalt ?? this.asphalt,
+    alley: alley ?? this.alley,
+    marking: marking,
+    centerLine: centerLine,
+    bridgeDeck: bridgeDeck,
+    bridgeEdge: bridgeEdge,
+    tunnel: tunnel,
+    facades: facades,
+    landmark: landmark,
+    modelRoof: modelRoof,
+    roofLight: roofLight,
+    sunX: sunX,
+    sunY: sunY,
+    ambient: ambient ?? this.ambient,
+    night: night,
+    shadow: shadow,
+    inks: inks,
+    roof: roof,
+    roofEdge: roofEdge,
+    castShadow: castShadow,
+    air: air ?? this.air,
+  );
 
   Color ground(GroundKind k) => switch (k) {
     GroundKind.WATER => water,

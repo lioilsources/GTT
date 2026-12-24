@@ -142,8 +142,8 @@ class BuildingBatcher {
         // Outward normal (rings are CCW outer, CW holes).
         final nx = ey / len, ny = -ex / len;
         if (nx * (vpX - (ax + bx) / 2) + ny * (vpY - (ay + by) / 2) <= 0) continue;
-        final light = pal.ambient + (1 - pal.ambient) * math.max(0.0, nx * pal.sunX + ny * pal.sunY);
-        final c = _shade(base, light * jitter, alpha);
+        final l = pal.wallLight(nx, ny, landmark: b.landmark > 0);
+        final c = _shade3(base, l.r * jitter, l.g * jitter, l.b * jitter, alpha);
         final u0 = plan ? roofTexU : uOff + b.wallU[i] * texPxPerMetreU;
         final u1 = plan ? roofTexU : u0 + len * texPxPerMetreU;
         pos[2 * nv] = _bot[2 * i];
@@ -183,8 +183,8 @@ class BuildingBatcher {
     final roofC = plan
         ? _shade(pal.modelRoof, planRoofLight(b.planShade), alpha)
         : flat
-        ? _shade(pal.roof!, jitter, alpha)
-        : _shade(base, pal.roofLight * jitter, alpha);
+        ? _shade(pal.sunny(pal.roof!), jitter, alpha)
+        : _shade(b.landmark > 0 ? base : pal.sunny(base), pal.roofLight * jitter, alpha);
     final rb = nv;
     for (var i = 0; i < n; i++) {
       pos[2 * nv] = _top[2 * i];
@@ -258,6 +258,12 @@ class BuildingBatcher {
       start = end;
     }
     return i;
+  }
+
+  /// [c] × a light per channel (specs/citylook.md: the sun has a colour).
+  static int _shade3(ui.Color c, double kr, double kg, double kb, int alpha) {
+    int ch(double v) => (v * 255).clamp(0, 255).toInt();
+    return alpha << 24 | ch(c.r * kr) << 16 | ch(c.g * kg) << 8 | ch(c.b * kb);
   }
 
   static int _shade(ui.Color c, double k, int alpha) {
