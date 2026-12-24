@@ -4,9 +4,10 @@
   uv run --with numpy --with pillow --with pyyaml python tools/art/facade_atlas.py CITY... [--src DIR]
 
 Reads content/looks.yaml (archetypes), design/tokens.json (palette, night) and the picked generated images
-DIR/<city>/<archetype>/{body,ground,crown}_s<seed>.png (tools/art/facades_pick.json). Writes
+DIR/<city>/<archetype>/{body,ground,crown}_s<seed>.png (the seed and the cut of every piece are in looks.yaml:
+`s` seed, `y`, `x` px ranges, `n` repeats across, `of` another archetype's picture, `solid` a plain colour). Writes
 assets/cities/<city>/facade/{day,night}.webp and layout.json. A strip = one picture of one wall colour:
-  body    4 bays x `storeys` storeys, cut on the period of the windows and on a floor line
+  body    4 bays x `storeys` storeys, cut from floor line to floor line
   ground  4 bays, the storey standing on the ground
   crown   4 bays, the top of the wall
   roof    a material seen from above (repeats along the ridge), items of the roofs with alpha
@@ -58,17 +59,27 @@ def wrap_x(a, length, fade=20):
     return b
 
 
-def cut_body(a, conf):
-    """One storey, 4 bays: x on the window period, y from floor line to floor line."""
-    px, cx = period(a, 1, 150, 300)
-    py, cy = period(a, 0, 180, 480)
-    x = wrap_x(a, conf.get("cut_bays", BAYS) * px)
-    # The floor line: the row whose surroundings change least along the wall (ledges, string courses).
-    calm = np.convolve(a.std(1).mean(1), np.ones(9) / 9, "same")
-    lo = conf.get("cut_y")
-    if lo is None:
-        lo = int(np.argmin(calm[20:a.shape[0] - py - 20])) + 20
-    return x[lo:lo + py], {"bay_px": px, "storey_px": py, "x": round(cx, 2), "y": round(cy, 2), "from": lo}
+def fade(a, k):
+    """Calmer picture: k of the way to its mean colour and half as much of the saturation away."""
+    a = a + (a.mean((0, 1), keepdims=True) - a) * k
+    return a + (a.mean(2, keepdims=True) - a) * k * .5
+
+
+def piece(src, city, aid, part, conf):
+    """The picked cut of one picture, repeating across; None = no such piece."""
+    c = conf.get(part)
+    if c is None:
+        return None
+    if "solid" in c:
+        return np.ones((64, 256, 3), np.float32) * rgb(c["solid"])
+    a = load(os.path.join(src, city, c.get("of", aid), f"{c.get('pic', part)}_s{c['s']}.png"))
+    a = a[c["y"][0]:c["y"][1]]
+    if "x" in c:
+        a = a[:, c["x"][0]:c["x"][1]]
+        a = wrap_x(np.concatenate([a, a[:, :16]], 1), a.shape[1], 16)
+    else:
+        a = wrap_x(a, 4 * period(a, 1, 150, 262)[0] if c.get("auto") else a.shape[1] - 24, 24)
+    return fade(np.concatenate([a] * c.get("n", 1), 1), c.get("fade", 0))
 
 
 def details(a, tint):
@@ -99,7 +110,9 @@ def nightly(day, src, conf, look, rng, cells):
     h, w = day.shape[0] / rows, day.shape[1] / BAYS
     # Light shows through coloured shutters, glass and dark openings, not on pale frames or the wall.
     mx, mn = src.max(2), src.min(2)
-    m = details(src, conf["tint"])[..., 0] * np.maximum(np.clip(((mx - mn) / np.maximum(mx, 1e-3) - .3) / .1, 0, 1), np.clip((.45 - mx) / .1, 0, 1))
+    sat, dark = np.clip(((mx - mn) / np.maximum(mx, 1e-3) - .3) / .1, 0, 1), np.clip((.45 - mx) / .1, 0, 1)
+    # Glass towers glow through their coloured glass, stone and sheds only through dark openings.
+    m = details(src, "wall")[..., 0] * np.maximum(sat, dark) if conf["tint"] == "wall" else sat if conf.get("glow") else dark
     lit = rng.permutation(rows * BAYS)[:round(rows * BAYS * share)]
     for c in lit:
         r, b = divmod(int(c), BAYS)
@@ -111,32 +124,84 @@ def nightly(day, src, conf, look, rng, cells):
     return out
 
 
-def seamless(a, crop=.06):
+def seamless(a):
     """Repeats both ways: the rolled picture is blended in towards the edges."""
-    c = int(a.shape[0] * crop)
-    a = fit(a[c:-c, c:-c], 512, 512)
+    a = fit(a, 512, 512)
     x = np.abs(np.arange(512) - 255.5) / 255.5
     k = np.clip((1 - np.maximum.outer(x, x)) / .3, 0, 1)[..., None]
     return a * k + np.roll(a, (256, 256), (0, 1)) * (1 - k)
 
 
-def cutout(a):
-    """An item on white: RGBA square ITEM px, the white joined to the border is transparent."""
-    white = (a.min(2) > .93)
-    im = Image.fromarray((white * 255).astype(np.uint8)).convert("RGB")
-    h, w = white.shape
-    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
-        if im.getpixel(p) == (255, 255, 255):
-            ImageDraw.floodfill(im, p, (255, 0, 0))
-    solid = np.any(np.asarray(im) != (255, 0, 0), 2)
-    ys, xs = np.where(solid)
-    cx, cy, r = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, max(np.ptp(xs), np.ptp(ys)) / 2 + 4
-    rgba = np.concatenate([a, solid[..., None].astype(np.float32)], 2)
-    out = Image.fromarray((np.clip(rgba, 0, 1) * 255).round().astype(np.uint8)).crop(tuple(int(v) for v in (cx - r, cy - r, cx + r, cy + r)))
-    return np.asarray(out.resize((ITEM, ITEM), Image.LANCZOS)).astype(np.float32) / 255, w, h
+def draw_item(name):
+    """A roof item from straight above, flat style (the generator only draws them in perspective)."""
+    n = 512
+    im = Image.new("RGBA", (n, n), (255, 255, 255, 0))
+    d = ImageDraw.Draw(im)
+    dark, sh = (28, 34, 44, 255), (20, 26, 38, 90)
+    if name.startswith("tank_"):
+        c = {"black": (58, 62, 70), "blue": (46, 125, 196), "orange": (232, 122, 48)}[name[5:]]
+        lite, deep = tuple(min(255, v + 40) for v in c), tuple(int(v * .72) for v in c)
+        d.ellipse((70, 70, 500, 500), fill=sh)
+        d.ellipse((30, 30, 450, 450), fill=deep + (255,))
+        d.ellipse((50, 50, 430, 430), fill=c + (255,))
+        d.arc((90, 90, 390, 390), 180, 290, fill=lite + (255,), width=22)
+        d.ellipse((160, 160, 320, 320), fill=deep + (255,)); d.ellipse((174, 174, 306, 306), fill=lite + (255,))
+    elif name == "ac":
+        d.rectangle((60, 60, 496, 496), fill=sh)
+        d.rounded_rectangle((20, 20, 450, 450), 30, fill=(214, 219, 224, 255), outline=(150, 158, 168, 255), width=12)
+        d.ellipse((75, 75, 395, 395), fill=(88, 97, 110, 255))
+        for a in range(0, 360, 60):
+            d.pieslice((95, 95, 375, 375), a, a + 32, fill=(168, 176, 186, 255))
+        d.ellipse((205, 205, 265, 265), fill=(214, 219, 224, 255))
+    elif name == "solar":
+        for y in (60, 270):
+            d.rectangle((40, y + 14, 500, y + 200), fill=sh)
+            d.rectangle((20, y, 480, y + 180), fill=(208, 214, 222, 255))
+            for k in range(3):
+                x = 32 + k * 150
+                d.rectangle((x, y + 12, x + 136, y + 168), fill=(30, 58, 118, 255))
+                for g in (45, 91):
+                    d.line((x + g, y + 12, x + g, y + 168), fill=(74, 108, 172, 255), width=4)
+                d.line((x, y + 90, x + 136, y + 90), fill=(74, 108, 172, 255), width=4)
+    elif name == "pool":
+        d.rounded_rectangle((16, 90, 496, 370), 40, fill=(250, 248, 242, 255))
+        d.rounded_rectangle((44, 118, 468, 342), 26, fill=(64, 196, 212, 255))
+        for k in range(3):
+            d.arc((90 + k * 120, 170 + 30 * (k % 2), 210 + k * 120, 250 + 30 * (k % 2)), 200, 340, fill=(190, 240, 244, 255), width=9)
+        for x in (90, 180, 330):
+            d.rounded_rectangle((x, 392, x + 46, 486), 10, fill=(244, 170, 110, 255))
+            d.rounded_rectangle((x, 392, x + 46, 418), 10, fill=(250, 248, 242, 255))
+    elif name == "laundry":
+        cols = [(238, 122, 100), (250, 248, 242), (70, 160, 180), (242, 200, 90), (236, 150, 176), (110, 170, 120)]
+        for r, y in enumerate((90, 230, 370)):
+            d.line((14, y, 498, y), fill=dark, width=6)
+            for k in range(5):
+                d.rectangle((30 + k * 94, y, 100 + k * 94, y + 54 + 14 * ((k + r) % 3)), fill=cols[(k * 2 + r) % 6] + (255,))
+    elif name == "plants":
+        for k, (x, y) in enumerate(((110, 110), (300, 90), (420, 230), (120, 300), (290, 280), (390, 410), (180, 440))):
+            d.ellipse((x - 62, y - 62, x + 62, y + 62), fill=(190, 96, 62, 255))
+            g = ((86, 140, 74), (112, 166, 88), (64, 118, 76))[k % 3]
+            for a in range(0, 360, 60):
+                q = np.radians(a + 13 * k)
+                cx, cy = x + 34 * np.cos(q), y + 34 * np.sin(q)
+                d.ellipse((cx - 30, cy - 30, cx + 30, cy + 30), fill=g + (255,))
+    elif name == "tarp":
+        d.polygon([(40, 60), (470, 30), (496, 440), (70, 480)], fill=(48, 118, 200, 255))
+        d.polygon([(40, 60), (250, 45), (300, 250), (70, 480)], fill=(72, 142, 220, 255))
+        d.line([(250, 45), (300, 250), (280, 460)], fill=(34, 88, 158, 255), width=8)
+        for x, y in ((40, 60), (446, 34), (468, 410), (66, 446)):
+            d.rectangle((x, y, x + 40, y + 30), fill=(176, 84, 60, 255))
+    elif name == "dish":
+        d.ellipse((90, 90, 500, 500), fill=sh)
+        d.ellipse((30, 30, 450, 450), fill=(196, 202, 210, 255)); d.ellipse((50, 50, 430, 430), fill=(240, 243, 246, 255))
+        d.arc((110, 110, 370, 370), 20, 130, fill=(196, 202, 210, 255), width=20)
+        d.line((240, 240, 350, 130), fill=dark, width=14); d.ellipse((325, 105, 375, 155), fill=dark)
+    else:
+        sys.exit(f"no drawing of {name}")
+    return np.asarray(im.resize((ITEM, ITEM), Image.LANCZOS)).astype(np.float32) / 255
 
 
-def build(city, look, tokens, picks, src, looks_items):
+def build(city, look, tokens, src, looks_items):
     tk = tokens["color"]["city"][city]
     night = {"tint": rgb(tk["nightTint"]), "a": rgb(tk["nightLitA"]), "b": rgb(tk["nightLitB"])}
     lit = yaml.safe_load(open(os.path.join(ROOT, "content/tuning.yaml")))["look"]["night"]["lit"][city]
@@ -160,15 +225,11 @@ def build(city, look, tokens, picks, src, looks_items):
     for conf in look["facades"]:
         aid, tint = conf["id"], conf["tint"]
         ppm = W / (BAYS * conf["bay_m"])
-        pick = picks[city][aid]
-        pic = lambda part: load(os.path.join(src, city, aid, f"{part}_s{pick[part]}.png"))
-        body, info = cut_body(pic("body"), conf)
-        print(city, aid, info)
-        parts = {"body": fit(body, W, round(conf["storey_m"] * ppm))}
-        for part in ("ground", "crown"):
-            a = pic(part)
-            y0, y1 = conf.get(f"cut_{part}", [0, a.shape[0]])
-            parts[part] = fit(wrap_x(a[y0:y1], a.shape[1] - 24, 24), W, round(conf[f"{part}_m"] * ppm))
+        parts = {}
+        for part in ("body", "ground", "crown"):
+            a = piece(src, city, aid, part, conf)
+            m = conf["storey_m"] if part == "body" else conf[f"{part}_m"]
+            parts[part] = fit(a, W, max(2, round(m * ppm)))
         rows = conf.get("storeys", 2)
         parts["body"] = np.concatenate([parts["body"]] * rows)
         colours = [tk["facades"][i] for i in conf["colors"]] if tint == "wall" else ["#FFFFFF"]
@@ -179,16 +240,16 @@ def build(city, look, tokens, picks, src, looks_items):
             v = {}
             for part, a in parts.items():
                 d = paint(a, tint, rgb(c))
-                v[part] = strip(d, nightly(d, a, conf, night, rng, (rows, lit) if part == "body" else None))
+                v[part] = strip(d, nightly(d, a, conf, night, rng, (conf.get("lit_rows", rows), lit) if part == "body" else None))
             entry["variants"].append(v)
         layout["archetypes"].append(entry)
     # Roof materials: the picture twice across the atlas, one strip = one picture high.
     layout["roofs"], used = [], []
     for conf in look.get("roofs", []):
-        a = seamless(load(os.path.join(src, city, "roof", f"{conf['id']}_s{picks[city]['roof'][conf['id']]}.png")))
-        if conf.get("turn"):
-            a = np.rot90(a)
-        a = np.concatenate([fit(a, W // 2, W // 2)] * 2, 1)
+        a = load(os.path.join(src, conf.get("of", city), "roof", f"{conf['id']}_s{conf['s']}.png"))
+        k = conf.get("crop", .06)
+        a = seamless(a[int(k * a.shape[0]):int((1 - k) * a.shape[0]), int(k * a.shape[1]):int((1 - k) * a.shape[1])])
+        a = np.concatenate([fit(fade(a, conf.get("fade", 0)), W // 2, W // 2)] * 2, 1)
         layout["roofs"].append({k: conf[k] for k in ("id", "classes", "weight")} | {
             "districts": conf.get("districts", []), "ridge": conf.get("ridge", False), "tileM": 2 * conf["size_m"],
             "stripM": conf["size_m"], "strip": strip(a, a * rgb("#4A4A58") * night["tint"]), "items": conf.get("items", {})})
@@ -198,7 +259,7 @@ def build(city, look, tokens, picks, src, looks_items):
     for at in range(0, len(used), 4):
         row = np.zeros((ITEM, W, 4), np.float32)
         for k, name in enumerate(used[at:at + 4]):
-            it, w, h = cutout(load(os.path.join(src, "items", f"{name}_s{picks['items'][name]}.png")))
+            it = draw_item(name)
             row[:, k * ITEM:(k + 1) * ITEM] = it
             m = looks_items[name]
             layout["items"][name] = {"u0": k * ITEM / W, "u1": (k + 1) * ITEM / W, "w": m, "h": m}
@@ -227,9 +288,8 @@ def main():
     a = ap.parse_args()
     looks = yaml.safe_load(open(os.path.join(ROOT, "content/looks.yaml")))
     tokens = json.load(open(os.path.join(ROOT, "design/tokens.json")))
-    picks = json.load(open(os.path.join(ROOT, "tools/art/facades_pick.json")))
     for c in a.cities:
-        build(c, looks[c], tokens, picks, a.src, looks["items"])
+        build(c, looks[c], tokens, a.src, looks["items"])
 
 
 if __name__ == "__main__":

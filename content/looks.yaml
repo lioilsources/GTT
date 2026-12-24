@@ -1,7 +1,75 @@
 # Look of the buildings of each city (specs/citylook.md "Fasády", "Střechy"), read by tools/art/facade_atlas.py.
+# body, ground, crown: the picked picture (s = seed) and its cut in px; colors = indices of color.city.<id>.facades.
 # Side of a roof item seen from above, metres.
 items: {tank_black: 2.2, tank_blue: 2.2, tank_orange: 2.2, ac: 2.4, solar: 5.0, pool: 9.0, laundry: 4.5, plants: 3.0, tarp: 5.0, dish: 1.8}
 
 havana:
   facades:
-    - {id: arcade, tint: wall, colors: [0, 1, 2, 3, 5], classes: [low, mid, high, hall], weight: 5, bay_m: 3.4, storey_m: 4.2, storeys: 2, ground_m: 5.2, crown_m: 2.4, cut_y: 302, cut_ground: [20, 440], cut_crown: [40, 300]}
+    - {id: arcade, tint: wall, colors: [0, 1, 2, 3], classes: [low, mid], weight: 5, bay_m: 3.4, storey_m: 4.2, ground_m: 5.2, crown_m: 2.4,
+       body: {s: 2403, y: [302, 658], auto: true}, ground: {s: 2401, y: [20, 440]}, crown: {s: 2401, y: [40, 300]}}
+    - {id: stucco, tint: wall, colors: [4, 5, 1], classes: [low, mid, hall], weight: 4, bay_m: 3.2, storey_m: 4.2, ground_m: 5.0, crown_m: 2.6,
+       body: {s: 2412, y: [339, 672], auto: true}, ground: {s: 2412, y: [10, 450]}, crown: {s: 2412, y: [90, 300]}}
+    - {id: deco, tint: wall, colors: [4, 3, 2], classes: [low, mid, high], weight: 3, bay_m: 3.6, storey_m: 3.5, ground_m: 4.4, crown_m: 1.8,
+       body: {s: 2412, y: [45, 406]}, ground: {s: 2412, y: [51, 435]}, crown: {s: 2411, y: [115, 250]}}
+  roofs:
+    - {id: tile, s: 2422, fade: 0.2, classes: [low, mid], weight: 4, ridge: true, size_m: 4.0}
+    - {id: concrete, s: 2421, fade: 0.6, classes: [low, mid, high, hall], weight: 4, size_m: 7.0, items: {tank_blue: 3, laundry: 3, plants: 2, dish: 1}}
+
+sydney:
+  facades:
+    - {id: terrace, tint: wall, colors: [3, 0, 4, 5], classes: [low], weight: 5, bay_m: 2.8, storey_m: 3.8, ground_m: 4.0, crown_m: 1.4,
+       body: {s: 2411, y: [333, 650], x: [0, 538], n: 2}, ground: {s: 2411, y: [115, 440]}, crown: {s: 2412, y: [173, 269]}}
+    - {id: stone, tint: none, classes: [low, mid, hall], weight: 3, bay_m: 3.4, storey_m: 4.4, ground_m: 5.0, crown_m: 1.8,
+       body: {s: 2412, y: [352, 717], auto: true}, ground: {s: 2412, y: [67, 440]}, crown: {s: 2412, y: [157, 317]}}
+    - {id: glass, tint: none, glow: true, classes: [mid, high], weight: 4, bay_m: 3.6, storey_m: 3.7, ground_m: 5.0, crown_m: 2.0,
+       body: {s: 2411, y: [45, 365], fade: 0.3}, ground: {s: 2411, y: [0, 400], fade: 0.3}, crown: {s: 2412, y: [93, 250]}}
+    - {id: shed, tint: none, classes: [hall], weight: 5, bay_m: 4.0, storey_m: 4.4, ground_m: 4.6, crown_m: 1.0,
+       body: {s: 2412, y: [326, 634], x: [192, 864], n: 2}, ground: {s: 2412, y: [64, 435]}, crown: {s: 2411, y: [122, 215]}}
+  roofs:
+    - {id: corrugated, s: 2422, classes: [low, mid, hall], weight: 4, ridge: true, size_m: 5.0, items: {solar: 5, ac: 1}}
+    - {id: tile, s: 2421, crop: 0.12, classes: [low], weight: 3, ridge: true, size_m: 3.5, items: {solar: 1}}
+    - {id: concrete, of: mumbai, s: 2422, fade: 0.3, classes: [high, mid], weight: 3, size_m: 7.0, items: {ac: 4, solar: 3}}
+
+mumbai:
+  facades:
+    - {id: deco, tint: wall, colors: [3, 4, 0], classes: [low, mid], weight: 3, bay_m: 3.6, storey_m: 3.4, ground_m: 4.2, crown_m: 1.4,
+       body: {s: 2412, y: [70, 394], auto: true}, ground: {s: 2411, y: [83, 450]}, crown: {s: 2411, y: [185, 262]}}
+    - {id: chawl, tint: wall, colors: [3, 5, 4], classes: [low, mid], weight: 4, bay_m: 3.2, storey_m: 3.4, ground_m: 3.8, crown_m: 2.2,
+       body: {s: 2411, y: [346, 682]}, ground: {s: 2412, y: [134, 445]}, crown: {s: 2412, y: [60, 235]}}
+    - {id: stone, tint: none, classes: [low, mid, hall], weight: 6, districts: [Fort, Kala Ghoda, Ballard Estate, Colaba], bay_m: 3.2, storey_m: 4.6, ground_m: 5.6, crown_m: 2.2,
+       body: {s: 2412, y: [346, 685], auto: true}, ground: {s: 2412, y: [26, 460]}, crown: {s: 2412, y: [99, 250]}}
+    - {id: glass, tint: none, glow: true, classes: [mid, high], weight: 2, bay_m: 4.0, storey_m: 6.4, storeys: 1, lit_rows: 2, ground_m: 4.6, crown_m: 0.8,
+       body: {s: 2412, y: [80, 394]}, ground: {s: 2412, y: [253, 451], x: [90, 900]}, crown: {solid: "#E9DFC8"}}
+  roofs:
+    - {id: corrugated, s: 2421, crop: 0.08, classes: [low, hall], weight: 4, ridge: true, size_m: 6.0, items: {tarp: 2, tank_black: 2}}
+    - {id: concrete, s: 2422, classes: [low, mid, high, hall], weight: 4, size_m: 7.0, items: {tank_black: 4, tarp: 2, dish: 2, laundry: 2}}
+
+jakarta:
+  facades:
+    - {id: shophouse, tint: wall, colors: [0, 5, 4, 3], classes: [low, mid, hall], weight: 4, bay_m: 3.2, storey_m: 3.5, ground_m: 4.0, crown_m: 1.4,
+       body: {s: 2412, y: [339, 691], auto: true}, ground: {s: 2411, y: [173, 430]}, crown: {s: 2412, y: [67, 190]}}
+    - {id: house, tint: wall, colors: [0, 5, 4], classes: [low], weight: 4, bay_m: 2.8, storey_m: 3.2, ground_m: 3.2, crown_m: 1.5,
+       body: {s: 2412, y: [333, 694], auto: true}, ground: {s: 2412, y: [67, 403]}, crown: {s: 2412, y: [70, 270]}}
+    - {id: colonial, tint: wall, colors: [0, 5], classes: [low, mid, hall], weight: 7, districts: [Kota Tua, Pasar Baru, Sunda Kelapa], bay_m: 3.4, storey_m: 4.4, ground_m: 5.0, crown_m: 2.4,
+       body: {s: 2411, y: [307, 678]}, ground: {s: 2412, y: [32, 455]}, crown: {s: 2411, y: [48, 250]}}
+    - {id: glass, tint: none, glow: true, classes: [mid, high], weight: 1.5, bay_m: 3.6, storey_m: 3.8, ground_m: 5.0, crown_m: 1.0,
+       body: {s: 2411, y: [38, 342], auto: true, fade: 0.25}, ground: {s: 2411, y: [0, 420], x: [256, 784], fade: 0.25}, crown: {solid: "#EFE8D2"}}
+  roofs:
+    - {id: tile, s: 2422, crop: 0.08, classes: [low, mid], weight: 6, ridge: true, size_m: 4.0, items: {tank_orange: 1}}
+    - {id: corrugated, s: 2422, crop: 0.24, classes: [low, hall], weight: 2, ridge: true, size_m: 4.0, items: {tank_orange: 3, tank_blue: 2}}
+    - {id: concrete, of: mumbai, s: 2422, fade: 0.3, classes: [mid, high, hall], weight: 3, size_m: 7.0, items: {tank_orange: 3, tank_blue: 2, ac: 3}}
+
+miami:
+  facades:
+    - {id: deco, tint: wall, colors: [0, 1, 2, 3], classes: [low, mid, hall], weight: 7, districts: [South of Fifth, Flamingo / Lummus, City Center], bay_m: 3.4, storey_m: 3.4, ground_m: 3.9, crown_m: 1.2,
+       body: {s: 2411, y: [378, 698]}, ground: {s: 2412, y: [20, 400]}, crown: {s: 2411, y: [186, 300]}}
+    - {id: stucco, tint: wall, colors: [0, 1, 3, 5], classes: [low, mid, hall], weight: 4, bay_m: 3.0, storey_m: 3.5, ground_m: 3.6, crown_m: 1.6,
+       body: {s: 2411, y: [317, 669], auto: true}, ground: {s: 2411, y: [131, 435]}, crown: {s: 2411, y: [138, 339]}}
+    - {id: condo, tint: none, glow: true, classes: [mid, high], weight: 4, bay_m: 4.4, storey_m: 3.4, ground_m: 5.0, crown_m: 0.9,
+       body: {s: 2411, y: [346, 691]}, ground: {of: glass, s: 2412, y: [0, 435]}, crown: {solid: "#FBF8F0"}}
+    - {id: glass, tint: none, glow: true, classes: [high, mid], weight: 5, districts: [Brickell, Downtown, Edgewater], bay_m: 3.4, storey_m: 3.6, ground_m: 5.0, crown_m: 0.9,
+       body: {s: 2411, y: [74, 365], auto: true}, ground: {s: 2412, y: [0, 435]}, crown: {solid: "#FBF8F0"}}
+  roofs:
+    - {id: paint, s: 2421, crop: 0.27, classes: [low, mid, hall], weight: 5, size_m: 6.0, items: {ac: 4, plants: 1}}
+    - {id: paint, s: 2421, crop: 0.27, classes: [high], weight: 5, size_m: 6.0, items: {pool: 5, ac: 2, plants: 2}}
+    - {id: tile, s: 2421, classes: [low], weight: 3, ridge: true, size_m: 3.5}
