@@ -10,7 +10,7 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 | K2, K3 | střechy a fasády (F-241, F-243), pilot Sydney, Bombaj, Jakarta, Miami, Havana | hotovo, čeká na style check |
 | K4, K5 | noc a podnebí, 22 měst (F-239, F-240) | hotovo (W i F), čeká na Ol1nův pohled |
 | K6 | zeleň po městech (F-242) hotová; ptáci, plátky, pára, sprška a třpyt zbývají | rozpracováno |
-| K7 | střechy a fasády zbylých 17 měst | po style checku |
+| K7 | střechy a fasády zbylých 17 měst | hotovo, čeká na Ol1nův pohled na telefonu |
 | K8, K9 | detaily ulice, akceptace | |
 
 ## Odchylky od plánu
