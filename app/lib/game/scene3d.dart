@@ -91,6 +91,8 @@ View3 scene3dPose(MetropoleGame game, ui.Size size, {required bool cockpit}) {
 double scene3dCarZ(MetropoleGame game) {
   final d = game.drive, t = game.tuning;
   var z = game.city.terrain.enabled ? d.jump.z : 0.0;
+  // On the ground the car is drawn on the upper of overlapping roads (specs/traffic.md v11).
+  if (!d.jump.airborne) z = game.city.terrain.topZ(d.car.x, d.car.y, z, d.car.layer);
   if (d.hop.airborne) z += hopArc(d.hop.t, t.hop.airS, t.hop.heightM);
   return z;
 }
@@ -144,8 +146,9 @@ class _ChunkGpu {
   /// Cast shadows baked into [stack] (the quality level allowed them, specs/quality.md).
   bool? shadows;
 
-  /// Buildings built for the painted facade atlas.
-  bool atlas = false;
+  /// Buildings built for the painted facade atlas; the base palette and items they were built with.
+  bool atlas = false, items = false;
+  Palette? wallPal;
   GpuMesh? ground;
   GpuStack? stack;
   GpuStack? bridges;
@@ -228,18 +231,18 @@ class Scene3D {
   // Painted facades (specs/citylook.md v3): uploaded once per game; until both pictures are there,
   // buildings are built with the window texture.
   gpu3.Texture? _atlasDay, _atlasNight;
-  bool _atlasAsked = false;
+  bool _dayAsked = false, _nightAsked = false;
 
-  FacadeAtlas? get _facades => _atlasDay == null || _atlasNight == null ? null : game.data.facades;
+  FacadeAtlas? get _facades => (game.night ? _atlasNight : _atlasDay) == null ? null : game.data.facades;
 
+  /// The atlas picture of the side that is on (day or night): the other one waits until it is needed.
   void _loadAtlas() {
-    final a = game.data.facades;
-    if (_atlasAsked || a == null) return;
-    _atlasAsked = true;
+    final a = game.data.facades, night = game.night;
+    if (a == null || (night ? _nightAsked : _dayAsked)) return;
+    night ? _nightAsked = true : _dayAsked = true;
     unawaited(() async {
-      final day = await gpu.atlasTexture(a.day), night = await gpu.atlasTexture(a.night);
-      _atlasDay = day;
-      _atlasNight = night;
+      final tex = await gpu.atlasTexture(await a.image(night: night));
+      night ? _atlasNight = tex : _atlasDay = tex;
     }());
   }
 
@@ -269,7 +272,8 @@ class Scene3D {
   /// Height of the player's car body base: the ride surface with a jump, plus a hop.
   double carZ() => scene3dCarZ(game);
 
-  double _vehicleZ(double x, double y, double heading, int layer) => game.city.terrain.vehicleZ(x, y, heading, layer);
+  double _vehicleZ(double x, double y, double heading, int layer) =>
+      game.city.terrain.topZ(x, y, game.city.terrain.vehicleZ(x, y, heading, layer), layer);
 
   double _heightAt(double x, double y, int layer) {
     final ter = game.city.terrain;
@@ -320,7 +324,7 @@ class Scene3D {
     final ground = <GpuMesh>[], buildings = <GpuMesh>[], skirts = <GpuMesh>[];
     final stacks = <GpuStack>[], bridges = <GpuStack>[];
     final inTunnel = car.layer < 0;
-    final models = inTunnel ? const <ModelDraw3>[] : _updateModels(pal, car.x, car.y, night: pal.night);
+    final models = inTunnel ? const <ModelDraw3>[] : _updateModels(game.basePalette, car.x, car.y, night: pal.night);
     // Near detail (specs/terrain.md "Upřesnění T2"): the chunks within the detail limit and the
     // rest of their bounding rectangle; beyond it the far ring.
     final nearM = rig.nearM;
@@ -453,8 +457,9 @@ class Scene3D {
     final todo = <_ChunkGpu>[];
     for (final c in live) {
       final g = _chunks.putIfAbsent(c, () => _ChunkGpu(c));
-      if (!identical(g.pal, pal) || !identical(g.roads, roads) || g.shadows != _shadowsAllowed || g.atlas != (_facades != null)) todo.add(g);
+      if (!identical(g.pal, pal) || !identical(g.roads, roads) || g.shadows != _shadowsAllowed || _wallsStale(g)) todo.add(g);
     }
+    _loadAtlas();
     if (todo.isEmpty) return;
     double dist(_ChunkGpu g) {
       final d = g.chunk.data;
@@ -468,19 +473,53 @@ class Scene3D {
       if (na != nb) return na - nb;
       return dist(a).compareTo(dist(b));
     });
-    _loadAtlas();
+    // Facades and roofs of a new chunk are chosen and cut over several frames before its first build.
+    final atlas = _facades;
+    if (atlas != null) {
+      todo.removeWhere((g) => !identical(g.wallPal, game.basePalette) && !game.facadesReady(g.chunk));
+    }
     for (final g in todo.take(_buildsPerFrame)) {
       _build(g, pal, roads);
     }
+  }
+
+  /// Whether the buildings of [g] must be built again: only day and night, the atlas and the roof items
+  /// matter to them, not rain or cast shadows (specs/citylook.md).
+  bool _wallsStale(_ChunkGpu g) =>
+      !identical(g.wallPal, game.basePalette) ||
+      g.atlas != (_facades != null) ||
+      (g.atlas && g.items != game.quality.current.surface);
+
+  void _buildWalls(_ChunkGpu g) {
+    final c = g.chunk, pal = game.basePalette, facades = _facades;
+    g
+      ..wallPal = pal
+      ..atlas = facades != null
+      ..items = game.quality.current.surface;
+    GpuMesh walls(Mesh3 m) => gpu.upload(m)..atlas = facades != null;
+    final bm = Mesh3(8192, 24576);
+    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: g.items);
+    // Buildings replaced by a model (hidden from the main mesh) in their own mesh per model.
+    final replaced = <int, GpuMesh>{};
+    if (c.hidden.isNotEmpty) {
+      final models = game.city.models;
+      for (var i = 0; i < models.length; i++) {
+        final set = models[i].replaces[c.key];
+        if (set == null || set.isEmpty) continue;
+        final rm = Mesh3(1024, 3072);
+        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: g.items);
+        if (!rm.isEmpty) replaced[i] = walls(rm);
+      }
+    }
+    g
+      ..buildings = bm.isEmpty ? null : walls(bm)
+      ..replaced = replaced;
   }
 
   void _build(_ChunkGpu g, Palette pal, RoadMeshes roads) {
     final c = g.chunk;
     final nature = game.city.nature.enabled;
     g.shadows = _shadowsAllowed;
-    final facades = _facades;
-    g.atlas = facades != null;
-    GpuMesh walls(Mesh3 m) => gpu.upload(m)..atlas = facades != null;
     final shadowColor = _shadowsAllowed && castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
     final sd = shadowDirection(pal.sunX, pal.sunY);
     final gr = buildGround(
@@ -498,20 +537,7 @@ class Scene3D {
       castShadowColor: shadowColor,
     );
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);
-    final bm = Mesh3(8192, 24576);
-    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: game.quality.current.surface);
-    // Buildings replaced by a model (hidden from the main mesh) in their own mesh per model.
-    final replaced = <int, GpuMesh>{};
-    if (c.hidden.isNotEmpty) {
-      final models = game.city.models;
-      for (var i = 0; i < models.length; i++) {
-        final set = models[i].replaces[c.key];
-        if (set == null || set.isEmpty) continue;
-        final rm = Mesh3(1024, 3072);
-        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: game.quality.current.surface);
-        if (!rm.isEmpty) replaced[i] = walls(rm);
-      }
-    }
+    if (_wallsStale(g)) _buildWalls(g);
     g
       ..pal = pal
       ..roads = roads
@@ -519,8 +545,6 @@ class Scene3D {
       ..stack = gr.stack.mesh.isEmpty ? null : gpu.uploadStack(gr.stack)
       ..bridges = gr.bridges.mesh.isEmpty ? null : gpu.uploadStack(gr.bridges)
       ..skirts = gr.skirts.isEmpty ? null : gpu.upload(gr.skirts)
-      ..buildings = bm.isEmpty ? null : walls(bm)
-      ..replaced = replaced
       ..tunnel = switch (buildTunnel(c, roads, pal)) {
         final m? => gpu.upload(m),
         null => null,
@@ -689,8 +713,18 @@ class Scene3D {
     final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
     final shapes = game.data.shapes;
     final detail2 = t.cars.shape.detailM * t.cars.shape.detailM;
+    // A dark patch on the road under every car: without it a car seems to hover (specs/cars3d.md).
+    final sh = pal.shadow;
+    void underCar(double x, double y, double z, double h, double hl, double hw, double a) {
+      final c = math.cos(h), s = math.sin(h), l = hl * 1.04, w = hw * 1.12;
+      int v(double p, double q) =>
+          m.vert(x + p * c - q * s, y + p * s + q * c, z + 0.04, 0, sh.r, sh.g, sh.b, sh.a * a);
+      m.quad(v(-l, -w), v(l, -w), v(l, w), v(-l, w));
+    }
+
     void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body,
         {double a = 1, CarShape? shape, bool braking = false, bool night = false, int lamp = -1}) {
+      underCar(x, y, z, h, hl, hw, a);
       if (shape != null) {
         final dx = x - car.x, dy = y - car.y;
         shapes!.add(m, shape, x, y, z, h, hl, hw, body,
@@ -731,7 +765,7 @@ class Scene3D {
       final blink = (_clock / math.max(t.police.lightBlinkS, 0.05)).floor() & 1;
       for (final c in tr.cars) {
         if (!pick.traffic(c)) continue;
-        final z = c.surfaceZ(game.city.terrain);
+        final z = game.city.terrain.topZ(c.x, c.y, c.surfaceZ(game.city.terrain), c.layer);
         final shape = c.police ? shapes?.police : shapes?.traffic[c.colour % shapes.traffic.length];
         final braking = c.braking || c.hitTimer > 0;
         if (c.ram.shows) {
@@ -759,10 +793,10 @@ class Scene3D {
       final body = ui.Color(lk?.paint ?? paintArgb(spec));
       final hl = spec.lengthM * t.carScale / 2, hw = spec.widthM * t.carScale / 2, shape = shapes?.cars[p.carId];
       if (p.ram.shows) {
-        ramBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, hl, hw, body, p.ram, shape);
+        ramBox(p.x, p.y, _vehicleZ(p.x, p.y, p.heading, 0), p.heading, hl, hw, body, p.ram, shape);
         continue;
       }
-      carBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, hl, hw, body, shape: shape);
+      carBox(p.x, p.y, _vehicleZ(p.x, p.y, p.heading, 0), p.heading, hl, hw, body, shape: shape);
     }
     final trams = game.drive.trams;
     if (trams != null) {
@@ -816,7 +850,7 @@ class Scene3D {
       const shirts = Tokens.colorPedestriansShirts;
       for (final o in peds.peds) {
         if (!near(o.x, o.y)) continue;
-        final z = _heightAt(o.x, o.y, 0);
+        final z = game.city.terrain.topZ(o.x, o.y, _heightAt(o.x, o.y, 0), 0);
         final rr = peds.radius;
         m.box(o.x, o.y, z, o.heading, rr * 0.35, rr * 0.75, 1.4, ui.Color(shirts[o.id % shirts.length]), sunX: ux, sunY: uy);
         m.box(o.x, o.y, z + 1.4, o.heading, rr * 0.3, rr * 0.3, 0.45, const ui.Color(Tokens.colorPedestriansHead),

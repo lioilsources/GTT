@@ -198,6 +198,19 @@ void main() {
       expect(g.renderer.palette.asphalt.r, closeTo(Palette.nightPalette.withNight(g.city.id, tuning.look).asphalt.r * k, 0.01));
       g.setNight(false);
       w.dispose();
+      // One base palette per side: quality levels and rain never make a new one, so the 3D views do not
+      // build the buildings again (specs/citylook.md).
+      final base = g.basePalette;
+      expect(identical(g.renderer.palette, base), isTrue);
+      for (final level in [0, 1, 2]) {
+        g.quality.forced = level;
+        expect(identical(g.basePalette, base), isTrue);
+        expect(identical(g.renderer.palette, base), isTrue);
+      }
+      g.quality.forced = null;
+      g.setWet(0.18);
+      expect(identical(g.basePalette, base), isTrue);
+      g.setWet(0);
       expect(g.drive.gripScale, 1);
       expect(g.renderer.palette.asphalt, dry.asphalt);
       expect(g.paintOverWorld, isNull);
