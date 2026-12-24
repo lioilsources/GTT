@@ -8,7 +8,8 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 | K0 | specifikace, technika fasád na Havaně, vzorek obrázků | rozpracováno; do Ol1nova slova ke vzorku se další obrázky nevyrábějí |
 | K1 | ovzduší a světlo, 22 měst (F-238) | hotovo (W i F), čeká na Ol1nův pohled na telefonu; tabule `web/scripts/lookBoard.ts` |
 | K2, K3 | střechy a fasády, pilot (Sydney, Bombaj, Jakarta, Miami, Havana), pak style check | čeká na schválení vzorku |
-| K4–K6 | noc, podnebí, zeleň a vzdušná vrstva, 22 měst | na řadě po K1 |
+| K4, K5 | noc a podnebí, 22 měst (F-239, F-240) | hotovo (W i F), čeká na Ol1nův pohled |
+| K6 | zeleň a vzdušná vrstva, 22 měst | na řadě |
 | K7 | střechy a fasády zbylých 17 měst | po style checku |
 | K8, K9 | detaily ulice, akceptace | |
 
@@ -19,6 +20,9 @@ Plán: `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15, odpovědi Ol1na v kap.
 - K1: `look.haze_max` se nezavádí. Blízký svět končí dřív, než opar dosáhne 0,85, a strop jen na něm
   by udělal šev proti vzdálenému prstenci.
 - K1: barvu slunce neberou modely památek (materiály mají vlastní barvy).
+
+- K5: podnebí je ve `specs/citylook.md`, ne ve `specs/weather.md` v2: vyšší verze modulu P0 by chtěla nové
+  vektory, i když se pravidla nemění. Kaluže u lijavce chybí, vozovka jen víc ztmavne.
 
 ## Vzorek K0 (Havana, 24. 12.)
 - Generuje se na **L40S** (rozhodnutí Ol1na), okno přes `qctl`; Qwen-Image fp8, 24 kroků, 22 s na obrázek.

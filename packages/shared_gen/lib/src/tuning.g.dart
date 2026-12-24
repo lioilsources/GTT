@@ -7715,9 +7715,6 @@ class TuningWeather {
   TuningWeather._(_R r)
       : enabled = r.b('enabled'),
         cities = TuningWeatherCities._(r.sub('cities')),
-        weightClear = r.i('weight_clear'),
-        weightRain = r.i('weight_rain'),
-        weightFog = r.i('weight_fog'),
         weights = TuningWeatherWeights._(r.sub('weights')),
         rainSkin = TuningWeatherRainSkin._(r.sub('rain_skin')),
         fogSkin = TuningWeatherFogSkin._(r.sub('fog_skin')),
@@ -7725,11 +7722,6 @@ class TuningWeather {
         maxS = r.i('max_s'),
         rainGrip = r.d('rain_grip'),
         blendS = r.d('blend_s'),
-        rainDrops = r.i('rain_drops'),
-        rainLenPx = r.d('rain_len_px'),
-        rainSpeedPxS = r.d('rain_speed_px_s'),
-        rainAngleDeg = r.d('rain_angle_deg'),
-        wetDarken = r.d('wet_darken'),
         rainSkins = TuningWeatherRainSkins._(r.sub('rain_skins')),
         fogCenterAlpha = r.d('fog_center_alpha'),
         fogEdgeAlpha = r.d('fog_edge_alpha'),
@@ -7738,13 +7730,6 @@ class TuningWeather {
   bool enabled;
 
   final TuningWeatherCities cities;
-
-  /// until both clients read `weights` (then removed)
-  int weightClear;
-
-  int weightRain;
-
-  int weightFog;
 
   /// Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2).
   final TuningWeatherWeights weights;
@@ -7766,17 +7751,6 @@ class TuningWeather {
   /// visual cross-fade on a change
   double blendS;
 
-  /// until both clients read `rain_skins` (then removed), with the four below
-  int rainDrops;
-
-  double rainLenPx;
-
-  double rainSpeedPxS;
-
-  double rainAngleDeg;
-
-  double wetDarken;
-
   /// drops on the screen, their length, width and fall; wet = road colour × (1 − this)
   final TuningWeatherRainSkins rainSkins;
 
@@ -7790,9 +7764,6 @@ class TuningWeather {
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'cities': cities.toJson(),
-        'weight_clear': weightClear,
-        'weight_rain': weightRain,
-        'weight_fog': weightFog,
         'weights': weights.toJson(),
         'rain_skin': rainSkin.toJson(),
         'fog_skin': fogSkin.toJson(),
@@ -7800,11 +7771,6 @@ class TuningWeather {
         'max_s': maxS,
         'rain_grip': rainGrip,
         'blend_s': blendS,
-        'rain_drops': rainDrops,
-        'rain_len_px': rainLenPx,
-        'rain_speed_px_s': rainSpeedPxS,
-        'rain_angle_deg': rainAngleDeg,
-        'wet_darken': wetDarken,
         'rain_skins': rainSkins.toJson(),
         'fog_center_alpha': fogCenterAlpha,
         'fog_edge_alpha': fogEdgeAlpha,

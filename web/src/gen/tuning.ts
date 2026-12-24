@@ -6943,10 +6943,6 @@ export class TuningTravel {
 export class TuningWeather {
   enabled: boolean;
   readonly cities: TuningWeatherCities;
-  /** until both clients read `weights` (then removed) */
-  weightClear: number;
-  weightRain: number;
-  weightFog: number;
   /** Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2). */
   readonly weights: TuningWeatherWeights;
   /** how rain looks: one of rain_skins */
@@ -6960,12 +6956,6 @@ export class TuningWeather {
   rainGrip: number;
   /** visual cross-fade on a change */
   blendS: number;
-  /** until both clients read `rain_skins` (then removed), with the four below */
-  rainDrops: number;
-  rainLenPx: number;
-  rainSpeedPxS: number;
-  rainAngleDeg: number;
-  wetDarken: number;
   /** drops on the screen, their length, width and fall; wet = road colour × (1 − this) */
   readonly rainSkins: TuningWeatherRainSkins;
   fogCenterAlpha: number;
@@ -6976,9 +6966,6 @@ export class TuningWeather {
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.cities = new TuningWeatherCities(r.sub('cities'));
-    this.weightClear = r.i('weight_clear');
-    this.weightRain = r.i('weight_rain');
-    this.weightFog = r.i('weight_fog');
     this.weights = new TuningWeatherWeights(r.sub('weights'));
     this.rainSkin = new TuningWeatherRainSkin(r.sub('rain_skin'));
     this.fogSkin = new TuningWeatherFogSkin(r.sub('fog_skin'));
@@ -6986,11 +6973,6 @@ export class TuningWeather {
     this.maxS = r.i('max_s');
     this.rainGrip = r.d('rain_grip');
     this.blendS = r.d('blend_s');
-    this.rainDrops = r.i('rain_drops');
-    this.rainLenPx = r.d('rain_len_px');
-    this.rainSpeedPxS = r.d('rain_speed_px_s');
-    this.rainAngleDeg = r.d('rain_angle_deg');
-    this.wetDarken = r.d('wet_darken');
     this.rainSkins = new TuningWeatherRainSkins(r.sub('rain_skins'));
     this.fogCenterAlpha = r.d('fog_center_alpha');
     this.fogEdgeAlpha = r.d('fog_edge_alpha');
@@ -7001,9 +6983,6 @@ export class TuningWeather {
     return {
       enabled: this.enabled,
       cities: this.cities.toJson(),
-      weight_clear: this.weightClear,
-      weight_rain: this.weightRain,
-      weight_fog: this.weightFog,
       weights: this.weights.toJson(),
       rain_skin: this.rainSkin.toJson(),
       fog_skin: this.fogSkin.toJson(),
@@ -7011,11 +6990,6 @@ export class TuningWeather {
       max_s: this.maxS,
       rain_grip: this.rainGrip,
       blend_s: this.blendS,
-      rain_drops: this.rainDrops,
-      rain_len_px: this.rainLenPx,
-      rain_speed_px_s: this.rainSpeedPxS,
-      rain_angle_deg: this.rainAngleDeg,
-      wet_darken: this.wetDarken,
       rain_skins: this.rainSkins.toJson(),
       fog_center_alpha: this.fogCenterAlpha,
       fog_edge_alpha: this.fogEdgeAlpha,

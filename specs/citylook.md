@@ -57,13 +57,14 @@ Platí v noci, když `look.enabled` a `look.night.enabled` a město je v `look.n
 - **Neon:** budova (ne památka ani model) nižší než `neon_max_h_m` s `((wall_seed >> 24) & 255) / 256 <
   neon_share` má podél koruny svítící pás barvy `neon[wall_seed mod počet]`: na střeše dovnitř a na
   stěně dolů, obojí široké `neon_edge_m`. Bez textu a bez blikání. Barva svítí naplno, bez osvětlení stěny.
+- **Vzdálené domy** prstence jsou v noci × `color.facade.night.wall` jako blízké stěny, aby nesvítily.
 - Závoj a opar z v1 v noci nejsou.
 
 ## Podnebí (v2)
 Pravidla P0 (`specs/weather.md`) a vektory se nemění: druhy zůstávají `clear`, `rain`, `fog`, liší se jen jejich váhy a
 **vzhled**. Přilnavost za deště platí pro každý vzhled stejně.
 - **Déšť** kreslí `weather.rain_skins.<weather.rain_skin.<id>>` (`drops`, `len_px`, `width_px`,
-  `speed_px_s`, `angle_deg`; `wet` = ztmavení vozovky místo dřívějšího `wet_darken`): `rain`, `drizzle`
+  `speed_px_s`, `angle_deg`; `wet` = ztmavení vozovky): `rain`, `drizzle`
   (mrholení), `downpour` (lijavec), `snow` (padající vločky barvou `color.weather.snow`, vozovka se
   neztmaví, sníh na zemi neleží).
 - **Mlha** má barvu podle `weather.fog_skin.<id>`: `fog` → `color.weather.fog`, `sea`, `smog`, `dust`,

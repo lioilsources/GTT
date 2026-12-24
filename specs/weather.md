@@ -49,11 +49,11 @@ v pořadí `clear`, `rain`, `fog`. `result` je vždy `null`, `aiAction` neexistu
   přilnavost nemění. Grip se přepne hned při změně druhu.
 - **Přechod:** vzhled (déšť, mokrá vozovka, mlha) se při změně prolne za `weather.blend_s`
   sekund (lineárně, odchod starého a příchod nového zároveň).
-- **Déšť:** přes svět a auta, pod HUD, `weather.rain_drops` tahů v prostoru obrazovky, každý
+- **Déšť:** přes svět a auta, pod HUD, `drops` tahů (čísla vzhledu deště města, `specs/citylook.md` „Podnebí“) v prostoru obrazovky, každý
   dlouhý `rain_len_px` (× poměr pixelů), padá rychlostí `rain_speed_px_s` pod úhlem
   `rain_angle_deg` od svislice, barva `color.weather.rain`. Pozice tahů jsou pseudonáhodné a
   cyklí (P2, nemusí se shodovat mezi klienty). Vozovka, chodníky a uličky se ztmaví
-  na `1 − weather.wet_darken` své barvy (jen vzhled). Odlesky v1 nejsou.
+  na `1 − wet` své barvy (jen vzhled). Odlesky v1 nejsou.
 - **Mlha:** přes svět a auta, pod HUD, barva `color.weather.fog`; krytí roste od středu
   obrazovky k okrajům: uprostřed `fog_center_alpha`, na okraji (vzdálenost od středu ÷ polovina
   úhlopříčky = 1) `fog_edge_alpha`, mezi tím hladce (smoothstep od `fog_inner` do 1).
