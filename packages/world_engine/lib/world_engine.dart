@@ -19,6 +19,7 @@ export 'src/palette.dart';
 export 'src/relief_mesh.dart';
 export 'src/renderer.dart';
 export 'src/roads.dart';
+export 'src/roofs.dart';
 export 'src/streaming.dart';
 export 'src/surface.dart';
 export 'src/surface_core.dart';

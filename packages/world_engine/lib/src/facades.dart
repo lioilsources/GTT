@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:shared_gen/shared_gen.dart';
 
 import 'chunk.dart';
+import 'roofs.dart';
 
 /// Painted facades of a city (specs/citylook.md v3 "Fasády"), port of web/src/render/facades.ts: the
 /// atlas layout, which archetype a building gets and the bands of its walls. The atlas repeats along
@@ -14,6 +15,12 @@ enum FacadeClass { low, mid, high, hall }
 
 /// Atlas rows (px from the top) of one strip.
 typedef FacadeStrip = ({double top, double bottom});
+/// A strip `[top, bottom]` of layout.json.
+FacadeStrip facadeStrip(Object? v) {
+  final l = (v! as List).cast<num>();
+  return (top: l[0].toDouble(), bottom: l[1].toDouble());
+}
+
 typedef FacadeVariant = ({FacadeStrip body, FacadeStrip ground, FacadeStrip crown});
 
 class FacadeArchetype {
@@ -32,11 +39,7 @@ class FacadeArchetype {
 
   factory FacadeArchetype.fromJson(Map<String, Object?> j) {
     double d(String k) => (j[k]! as num).toDouble();
-    FacadeStrip strip(Object? v) {
-      final l = (v! as List).cast<num>();
-      return (top: l[0].toDouble(), bottom: l[1].toDouble());
-    }
-
+    const strip = facadeStrip;
     return FacadeArchetype(
       id: j['id']! as String,
       classes: {for (final c in j['classes']! as List) FacadeClass.values.byName(c as String)},
@@ -67,7 +70,7 @@ class FacadeArchetype {
 }
 
 class FacadeLayout {
-  const FacadeLayout({required this.width, required this.height, required this.plain, required this.archetypes});
+  const FacadeLayout({required this.width, required this.height, required this.plain, required this.archetypes, this.roofs = const [], this.items = const {}});
 
   /// Null for another version, without archetypes or for broken JSON: the window texture stays.
   static FacadeLayout? parse(String json) {
@@ -83,6 +86,11 @@ class FacadeLayout {
         height: (j['height']! as num).toDouble(),
         plain: (top: p[0].toDouble(), bottom: p[1].toDouble()),
         archetypes: all,
+        roofs: [for (final k in ((j['roofs'] as List?) ?? const []).cast<Map<String, Object?>>()) RoofKind.fromJson(k)],
+        items: {
+          for (final e in ((j['items'] as Map<String, Object?>?) ?? const {}).entries)
+            e.key: roofItemFromJson(e.value! as Map<String, Object?>),
+        },
       );
     } catch (_) {
       return null;
@@ -92,6 +100,10 @@ class FacadeLayout {
   final double width, height;
   final FacadeStrip plain;
   final List<FacadeArchetype> archetypes;
+
+  /// Painted roofs (specs/citylook.md v5), empty = the plain roof colour.
+  final List<RoofKind> roofs;
+  final Map<String, RoofItem> items;
 
   /// A white pixel, by day and at night (roofs, parapets, neon).
   double get plainX => width / 4;
@@ -164,10 +176,11 @@ List<FacadeBand> wallBands(FacadeArchetype a, FacadeVariant v, double h, {requir
 
 /// The atlas of a loaded city: layout, the day and night picture, the choice per building (cached).
 class FacadeAtlas {
-  FacadeAtlas({required this.layout, required this.t, required this.day, required this.night, required this.districtAt});
+  FacadeAtlas({required this.layout, required this.t, required this.roofT, required this.day, required this.night, required this.districtAt});
 
   final FacadeLayout layout;
   final TuningLookFacade t;
+  final TuningLookRoof roofT;
   final ui.Image day, night;
   final String? Function(double x, double y) districtAt;
 
@@ -196,6 +209,26 @@ class FacadeAtlas {
     return (a: a, bands: wallBands(a, a.variants[b.seed % a.variants.length], h, onGround: onGround));
   }
 
+  final _roofs = Expando<({RoofMesh mesh, List<PlacedItem> items})>();
+  double _sunX = double.nan, _sunY = double.nan;
+
+  /// Roof of [b] cut to its material and the items on it; null = the plain roof (landmarks, no roofs in
+  /// the atlas, switched off).
+  ({RoofMesh mesh, List<PlacedItem> items})? roofOf(BuildingData b, double sunX, double sunY) {
+    if (!roofT.enabled || layout.roofs.isEmpty || b.landmark > 0 || b.planShade >= 0) return null;
+    assert(_sunX.isNaN || (_sunX == sunX && _sunY == sunY), 'the sun direction is one for all palettes');
+    _sunX = sunX;
+    _sunY = sunY;
+    return _roofs[b] ??= _roof(b, sunX, sunY);
+  }
+
+  ({RoofMesh mesh, List<PlacedItem> items}) _roof(BuildingData b, double sunX, double sunY) {
+    final f = facadeFootprint(b);
+    final k = pickRoof(layout.roofs, facadeClass(t, f.area, b.height), districtAt(f.cx, f.cy), b.seed);
+    final m = roofMesh(b, k, roofT, sunX, sunY);
+    return (mesh: m, items: m.ridge ? const [] : roofItems(b, k, layout.items, roofT, m.box));
+  }
+
   /// `assets/cities/<city>/facade/` through [read] (null = no such file); null without a whole atlas.
   static Future<FacadeAtlas?> load(
     Future<Uint8List?> Function(String file) read,
@@ -216,7 +249,7 @@ class FacadeAtlas {
     try {
       final day = await image('day.webp'), night = await image('night.webp');
       if (day == null || night == null) return null;
-      return FacadeAtlas(layout: layout, t: look.facade, day: day, night: night, districtAt: districtAt);
+      return FacadeAtlas(layout: layout, t: look.facade, roofT: look.roof, day: day, night: night, districtAt: districtAt);
     } catch (_) {
       return null;
     }

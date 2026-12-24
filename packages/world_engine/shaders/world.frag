@@ -56,7 +56,11 @@ void main() {
   }
   float dist = length(v_world - frag_info.eye.xyz);
   float k = clamp((dist - frag_info.fog.x) / max(frag_info.fog.y - frag_info.fog.x, 1.0), 0.0, 1.0);
-  vec3 base = v_color.rgb * texture(facade, v_uv).rgb;
+  // Roof items are cut out by the alpha of the atlas (specs/citylook.md v5); everything else is opaque.
+  vec4 wall = texture(facade, v_uv);
+  if (wall.a < 0.1) discard;
+  float alpha = v_color.a * wall.a;
+  vec3 base = v_color.rgb * wall.rgb;
   // A surface vertex has u = −1001 road, −1002 sidewalk, −1003 roof (surface_core.dart); without
   // branches, so the texture derivatives (mipmaps) stay defined: one sample at the kind's tile,
   // its channel picked.
@@ -66,5 +70,5 @@ void main() {
   float sk = dot(sel, frag_info.surf_k.xyz) * (1.0 - smoothstep(frag_info.surf_fade.x, frag_info.surf_fade.y, dist));
   base *= 1.0 - sk * (1.0 - d);
   vec3 c = mix(base, frag_info.fog_color.rgb, k * k);
-  frag_color = vec4(c * v_color.a, v_color.a);
+  frag_color = vec4(c * alpha, alpha);
 }

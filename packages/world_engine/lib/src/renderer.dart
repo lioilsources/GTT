@@ -277,6 +277,8 @@ class WorldRenderer {
     final roofPaint = inTunnel ? null : _surfacePaint(SurfaceKind.roof, SurfaceKind.roof, null);
     _batcher.begin(
       facades: fa,
+      // Weak devices draw no surface maps and no roof items (specs/citylook.md v5).
+      roofItems: surfaceAllowed,
       roofPaint: roofPaint,
       roofWhiteUv: surfaceWhiteTexels / 2 * surfaceTileM(tuning, city.id, SurfaceKind.roof) / math.max(1, surface.size),
     );
