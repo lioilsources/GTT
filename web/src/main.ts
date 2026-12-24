@@ -194,6 +194,8 @@ async function main(): Promise<void> {
   const city = await City.load(loadSource);
   // ?flat (debug, A/B): drive and draw the pack without its heights (specs/terrain.md flat pack).
   if (params.has('flat')) city.terrain.enabled = false;
+  // ?look=0: the picture without the city look (specs/citylook.md "Ladění").
+  if (params.get('look') === '0') tuning.look.enabled = false;
   // The pack loaded: remember the city now, not only when leaving it (specs/cities.md).
   if (!demoMode) writeLastCity(cityId);
   backCity = null;

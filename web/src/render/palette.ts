@@ -1,5 +1,6 @@
 import { GroundKind } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
+import type { TuningLook } from '../gen/tuning';
 
 /** An RGBA colour with channels 0..1. */
 export type Rgba = readonly [number, number, number, number];
@@ -9,6 +10,16 @@ export function rgba(hex: string, alpha = 1): Rgba {
   const v = hex.slice(1);
   const a = v.length === 8 ? parseInt(v.slice(6, 8), 16) / 255 : 1;
   return [parseInt(v.slice(0, 2), 16) / 255, parseInt(v.slice(2, 4), 16) / 255, parseInt(v.slice(4, 6), 16) / 255, a * alpha];
+}
+
+/** Air of a city by day (specs/citylook.md): sky, haze over the 3D world and the veil of all views. */
+export interface Air {
+  zenith: Rgba; horizon: Rgba; haze: Rgba;
+  /** The haze ramp of the 3D views, metres from the eye. */
+  start: number; end: number;
+  /** Veil opacity: `tint` everywhere plus `veil` towards the screen edge from `veilInner`. */
+  tint: number; veil: number; veilInner: number;
+  shadowRatio: number;
 }
 
 /** World colours and lighting from design/tokens.json (port of world_engine palette.dart). */
@@ -24,6 +35,10 @@ export interface Palette {
   roofEdge?: Rgba;
   castShadow?: Rgba;
   roofLight: number; sunX: number; sunY: number; ambient: number;
+  /** Colour of the sunlight on walls and ordinary roofs (specs/citylook.md); absent = white. */
+  sun?: Rgba;
+  /** The city's air; absent = the shared sky and no veil (night, unknown city, look off). */
+  air?: Air;
   night: boolean;
 }
 
@@ -91,6 +106,46 @@ export function cityPalette(cityId: string): Palette {
   return p;
 }
 
+/** Fog of the 3D views without a city's air, metres from the eye (specs/terrain.md). */
+export const FOG_START_M = 500;
+export const FOG_END_M = 1500;
+
+const lerp = (a: number, b: number, k: number): number => a + (b - a) * k;
+
+/**
+ * The day palette [p] of [cityId] with the city's air and light (specs/citylook.md): needs
+ * `look.enabled`, `look.air.enabled`, the city in `look.air.haze_k` and its four colours.
+ */
+export function withAir(p: Palette, cityId: string, look: TuningLook): Palette {
+  const a = look.air;
+  const h = a.hazeK.get(cityId), ambient = a.ambient.get(cityId), shadowRatio = a.shadowRatio.get(cityId);
+  if (!look.enabled || !a.enabled || p.night || h === undefined || ambient === undefined || shadowRatio === undefined) return p;
+  const tk = tokens as unknown as Record<string, unknown>, pre = cityTokenPrefix(cityId);
+  const [zenith, horizon, haze, sun] = ['SkyZenith', 'SkyHorizon', 'Haze', 'Sun'].map((k) => tk[pre + k]);
+  if (typeof zenith !== 'string' || typeof horizon !== 'string' || typeof haze !== 'string' || typeof sun !== 'string') return p;
+  return {
+    ...p, ambient, sun: rgba(sun),
+    air: {
+      zenith: rgba(zenith), horizon: rgba(horizon), haze: rgba(haze),
+      start: lerp(FOG_START_M, a.nearStartM, h), end: lerp(FOG_END_M, a.nearEndM, h),
+      tint: a.tint * h, veil: a.veil * h, veilInner: a.veilInner, shadowRatio,
+    },
+  };
+}
+
+/** Wall colour [c] facing (nx, ny): ambient plus the sunlit part in the sun's colour, × [k]. */
+export function litWall(c: Rgba, pal: Palette, nx: number, ny: number, k = 1): Rgba {
+  const lit = (1 - pal.ambient) * Math.max(0, nx * pal.sunX + ny * pal.sunY), s = pal.sun;
+  const ch = (i: 0 | 1 | 2): number => Math.min(1, c[i] * k * (pal.ambient + lit * (s ? s[i] : 1)));
+  return [ch(0), ch(1), ch(2), 1];
+}
+
+/** Roof colour [c] × [k] in the sun's colour. */
+export function litRoof(c: Rgba, pal: Palette, k = 1): Rgba {
+  const s = pal.sun;
+  return [Math.min(1, c[0] * k * (s ? s[0] : 1)), Math.min(1, c[1] * k * (s ? s[1] : 1)), Math.min(1, c[2] * k * (s ? s[2] : 1)), 1];
+}
+
 /** Inks of a city skin (`color.city.<id>.inks`, risograph), empty without them. */
 export function cityInks(cityId: string): Rgba[] {
   const v = (tokens as unknown as Record<string, unknown>)[cityTokenPrefix(cityId) + 'Inks'];
@@ -106,4 +161,9 @@ export function groundColor(p: Palette, k: GroundKind): Rgba {
     case GroundKind.RAIL: return p.rail;
     default: return p.land;
   }
+}
+
+/** The colour the distance fades to in the 3D views: the city's haze, else the shared horizon. */
+export function horizonColor(pal: Palette): Rgba {
+  return pal.air?.haze ?? rgba(pal.night ? tokens.colorWorldSkyNightHorizon : tokens.colorWorldSkyHorizon);
 }

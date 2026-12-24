@@ -4,7 +4,7 @@ import type { Tuning } from '../gen/tuning';
 import { displayHeight, extrusionScale } from '../world/camera';
 import { Tris } from './geometry';
 import { waterColor } from './natureGeometry';
-import { rgba, type Palette, type Rgba } from './palette';
+import { rgba, type Palette, type Rgba, litRoof, litWall } from './palette';
 import { shadeFactor } from './terrainMesh';
 
 /**
@@ -162,14 +162,13 @@ export function lodTris(l: Lod, pal: Palette, tuning: Tuning, H: number, o: LodT
         const ex = bx - ax, ey = by - ay, len = Math.hypot(ex, ey);
         if (len < 0.05) continue;
         const nx = ey / len, ny = -ex / len;
-        const light = pal.ambient + (1 - pal.ambient) * Math.max(0, nx * pal.sunX + ny * pal.sunY);
-        const c = scaled(col, light);
+        const c = litWall(col, pal, nx, ny);
         const v0 = out.vertex(ax, ay, z0, c), v1 = out.vertex(bx, by, z0, c), v2 = out.vertex(bx, by, z1, c), v3 = out.vertex(ax, ay, z1, c);
         out.idx.push(v0, v2, v1, v0, v3, v2);
       }
       start = end;
     }
-    const top = m.kind === LodKind.LOD_BLOCK ? (pal.roof ? scaled(pal.roof, 1) : scaled(col, pal.roofLight)) : scaled(col, 1.08);
+    const top = m.kind === LodKind.LOD_BLOCK ? litRoof(pal.roof ?? col, pal, pal.roof ? 1 : pal.roofLight) : scaled(col, 1.08);
     const rb = out.vertexCount;
     for (let i = 0; i < count; i++) out.vertex(xy[2 * i]!, xy[2 * i + 1]!, z1, top);
     for (let k = 0; k + 2 < m.roof.length; k += 3) out.tri(rb + m.roof[k]!, rb + m.roof[k + 1]!, rb + m.roof[k + 2]!);

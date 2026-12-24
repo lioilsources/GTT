@@ -48,9 +48,14 @@ const ICONS: Record<WeatherKind, string> = {
 export function installWeather(env: WeatherEnv): WeatherFeature {
   const { tuning, t, drive, view } = env;
   const wt = tuning.weather;
+  const draw = (l: WeatherView, rain: number, fog: number, dt: number): void => {
+    const eng = view.engine;
+    l.update(rain, fog, dt, eng.getRenderWidth(), eng.getRenderHeight(), 1 / eng.getHardwareScalingLevel(), drive.car.layer < 0 ? null : (view.palette.air ?? null));
+  };
   if (!weatherActive(wt, env.cityId)) {
     drive.gripScale = 1;
-    return { world: null, update() {}, set() {} };
+    const veil = new WeatherView(view.scene, wt);
+    return { world: null, update: (_s, dt) => draw(veil, 0, 0, dt), set() {} };
   }
   const world = new WeatherWorld(wt, env.seed ?? (Math.random() * 0xffffffff) >>> 0);
   const layer = new WeatherView(view.scene, wt);
@@ -89,8 +94,7 @@ export function installWeather(env: WeatherEnv): WeatherFeature {
       world.fade(dt);
       const b = world.blend;
       view.setWet(wetFactor(wt, b.rain));
-      const eng = view.engine;
-      layer.update(b.rain, b.fog, dt, eng.getRenderWidth(), eng.getRenderHeight(), 1 / eng.getHardwareScalingLevel());
+      draw(layer, b.rain, b.fog, dt);
       if (toastS > 0 && (toastS -= dt) <= 0) toast.hidden = true;
     },
     set: (k) => world.set(k),

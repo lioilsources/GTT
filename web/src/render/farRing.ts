@@ -16,7 +16,7 @@ import type { City } from '../world/model';
 import { FOG_END_M, FOG_START_M, RING_M } from './chase';
 import type { Tris } from './geometry';
 import { lodTris, tilesWithin } from './lodGeometry';
-import { rgba, type Palette } from './palette';
+import { horizonColor, rgba, type Palette } from './palette';
 
 /**
  * Far ring and sky of the chase camera (specs/terrain.md "Upřesnění T2", specs/nature.md 5.4; P2):
@@ -79,9 +79,11 @@ precision highp float;
 varying vec3 vDir;
 uniform vec3 horizon;
 uniform vec3 zenith;
+uniform vec3 haze;
 void main(void) {
   float k = clamp(normalize(vDir).y, 0.0, 1.0);
-  gl_FragColor = vec4(mix(horizon, zenith, pow(k, 0.55)), 1.0);
+  // The haze of the distance runs into the sky just over the horizon (specs/citylook.md).
+  gl_FragColor = vec4(mix(haze, mix(horizon, zenith, pow(k, 0.55)), smoothstep(0.0, 0.08, k)), 1.0);
 }`;
 
 interface Tile {
@@ -151,10 +153,10 @@ export class FarRing {
     if (this.mask) this.mat.setTexture('mask', this.mask);
     this.mat.setVector4('maskRect', this.maskRect);
     this.mat.setFloat('chunkM', env.city.chunkM);
-    this.mat.setVector2('fogRange', new Vector2(FOG_START_M, FOG_END_M));
+    this.setFogRange(FOG_START_M, FOG_END_M);
     this.skyMat = new ShaderMaterial('chase-sky', env.scene, { vertex: 'chaseSky', fragment: 'chaseSky' }, {
       attributes: ['position'],
-      uniforms: ['worldViewProjection', 'horizon', 'zenith'],
+      uniforms: ['worldViewProjection', 'horizon', 'zenith', 'haze'],
     });
     this.skyMat.backFaceCulling = false;
     this.sky = skyDome(env.scene, SKY_R);
@@ -172,16 +174,23 @@ export class FarRing {
 
   /** The chase view's fog colour (horizon), shared with the water plane's fog. */
   get fogColor(): Color3 {
-    const c = rgba(this.pal.night ? tokens.colorWorldSkyNightHorizon : tokens.colorWorldSkyHorizon);
+    const c = horizonColor(this.pal);
     return new Color3(c[0], c[1], c[2]);
   }
 
   private applyColors(): void {
-    const z = rgba(this.pal.night ? tokens.colorWorldSkyNightZenith : tokens.colorWorldSkyZenith);
+    const air = this.pal.air;
+    const z = air ? air.zenith : rgba(this.pal.night ? tokens.colorWorldSkyNightZenith : tokens.colorWorldSkyZenith);
     const f = this.fogColor;
-    this.skyMat.setColor3('horizon', f);
+    this.skyMat.setColor3('haze', f);
+    this.skyMat.setColor3('horizon', air ? new Color3(air.horizon[0], air.horizon[1], air.horizon[2]) : f);
     this.skyMat.setColor3('zenith', new Color3(z[0], z[1], z[2]));
     this.mat.setColor3('fogColor', f);
+  }
+
+  /** The haze ramp, metres from the eye (specs/citylook.md). */
+  setFogRange(start: number, end: number): void {
+    this.mat.setVector2('fogRange', new Vector2(start, end));
   }
 
   setPalette(pal: Palette): void {
