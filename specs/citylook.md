@@ -149,6 +149,8 @@ Malované střechy, když se kreslí fasády města (atlas je načtený), `look.
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
 - Ladění: W `?look=0` vypne celou tvář města (porovnání snímků před a po), F přepínač `look` v tuningu.
+- Paleta města je pro celou hru **jedna a tatáž**: změna kvality, počasí ani mokro nesmí stavět znovu domy
+  (jen silnice a stíny, kterých se týká). Příprava fasád a střech nového chunku se rozkládá do více snímků.
 - Výkon: žádný nový průchod přes obrazovku; závoj sdílí průchod s počasím a za jasna stojí jeden tah.
   p99 snímku nejvýš o 10 % horší než s `look.enabled: false`.
 
