@@ -9472,7 +9472,8 @@ class TuningLook {
   TuningLook._(_R r)
       : enabled = r.b('enabled'),
         air = TuningLookAir._(r.sub('air')),
-        night = TuningLookNight._(r.sub('night'));
+        night = TuningLookNight._(r.sub('night')),
+        facade = TuningLookFacade._(r.sub('facade'));
 
   /// off = the picture without the city look
   bool enabled;
@@ -9483,10 +9484,14 @@ class TuningLook {
   /// specs/citylook.md v2 "Noc"; a city missing in lit keeps the shared night
   final TuningLookNight night;
 
+  /// specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/
+  final TuningLookFacade facade;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'air': air.toJson(),
         'night': night.toJson(),
+        'facade': facade.toJson(),
       };
 }
 
@@ -10196,6 +10201,41 @@ class TuningLookNightNeonShare {
       };
 
   static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'];
+}
+
+/// specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/
+class TuningLookFacade {
+  TuningLookFacade._(_R r)
+      : enabled = r.b('enabled'),
+        lowM = r.d('low_m'),
+        highM = r.d('high_m'),
+        hallAreaM2 = r.d('hall_area_m2'),
+        hallMaxHM = r.d('hall_max_h_m'),
+        snapMin = r.d('snap_min');
+
+  bool enabled;
+
+  /// height classes: low under this, high from high_m, mid between
+  double lowM;
+
+  double highM;
+
+  /// a wide low building is a hall
+  double hallAreaM2;
+
+  double hallMaxHM;
+
+  /// a wall at least this many bays long gets a whole number of bays
+  double snapMin;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'low_m': lowM,
+        'high_m': highM,
+        'hall_area_m2': hallAreaM2,
+        'hall_max_h_m': hallMaxHM,
+        'snap_min': snapMin,
+      };
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").

@@ -161,7 +161,7 @@ func Files(root, city string) (map[string]string, error) {
 	if err := add(filepath.Join(repo.Packs, city), "packs/"+city, true); err != nil {
 		return nil, err
 	}
-	for _, d := range []string{"npc/" + city, "postcards/" + city, "cities/" + city + "/surface"} {
+	for _, d := range []string{"npc/" + city, "postcards/" + city, "cities/" + city + "/surface", "cities/" + city + "/facade"} {
 		if err := add(filepath.Join(repo.Assets, d), "assets/"+d, false); err != nil {
 			return nil, err
 		}

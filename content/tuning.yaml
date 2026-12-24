@@ -1586,6 +1586,14 @@ look:
     neon_max_h_m: 45.0
     neon_edge_m: 0.7            # width of the glowing band on the roof and down the wall
 
+  facade:                       # specs/citylook.md v3 "Fasády"; cities with assets/cities/<city>/facade/
+    enabled: true
+    low_m: 12.0                 # height classes: low under this, high from high_m, mid between
+    high_m: 45.0
+    hall_area_m2: 1500.0        # a wide low building is a hall
+    hall_max_h_m: 14.0
+    snap_min: 0.6               # a wall at least this many bays long gets a whole number of bays
+
 # Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 diag:
   perf_ema: 0.05                # EMA weight of a new frame

@@ -113,7 +113,7 @@ func Sync(root string) error {
 			return err
 		}
 		rel, _ := filepath.Rel(filepath.Join(root, repo.Assets), p)
-		if strings.EqualFold(filepath.Ext(rel), ".png") {
+		if strings.EqualFold(filepath.Ext(rel), ".png") || strings.HasSuffix(filepath.ToSlash(rel), "/facade/layout.json") {
 			pngs = append(pngs, filepath.ToSlash(rel))
 		}
 		for _, d := range []string{app, web} {
