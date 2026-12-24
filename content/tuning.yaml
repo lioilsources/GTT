@@ -1483,9 +1483,6 @@ travel:
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
   cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true, cairo: true, seoul: true}
-  weight_clear: 6               # until both clients read `weights` (then removed)
-  weight_rain: 3
-  weight_fog: 2
   # Weighted draw of the next kind (never the current one): [clear, rain, fog] of each city (v2).
   weights: {nyc: [6, 3, 1], prague: [5, 3, 2], tokyo: [5, 4, 1], moscow: [4, 4, 2], istanbul: [5, 3, 2], rio: [6, 3, 1], hongkong: [4, 4, 3], havana: [7, 2, 0], paris: [4, 4, 1], london: [3, 5, 2], berlin: [5, 3, 1], rome: [8, 2, 0], tehran: [7, 1, 2], jakarta: [4, 5, 1], buenosaires: [7, 3, 0], mexicocity: [6, 3, 1], bangkok: [5, 4, 1], mumbai: [3, 6, 1], sydney: [8, 2, 0], miami: [7, 3, 0], cairo: [8, 0, 3], seoul: [6, 3, 1]}
   rain_skin: {nyc: rain, prague: rain, tokyo: rain, moscow: snow, istanbul: rain, rio: downpour, hongkong: downpour, havana: downpour, paris: drizzle, london: drizzle, berlin: rain, rome: rain, tehran: rain, jakarta: downpour, buenosaires: rain, mexicocity: rain, bangkok: downpour, mumbai: downpour, sydney: rain, miami: downpour, cairo: rain, seoul: rain}   # how rain looks: one of rain_skins
@@ -1494,11 +1491,6 @@ weather:                        # specs/weather.md; colours in design/tokens.jso
   max_s: 480
   rain_grip: 0.8                # player car grip multiplier in rain
   blend_s: 4.0                  # visual cross-fade on a change
-  rain_drops: 220               # until both clients read `rain_skins` (then removed), with the four below
-  rain_len_px: 18.0
-  rain_speed_px_s: 1400.0
-  rain_angle_deg: 12.0
-  wet_darken: 0.18
   rain_skins:                   # drops on the screen, their length, width and fall; wet = road colour × (1 − this)
     rain: {drops: 220, len_px: 18.0, width_px: 1.0, speed_px_s: 1400.0, angle_deg: 12.0, wet: 0.18}
     drizzle: {drops: 140, len_px: 9.0, width_px: 1.0, speed_px_s: 900.0, angle_deg: 6.0, wet: 0.14}

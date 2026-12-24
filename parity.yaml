@@ -1695,12 +1695,12 @@
   level: P2
   spec: specs/citylook.md@2
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 - id: F-240
   name: "Podnebí měst: váhy počasí a jeho vzhled (mrholení, lijavec, sníh; mořská mlha, smog, prach, opar) s texty"
   level: P2
   spec: specs/citylook.md@2
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
