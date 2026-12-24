@@ -160,6 +160,23 @@ export class Terrain {
     return best ? best.edge.zAt(best.t * best.edge.length) : this.heightAt(x, y, layer);
   }
 
+  /**
+   * Height a vehicle of `layer` with its own surface `z` is drawn at (specs/traffic.md v11): where ground
+   * roads overlap at different heights the upper one shows, so the vehicle stands on that one; the lift
+   * grows over the first 1.5 m inside the other road.
+   */
+  topZ(x: number, y: number, z: number, layer: number): number {
+    if (!this.enabled || layer !== 0) return z;
+    let top = z;
+    for (const h of this.graph.near(x, y, 20)) {
+      const e = h.edge, inside = e.width / 2 - h.dist;
+      if (inside <= 0 || !e.kept || e.bridge || e.tunnel || e.z === null || e.layerAt(h.t) !== 0) continue;
+      const d = e.zAt(h.t * e.length) - z;
+      if (d > 0 && d <= 1.5) top = Math.max(top, z + d * Math.min(1, inside / 1.5));
+    }
+    return top;
+  }
+
   /** Approximate real elevation (m) of game height z (specs/terrain.md HUD). */
   altitude(z: number): number {
     return this.z0 + z / this.exaggeration;
