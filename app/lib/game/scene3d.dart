@@ -713,8 +713,18 @@ class Scene3D {
     final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
     final shapes = game.data.shapes;
     final detail2 = t.cars.shape.detailM * t.cars.shape.detailM;
+    // A dark patch on the road under every car: without it a car seems to hover (specs/cars3d.md).
+    final sh = pal.shadow;
+    void underCar(double x, double y, double z, double h, double hl, double hw, double a) {
+      final c = math.cos(h), s = math.sin(h), l = hl * 1.04, w = hw * 1.12;
+      int v(double p, double q) =>
+          m.vert(x + p * c - q * s, y + p * s + q * c, z + 0.04, 0, sh.r, sh.g, sh.b, sh.a * a);
+      m.quad(v(-l, -w), v(l, -w), v(l, w), v(-l, w));
+    }
+
     void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body,
         {double a = 1, CarShape? shape, bool braking = false, bool night = false, int lamp = -1}) {
+      underCar(x, y, z, h, hl, hw, a);
       if (shape != null) {
         final dx = x - car.x, dy = y - car.y;
         shapes!.add(m, shape, x, y, z, h, hl, hw, body,
@@ -840,7 +850,7 @@ class Scene3D {
       const shirts = Tokens.colorPedestriansShirts;
       for (final o in peds.peds) {
         if (!near(o.x, o.y)) continue;
-        final z = _heightAt(o.x, o.y, 0);
+        final z = game.city.terrain.topZ(o.x, o.y, _heightAt(o.x, o.y, 0), 0);
         final rr = peds.radius;
         m.box(o.x, o.y, z, o.heading, rr * 0.35, rr * 0.75, 1.4, ui.Color(shirts[o.id % shirts.length]), sunX: ux, sunY: uy);
         m.box(o.x, o.y, z + 1.4, o.heading, rr * 0.3, rr * 0.3, 0.45, const ui.Color(Tokens.colorPedestriansHead),

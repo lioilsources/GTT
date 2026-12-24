@@ -354,6 +354,12 @@ class World3D {
     }
 
     drawStacks(f.stacks, groundSlots, strictSlot: shadowSlot);
+    // Then the depth of the ground (colour kept): walls reach 1.5 m below their foot to meet the sunk
+    // terrain, and without it that part showed in front of the road, so cars before it seemed to fly.
+    for (final st in f.stacks) {
+      drawStatic(st.mesh, plain, depthOnly: true);
+      calls++;
+    }
     for (final m in f.buildings) {
       drawMesh(m._vView, m._iView, m.count, faded, texture: m.atlas ? f.walls : null, mipped: m.atlas);
       calls++;
