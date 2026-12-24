@@ -108,6 +108,30 @@ class World3D {
     }
   }
 
+  /// The facade atlas (specs/citylook.md v3) with a few mips: more would blend its strips.
+  Future<gpu.Texture?> atlasTexture(ui.Image img) async {
+    try {
+      final data = await img.toByteData(format: ui.ImageByteFormat.rawStraightRgba);
+      if (data == null) return null;
+      var w = img.width, h = img.height;
+      final mips = [data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes)];
+      while (_ctx.doesSupportManuallyMippedTextures && mips.length < 4) {
+        mips.add(halfRgba(mips.last, w, h));
+        w ~/= 2;
+        h ~/= 2;
+      }
+      final tex = _ctx.createTexture(gpu.StorageMode.hostVisible, img.width, img.height,
+          enableRenderTargetUsage: false, mipLevelCount: mips.length);
+      for (var l = 0; l < mips.length; l++) {
+        tex.overwrite(ByteData.sublistView(mips[l]), mipLevel: l);
+      }
+      return tex;
+    } catch (e) {
+      debugPrint('World3D: no facade atlas ($e)');
+      return null;
+    }
+  }
+
   bool _msaaOn = false;
 
   void _ensureTargets(int w, int h, bool wantMsaa) {
@@ -259,6 +283,7 @@ class World3D {
       bool depthOnly = false,
       bool strict = false,
       gpu.Texture? texture,
+      bool mipped = false,
     }) {
       if (count == 0) return;
       setup(write: write, depthOnly: depthOnly, strict: strict);
@@ -266,7 +291,7 @@ class World3D {
       pass.bindIndexBuffer(ib, gpu.IndexType.int32);
       pass.bindUniform(vSlot, vu);
       pass.bindUniform(fSlot, frag);
-      pass.bindTexture(tSlot, texture ?? facade, sampler: sampler);
+      pass.bindTexture(tSlot, texture ?? facade, sampler: mipped ? surfaceSampler : sampler);
       pass.bindTexture(sSlot, surfTex, sampler: surfaceSampler);
       pass.drawIndexed(count);
     }
@@ -316,7 +341,7 @@ class World3D {
 
     drawStacks(f.stacks, groundSlots, strictSlot: shadowSlot);
     for (final m in f.buildings) {
-      drawStatic(m, faded);
+      drawMesh(m._vView, m._iView, m.count, faded, texture: m.atlas ? f.walls : null, mipped: m.atlas);
       calls++;
       tris += m.count ~/ 3;
     }
@@ -420,6 +445,9 @@ class GpuMesh {
   final gpu.BufferView _vView;
   final gpu.BufferView _iView;
   final int count;
+
+  /// Built for the painted facade atlas (Frame3.walls), not the window texture.
+  bool atlas = false;
 }
 
 /// A landmark model mesh and its texture (null = the frame's facade texture).
@@ -447,6 +475,7 @@ class Frame3 {
     required this.view,
     required this.car,
     required this.facade,
+    this.walls,
     required this.fogColor,
     this.fogStart = fogStartM,
     this.fogEnd = fogEndM,
@@ -473,6 +502,9 @@ class Frame3 {
 
   /// The facade texture (day or night, textures.dart): windows on walls, white elsewhere.
   final gpu.Texture facade;
+
+  /// The painted facade atlas of the [buildings] built for it (GpuMesh.atlas); null = none.
+  final gpu.Texture? walls;
   final ui.Color fogColor;
   final double fogStart;
   final double fogEnd;

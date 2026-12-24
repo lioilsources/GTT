@@ -37,8 +37,15 @@ void main() {
       for (final f in Directory('../content/cars').listSync().whereType<File>())
         for (final s in [parseCarSpec(f.readAsStringSync())]) s.id: s,
     };
+    final city = await City.load(src);
+    // Painted facades (specs/citylook.md v3); look.facade.enabled = false measures without them.
+    final dir = '../assets/cities/$_city/facade/';
+    final facades = !File('${dir}layout.json').existsSync()
+        ? null
+        : await FacadeAtlas.load((f) async => File('$dir$f').readAsBytes(), tuning.look, city.districtAt);
     return GameAssets(
-      city: await City.load(src),
+      city: city,
+      facades: facades,
       source: src,
       tuning: tuning,
       car: cars[tuning.cars.startCar]!,
@@ -97,6 +104,7 @@ void main() {
       await run('Q$q', dt: 0.1, frames: 200, setup: (g) => g.quality.forced = q);
     }
     await run('Q2', setup: (g) => g.quality.forced = 2);
+    await run('Q2 no facades', edit: (t) => t.look.facade.enabled = false, setup: (g) => g.quality.forced = 2);
     await run('Q0', setup: (g) => g.quality.forced = 0);
   }, skip: !has, timeout: const Timeout(Duration(minutes: 10)));
 }
