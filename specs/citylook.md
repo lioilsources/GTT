@@ -140,7 +140,8 @@ Malované střechy, když se kreslí fasády města (atlas je načtený), `look.
 - **Vybavení** jen na střechách bez hřebene: počet `min(items_building, ⌊plocha / item_area_m2⌋)`, na chunk
   nejvýš `items_chunk`. Generátor `s = (s · 1664525 + 1013904223) mod 2³²`, začíná `seed`, číslo 0–1 = `s / 2³²`. Na kus se
   berou čtyři čísla: druh podle vah, `p`, `q` v opsaném obdélníku, natočení po 90°. Kus, jehož kruh opsaný
-  (+ `inset_m`) přesahuje půdorys nebo se kryje s jiným, se vynechá. Úroveň kvality bez textur povrchů kreslí střechy
+  (+ `inset_m`) přesahuje půdorys nebo se kryje s jiným, se vynechá; pokusů je
+  trojnásobek počtu. Úroveň kvality bez textur povrchů kreslí střechy
   bez vybavení.
 - V noci noční atlas (ztmavené).
 
