@@ -499,7 +499,7 @@ class Scene3D {
     );
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);
     final bm = Mesh3(8192, 24576);
-    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM, facades: facades);
+    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: game.quality.current.surface);
     // Buildings replaced by a model (hidden from the main mesh) in their own mesh per model.
     final replaced = <int, GpuMesh>{};
     if (c.hidden.isNotEmpty) {
@@ -508,7 +508,7 @@ class Scene3D {
         final set = models[i].replaces[c.key];
         if (set == null || set.isEmpty) continue;
         final rm = Mesh3(1024, 3072);
-        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM, facades: facades);
+        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM, facades: facades, roofItems: game.quality.current.surface);
         if (!rm.isEmpty) replaced[i] = walls(rm);
       }
     }

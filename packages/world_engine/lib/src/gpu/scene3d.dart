@@ -21,6 +21,7 @@ import '../terrain.dart';
 import '../tuning.dart';
 import 'mesh3.dart';
 import '../facades.dart';
+import '../roofs.dart';
 import '../textures.dart' show neonTexPx;
 import '../tree_shapes.dart';
 
@@ -256,7 +257,9 @@ void addBuildings(
   double camH, {
   double Function(BuildingData b)? baseOf,
   FacadeAtlas? facades,
+  bool roofItems = true,
 }) {
+  var left = t.look.roof.itemsChunk;
   final layout = facades?.layout;
   // A plain texel: of the window texture, or the white one of the atlas (at night roofs are dimmed here).
   final pu = layout == null ? Mesh3.plainU : 0.25, pv = layout == null ? Mesh3.plainU : layout.plainY / layout.height;
@@ -328,19 +331,44 @@ void addBuildings(
       rl = pal.roofLight * jitter;
     }
     final roofC = dim(rc);
+    final painted = plan ? null : facades?.roofOf(b, pal.sunX, pal.sunY);
+    if (painted != null) {
+      final r = painted.mesh, h = layout!.height, first = m.vertexCount;
+      final sun = pal.night ? const ui.Color(0xFFFFFFFF) : pal.sunny(const ui.Color(0xFFFFFFFF));
+      for (var i = 0; i < r.v.length; i += RoofMesh.stride) {
+        final k = jitter * r.v[i + 4];
+        m.vert(r.v[i], r.v[i + 1], top, 0, sun.r * k, sun.g * k, sun.b * k, 1, r.v[i + 2], r.v[i + 3] / h);
+      }
+      for (var i = 0; i < r.idx.length; i += 3) {
+        m.tri(first + r.idx[i], first + r.idx[i + 1], first + r.idx[i + 2]);
+      }
+      if (roofItems) {
+        final z = top + roofBandLiftM + 0.04, cr = sun.r * jitter, cg = sun.g * jitter, cb = sun.b * jitter;
+        for (final o in painted.items) {
+          if (left-- <= 0) break;
+          final it = o.item, hx = o.dx * it.w / 2, hy = o.dy * it.w / 2, wx = -o.dy * it.h / 2, wy = o.dx * it.h / 2;
+          final vt = it.strip.top / h, vb = it.strip.bottom / h;
+          final v0 = m.vert(o.x - hx - wx, o.y - hy - wy, z, 0, cr, cg, cb, 1, it.u0, vb);
+          final v1 = m.vert(o.x + hx - wx, o.y + hy - wy, z, 0, cr, cg, cb, 1, it.u1, vb);
+          final v2 = m.vert(o.x + hx + wx, o.y + hy + wy, z, 0, cr, cg, cb, 1, it.u1, vt);
+          final v3 = m.vert(o.x - hx + wx, o.y - hy + wy, z, 0, cr, cg, cb, 1, it.u0, vt);
+          m.quad(v0, v1, v2, v3);
+        }
+      }
+    }
     final rb = m.vertexCount;
     // A plain roof carries the roof texture (specs/style.md v3), landmarks and roof plans do not.
     final ru = plan || b.landmark > 0 ? pu : surfaceU(SurfaceKind.roof);
-    for (var i = 0; i < n; i++) {
+    for (var i = 0; i < n && painted == null; i++) {
       m.vert(xy[2 * i], xy[2 * i + 1], top, 0, roofC.r * rl, roofC.g * rl, roofC.b * rl, 1, ru, pv);
     }
     final roof = b.roof;
-    for (var k = 0; k + 2 < roof.length; k += 3) {
+    for (var k = 0; k + 2 < roof.length && painted == null; k += 3) {
       m.tri(rb + roof[k], rb + roof[k + 1], rb + roof[k + 2]);
     }
     // Style A parapet (specs/style.md v2 "Střechy"): a roofEdge band inside the outline, a little
     // over the roof; landmarks and roof plans have none.
-    if (flat && !plan && t.style.roofEdgeM > 0) addRoofBand(m, b, top + roofBandLiftM, dim(pal.roofEdge!), t.style.roofEdgeM, pu, pv);
+    if (flat && !plan && t.style.roofEdgeM > 0 && !(painted?.mesh.ridge ?? false)) addRoofBand(m, b, top + roofBandLiftM, dim(pal.roofEdge!), t.style.roofEdgeM, pu, pv);
     final look = pal.nightLook;
     final neon = plan ? null : look?.neonOf(seed: b.seed, height: b.height, landmark: b.landmark);
     if (neon != null) addNeon(m, b, foot, top, neon, look!.neonEdge, layout == null ? neonTexPx / 256 : pu, layout == null ? neonTexPx / 256 : pv);

@@ -10,6 +10,7 @@ import 'style_geometry.dart';
 import 'terrain.dart';
 import 'tuning.dart';
 import 'facades.dart';
+import 'roofs.dart';
 import 'textures.dart' show neonTexPx;
 
 /// Window texture tiling: one window cell is 4 m wide and 3.2 m tall, 64 px square.
@@ -45,6 +46,7 @@ class BuildingBatcher {
 
   /// Painted facades (specs/citylook.md v3); null = the window texture.
   FacadeAtlas? _facades;
+  bool _items = true;
   ui.Paint? _roofPaint;
   double _whiteUv = 0;
   bool _anyRoof = false;
@@ -54,8 +56,9 @@ class BuildingBatcher {
   /// the same triangles are drawn again into a layer that multiplies onto the canvas, roofs with
   /// the roof map at their footprint, walls and the parapet band at world point ([roofWhiteUv],
   /// [roofWhiteUv]) where the map is white. Near walls then cover far roofs in the layer as well.
-  void begin({ui.Paint? roofPaint, double roofWhiteUv = 0, FacadeAtlas? facades}) {
+  void begin({ui.Paint? roofPaint, double roofWhiteUv = 0, FacadeAtlas? facades, bool roofItems = true}) {
     _facades = facades;
+    _items = roofItems;
     _nv = 0;
     _ni = 0;
     drawCalls = 0;
@@ -97,7 +100,10 @@ class BuildingBatcher {
     final n = b.vertexCount;
     final walls = n; // upper bound of visible walls
     // Style A (specs/style.md v2): flat roof colour plus a parapet band, landmarks excepted.
-    final band = pal.flatRoofs && b.landmark == 0 && t.style.roofEdgeM > 0;
+    // Painted roof of the atlas (specs/citylook.md v5): no parapet over a ridge.
+    final painted = _facades?.roofOf(b, pal.sunX, pal.sunY);
+    final items = painted != null && _items ? painted.items : const <PlacedItem>[];
+    final band = pal.flatRoofs && b.landmark == 0 && t.style.roofEdgeM > 0 && !(painted?.mesh.ridge ?? false);
     // Neon crown at night (specs/citylook.md v2): a band down the visible walls and one on the roof.
     final look = pal.nightLook;
     final neon = b.planShade >= 0 ? null : look?.neonOf(seed: b.seed, height: b.height, landmark: b.landmark);
@@ -105,8 +111,10 @@ class BuildingBatcher {
     final fa = _facades;
     final own = fa == null || b.planShade >= 0 ? null : fa.of(b);
     final rows = own?.bands.length ?? 1;
-    final needV = walls * 4 * rows + n + 4 * n * bands;
-    final needI = walls * 6 * rows + b.roof.length + 6 * n * bands;
+    final roofV = painted == null ? n : painted.mesh.v.length ~/ RoofMesh.stride + 4 * items.length;
+    final roofI = painted == null ? b.roof.length : painted.mesh.idx.length + 6 * items.length;
+    final needV = walls * 4 * rows + roofV + 4 * n * bands;
+    final needI = walls * 6 * rows + roofI + 6 * n * bands;
     if (needV > 65535) return;
     if (_nv + needV > 65535) flush(canvas, paint);
     _ensure(needV, needI);
@@ -237,17 +245,48 @@ class BuildingBatcher {
         ? _shade(rc(pal.sunny(pal.roof!)), jitter, alpha)
         : _shade(rc(b.landmark > 0 ? base : pal.sunny(base)), pal.roofLight * jitter, alpha);
     final rb = nv;
-    for (var i = 0; i < n; i++) {
-      pos[2 * nv] = _top[2 * i];
-      pos[2 * nv + 1] = _top[2 * i + 1];
-      tex[2 * nv] = rtu;
-      tex[2 * nv + 1] = rtv;
-      col[nv] = roofC;
-      nv++;
-    }
-    final roof = b.roof;
-    for (var k = 0; k < roof.length; k++) {
-      idx[ni++] = rb + roof[k];
+    if (painted != null) {
+      final m = painted.mesh, aw = fa!.layout.width;
+      final sun = pal.night ? _white : pal.sunny(_white);
+      void vert(double x, double y, double u, double v, int c) {
+        pos[2 * nv] = vpX + (x - vpX) * s1;
+        pos[2 * nv + 1] = vpY + (y - vpY) * s1;
+        tex[2 * nv] = u * aw;
+        tex[2 * nv + 1] = v;
+        col[nv++] = c;
+      }
+
+      for (var i = 0; i < m.v.length; i += RoofMesh.stride) {
+        vert(m.v[i], m.v[i + 1], m.v[i + 2], m.v[i + 3], _shade(sun, jitter * m.v[i + 4], alpha));
+      }
+      for (final k in m.idx) {
+        idx[ni++] = rb + k;
+      }
+      final c = _shade(sun, jitter, alpha);
+      for (final o in items) {
+        final it = o.item, hx = o.dx * it.w / 2, hy = o.dy * it.w / 2, wx = -o.dy * it.h / 2, wy = o.dx * it.h / 2;
+        final q = nv;
+        vert(o.x - hx - wx, o.y - hy - wy, it.u0, it.strip.bottom, c);
+        vert(o.x + hx - wx, o.y + hy - wy, it.u1, it.strip.bottom, c);
+        vert(o.x + hx + wx, o.y + hy + wy, it.u1, it.strip.top, c);
+        vert(o.x - hx + wx, o.y - hy + wy, it.u0, it.strip.top, c);
+        for (final k in const [0, 1, 2, 0, 2, 3]) {
+          idx[ni++] = q + k;
+        }
+      }
+    } else {
+      for (var i = 0; i < n; i++) {
+        pos[2 * nv] = _top[2 * i];
+        pos[2 * nv + 1] = _top[2 * i + 1];
+        tex[2 * nv] = rtu;
+        tex[2 * nv + 1] = rtv;
+        col[nv] = roofC;
+        nv++;
+      }
+      final roof = b.roof;
+      for (var k = 0; k < roof.length; k++) {
+        idx[ni++] = rb + roof[k];
+      }
     }
     if (_roofPaint != null) {
       // Walls (from _nv to rb) white; a plain roof at its world footprint, so the texture stays
@@ -255,11 +294,11 @@ class BuildingBatcher {
       // (tunnel) buildings keep a plain roof.
       final t2 = _tex2;
       final w = _whiteUv;
-      for (var v = 2 * _nv; v < 2 * rb; v++) {
+      for (var v = 2 * _nv; v < 2 * (painted == null ? rb : nv); v++) {
         t2[v] = w;
       }
-      final textured = !plan && b.landmark == 0 && alpha == 255;
-      for (var i = 0; i < n; i++) {
+      final textured = !plan && b.landmark == 0 && alpha == 255 && painted == null;
+      for (var i = 0; i < n && painted == null; i++) {
         t2[2 * (rb + i)] = textured ? xy[2 * i] : w;
         t2[2 * (rb + i) + 1] = textured ? xy[2 * i + 1] : w;
       }
