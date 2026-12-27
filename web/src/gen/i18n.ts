@@ -2614,6 +2614,8 @@ export type MessageKey =
   | "settingGameTitle"
   | "settingTraffic"
   | "settingTrafficHint"
+  | "settingStats"
+  | "settingStatsHint"
   | "app_races"
   | "race_nyc_midtown_title"
   | "race_nyc_broadway_eight_title"
@@ -5318,6 +5320,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     settingGameTitle: "Hra",
     settingTraffic: "Provoz ve městě",
     settingTrafficHint: "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.",
+    settingStats: "Anonymní statistiky",
+    settingStatsHint: "Jaké obrazovky, minihry a města se hrají, nic, co by tě identifikovalo. Pomáhá vylepšit hru.",
     app_races: "Závody",
     race_nyc_midtown_title: "Midtown",
     race_nyc_broadway_eight_title: "Broadway",
@@ -8020,6 +8024,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     settingGameTitle: "Game",
     settingTraffic: "City traffic",
     settingTrafficHint: "Turns off cars, trams and police. Parked cars and pedestrians stay.",
+    settingStats: "Anonymous statistics",
+    settingStatsHint: "Which screens, minigames and cities are played, nothing that identifies you. Helps improve the game.",
     app_races: "Races",
     race_nyc_midtown_title: "Midtown",
     race_nyc_broadway_eight_title: "Broadway",

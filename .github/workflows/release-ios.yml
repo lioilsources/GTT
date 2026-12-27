@@ -183,8 +183,13 @@ jobs:
           # a repository variable; COOP_SERVER, else the web's VITE_COOP_SERVER. Empty = Spolu off.
           COOP_SERVER: ${{ vars.COOP_SERVER || vars.VITE_COOP_SERVER }}
           COOP_LINK_HOST: ${{ vars.COOP_LINK_HOST }}
-        # Deviation from golden: no telemetry; Spolu defines instead.
-        run: flutter build ios --release --no-codesign --dart-define=COOP_SERVER="$COOP_SERVER" --dart-define=COOP_LINK_HOST="$COOP_LINK_HOST"
+          # Anonymous statistics (specs/telemetry.md): empty secrets make a silent build.
+          TELEMETRY_KEY: ${{ secrets.TELEMETRY_KEY }}
+          TELEMETRY_HOST: ${{ secrets.TELEMETRY_HOST }}
+        run: >-
+          flutter build ios --release --no-codesign
+          --dart-define=COOP_SERVER="$COOP_SERVER" --dart-define=COOP_LINK_HOST="$COOP_LINK_HOST"
+          --dart-define=TELEMETRY_KEY="$TELEMETRY_KEY" --dart-define=TELEMETRY_HOST="$TELEMETRY_HOST"
 
       - name: Archive with manual signing
         env:
