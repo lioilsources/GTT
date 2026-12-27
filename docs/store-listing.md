@@ -110,9 +110,9 @@ Kategorie: Hry. E-mail pro certifikát: firemní kontakt.
 
 | Otázka | Odpověď |
 |---|---|
-| Sbírá nebo sdílí aplikace data? | Ano (jen Spolu) |
-| Šifrování při přenosu | Ano (`wss://` přes Cloudflare Tunnel) |
-| Způsob, jak požádat o smazání | Ano: vypnutím Spolu a stop v Nastavení, jinak e-mailem (kontakt v zásadách); bez účtu, takže bez URL pro smazání účtu |
+| Sbírá nebo sdílí aplikace data? | Ano (Spolu a anonymní statistiky) |
+| Šifrování při přenosu | Ano (Spolu `wss://` přes Cloudflare Tunnel, statistiky `https://`) |
+| Způsob, jak požádat o smazání | Ano: vypnutím Spolu a stop v Nastavení, jinak e-mailem (kontakt v zásadách); bez účtu, takže bez URL pro smazání účtu. Anonymní statistiky smazat nejde (bez ID je nejde přiřadit); vypínač v Nastavení smaže neodeslanou frontu |
 | Sdílení se třetími stranami | Ne (Cloudflare je zpracovatel, ne příjemce) |
 
 Sbírané typy dat (všechny: **nepovinné** – Spolu jde vypnout; účel **funkce aplikace**;
@@ -125,8 +125,21 @@ nesdílí se; nejsou dočasné):
 | Aktivita v aplikaci → Jiný obsah vytvořený uživatelem | cedulky (hotové šablony) a stopy jízdy |
 | Aktivita v aplikaci → Jiné akce | výsledky miniher (rekordy a výzvy) |
 
+Anonymní statistiky ([telemetry.md](telemetry.md), `ol1n_telemetry`) navíc: **nepovinné** (vypínač
+v Nastavení), účel **analytika**, nesdílí se, nejsou propojené s identitou, bez sledování:
+
+| Typ v Play Console | Co to je |
+|---|---|
+| Aktivita v aplikaci → Interakce s aplikací | obrazovky, minihry, města, otevření obchodu měst a výsledek nákupu (výčty a čísla) |
+| Informace o aplikaci a výkonu → Diagnostika | verze appky, platforma, jazyk, pásma relací a dnů, chyby obchodu |
+
 Nesbírá se: poloha zařízení, osobní údaje, finanční údaje (platby řeší Google Play), kontakty,
-fotky (skupinová fotka zůstává v zařízení), diagnostika, zprávy, soubory.
+fotky (skupinová fotka zůstává v zařízení), zprávy, soubory, hlášení pádů.
+
+Štítek se statistikami (společná pravidla formulářů ol1n: Usage Data + Diagnostics,
+nepropojené s identitou, bez sledování, šifrováno při přenosu, nejde smazat) se v obou obchodech
+mění **ve stejném vydání**, které statistiky poprvé pošle (první build se secretem `TELEMETRY_KEY`).
+Do té doby konzole zůstávají na odpovědích jen pro Spolu.
 
 ## Vydání do produkce
 
@@ -149,7 +162,9 @@ API_KEY_ID=<key id> API_ISSUER_ID=<issuer id> API_KEY_FILE=<cesta k .p8> python3
 - Věkové hodnocení: zmínka o alkoholu a zbraně (pouťová střelnice) „zřídka / mírně“, jinak nic.
 - Ručně v App Store Connect: snímky obrazovky (iPhone 6,9″ a iPad 13″) a App Privacy
   (stejné odpovědi jako „Zabezpečení dat“ výše: anonymní ID a herní aktivita pro funkci Spolu,
-  nepropojené s identitou, bez sledování).
+  nepropojené s identitou, bez sledování). S vydáním, které poprvé pošle anonymní statistiky,
+  přibude Usage Data → Product Interaction a Diagnostics → Other Diagnostic Data, účel Analytics,
+  nepropojené s identitou, bez sledování.
 - Cena appky zdarma; dostupnost appky i 13 produktů: všechny země kromě pevninské Číny (hry tam
   potřebují státní licenci). Status v EU (Digital Services Act): obchodník, nastavuje Olin v Business.
 - Snímky obrazovky jsou z webové verze na šířku (iPhone 2868 × 1320, iPad 2752 × 2064, cs a en-US).
