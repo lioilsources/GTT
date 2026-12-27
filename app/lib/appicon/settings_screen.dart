@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart' show artAssetRoot;
+import 'package:ol1n_telemetry/ol1n_telemetry.dart' show Telemetry;
 import 'package:shared_gen/shared_gen.dart';
 
 import '../game/camera_view.dart';
 import '../game/game_settings.dart';
 import '../gamepad/pad_overlay.dart';
 import '../phone/phone_sheet.dart' show messageKey, phoneText;
+import '../telemetry/stats_setting.dart';
 import 'app_icon.dart';
 
 /// Extra blocks at the end of the Settings app (Spolu, specs/coop.md "Nastavení"), added and
@@ -19,7 +21,7 @@ String appIconAsset(AppIconMode mode) => '${artAssetRoot}ui/app_icon/${mode.name
 /// The Settings app of the phone: the camera views as rows, the chosen one with ✓
 /// (specs/camera.md "Přepínání"), then the app icon colour mode as a row of five tiles
 /// (specs/appicon.md "Výběr ve hře"); a tap selects at once. At the end the "Hra" block with
-/// the traffic switch (specs/traffic.md v8).
+/// the traffic switch (specs/traffic.md v8), then the anonymous statistics switch (specs/telemetry.md).
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.icons, required this.camera, this.game});
   final AppIconController icons;
@@ -75,6 +77,8 @@ class SettingsScreen extends StatelessWidget {
         ],
         for (final s in [...settingsSections]) s(context),
         GameSettingsSection(settings: game ?? gameSettings),
+        // Anonymous statistics (specs/telemetry.md): only a build that can send shows the switch.
+        if (Telemetry.isConfigured) const StatsSettingsSection(),
       ],
     ),
   );

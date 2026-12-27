@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mg_api/mg_api.dart' show artAssetRoot, artAvailable, artBundle, loadArtIndex;
 import 'package:npc_dialogue/npc_dialogue.dart' show DialogueView;
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
@@ -27,6 +29,7 @@ import 'phone/phone_sheet.dart' show registerPhoneApp;
 import 'audio/engine_audio.dart';
 import 'radio/radio_controller.dart';
 import 'radio/radio_screen.dart';
+import 'telemetry/telemetry.dart';
 import 'ui/game_screen.dart';
 import 'package:shared_gen/shared_gen.dart';
 
@@ -34,11 +37,16 @@ import 'package:shared_gen/shared_gen.dart';
 final Stopwatch appClock = Stopwatch();
 
 Future<void> main() async {
+  final launchedAt = DateTime.now();
   appClock.start();
   WidgetsFlutterBinding.ensureInitialized();
   // Release diagnostics (specs/diag.md): the last error with its stack, for the debug panel.
   errorLog.install();
   unawaited(errorLog.load());
+  final lastCity = await FileCityStore().read();
+  // Anonymous statistics (specs/telemetry.md): not awaited, the game never waits on it, and a build
+  // without TELEMETRY_KEY records nothing. A last city on the phone = played before measuring began.
+  unawaited(_initTelemetry(launchedAt, hadData: lastCity != null));
   // Orientation (specs/gamepad.md "Orientace (F)"): portrait as before; a phone with a controller
   // connected at start is landscape before the first frame. The benchmark ignores the controller.
   gamepad.enabled = !autoBench;
@@ -84,12 +92,27 @@ Future<void> main() async {
   // one; only cities that are on the phone.
   // Crew invitation links (specs/coop.md S6): /m/<code> or ?party=<code>, at start and while running.
   CoopLinkObserver.instance.install();
-  final city = pickStartCity(
-    _cityDefine.isEmpty ? null : _cityDefine,
-    await FileCityStore().read(),
-    cityLibrary.playableCities,
-  );
+  final city = pickStartCity(_cityDefine.isEmpty ? null : _cityDefine, lastCity, cityLibrary.playableCities);
   runApp(MetropoleApp(city: city));
+}
+
+Future<void> _initTelemetry(DateTime launchedAt, {required bool hadData}) async {
+  try {
+    final dir = await getApplicationSupportDirectory();
+    await Telemetry.init(
+      app: kTelemetryApp,
+      appVersion: kAppVersion,
+      dictionary: metropoleDictionary,
+      store: FileTelemetryStore('${dir.path}/telemetry'),
+      lang: telemetryLang,
+      tester: kTesterBuild,
+      hadDataBefore: () => hadData,
+      pauseProps: () => {'minigames': telemetry.minigames.clamp(0, 100000)},
+      launchedAt: launchedAt,
+    );
+  } catch (e) {
+    debugPrint('telemetry: $e');
+  }
 }
 
 class MetropoleApp extends StatelessWidget {

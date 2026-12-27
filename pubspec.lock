@@ -498,6 +498,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "9.5.0"
+  ol1n_telemetry:
+    dependency: transitive
+    description:
+      path: "."
+      ref: "v0.3.1"
+      resolved-ref: "65e487c456cefb20167474c11513e1ab39e4d5cf"
+      url: "https://github.com/lioilsources/Ol1nTelemetry.git"
+    source: git
+    version: "0.3.1"
   ordered_set:
     dependency: transitive
     description:

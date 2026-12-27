@@ -176,6 +176,11 @@ dependencies:
   in_app_purchase: ^3.3.2
   in_app_purchase_android: ^0.5.5
   in_app_purchase_storekit: ^0.4.17
+  # Anonymous statistics (specs/telemetry.md): always pinned to a tag.
+  ol1n_telemetry:
+    git:
+      url: https://github.com/lioilsources/Ol1nTelemetry.git
+      ref: v0.3.1
 
 dev_dependencies:
   flutter_test:
