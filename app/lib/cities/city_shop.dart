@@ -10,6 +10,7 @@ import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import '../telemetry/telemetry.dart';
 import 'city_library.dart';
 
 /// Buying cities (specs/cities.md v6 "Nákup měst"): one non-consumable product per city outside
@@ -163,6 +164,11 @@ class CityShop extends ChangeNotifier {
   Future<void> buy(CityId c) async {
     final s = state(c);
     if (s == ShopState.noStore || s == ShopState.pending) {
+      if (s == ShopState.noStore) {
+        telemetry
+          ..purchaseStarted(c.id)
+          ..purchaseEnded(c.id, 'unavailable');
+      }
       // A refused approval is not reported: what still waits comes back with the store's answer.
       _pending.remove(c.id);
       return refresh();
@@ -170,6 +176,7 @@ class CityShop extends ChangeNotifier {
     if (_buying != null || s != ShopState.forSale && s != ShopState.failed) return;
     _buying = c.id;
     _failed.remove(c.id);
+    telemetry.purchaseStarted(c.id);
     notifyListeners();
     try {
       final opened = await _store!.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: _products[c.id]!));
@@ -187,6 +194,7 @@ class CityShop extends ChangeNotifier {
     if (_buying != id) return; // owned after all
     _buying = null;
     _failed.add(id);
+    telemetry.purchaseEnded(id, 'error');
     notifyListeners();
   }
 
@@ -207,10 +215,16 @@ class CityShop extends ChangeNotifier {
           _own(id);
           paid.add(p);
         case PurchaseStatus.pending || PurchaseStatus.purchased || PurchaseStatus.restored:
-          if (_buying == id) _buying = null;
+          if (_buying == id) {
+            _buying = null;
+            telemetry.purchaseEnded(id, 'pending');
+          }
           if (p.productID.isNotEmpty) _pending.add(id);
         case PurchaseStatus.canceled:
-          if (_buying == id) _buying = null;
+          if (_buying == id) {
+            _buying = null;
+            telemetry.purchaseEnded(id, 'cancel');
+          }
         case PurchaseStatus.error:
           debugPrint('shop: $id (${p.error})');
           unawaited(_buyFailed(id));
@@ -226,6 +240,8 @@ class CityShop extends ChangeNotifier {
 
   void _own(String id) {
     final wanted = _buying == id || _pending.contains(id);
+    // Bought now; an approval arriving later already ended the purchase as `pending`.
+    if (wanted) telemetry.purchaseEnded(id, 'ok');
     if (_buying == id) _buying = null;
     _pending.remove(id);
     _failed.remove(id);

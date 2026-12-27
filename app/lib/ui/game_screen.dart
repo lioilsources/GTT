@@ -67,6 +67,7 @@ import '../sprint/sprint_controller.dart';
 import '../sprint/sprint_hud.dart';
 import '../taxi/taxi_controller.dart';
 import '../taxi/taxi_hud.dart';
+import '../telemetry/telemetry.dart';
 import '../travel/fast_travel.dart';
 import '../radio/radio_controller.dart';
 import '../radio/radio_screen.dart';
@@ -160,6 +161,9 @@ class _GameScreenState extends State<GameScreen> {
   Widget Function(BuildContext)? _padSettings;
   VoidCallback? _padConnected;
   VoidCallback? _padDisconnected;
+
+  /// Reports the screen to the anonymous statistics (specs/telemetry.md); set once per screen.
+  VoidCallback? _telemetryScreen;
 
   @override
   void initState() {
@@ -586,6 +590,22 @@ class _GameScreenState extends State<GameScreen> {
             settingsGet: () => (scheme: _scheme.name, night: game.night),
             settingsSet: (s) => _setSettings(game, s),
           );
+          // Anonymous statistics (specs/telemetry.md): the city, then the screen on every phone and
+          // loop change (driving, a minigame, its result card, the phone home screen or an app).
+          if (_telemetryScreen == null) {
+            final report = _telemetryScreen = () => telemetry.screen(
+              screenOf(
+                minigame: loop.request.value != null,
+                result: loop.outcome.value != null,
+                phoneOpen: phone.isOpen,
+                app: phone.app,
+              ),
+            );
+            telemetry.cityOpened(widget.city.id, travel: widget.from != null);
+            phone.addListener(report);
+            loop.addListener(report);
+            report();
+          }
           // Police fines take cash through the economy (specs/economy.md); wired once per controller.
           if (_finesWired != loop) {
             _finesWired = loop;

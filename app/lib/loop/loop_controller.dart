@@ -12,6 +12,7 @@ import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../minigames/registry.dart';
 import '../phone/phone_controller.dart';
+import '../telemetry/telemetry.dart';
 import 'save_store.dart';
 
 /// A minigame the layer should mount now (specs/loop.md "Kontext minihry").
@@ -322,6 +323,7 @@ class LoopController extends ChangeNotifier {
       phone.cancelNav();
       playSpot.value = null;
       final ctx = MinigameContext(cityId: game.city.id, difficulty: difficulty, seed: seed, locale: locale);
+      telemetry.minigameStarted(id.id, difficulty: difficulty, world: true);
       world.start(spotId, ctx, (r) => _complete(spotId, id, card?.distDm ?? 0, r));
       notifyListeners();
       return;
@@ -352,6 +354,7 @@ class LoopController extends ChangeNotifier {
     );
     playSpot.value = null;
     game.pauseOverlays.register(GameOverlay.minigame);
+    telemetry.minigameStarted(id.id, difficulty: difficulty, world: false);
     notifyListeners();
   }
 
@@ -367,6 +370,7 @@ class LoopController extends ChangeNotifier {
   /// Loop result after a minigame (full-screen or in the world); the world pauses under the card.
   void _complete(String spot, MinigameId id, int driveDm, MinigameResult r) {
     lastPlayedMs = r.playedMs;
+    telemetry.minigameEnded(id.id, stars: r.stars, aborted: r.aborted);
     outcome.value = book.finish(
       spot: spot,
       minigame: id.id,
@@ -423,6 +427,7 @@ class LoopController extends ChangeNotifier {
 
   @override
   void dispose() {
+    telemetry.minigameDropped();
     game.hud.removeListener(_tick);
     phone.onArrived.remove(_arrived);
     _life.dispose();

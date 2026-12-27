@@ -5,6 +5,7 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../cities/city_library.dart';
 import '../cities/city_shop.dart';
+import '../telemetry/telemetry.dart';
 import 'phone_controller.dart';
 import 'phone_sheet.dart' show phoneText;
 
@@ -39,6 +40,7 @@ class _TravelScreenState extends State<TravelScreen> {
     } else if (widget.shop.state(c) != ShopState.none) {
       unawaited(widget.shop.buy(c));
     } else {
+      telemetry.feature('city_download');
       widget.library.download(c);
     }
   }
@@ -48,6 +50,7 @@ class _TravelScreenState extends State<TravelScreen> {
   bool _restoring = false;
 
   Future<void> _restore() async {
+    telemetry.feature('restore');
     setState(() => _restoring = true);
     final n = await widget.shop.restore();
     if (!mounted) return;
@@ -61,12 +64,18 @@ class _TravelScreenState extends State<TravelScreen> {
 
   void _remove(CityId c) {
     setState(() => _removing = null);
+    telemetry.feature('city_remove');
     unawaited(widget.library.remove(c));
   }
 
   @override
   void initState() {
     super.initState();
+    // The Travel app is the store of the cities (specs/telemetry.md `paywall_view`).
+    if (widget.shop.sells) {
+      final forSale = CityId.values.where((c) => widget.shop.state(c) != ShopState.none).length;
+      if (forSale > 0) telemetry.paywallShown(forSale);
+    }
     widget.phone.travelRefresh?.call().then((_) {
       if (mounted) setState(() {});
     });
