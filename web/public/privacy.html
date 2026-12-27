@@ -22,14 +22,15 @@
 </head>
 <body>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Aktualizováno: 15. prosince 2026</p>
+  <p class="updated">Aktualizováno: 27. prosince 2026</p>
 
   <p>Tyto zásady platí pro hru <em>Metropole</em> od Oldřicha Vořechovského (ol1n): appku pro iOS a Android
     (<code>com.ol1n.metropole</code>) a webovou verzi na této adrese.</p>
 
   <div class="box">
-    <p><strong>Krátce:</strong> Metropole nemá účty, reklamy, analytiku ani sledování. Jediná věc, která posílá data
-      na server hry, je funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi i v appce. Posílá jen
+    <p><strong>Krátce:</strong> Metropole nemá účty, reklamy ani sledování. Appka pro iOS a Android posílá
+      <strong>anonymní statistiky</strong> používání bez jakéhokoli identifikátoru (jdou vypnout v Nastavení ve hře,
+      viz níže). Data hráče na server hry posílá jen funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi i v appce. Posílá jen
       náhodné anonymní ID, vylosované jméno ze seznamu slov, vzhled auta a jeho polohu <em>ve hře</em> –
       nikdy skutečnou polohu vašeho zařízení – a pro ostatní hráče rekordy miniher, cedulky a krátké stopy jízdy
       s tímto jménem (týden, stopy 72 hodin). Spolu i stopy jdou vypnout v Nastavení ve hře.</p>
@@ -79,6 +80,36 @@
     cedulky a stopy se vaším jménem vidí všichni hráči ve stejném městě, i když už nejste online; hráč, kterého
     jste zablokovali, je nevidí a vy nevidíte jeho.</p>
 
+  <h2>Anonymní statistiky (appka)</h2>
+  <p>Appka pro iOS a Android posílá krátké záznamy o tom, jak se hra používá. Webová verze je neposílá.</p>
+  <ul>
+    <li><strong>Co se posílá:</strong> že se appka otevřela nebo odešla do pozadí, která obrazovka byla vidět a kolik
+      sekund (jízda, minihra, výsledek, aplikace v telefonu ve hře), které město se otevřelo a jestli po cestě z jiného,
+      že začala minihra (která, obtížnost) a jak skončila (dohraná s počtem hvězd, nebo opuštěná) a za kolik sekund,
+      že se otevřel obchod měst, že začal nákup města a jak skončil, že poprvé v relaci padla volba Obnovit nákupy,
+      stažení nebo smazání města, a typ chybové hlášky obchodu. Každý záznam nese verzi appky, platformu (například
+      iOS nebo Android), jazyk appky a dvě hrubá pásma: zhruba kolikrát se appka na zařízení použila (1, 2, 3–5, 6–10,
+      11+) a zhruba před kolika dny to začalo (0, 1, 2–6, 7–29, 30+). Záznam o otevření appky navíc říká, jestli je
+      na zařízení první toho dne, týdne nebo měsíce, a jednou denně kalendářní týden, kdy měření na zařízení začalo,
+      a kolik dní od té doby uplynulo. Úplný seznam je ve zdrojovém kódu hry (<code>docs/telemetry.md</code>).</li>
+    <li><strong>Žádné identifikátory:</strong> statistiky neobsahují jméno, e-mail, účet, ID zařízení ani reklamy,
+      přesný model zařízení, anonymní ID ani jméno ze Spolu, kód party, polohu auta ani žádný text. Každá relace
+      dostane náhodné číslo, které existuje jen po dobu běhu appky, takže dvě relace nejde spojit spolu ani s vámi.
+      Statistiky se nepoužívají k reklamě ani ke sledování a neprodávají se.</li>
+    <li><strong>Proč:</strong> abychom viděli, co dělají noví hráči po prvním spuštění, kde přestávají, které minihry
+      a města se hrají a kde selhává nákup, a mohli hru zlepšit.</li>
+    <li><strong>Kdo je dostává a kde:</strong> přijímá a ukládá je autor hry na vlastním serveru v EU (Česká
+      republika); nikdo jiný je nedostává. Odeslání, jako každé připojení k internetu, ukáže serveru vaši IP adresu;
+      použije se jen k určení země a neukládá se ani nezapisuje do záznamů. Země je jediný údaj o poloze, který se
+      uchová.</li>
+    <li><strong>Jak dlouho:</strong> syrové záznamy se uchovávají 12 měsíců, pak se smažou a zůstanou z nich jen denní součty. Protože neobsahují žádný
+      identifikátor, nejde je přiřadit konkrétnímu hráči ani na požádání smazat.</li>
+    <li><strong>Bez připojení:</strong> až 500 posledních záznamů počká v zařízení a odešle se později; starší se
+      zahodí.</li>
+    <li><strong>Jak je vypnout:</strong> telefon ve hře → Nastavení → <em>Anonymní statistiky</em>. Platí hned:
+      záznamy čekající v zařízení se smažou a nic dalšího se neposílá, dokud je znovu nezapnete.</li>
+  </ul>
+
   <h2>Kde server běží a kdo vidí vaši IP adresu</h2>
   <ul>
     <li>Server Metropole provozuje autor hry sám na vlastním počítači v České republice. K internetu je připojený
@@ -114,11 +145,11 @@
 
   <h2>Appka (iOS, Android)</h2>
   <ul>
-    <li>Nemá účet, reklamy, analytiku, sledování ani hlášení pádů.</li>
+    <li>Nemá účet, reklamy, sledování ani hlášení pádů. Anonymní statistiky: viz výše.</li>
     <li>Spolu funguje v appce stejně jako na webu (výše): posílá totéž, ukládá se totéž a vypíná se stejně
       (telefon ve hře → Nastavení → Spolu). Anonymní ID, klíč, jméno, seznamy ztlumených a zablokovaných hráčů,
       potkaní řidiči, stropy odměn a pohlednice Spolu leží v souboru appky v zařízení (smaže je odinstalování appky).
-      Jiná připojení k internetu: viz další dvě položky.</li>
+      Jiná připojení k internetu: anonymní statistiky (výše) a další dvě položky.</li>
     <li>Města: New York a Praha jsou součástí instalace. Další města appka stahuje z GitHub Releases
       (repozitář hry na GitHubu), až o ně požádáte. GitHub při tom vidí vaši IP adresu jako každý web server.</li>
     <li>Nákupy měst platíte přes App Store nebo Google Play podle jejich zásad. Vývojář nedostává žádné
@@ -155,12 +186,13 @@
 
   <h1 style="margin-top:64px" lang="en">Privacy Policy</h1>
   <div lang="en">
-  <p class="updated">Last updated: December 15, 2026</p>
+  <p class="updated">Last updated: December 27, 2026</p>
   <p>This policy covers <em>Metropole</em>, a game by Oldřich Vořechovský (ol1n): the iOS and Android app
     (<code>com.ol1n.metropole</code>) and the web version at this address.</p>
   <div class="box">
-    <p><strong>In short:</strong> no accounts, ads, analytics or tracking. The only thing that sends data to the
-      game's server is <strong>Spolu</strong> (seeing other players in the city) in the web version and the app. It sends a
+    <p><strong>In short:</strong> no accounts, ads or tracking. The iOS and Android app sends <strong>anonymous usage
+      statistics</strong> without any identifier (turn them off in the in-game Settings, see below). Player data goes to
+      the game's server only through <strong>Spolu</strong> (seeing other players in the city) in the web version and the app. It sends a
       random anonymous ID, a name drawn from a word list, the car's looks and its position <em>in the game</em> –
       never the real location of your device – and for other players minigame records, signs and short driving
       traces with that name (a week, traces 72 hours). Turn Spolu or just the traces off in the in-game Settings.</p>
@@ -197,6 +229,30 @@
       waiting for your consent sees none of it. Only you send a crew link to anyone. Records, challenges, signs and
       traces with your name are seen by all players in the same city, also when you are offline; a player you
       blocked does not see them and you do not see theirs.</li>
+    <li><strong>Anonymous usage statistics (app).</strong> The iOS and Android app sends short records of how the game
+      is used; the web version does not. <em>What is sent:</em> the app was opened or went to the background, which
+      screen was shown and for how many seconds (driving, a minigame, its result, an app of the in-game phone), which
+      city opened and whether after travelling from another, that a minigame started (which one, its difficulty) and how
+      it ended (played to the end with its stars, or left) and how many seconds it took, that the city store was
+      shown, that a city purchase started and how it ended, that Restore purchases, downloading or deleting a city was
+      used for the first time in a session, and the type of a store error message. Each record carries the app
+      version, platform (for example iOS or Android), app language and two coarse bands: roughly how many times the app
+      has been used on this device (1, 2, 3–5, 6–10, 11+) and roughly how many days ago that began (0, 1, 2–6, 7–29,
+      30+). The record that the app was opened also says whether it is the first one on this device that day, week or
+      month and, once a day, the calendar week in which measuring began on the device and how many days ago that was.
+      The full list is in the game's source repository (<code>docs/telemetry.md</code>). <em>No identifiers:</em> no
+      name, email, account, device or advertising identifier, exact device model, Spolu ID or name, crew code, car
+      position or any text. Each session gets a random number that exists only while the app runs, so two sessions
+      cannot be linked to each other or to you. Not used for advertising or tracking, never sold. <em>Why:</em> to see
+      what new players do after the first launch, where they stop, which minigames and cities are played and where
+      buying fails, so we can improve the game. <em>Who receives them, where:</em> the developer, on his own server in
+      the EU (Czech Republic); no one else. Sending them, like any internet connection, reveals your IP address to the
+      server; it is used only to work out your country and is not stored or logged. The country is the only location
+      information kept. <em>How long:</em> raw records 12 months, then deleted, leaving only daily totals; with no identifier they cannot be matched to a
+      player or deleted on request. <em>Offline:</em> up to 500 recent records wait on the device and are sent later;
+      older ones are discarded. <em>Turn them off:</em> in-game phone → Settings → <em>Anonymous statistics</em>. It
+      takes effect at once: records waiting on the device are deleted and nothing more is sent until you turn it back
+      on.</li>
     <li><strong>Where it runs, who sees your IP.</strong> The developer runs the server himself on his own computer
       in the Czech Republic, connected to the internet through <strong>Cloudflare Tunnel</strong> by Cloudflare,
       Inc., which carries the connection and sees your IP address and connection data under
@@ -220,7 +276,7 @@
       screen), your save and settings. Clearing the site data removes the ID from your device; the server profile then expires
       after a year, or email us below (with your in-game name) to delete it sooner. Further Spolu features
       (such as linking devices or notifications in the apps) will be added to this policy before they ship.</li>
-    <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu works in the app as on
+    <li><strong>App.</strong> No account, ads, tracking or crash reporting; anonymous usage statistics as above. Spolu works in the app as on
       the web (above): it sends and keeps the same data and turns off the same way. The ID, key, name, muted and
       blocked lists, drivers met, reward caps and Spolu postcards live in a file of the app on your device
       (uninstalling removes them). A crew link may open the app instead of the web; the app takes only the crew
@@ -229,7 +285,8 @@
       cities are downloaded from GitHub Releases (the game's GitHub repository) when you ask for them, and GitHub sees
       your IP address like any web server. City purchases are paid through the App Store or Google Play under
       their policies; the developer gets no payment or personal data, only that a purchase happened. The app keeps
-      the list of bought cities on the device and restores it from the store. No other internet connection.
+      the list of bought cities on the device and restores it from the store. No other internet connection besides
+      the anonymous usage statistics above.
       Debug-panel settings live in memory only while the app runs.</li>
     <li><strong>Web version.</strong> The page and map data are served by GitHub Pages, which sees your IP address
       like any web server, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
