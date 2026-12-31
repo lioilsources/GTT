@@ -59,7 +59,9 @@ type Params struct {
 	ElevatedM    float64 // viaduct over land: terrain + this
 	GradeTolM    float64 // grade_clamp stops below this excess
 	GradePasses  int
-	ZTolM        float64 // inserted samples within this of the straight profile are dropped
+	// StallPasses > 0 ends a clamp whose worst excess fell by less than 1 % over this many passes.
+	StallPasses int
+	ZTolM       float64 // inserted samples within this of the straight profile are dropped
 	// Couple: ground roads drawn over each other share one height (v7); 0 passes = off.
 	CouplePasses  int
 	CoupleMarginM float64 // beyond the covering road's corridor
@@ -326,9 +328,15 @@ func Profile(in Input, p Params) Result {
 		start[i] = vs[i].z
 	}
 	res := Result{}
+	back := false
 	gradePass := func() float64 {
 		worst := 0.0
-		for _, l := range links {
+		back = !back && p.StallPasses > 0 // there and back: a long viaduct settles in far fewer passes
+		for k := range links {
+			l := links[k]
+			if back {
+				l = links[len(links)-1-k]
+			}
 			a, b := &vs[l.a], &vs[l.b]
 			d := b.z - a.z
 			ex := math.Abs(d) - l.grade*l.l
@@ -351,10 +359,19 @@ func Profile(in Input, p Params) Result {
 		}
 		return worst
 	}
+	stall := p.StallPasses
 	clampPasses := func() {
+		last := math.Inf(1)
 		for pass := 0; pass < p.GradePasses; pass++ {
 			worst := gradePass()
 			res.Passes++
+			// Bounds that exclude each other leave a constant excess: on to relaxing them.
+			if stall > 0 && pass%stall == stall-1 {
+				if worst > 0.99*last {
+					return
+				}
+				last = worst
+			}
 			// Converge well below the tolerance so validated grades stay within max_grade.
 			if worst < p.GradeTolM/10 {
 				return
@@ -377,8 +394,14 @@ func Profile(in Input, p Params) Result {
 	// Pins that cannot all hold (a deck meeting a tunnel, a clearance next to a steep portal)
 	// give way before a road turns into stairs: a bound that blocks a link is relaxed by the
 	// excess and the clamp runs again (at most relaxRounds times).
-	const relaxRounds = 60
+	relaxRounds := 60
+	if stall > 0 {
+		relaxRounds = 300
+	}
 	for round := 0; ; round++ {
+		if round == relaxRounds {
+			stall = 0 // the last clamp runs to the end
+		}
 		clampPasses()
 		if round == relaxRounds {
 			break

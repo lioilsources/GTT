@@ -1732,3 +1732,10 @@
   lead: flutter
   flutter: todo
   web: todo
+- id: F-245
+  name: "Tepny: 100 km/h bez boostu, s boostem až 220 km/h, bez vybavení a zaparkovaných aut (prototyp V0)"
+  level: P1
+  spec: specs/artery.md@1
+  lead: web
+  flutter: todo
+  web: done

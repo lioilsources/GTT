@@ -171,6 +171,7 @@ type workEdge struct {
 	bridge, tunnel bool
 	kept           bool
 	link           bool
+	artery         bool
 }
 
 type workGraph struct {
@@ -197,10 +198,11 @@ func Roads(e *Env) error {
 	}
 	g := e.buildGraph(segs)
 	slog.Info("roads: raw graph", "segments", len(segs), "nodes", len(g.nodes), "edges", len(g.edges))
-	g = clipToArea(g, e.AreaRingM())
+	g = clipToArea(e.thinCorridors(g), e.DetailRings())
 	g = pruneDanglingStructures(g)
 	g = largestComponent(g)
 	e.markKept(g)
+	e.markArteries(g)
 	connectKept(g)
 	connectKeptDirected(g)
 	gp := e.toProto(g)
@@ -379,8 +381,8 @@ func slicePolyline(pts []geo.Pt, cum []float64, d0, d1 float64) []geo.Pt {
 
 // clipToArea drops edges outside the playable area and cuts edges crossing its border;
 // the cut end becomes a border node (roadblock).
-func clipToArea(g *workGraph, area []geo.Pt) *workGraph {
-	in := func(p geo.Pt) bool { return geo.PointInRing(p, area) }
+func clipToArea(g *workGraph, area [][]geo.Pt) *workGraph {
+	in := func(p geo.Pt) bool { return inRings(p, area) }
 	out := &workGraph{nodes: g.nodes, border: g.border}
 	for _, ed := range g.edges {
 		a, b := in(ed.pts[0]), in(ed.pts[len(ed.pts)-1])
@@ -411,13 +413,15 @@ func clipToArea(g *workGraph, area []geo.Pt) *workGraph {
 }
 
 // cutAtBorder keeps pts from the start (inside) up to the first border crossing.
-func cutAtBorder(pts, area []geo.Pt) ([]geo.Pt, bool) {
+func cutAtBorder(pts []geo.Pt, area [][]geo.Pt) ([]geo.Pt, bool) {
 	out := []geo.Pt{pts[0]}
 	for i := 1; i < len(pts); i++ {
 		best := 2.0
-		for j, k := 0, len(area)-1; j < len(area); k, j = j, j+1 {
-			if t, ok := geo.SegmentIntersect(pts[i-1], pts[i], area[k], area[j]); ok && t < best {
-				best = t
+		for _, ring := range area {
+			for j, k := 0, len(ring)-1; j < len(ring); k, j = j, j+1 {
+				if t, ok := geo.SegmentIntersect(pts[i-1], pts[i], ring[k], ring[j]); ok && t < best {
+					best = t
+				}
 			}
 		}
 		if best <= 1 {
@@ -709,7 +713,7 @@ func (e *Env) toProto(g *workGraph) *pb.Graph {
 			From: uint32(ed.from), To: uint32(ed.to), Points: pts,
 			Class: ed.class, Name: ni, Lanes: uint32(lanes), Oneway: int32(ed.oneway),
 			LayerFrom: int32(ed.lf), LayerTo: int32(ed.lt),
-			Bridge: ed.bridge, Tunnel: ed.tunnel, Kept: ed.kept, WidthM: float32(width),
+			Bridge: ed.bridge, Tunnel: ed.tunnel, Kept: ed.kept, WidthM: float32(width), Artery: ed.artery,
 		})
 	}
 	return gp

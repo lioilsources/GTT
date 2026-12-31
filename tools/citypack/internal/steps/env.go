@@ -21,6 +21,7 @@ type Env struct {
 	Force bool
 	// Refetch re-downloads Overture layers; Force alone keeps them.
 	Refetch bool
+	detail  [][]geo.Pt // full-detail rings (detail step), nil = the area ring
 }
 
 func NewEnv(c *config.Content, work, out string, force bool) (*Env, error) {
@@ -29,7 +30,13 @@ func NewEnv(c *config.Content, work, out string, force bool) (*Env, error) {
 			return nil, err
 		}
 	}
-	return &Env{C: c, Work: work, Out: out, Proj: geo.NewProjection(c.City.Origin.Lat, c.City.Origin.Lon), Force: force}, nil
+	e := &Env{C: c, Work: work, Out: out, Proj: geo.NewProjection(c.City.Origin.Lat, c.City.Origin.Lon), Force: force}
+	if c.City.Arteries != nil {
+		if err := e.loadDetail(); err != nil {
+			return nil, err
+		}
+	}
+	return e, nil
 }
 
 func (e *Env) W(name string) string   { return filepath.Join(e.Work, name) }

@@ -58,14 +58,14 @@ func (e *Env) Trees() error {
 		return err
 	}
 	ob := newObstacles(e, g, masses, water)
-	area := e.AreaRingM()
+	area := e.DetailRings()
 	crown := func(size int) float64 { return nt.TreeSizes[[]string{"S", "M", "L"}[size]].CrownR }
 	placed := newPointGrid(8)
 	var trees []Tree
 	counts := map[string]int{}
 	// try places a tree from a point source: snapped to a sidewalk or kept as a park tree.
 	try := func(p geo.Pt, size int, src string) {
-		if !geo.PointInRing(p, area) {
+		if !inRings(p, area) {
 			return
 		}
 		if q, ok := ob.sidewalk(p, np.StreetTreeSnapM); ok {

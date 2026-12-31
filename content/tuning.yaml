@@ -127,6 +127,12 @@ drive:
   pedal:                        # throttle from a game controller (specs/drive.md v8)
     coast_mps2: 1.2             # engine braking off the throttle above brake_min_mps
     full: 0.95                  # trigger at or above this counts as full throttle
+  artery:                       # fast roads (Edge.artery, M30; specs/artery.md)
+    cruise_mps: 27.8            # 100 km/h with no input
+    top_scale: 1.2              # × the car's own top_speed, without speed_mps.top_default (fastest car: 220 km/h)
+    drag_scale: 0.3             # × drag
+    blend_s: 2.0                # from city to artery numbers and back
+    steer_lat_mps2: 22.0        # the wheel lock asks for at most this lateral acceleration
   drag_linear: 0.04             # 1/s
   drag_quadratic: 0.0012        # 1/m
   handbrake_decel_mps2: 3.5

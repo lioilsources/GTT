@@ -848,6 +848,7 @@ class Edge extends $pb.GeneratedMessage {
     $core.Iterable<$core.int>? zDm,
     $core.bool? stairs,
     $core.bool? microOnly,
+    $core.bool? artery,
   }) {
     final result = Edge._();
     if (from != null) result.from = from;
@@ -866,6 +867,7 @@ class Edge extends $pb.GeneratedMessage {
     if (zDm != null) result.zDm.addAll(zDm);
     if (stairs != null) result.stairs = stairs;
     if (microOnly != null) result.microOnly = microOnly;
+    if (artery != null) result.artery = artery;
     return result;
   }
 
@@ -899,6 +901,7 @@ class Edge extends $pb.GeneratedMessage {
     ..p<$core.int>(14, _omitFieldNames ? '' : 'zDm', $pb.PbFieldType.KS3)
     ..aOB(15, _omitFieldNames ? '' : 'stairs')
     ..aOB(16, _omitFieldNames ? '' : 'microOnly')
+    ..aOB(17, _omitFieldNames ? '' : 'artery')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1054,6 +1057,15 @@ class Edge extends $pb.GeneratedMessage {
   $core.bool hasMicroOnly() => $_has(15);
   @$pb.TagNumber(16)
   void clearMicroOnly() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.bool get artery => $_getBF(16);
+  @$pb.TagNumber(17)
+  set artery($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasArtery() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearArtery() => $_clearField(17);
 }
 
 /// chunks/{x}_{y}.pb

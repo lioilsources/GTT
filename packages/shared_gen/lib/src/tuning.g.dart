@@ -1153,6 +1153,7 @@ class TuningDrive {
         overspeedMps = r.d('overspeed_mps'),
         cruiseHoldMps2 = r.d('cruise_hold_mps2'),
         pedal = TuningDrivePedal._(r.sub('pedal')),
+        artery = TuningDriveArtery._(r.sub('artery')),
         dragLinear = r.d('drag_linear'),
         dragQuadratic = r.d('drag_quadratic'),
         handbrakeDecelMps2 = r.d('handbrake_decel_mps2'),
@@ -1225,6 +1226,9 @@ class TuningDrive {
   /// throttle from a game controller (specs/drive.md v8)
   final TuningDrivePedal pedal;
 
+  /// fast roads (Edge.artery, M30; specs/artery.md)
+  final TuningDriveArtery artery;
+
   /// 1/s
   double dragLinear;
 
@@ -1295,6 +1299,7 @@ class TuningDrive {
         'overspeed_mps': overspeedMps,
         'cruise_hold_mps2': cruiseHoldMps2,
         'pedal': pedal.toJson(),
+        'artery': artery.toJson(),
         'drag_linear': dragLinear,
         'drag_quadratic': dragQuadratic,
         'handbrake_decel_mps2': handbrakeDecelMps2,
@@ -1341,6 +1346,51 @@ class TuningDrivePedal {
       };
 
   static const keys = ['coast_mps2', 'full'];
+}
+
+/// fast roads (Edge.artery, M30; specs/artery.md)
+class TuningDriveArtery {
+  TuningDriveArtery._(_R r)
+      : cruiseMps = r.d('cruise_mps'),
+        topScale = r.d('top_scale'),
+        dragScale = r.d('drag_scale'),
+        blendS = r.d('blend_s'),
+        steerLatMps2 = r.d('steer_lat_mps2');
+
+  /// 100 km/h with no input
+  double cruiseMps;
+
+  /// × the car's own top_speed, without speed_mps.top_default (fastest car: 220 km/h)
+  double topScale;
+
+  /// × drag
+  double dragScale;
+
+  /// from city to artery numbers and back
+  double blendS;
+
+  /// the wheel lock asks for at most this lateral acceleration
+  double steerLatMps2;
+
+  Map<String, Object> toJson() => {
+        'cruise_mps': cruiseMps,
+        'top_scale': topScale,
+        'drag_scale': dragScale,
+        'blend_s': blendS,
+        'steer_lat_mps2': steerLatMps2,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'cruise_mps' => cruiseMps,
+        'top_scale' => topScale,
+        'drag_scale' => dragScale,
+        'blend_s' => blendS,
+        'steer_lat_mps2' => steerLatMps2,
+        _ => null,
+      };
+
+  static const keys = ['cruise_mps', 'top_scale', 'drag_scale', 'blend_s', 'steer_lat_mps2'];
 }
 
 /// Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car

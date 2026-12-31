@@ -112,6 +112,7 @@ message Edge {
   repeated sint32 z_dm = 14;
   bool stairs = 15;            // steeper than terrain.max_grade allows: a wall for cars
   bool micro_only = 16;        // alley narrower than flow.gap_close_m: micro vehicles only (bollards at both ends)
+  bool artery = 17;            // fast road (M30, specs/citypack.md v9): own cruise and top speed (specs/artery.md)
 }
 
 // chunks/{x}_{y}.pb

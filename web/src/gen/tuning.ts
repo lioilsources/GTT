@@ -1170,6 +1170,8 @@ export class TuningDrive {
   cruiseHoldMps2: number;
   /** throttle from a game controller (specs/drive.md v8) */
   readonly pedal: TuningDrivePedal;
+  /** fast roads (Edge.artery, M30; specs/artery.md) */
+  readonly artery: TuningDriveArtery;
   /** 1/s */
   dragLinear: number;
   /** 1/m */
@@ -1229,6 +1231,7 @@ export class TuningDrive {
     this.overspeedMps = r.d('overspeed_mps');
     this.cruiseHoldMps2 = r.d('cruise_hold_mps2');
     this.pedal = new TuningDrivePedal(r.sub('pedal'));
+    this.artery = new TuningDriveArtery(r.sub('artery'));
     this.dragLinear = r.d('drag_linear');
     this.dragQuadratic = r.d('drag_quadratic');
     this.handbrakeDecelMps2 = r.d('handbrake_decel_mps2');
@@ -1271,6 +1274,7 @@ export class TuningDrive {
       overspeed_mps: this.overspeedMps,
       cruise_hold_mps2: this.cruiseHoldMps2,
       pedal: this.pedal.toJson(),
+      artery: this.artery.toJson(),
       drag_linear: this.dragLinear,
       drag_quadratic: this.dragQuadratic,
       handbrake_decel_mps2: this.handbrakeDecelMps2,
@@ -1325,6 +1329,58 @@ export class TuningDrivePedal {
   }
 
   static readonly keys = ['coast_mps2', 'full'] as const;
+}
+
+/** fast roads (Edge.artery, M30; specs/artery.md) */
+export class TuningDriveArtery {
+  /** 100 km/h with no input */
+  cruiseMps: number;
+  /** × the car's own top_speed, without speed_mps.top_default (fastest car: 220 km/h) */
+  topScale: number;
+  /** × drag */
+  dragScale: number;
+  /** from city to artery numbers and back */
+  blendS: number;
+  /** the wheel lock asks for at most this lateral acceleration */
+  steerLatMps2: number;
+
+  constructor(r: R) {
+    this.cruiseMps = r.d('cruise_mps');
+    this.topScale = r.d('top_scale');
+    this.dragScale = r.d('drag_scale');
+    this.blendS = r.d('blend_s');
+    this.steerLatMps2 = r.d('steer_lat_mps2');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      cruise_mps: this.cruiseMps,
+      top_scale: this.topScale,
+      drag_scale: this.dragScale,
+      blend_s: this.blendS,
+      steer_lat_mps2: this.steerLatMps2,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'cruise_mps':
+        return this.cruiseMps;
+      case 'top_scale':
+        return this.topScale;
+      case 'drag_scale':
+        return this.dragScale;
+      case 'blend_s':
+        return this.blendS;
+      case 'steer_lat_mps2':
+        return this.steerLatMps2;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['cruise_mps', 'top_scale', 'drag_scale', 'blend_s', 'steer_lat_mps2'] as const;
 }
 
 /**

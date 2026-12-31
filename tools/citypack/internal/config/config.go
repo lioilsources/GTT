@@ -69,7 +69,11 @@ type City struct {
 	// city only; a value below the tuning one is ignored (Istanbul's steep lanes, docs/citypack.md).
 	ValidateTerrain *ValidateTerrain `yaml:"validate_terrain"`
 	Dir             string           `yaml:"-"`
-	AreaRing        [][2]float64     `yaml:"-"` // lon, lat
+	AreaRing        [][2]float64     `yaml:"-"` // lon, lat; with arteries on: the frame
+	CoreRing        [][2]float64     `yaml:"-"` // the area.geojson ring
+	Arteries        *Arteries        `yaml:"-"` // nil without -arteries
+	// DetailWKT is the full-detail area (centre + corridors, WGS84) once the detail step ran.
+	DetailWKT string `yaml:"-"`
 }
 
 // WaterLabel is a hand-placed name point for unnamed sea pieces (nature step, like a `physical` bay label).
@@ -706,8 +710,37 @@ func Load(contentDir, cityID string) (*Content, error) {
 	if err != nil {
 		return nil, err
 	}
-	c.City.AreaRing = ring
+	c.City.AreaRing, c.City.CoreRing = ring, ring
 	return c, nil
+}
+
+// Arteries is arteries.yaml: the wide frame of a city and which roads carry it (Prompts/12 ch. 6).
+type Arteries struct {
+	Frame               string   `yaml:"frame"`
+	Classes             []string `yaml:"classes"`
+	FastNames           []string `yaml:"fast_names"` // further arteries by names.primary (closing a ring)
+	LinkNames           []string `yaml:"link_names"` // corridor only: roads joining an artery to the rest, city pace
+	CorridorM           float64  `yaml:"corridor_m"`
+	MinHoleKm2          float64  `yaml:"min_hole_km2"`
+	CorridorRoadClasses []string `yaml:"corridor_road_classes"`
+}
+
+// EnableArteries switches the city to its frame: AreaRing (bbox, chunk range) becomes the frame
+// and AreaWKT the detail area once DetailWKT is set.
+func (c *Content) EnableArteries() error {
+	a := &Arteries{}
+	if err := readYAML(filepath.Join(c.City.Dir, "arteries.yaml"), a); err != nil {
+		return err
+	}
+	if a.CorridorM <= 0 || len(a.Classes) == 0 || len(a.CorridorRoadClasses) == 0 {
+		return fmt.Errorf("arteries.yaml: classes, corridor_m and corridor_road_classes are required")
+	}
+	ring, err := readAreaRing(filepath.Join(c.City.Dir, a.Frame))
+	if err != nil {
+		return err
+	}
+	c.City.AreaRing, c.City.Arteries = ring, a
+	return nil
 }
 
 func readYAML(path string, v any) error {
@@ -765,10 +798,18 @@ func (c *City) BBox() (float64, float64, float64, float64) {
 	return x1, y1, x2, y2
 }
 
-// AreaWKT is the area polygon in WGS84 as WKT.
+// AreaWKT is the full-detail area in WGS84 as WKT (with arteries: centre + corridors, with holes).
 func (c *City) AreaWKT() string {
+	if c.DetailWKT != "" {
+		return c.DetailWKT
+	}
+	return RingWKT(c.AreaRing)
+}
+
+// RingWKT is a lon, lat ring as a WKT polygon.
+func RingWKT(ring [][2]float64) string {
 	s := "POLYGON(("
-	for i, p := range c.AreaRing {
+	for i, p := range ring {
 		if i > 0 {
 			s += ","
 		}

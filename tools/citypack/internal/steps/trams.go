@@ -31,7 +31,7 @@ func Trams(e *Env) error {
 		for i := range g.edges {
 			g.edges[i].oneway = 0 // trams run both ways on every track
 		}
-		g = clipToArea(g, e.AreaRingM())
+		g = clipToArea(g, e.DetailRings())
 		g = pruneDanglingStructures(g)
 		g = largestComponent(g)
 		g = pruneSpurs(g, e.C.Tuning.Trams.MinTrackM)

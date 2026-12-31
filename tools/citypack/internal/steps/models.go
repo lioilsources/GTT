@@ -157,6 +157,9 @@ func Models(e *Env) error {
 			}
 			budget = mc.MaxTris
 		}
+		if len(picked[i]) == 0 && e.C.City.Arteries != nil {
+			continue
+		}
 		if len(picked[i]) == 0 {
 			return fmt.Errorf("models %s: no source buildings selected", id)
 		}
@@ -292,6 +295,10 @@ func (e *Env) pickSource(mf *config.ModelsFile, ids []string, srs string, latLon
 		picked[i] = append(picked[i], bs...)
 	}
 	for _, f := range files {
+		if _, err := os.Stat(f); err != nil && e.C.City.Arteries != nil {
+			slog.Warn("models: source file missing, its landmarks stay footprints in the prototype", "file", filepath.Base(f))
+			continue
+		}
 		bs, err := e.readSource(f, srs, latLon, lod, zScale, sels)
 		if err != nil {
 			return nil, err
