@@ -115,6 +115,30 @@ function dist(ax: number, ay: number, bx: number, by: number): number {
   return Math.sqrt(dx * dx + dy * dy);
 }
 
+/** How far outside a chunk an edge still counts as its own (crossings, portals and shadows reach past the edge). */
+const CHUNK_EDGE_M = 48;
+const NONE: readonly number[] = [];
+
+/** Indices of the lines by the chunks they pass within CHUNK_EDGE_M of, ascending. */
+export function chunkIndex(lines: ReadonlyArray<{ readonly pts: ArrayLike<number>; readonly pointCount: number }>, chunkM: number): Map<number, number[]> {
+  const out = new Map<number, number[]>();
+  lines.forEach((e, i) => {
+    for (let s = 0; s + 1 < e.pointCount; s++) {
+      const ax = e.pts[2 * s]!, ay = e.pts[2 * s + 1]!, bx = e.pts[2 * s + 2]!, by = e.pts[2 * s + 3]!;
+      const x0 = Math.floor((Math.min(ax, bx) - CHUNK_EDGE_M) / chunkM), x1 = Math.floor((Math.max(ax, bx) + CHUNK_EDGE_M) / chunkM);
+      const y0 = Math.floor((Math.min(ay, by) - CHUNK_EDGE_M) / chunkM), y1 = Math.floor((Math.max(ay, by) + CHUNK_EDGE_M) / chunkM);
+      for (let cx = x0; cx <= x1; cx++) {
+        for (let cy = y0; cy <= y1; cy++) {
+          const k = chunkKey(cx, cy), l = out.get(k);
+          if (!l) out.set(k, [i]);
+          else if (l[l.length - 1] !== i) l.push(i);
+        }
+      }
+    }
+  });
+  return out;
+}
+
 const CELL = 32;
 const gridKey = (cx: number, cy: number): number => (cx + 32768) * 65536 + (cy + 32768);
 
@@ -122,6 +146,7 @@ export class RoadGraph {
   private readonly grid = new Map<number, number[]>();
   private readonly cumLen: Float64Array[] = [];
   private arteries: boolean | null = null;
+  private byChunk: Map<number, number[]> | null = null;
 
   private constructor(
     readonly nodeXY: Float32Array,
@@ -179,6 +204,15 @@ export class RoadGraph {
       }
       this.cumLen.push(cum);
     }
+  }
+
+  /**
+   * Edges with a segment in chunk (cx, cy) or within CHUNK_EDGE_M of it, ascending; so a chunk is
+   * drawn and furnished without walking the whole network (Prompts/12 ch. 7).
+   */
+  edgesIn(cx: number, cy: number, chunkM: number): readonly number[] {
+    this.byChunk ??= chunkIndex(this.edges, chunkM);
+    return this.byChunk.get(chunkKey(cx, cy)) ?? NONE;
   }
 
   /** Whether (x, y) lies on the corridor of a fast road (specs/citypack.md v9); false in a pack without them. */

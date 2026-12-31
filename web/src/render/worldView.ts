@@ -26,7 +26,7 @@ import type { ChunkData } from '../world/chunk';
 import { chunkKey, type City } from '../world/model';
 import { cameraHeight, displayHeight, extrusionScale, fovX } from '../world/camera';
 import {
-  baseHeight, bollardPoints, bollardTris, buildingShadow, buildRoads, buildingTris, castShadowTris, DRAPE_LIFT, GROUND_ORDER, groundTris, shadowLength, Tris, VEHICLE_LIFT, Z, type RoadChunk,
+  baseHeight, bollardPoints, bollardTris, buildingShadow, buildRoadChunk, buildingTris, castShadowTris, DRAPE_LIFT, GROUND_ORDER, groundTris, shadowLength, Tris, VEHICLE_LIFT, Z, type RoadChunk,
 } from './geometry';
 import { drapedGreenTris, drapedGroundTris, meshHeight, renderHeights, shadeFactor, terrainTris } from './terrainMesh';
 import { shadowScale, TERRAIN_SPEC } from '../drive/slope';
@@ -241,6 +241,9 @@ interface RoadMeshes {
   tunnel: Mesh | null;
 }
 
+/** Chunks whose road triangles are kept for a rebuild (the hillshade comes after the terrain). */
+const ROAD_GEO_KEEP = 48;
+
 /**
  * The 3D world of client W: same image as client F's 2.5D renderer (DUALSTACK 6.2). Geometry is
  * merged per chunk and material, world matrices frozen, props as thin instances (6.3).
@@ -290,7 +293,8 @@ export class WorldView {
   private readonly modelRoofMat: StandardMaterial;
   private readonly modelTextures: { stone: { day: Texture; night: Texture }; roof: { day: Texture; night: Texture } };
   private readonly chunks = new Map<number, ChunkEntry>();
-  private roadGeo: Map<number, RoadChunk>;
+  /** Road triangles of the chunks drawn lately (Prompts/12 ch. 7: never of the whole city). */
+  private readonly roadGeo = new Map<number, RoadChunk | undefined>();
   private readonly roads = new Map<number, RoadMeshes>();
   private readonly tunnelShade: Mesh;
   private readonly carRoot: TransformNode;
@@ -440,7 +444,6 @@ export class WorldView {
       const st: SurfaceState = (this.surface = { u: this.surfaceFrame(), map: whiteSurfaceMap(scene) });
       for (const m of [this.roadMat, this.bridgeMat, this.buildingMat, this.wallMat]) new SurfacePlugin(m, st);
     }
-    this.roadGeo = buildRoads(city, tuning, this.palette);
 
     this.tunnelShade = this.world(this.mesh('tunnel-shade', quadTris(4000, 0, rgba(tokens.colorWorldTunnelShade)), this.tunnelShadeMat, true, false), false);
     this.tunnelShade.setEnabled(false);
@@ -756,7 +759,7 @@ export class WorldView {
     }
     for (const r of this.roads.values()) this.disposeRoads(r);
     this.roads.clear();
-    this.roadGeo = buildRoads(this.city, this.tuning, this.palette);
+    this.roadGeo.clear();
     this.buildCar(this.drive.car);
     for (const m of this.propMeshes.values()) m.dispose();
     for (const k of propKinds) this.propMeshes.set(k, this.propMesh(k));
@@ -993,7 +996,7 @@ export class WorldView {
         const have = this.roads.get(k);
         // Relief: ground roads get the hillshade once the chunk's terrain grid is there.
         if (have && (have.shaded || !this.relief || !this.city.terrain.hasGrid(cx, cy))) continue;
-        const g = this.roadGeo.get(k);
+        const g = this.roadChunk(cx, cy, k);
         if (have) {
           have.ground?.dispose();
           have.ground = this.roadGround(k, g);
@@ -1020,6 +1023,14 @@ export class WorldView {
         this.roads.delete(k);
       }
     }
+  }
+
+  private roadChunk(cx: number, cy: number, k: number): RoadChunk | undefined {
+    if (!this.roadGeo.has(k)) {
+      if (this.roadGeo.size >= ROAD_GEO_KEEP) this.roadGeo.delete(this.roadGeo.keys().next().value!);
+      this.roadGeo.set(k, buildRoadChunk(this.city, this.tuning, this.palette, cx, cy));
+    }
+    return this.roadGeo.get(k);
   }
 
   /** Ground roads of one chunk key; on relief their colours × the terrain's hillshade. */
