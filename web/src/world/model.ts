@@ -34,6 +34,8 @@ export class RoadEdge {
     readonly z: Float32Array | null = null,
     /** Steeper than terrain.max_grade allows: a wall for cars (specs/terrain.md). */
     readonly stairs = false,
+    /** Fast road (specs/citypack.md v9): own cruise and top speed (specs/artery.md). */
+    readonly artery = false,
   ) {
     const n = pts.length >> 1;
     const cum = new Float64Array(Math.max(1, n));
@@ -119,6 +121,7 @@ const gridKey = (cx: number, cy: number): number => (cx + 32768) * 65536 + (cy +
 export class RoadGraph {
   private readonly grid = new Map<number, number[]>();
   private readonly cumLen: Float64Array[] = [];
+  private arteries: boolean | null = null;
 
   private constructor(
     readonly nodeXY: Float32Array,
@@ -151,7 +154,7 @@ export class RoadGraph {
       const z = e.zDm.length * 2 === e.points.length && e.zDm.length > 0 ? Float32Array.from(e.zDm, (v) => v / 10) : null;
       return new RoadEdge(
         i, e.from, e.to, pts, e.class, g.names[e.name] ?? '', e.lanes, e.oneway,
-        e.layerFrom, e.layerTo, e.bridge, e.tunnel, e.kept, e.widthM, z, e.stairs,
+        e.layerFrom, e.layerTo, e.bridge, e.tunnel, e.kept, e.widthM, z, e.stairs, e.artery,
       );
     });
     return new RoadGraph(xy, border, edges, nodeEdges, nodeZ);
@@ -176,6 +179,12 @@ export class RoadGraph {
       }
       this.cumLen.push(cum);
     }
+  }
+
+  /** Whether (x, y) lies on the corridor of a fast road (specs/citypack.md v9); false in a pack without them. */
+  onArtery(x: number, y: number): boolean {
+    this.arteries ??= this.edges.some((e) => e.artery);
+    return this.arteries && this.near(x, y, 16).some((h) => h.edge.artery && h.dist <= h.edge.width / 2);
   }
 
   /** Edges sharing a node with `edge` (including itself). */

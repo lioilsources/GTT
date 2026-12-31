@@ -60,7 +60,7 @@ export function generateParked(
   const x0 = cx * chunkM, y0 = cy * chunkM;
   const segs: Seg[] = [];
   for (const e of graph.edges) {
-    if (!e.kept || !e.isGround || e.bridge || !t.classes.includes(e.roadClass)) continue;
+    if (!e.kept || !e.isGround || e.bridge || e.artery || !t.classes.includes(e.roadClass)) continue;
     for (let s = 0; s + 1 < e.pointCount; s++) {
       const ax = e.pts[2 * s]!, ay = e.pts[2 * s + 1]!, bx = e.pts[2 * s + 2]!, by = e.pts[2 * s + 3]!;
       const mx = (ax + bx) / 2, my = (ay + by) / 2;
