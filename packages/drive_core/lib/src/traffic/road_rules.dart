@@ -116,6 +116,8 @@ Signals buildSignals(RoadGraph g, Tuning tuning, {required bool leftHand}) {
   for (var n = 0; n < g.nodeEdges.length; n++) {
     final kept = keptEdgesAt(g, n);
     if (kept.length < t.signalMinEdges) continue;
+    // The lights start at the end of the exit, never on a fast road (specs/artery.md v2).
+    if (kept.any((ei) => g.edges[ei].artery)) continue;
     var main = 0;
     var ground = true;
     for (final ei in kept) {
@@ -189,6 +191,12 @@ int lanesPerDir(RoadEdge e, Tuning tuning) {
   final c = carriageHalf(e, tuning);
   final l = math.max(1, (2 * c / tuning.laneWidthM).round());
   return e.oneway == 0 ? math.max(1, l ~/ 2) : l;
+}
+
+/// Lanes traffic uses: on a one-way fast road the passing side stays free for the player (specs/artery.md v2).
+int trafficLanes(RoadEdge e, Tuning tuning) {
+  final n = lanesPerDir(e, tuning);
+  return e.artery && e.oneway != 0 ? math.max(1, n - tuning.traffic.artery.freeLanes) : n;
 }
 
 /// Lateral offset of lane [lane] from the centre line, + = right of the travel direction.
