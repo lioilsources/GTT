@@ -4,7 +4,7 @@ import { GroundKind } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import type { BuildingData, ChunkData } from '../world/chunk';
-import { chunkKey, type City, type RoadEdge, type RoadGraph, type TrackGraph } from '../world/model';
+import { chunkIndex, chunkKey, type City, type RoadEdge, type RoadGraph, type TrackGraph } from '../world/model';
 import { extrusionScale, displayHeight, cameraHeight } from '../world/camera';
 import { groundColor, rgba, type Palette, type Rgba, litRoof, litWall, neonOf } from './palette';
 import { cityFlag } from './risograph';
@@ -231,33 +231,63 @@ export function networkZ(g: RoadGraph, x: number, y: number, layer: number): num
   return hit ? hit.edge.zAt(hit.t * hit.edge.length) : 0;
 }
 
+/** What one chunk's roads are drawn from: edges, nodes, tram tracks and stops near it; null = the whole city. */
+interface RoadRegion {
+  key: number;
+  edges: readonly number[];
+  nodes: readonly number[];
+  tracks: readonly number[];
+}
+
+const trackIndex = new WeakMap<object, Map<number, number[]>>();
+
+/** Road geometry of one chunk, the same triangles as buildRoads gives it; undefined without roads. */
+export function buildRoadChunk(city: City, tuning: Tuning, pal: Palette, cx: number, cy: number): RoadChunk | undefined {
+  const g = city.graph, edges = g.edgesIn(cx, cy, city.chunkM), key = chunkKey(cx, cy);
+  let tr = trackIndex.get(city.trams);
+  if (!tr) trackIndex.set(city.trams, (tr = chunkIndex(city.trams.edges, city.chunkM)));
+  const tracks = tr.get(key) ?? [];
+  if (edges.length === 0 && tracks.length === 0) return undefined;
+  const nodes = new Set<number>();
+  for (const i of edges) nodes.add(g.edges[i]!.from).add(g.edges[i]!.to);
+  return roadsFor(city, tuning, pal, { key, edges, nodes: [...nodes].sort((a, b) => a - b), tracks }).get(key);
+}
+
 /** Road geometry of the whole graph bucketed by chunk (port of world_engine roads.dart). */
 export function buildRoads(city: City, tuning: Tuning, pal: Palette): Map<number, RoadChunk> {
+  return roadsFor(city, tuning, pal, null);
+}
+
+function roadsFor(city: City, tuning: Tuning, pal: Palette, region: RoadRegion | null): Map<number, RoadChunk> {
   const relief = city.terrain.enabled;
   // Flat pack: bridges at deck_lift_m (DUALSTACK 6.2); with terrain every road at its real height.
   const lift = relief ? 0 : tuning.layers.deckLiftM;
   const base = relief ? ROAD_LIFT : 0;
   RZ = relief ? ZR : Z;
   try {
-    return roadsOf(city, tuning, pal, relief, lift, base);
+    return roadsOf(city, tuning, pal, relief, lift, base, region);
   } finally {
     RZ = Z;
   }
 }
 
-function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift: number, base: number): Map<number, RoadChunk> {
+function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift: number, base: number, region: RoadRegion | null): Map<number, RoadChunk> {
   const graph = city.graph;
   const cm = city.chunkM;
   const out = new Map<number, RoadChunk>();
+  // With a region the neighbours' triangles go to a bin.
+  const bin: RoadChunk = { ground: new Tris(), bridge: new Tris(), tunnel: new Tris() };
   const bucket = (x: number, y: number): RoadChunk => {
     const k = chunkKey(Math.floor(x / cm), Math.floor(y / cm));
+    if (region !== null && k !== region.key) return bin;
     let r = out.get(k);
     if (!r) out.set(k, (r = { ground: new Tris(), bridge: new Tris(), tunnel: new Tris() }));
     return r;
   };
   const sidewalkM = tuning.sidewalkWidthM, laneM = tuning.laneWidthM;
 
-  for (const e of graph.edges) {
+  const nodes: readonly number[] = region?.nodes ?? [...graph.nodeEdges.keys()];
+  for (const e of region ? region.edges.map((i) => graph.edges[i]!) : graph.edges) {
     const layer = e.drawLayer;
     const hw = e.width / 2;
     const carriage = e.kept ? Math.max(e.width - 2 * sidewalkM, laneM) / 2 : hw;
@@ -304,13 +334,13 @@ function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift
     if (e.kept) markings(e, pieces, layer, carriage, laneM, base, layer > 0 ? lift : 0, pal, bucket);
     if (relief && layer >= 0 && !e.stairs) uphillArrows(e, layer, base, pal, bucket);
   }
-  if (relief) tunnelPortals(graph, base, pal, (x, y) => bucket(x, y).ground);
+  if (relief) tunnelPortals(graph, nodes, base, pal, (x, y) => bucket(x, y).ground);
   const zArm = relief ? (x: number, y: number): number => networkZ(graph, x, y, 0) : null;
   if (cityFlag(tuning.style.crosswalks, city.id, pal.night)) {
-    crosswalkTris(graph, tuning, pal.marking, (x, y) => bucket(x, y).ground, base, zArm);
+    crosswalkTris(graph, tuning, pal.marking, (x, y) => bucket(x, y).ground, base, zArm, nodes);
   }
-  tramTracks(city, tuning, bucket, base);
-  roadblocks(graph, bucket, base, relief);
+  tramTracks(city, tuning, bucket, base, region);
+  roadblocks(graph, nodes, bucket, base, relief);
   return out;
 }
 
@@ -377,9 +407,9 @@ function uphillArrows(e: RoadEdge, layer: number, base: number, pal: Palette, bu
  * Tunnel portals on relief: where a tunnel edge meets a road that is not a tunnel, a dark mouth
  * across the road on the tunnel side with a frame (from above, the tunnel roof stays hidden).
  */
-function tunnelPortals(g: RoadGraph, base: number, pal: Palette, put: (x: number, y: number) => Tris): void {
+function tunnelPortals(g: RoadGraph, nodes: readonly number[], base: number, pal: Palette, put: (x: number, y: number) => Tris): void {
   const mouth = dim(pal.tunnel, 0.45), frame = dim(pal.bridgeEdge, 0.6);
-  for (let n = 0; n < g.nodeEdges.length; n++) {
+  for (const n of nodes) {
     const ids = g.nodeEdges[n]!;
     if (!ids.some((i) => g.edges[i]!.drawLayer >= 0)) continue;
     for (const i of ids) {
@@ -404,7 +434,7 @@ const RAIL_HW = 0.2;
  * above the asphalt and markings, below cars; stops as a platform beside the track. On relief the
  * rails follow the road they run on (tracks carry no heights of their own).
  */
-function tramTracks(city: City, tuning: Tuning, bucket: (x: number, y: number) => RoadChunk, base: number): void {
+function tramTracks(city: City, tuning: Tuning, bucket: (x: number, y: number) => RoadChunk, base: number, region: RoadRegion | null): void {
   const g = city.trams;
   if (g.isEmpty) return;
   const relief = city.terrain.enabled;
@@ -413,7 +443,7 @@ function tramTracks(city: City, tuning: Tuning, bucket: (x: number, y: number) =
   const rail = rgba(tokens.colorTramsRail), stopCol = rgba(tokens.colorTramsStop);
   const half = t.railGaugeM / 2;
   const zAt = (x: number, y: number, layer: number): number => (relief ? networkZ(city.graph, x, y, layer) : 0);
-  for (const e of g.edges) {
+  for (const e of region ? region.tracks.map((i) => g.edges[i]!) : g.edges) {
     const layer = e.drawLayer;
     const which = layer < 0 ? 'tunnel' : layer > 0 ? 'bridge' : 'ground';
     const h = base + (layer < 0 ? RZ.tunnelRails : layer > 0 ? lift + RZ.bridgeRails : RZ.rails);
@@ -439,7 +469,9 @@ function tramTracks(city: City, tuning: Tuning, bucket: (x: number, y: number) =
   // Platform as long as a whole tram, beside the track on the right of from → to.
   const len = t.carsPerTram * t.carLengthM + Math.max(0, t.carsPerTram - 1) * t.jointGapM;
   const w = t.carWidthM / 4, off = t.carWidthM / 2 + w;
+  const mine = region ? new Set(region.tracks) : null;
   for (const st of g.stops) {
+    if (mine !== null && !mine.has(st.edge)) continue;
     const ang = Math.atan2(st.dirY, st.dirX);
     const z = zAt(st.x, st.y, g.edges[st.edge]?.drawLayer ?? 0);
     bucket(st.x, st.y).ground.rect(st.x, st.y, ang, -len / 2, -off - w, len / 2, -off + w, base + z + RZ.tramStop, stopCol);
@@ -564,12 +596,12 @@ function crossingTris(
  */
 export function crosswalkTris(
   g: RoadGraph, tuning: Tuning, col: Rgba, put: (x: number, y: number) => Tris,
-  base = 0, zAt: ((x: number, y: number) => number) | null = null,
+  base = 0, zAt: ((x: number, y: number) => number) | null = null, nodes: Iterable<number> = g.nodeEdges.keys(),
 ): void {
   const st = tuning.style;
   const len = st.crosswalkLenM, sw = st.crosswalkStripeM;
   if (len <= 0 || sw <= 0) return;
-  for (let n = 0; n < g.nodeEdges.length; n++) {
+  for (const n of nodes) {
     const ends = groundEnds(g, n);
     if (ends.length < 3) continue;
     for (let i = 0; i < ends.length; i++) {
@@ -584,9 +616,9 @@ export function crosswalkTris(
 }
 
 /** Striped barriers where a road leaves the playable area. */
-function roadblocks(g: RoadGraph, bucket: (x: number, y: number) => RoadChunk, base: number, relief: boolean): void {
+function roadblocks(g: RoadGraph, nodes: readonly number[], bucket: (x: number, y: number) => RoadChunk, base: number, relief: boolean): void {
   const a = rgba(tokens.colorWorldRoadblockA), b = rgba(tokens.colorWorldRoadblockB);
-  for (let n = 0; n < g.border.length; n++) {
+  for (const n of nodes) {
     if (!g.border[n]) continue;
     const x = g.nodeXY[2 * n]!, y = g.nodeXY[2 * n + 1]!;
     for (const ei of g.nodeEdges[n]!) {

@@ -123,7 +123,11 @@ export function bridgeShadowTris(city: City, nature: NatureMap, pal: Palette, ou
   const ox = sl > 1e-6 ? (-pal.sunX / sl) * BRIDGE_SHADOW_OFFSET : 0, oy = sl > 1e-6 ? (-pal.sunY / sl) * BRIDGE_SHADOW_OFFSET : 0;
   const c = pal.night ? pal.water : rgba(tokens.colorWaterLine);
   const col: Rgba = [c[0], c[1], c[2], 0];
-  for (const e of city.graph.edges) {
+  // Only bridges by the loaded chunks can stand over loaded water.
+  const near = new Set<number>();
+  for (const n of nature.chunks.values()) for (const ei of city.graph.edgesIn(n.x, n.y, city.chunkM)) near.add(ei);
+  for (const ei of [...near].sort((a, b) => a - b)) {
+    const e = city.graph.edges[ei]!;
     if (e.drawLayer <= 0) continue;
     const hw = e.width / 2 + BRIDGE_SHADOW_EXTRA;
     for (let s = 0; s + 1 < e.pointCount; s++) {
