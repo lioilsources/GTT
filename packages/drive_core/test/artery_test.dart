@@ -4,7 +4,6 @@ import 'package:drive_core/drive_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge2d/forge2d.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
-import 'package:shared_gen/shared_gen.dart';
 import 'package:world_engine/core.dart';
 
 /// Fast roads (specs/artery.md); same numbers as web/test/arteries.test.ts.
