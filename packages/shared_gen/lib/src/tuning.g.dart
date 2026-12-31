@@ -1682,6 +1682,7 @@ class TuningLayers {
         railMargin = r.d('rail_margin'),
         railBounce = r.d('rail_bounce'),
         spawnSearchM = r.d('spawn_search_m'),
+        tunnelMouthM = r.d('tunnel_mouth_m'),
         deckLiftM = r.d('deck_lift_m');
 
   double searchM;
@@ -1697,6 +1698,9 @@ class TuningLayers {
 
   double spawnSearchM;
 
+  /// this far in from its ends a tunnel edge holds the car between its walls (specs/terrain.md v8)
+  double tunnelMouthM;
+
   /// bridge deck height per layer in the 3D client W (DUALSTACK 6.2)
   double deckLiftM;
 
@@ -1706,6 +1710,7 @@ class TuningLayers {
         'rail_margin': railMargin,
         'rail_bounce': railBounce,
         'spawn_search_m': spawnSearchM,
+        'tunnel_mouth_m': tunnelMouthM,
         'deck_lift_m': deckLiftM,
       };
 
@@ -1716,11 +1721,12 @@ class TuningLayers {
         'rail_margin' => railMargin,
         'rail_bounce' => railBounce,
         'spawn_search_m' => spawnSearchM,
+        'tunnel_mouth_m' => tunnelMouthM,
         'deck_lift_m' => deckLiftM,
         _ => null,
       };
 
-  static const keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'deck_lift_m'];
+  static const keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'];
 }
 
 class TuningControls {
@@ -11913,6 +11919,8 @@ class TuningSlopePhysics {
   TuningSlopePhysics._(_R r)
       : gravity = r.d('gravity'),
         slopeForceScale = r.d('slope_force_scale'),
+        stepBlendS = r.d('step_blend_s'),
+        stepBlendMaxM = r.d('step_blend_max_m'),
         suspensionTravel = r.d('suspension_travel'),
         hardLanding = r.d('hard_landing');
 
@@ -11920,6 +11928,12 @@ class TuningSlopePhysics {
   double gravity;
 
   double slopeForceScale;
+
+  /// a change of ride surface eases out over this time constant (specs/terrain.md v8)
+  double stepBlendS;
+
+  /// a higher step is a real drop or wall, never eased
+  double stepBlendMaxM;
 
   /// m the wheels follow the ground before the car flies
   double suspensionTravel;
@@ -11930,6 +11944,8 @@ class TuningSlopePhysics {
   Map<String, Object> toJson() => {
         'gravity': gravity,
         'slope_force_scale': slopeForceScale,
+        'step_blend_s': stepBlendS,
+        'step_blend_max_m': stepBlendMaxM,
         'suspension_travel': suspensionTravel,
         'hard_landing': hardLanding,
       };
@@ -11938,12 +11954,14 @@ class TuningSlopePhysics {
   double? operator [](String key) => switch (key) {
         'gravity' => gravity,
         'slope_force_scale' => slopeForceScale,
+        'step_blend_s' => stepBlendS,
+        'step_blend_max_m' => stepBlendMaxM,
         'suspension_travel' => suspensionTravel,
         'hard_landing' => hardLanding,
         _ => null,
       };
 
-  static const keys = ['gravity', 'slope_force_scale', 'suspension_travel', 'hard_landing'];
+  static const keys = ['gravity', 'slope_force_scale', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'];
 }
 
 /// Water and green (specs/nature.md, Prompts/03-METROPOLE_NATURE_PLAN.md + 04 forest decision).

@@ -221,6 +221,7 @@ layers:
   rail_margin: 0.6              # fraction of the car half width kept inside the deck edge
   rail_bounce: 1.25             # outward velocity removed (1 = stop, >1 = bounce back)
   spawn_search_m: 200.0
+  tunnel_mouth_m: 4.0           # this far in from its ends a tunnel edge holds the car between its walls (specs/terrain.md v8)
   deck_lift_m: 6.0              # bridge deck height per layer in the 3D client W (DUALSTACK 6.2)
 
 controls:
@@ -1781,6 +1782,8 @@ terrain:
 slope_physics:
   gravity: 20.0                 # m/s² in game units
   slope_force_scale: 0.6
+  step_blend_s: 0.3             # a change of ride surface eases out over this time constant (specs/terrain.md v8)
+  step_blend_max_m: 2.5         # a higher step is a real drop or wall, never eased
   suspension_travel: 0.5        # m the wheels follow the ground before the car flies
   hard_landing: 10.0            # m/s landing speed counted as hard (speed x 0.85, camera shake)
 
