@@ -67,6 +67,9 @@ type ElevationReport struct {
 // waterKey groups water pieces into bodies with one level: named pieces by class and name,
 // unnamed ones per piece.
 func waterKey(w NaturePiece, i int) string {
+	if w.Reach {
+		return fmt.Sprintf("%d/%s@%d_%d", w.Class, w.Name, w.CX, w.CY)
+	}
 	if w.Name != "" {
 		return fmt.Sprintf("%d/%s", w.Class, w.Name)
 	}
@@ -352,6 +355,7 @@ func Elevation(e *Env) error {
 		ed.ZDm[0], ed.ZDm[len(ed.ZDm)-1] = gz.Nodes[ed.From].ZDm, gz.Nodes[ed.To].ZDm
 		if res.Stairs[ei] && e.steepArtery(ed, res.EdgePts[ei], res.EdgeZ[ei]) {
 			slog.Warn("elevation: fast road over its grade, still drivable", "edge", ei, "name", g.Names[ed.Name])
+			spreadSteps(ed)
 			continue
 		}
 		if res.Stairs[ei] {
@@ -476,8 +480,12 @@ func waterLevels(water []NaturePiece, ground func(geo.Pt) float64, cm float64) m
 		}
 	}
 	out := map[string]float64{}
+	reaches := riverReaches(water, samples, cm)
 	for k := range keys {
 		s := samples[k]
+		if r, ok := reaches[k]; ok {
+			s = r
+		}
 		if len(s) == 0 {
 			out[k] = 0
 			continue

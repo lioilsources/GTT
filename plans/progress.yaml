@@ -788,7 +788,8 @@ items:
   # ---------- M30 – Tepny města (plans/M30_TEPNY.md, Prompts/12)
   - {id: M30-V0, milestone: M30, name: "prototyp: Městský okruh Prahy a tokijské okruhy napojené na centrum, měření, 220 km/h", size: L, status: hotovo, started: 2026-12-31T21:00, done: 2026-12-31T23:00,
      evidence: "plans/M30_TEPNY.md (velikost, načtení, paměť, snímek na Macu); web/test/arteries.test.ts: Městský okruh, C1 a C2 oběma směry, 100 km/h i boost do 226 km/h, 12 jízd bez vyproštění; dnešní balíček Prahy beze změny; telefony neměřené (V2)"}
-  - {id: M30-V1, milestone: M30, name: "formát: rámec, tepny, ostrůvky, validace, specifikace", size: L, status: todo}
+  - {id: M30-V1, milestone: M30, name: "formát: rámec, tepny, ostrůvky, validace, specifikace", size: L, status: hotovo, started: 2026-12-31T23:17, done: 2027-01-01T00:25,
+     evidence: "citypack -arteries build prague i tokyo projde celý (validate: okruhy mestsky, c1, c2 oběma směry, 6 ostrůvků); specs/citypack.md v10; tools/citypack/internal/steps/detail_test.go; 12 kol pilota bez vyproštění"}
   - {id: M30-V2, milestone: M30, name: "klienti: síť po částech, prstenec u silnice, mapa v telefonu", size: L, status: todo}
   - {id: M30-V3, milestone: M30, name: "rychlá jízda: tempo podle silnice, provoz, navigace, zvuk", size: M, status: todo}
   - {id: M30-V4, milestone: M30, name: "Praha a Tokio celé: ostrůvky, Zkratka, build testerům", size: L, status: todo}

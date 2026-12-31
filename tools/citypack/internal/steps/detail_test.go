@@ -1,6 +1,7 @@
 package steps
 
 import (
+	"math"
 	"testing"
 
 	"citypack/internal/config"
@@ -54,5 +55,34 @@ func TestSteepArtery(t *testing.T) {
 	e.C.City.Arteries = nil
 	if e.steepArtery(deck, pts, []float64{0, 1, 2, 3}) {
 		t.Error("a pack without arteries keeps its rule")
+	}
+}
+
+// A square of one-way arteries closes one way round only.
+func TestRingLap(t *testing.T) {
+	c := []geo.Pt{{X: 0, Y: 0}, {X: 1000, Y: 0}, {X: 1000, Y: 1000}, {X: 0, Y: 1000}}
+	g := &pb.Graph{}
+	for i, p := range c {
+		q := c[(i+1)%4]
+		g.Nodes = append(g.Nodes, &pb.Node{X: geo.DM(p.X), Y: geo.DM(p.Y)})
+		g.Edges = append(g.Edges, &pb.Edge{From: uint32(i), To: uint32((i + 1) % 4), Oneway: 1, Kept: true, Artery: true,
+			Points: []int32{geo.DM(p.X), geo.DM(p.Y), geo.DM(q.X), geo.DM(q.Y)}})
+	}
+	d := newDirGraph(g)
+	via := [][]int{{0}, {2}, {4}}
+	if m, art := d.lap(via); math.Abs(m-4000) > 1 || art != 1 {
+		t.Errorf("lap %.0f m, share %.2f, want 4000 and 1", m, art)
+	}
+	g.Edges[3].Stairs = true
+	if m, _ := newDirGraph(g).lap(via); !math.IsInf(m, 1) {
+		t.Errorf("a wall on the ring: lap %.0f m, want none", m)
+	}
+}
+
+func TestSpreadSteps(t *testing.T) {
+	ed := &pb.Edge{Points: []int32{0, 0, 160, 0, 162, 0, 320, 0}, ZDm: []int32{0, 5, 20, 25}}
+	spreadSteps(ed)
+	if len(ed.Points) != 6 || len(ed.ZDm) != 3 || ed.ZDm[2] != 25 {
+		t.Errorf("points %v heights %v", ed.Points, ed.ZDm)
 	}
 }

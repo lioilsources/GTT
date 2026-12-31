@@ -6,7 +6,8 @@ Plán: `Prompts/12-METROPOLE_ARTERIES_PLAN.md` (A1–A9, odpovědi Ol1na v kap. 
 | Fáze | Stav |
 |---|---|
 | V0 prototyp a měření | hotovo 31. 12. 2026 (pipeline, W); ve vydávaných balíčcích se nic nemění |
-| V1–V8 | nezačato |
+| V1 formát, ostrůvky, validace | hotovo 1. 1. 2027 (`specs/citypack.md` v10); Praha i Tokio projdou celým `build` |
+| V2–V8 | nezačato |
 
 ## Výsledek V0
 | | Praha dnes | Praha s tepnami | Tokio dnes | Tokio s tepnami |
@@ -32,14 +33,20 @@ Pražský okruh trvá 24 min základním tempem a 14 min s boostem.
 - **Městský okruh na východě není dostavěný.** Uzavírá ho Kbelská a Průmyslová (`fast_names`).
 - **V Tokiu jsou tepny jen dálnice Shuto.** Třída `trunk` jsou tam ulice se semafory.
 - **Skládané křižovatky:** na 11 hranách v Tokiu výšky nevyjdou do povoleného sklonu (Nishi-Shinjuku,
-  Kitanomaru, Itabashi). Zůstaly sjízdné, ale `validate` je hlásí. Praha žádnou nemá.
+  Kitanomaru, Itabashi). Zůstaly sjízdné (V1). Praha žádnou nemá.
 - **Výpočet výšek** jde pro tepny sítí tam a zpět a nestojí na místě: Tokio 2,5 min. Pro dnešní města beze změny
   (Praha bajt po bajtu stejná). Zrychlit tak jde i je, výsledek se ale nepatrně změní.
 - **Lampy a zaparkovaná auta** z jednoho směru stály na pruzích druhého směru.
 - **Sjezd ve 220** po estakádě netrefí ani pilot, zpomaluje před ním na 100.
 
-## Zbývá pro V1–V3
-- `validate`: Praha 7 a Tokio 131 vzorků nízkých mostů, Tokio 8 strmých hran a skok desky 0,2 m.
+## Co přidala V1
+- **Ostrůvky:** Letňany, Barrandovské terasy, soutok v Lahovicích; Tatsumi, Odaiba, Arakawa.
+- **`validate`** hlídá uzavření okruhů oběma směry a cestu na ostrůvky a zpět.
+- **Řeky** klesají po trase: jedna hladina Vltavy topila most Barikádníků.
+- **Nishi-Shinjuku a tunel Yamate:** strmé rampy do 20 % zůstávají sjízdné, schod ve výšce se rozloží na
+  10 m, mostovka u portálu smí být nízko nad ulicí. Výjimka `low_deck_samples: 6` platí jen pro Tokio.
+
+## Zbývá pro V2–V3
 - Kresba: zábradlí napříč Barrandovským mostem, zdvojené šipky a pruhy tam, kde se koridory směrů překrývají,
   dům mezi směry Jižní spojky.
 - Vznik provozu dál před autem (kap. 7 plánu), protijedoucí auta ve 220 nikdo neměřil.
@@ -52,4 +59,4 @@ run/bin/citypack -arteries build prague      # → build/packs-arteries/prague
 (cd web && npx vitest run test/arteries.test.ts)
 (cd web && NODE_OPTIONS=--expose-gc npx tsx scripts/packLoad.ts ../build/packs-arteries/prague)
 ```
-`build` skončí chybou na `validate` (viz výše), balíček je ale hotový. Obrázky a časy snímků: `web/scripts/arteryLook.ts`.
+Obrázky a časy snímků: `web/scripts/arteryLook.ts`.

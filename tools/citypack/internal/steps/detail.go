@@ -44,11 +44,16 @@ func Detail(e *Env) error {
 	proj := func(ring [][2]float64) string {
 		return e.projSQL("ST_GeomFromText(" + duck.Quote(config.RingWKT(ring)) + ")")
 	}
+	islands := "SELECT NULL::GEOMETRY AS g WHERE false"
+	for _, i := range a.Islands {
+		islands += fmt.Sprintf(" UNION ALL SELECT ST_Buffer(%s, %f, 8)", e.projSQL(fmt.Sprintf("ST_Point(%f, %f)", i.At[0], i.At[1])), i.RadiusM)
+	}
 	rows, err := duck.Query("detail", fmt.Sprintf(`
 CREATE TABLE frame AS SELECT %[1]s AS g;
 CREATE TABLE core AS SELECT %[2]s AS g;
 CREATE TABLE art AS SELECT ST_Buffer(%[3]s, %[4]f, 4) AS g FROM read_parquet(%[5]s)
   WHERE subtype = 'road' AND (class IN (%[6]s) OR names.primary IN (%[8]s) AND class IN (%[9]s)) AND ST_Intersects(%[3]s, (SELECT g FROM frame));
+INSERT INTO art SELECT g FROM (%[10]s) WHERE g IS NOT NULL;
 CREATE TABLE u AS SELECT ST_Union(ST_Intersection((SELECT ST_Union_Agg(g) FROM art), (SELECT g FROM frame)), (SELECT g FROM core)) AS g;
 CREATE TABLE polys AS SELECT d.geom AS g FROM (SELECT unnest(ST_Dump(g)) AS d FROM u);
 -- Only the piece with the centre is reachable.
@@ -60,7 +65,7 @@ CREATE TABLE res AS SELECT ST_SimplifyPreserveTopology(
   ST_Difference(f.g, COALESCE((SELECT ST_Union_Agg(g) FROM holes), ST_GeomFromText('POLYGON EMPTY'))), 2) AS g FROM full_ f;`,
 		proj(e.C.City.AreaRing), proj(e.C.City.CoreRing), e.projSQL("geometry"), a.CorridorM,
 		duck.Quote(e.Raw("segment")), list(a.Classes...), a.MinHoleKm2*1e6,
-		list(append(slices.Clone(a.FastNames), a.LinkNames...)...), list(a.CorridorRoadClasses...)),
+		list(append(slices.Clone(a.FastNames), a.LinkNames...)...), list(a.CorridorRoadClasses...), islands),
 		fmt.Sprintf(`SELECT ST_AsText(ST_Transform(g, '%s', 'OGC:CRS84')), ST_AsGeoJSON(g), ST_Area(g) / 1e6,
   (SELECT ST_Area(g) / 1e6 FROM frame), (SELECT ST_Area(g) / 1e6 FROM core), (SELECT count(*) FROM polys) FROM res`, e.C.City.ProjString()))
 	if err != nil {
@@ -134,12 +139,22 @@ func (e *Env) thinCorridors(g *workGraph) *workGraph {
 	out := &workGraph{nodes: g.nodes, border: g.border}
 	for _, ed := range g.edges {
 		if ed.link || slices.Contains(a.CorridorRoadClasses, lower(pb.RoadClass_name[int32(ed.class)])) ||
-			geo.PointInRing(ed.pts[0], core) || geo.PointInRing(ed.pts[len(ed.pts)-1], core) {
+			geo.PointInRing(ed.pts[0], core) || geo.PointInRing(ed.pts[len(ed.pts)-1], core) ||
+			e.onIsland(ed.pts[0]) || e.onIsland(ed.pts[len(ed.pts)-1]) {
 			out.edges = append(out.edges, ed)
 		}
 	}
 	slog.Info("roads: minor corridor roads left out", "edges", len(g.edges)-len(out.edges))
 	return out
+}
+
+func (e *Env) onIsland(p geo.Pt) bool {
+	for _, i := range e.C.City.Arteries.Islands {
+		if e.Proj.Forward(i.At[0], i.At[1]).Dist(p) <= i.RadiusM {
+			return true
+		}
+	}
+	return false
 }
 
 func (e *Env) coreRingM() []geo.Pt {
@@ -216,11 +231,34 @@ func (e *Env) farNatureSQL() (green, water string) {
 	return green, water
 }
 
+const (
+	steepArteryM, steepArteryRise = 30.0, 6.0
+	steepArteryGrade              = steepArteryRise / steepArteryM // 20 %, as a primary street
+)
+
+// spreadSteps drops the points of an edge closer than spreadM to the one before: a height step the clamp
+// left between two of them becomes a slope to the next profile sample.
+func spreadSteps(ed *pb.Edge) {
+	const spreadM = 10.0
+	pts, z := EdgePts(ed), ed.ZDm
+	op, oz := ed.Points[:2:2], z[:1:1]
+	last := pts[0]
+	for k := 1; k < len(pts); k++ {
+		end := k == len(pts)-1
+		if !end && (pts[k].Dist(last) < spreadM || pts[k].Dist(pts[len(pts)-1]) < spreadM) {
+			continue
+		}
+		last = pts[k]
+		op = append(op, ed.Points[2*k], ed.Points[2*k+1])
+		oz = append(oz, z[k])
+	}
+	ed.Points, ed.ZDm = op, oz
+}
+
 // steepArtery: a motorway or trunk deck or tunnel (its ramps too) whose pins a stacked junction does
 // not let settle, but which climbs at most steepArteryRise over any steepArteryM, is a steep road and
 // not stairs (a wall for cars would cut the ring: C1 at Kitanomaru, C2 at Nishi-Shinjuku).
 func (e *Env) steepArtery(ed *pb.Edge, pts []geo.Pt, z []float64) bool {
-	const steepArteryM, steepArteryRise = 30.0, 6.0
 	if e.C.City.Arteries == nil || groundEdge(ed) || (ed.Class != pb.RoadClass_MOTORWAY && ed.Class != pb.RoadClass_TRUNK) {
 		return false
 	}
@@ -236,4 +274,38 @@ func (e *Env) steepArtery(ed *pb.Edge, pts []geo.Pt, z []float64) bool {
 		}
 	}
 	return true
+}
+
+// riverReachM: a river across a whole frame falls by metres (the Vltava by six, over its weirs), so
+// one level would drown the bridges downstream. Each piece takes the bank samples of its river
+// within this distance.
+const riverReachM = 1200.0
+
+// riverReaches are the bank samples of every river piece (NaturePiece.Reach) and its neighbourhood.
+func riverReaches(water []NaturePiece, samples map[string][]float64, cm float64) map[string][]float64 {
+	type piece struct {
+		key  string
+		x, y float64
+	}
+	rivers := map[string][]piece{}
+	seen := map[string]bool{}
+	for i, w := range water {
+		k := waterKey(w, i)
+		if !w.Reach || seen[k] {
+			continue
+		}
+		seen[k] = true
+		rivers[w.Name] = append(rivers[w.Name], piece{k, (float64(w.CX) + 0.5) * cm, (float64(w.CY) + 0.5) * cm})
+	}
+	out := map[string][]float64{}
+	for _, ps := range rivers {
+		for _, a := range ps {
+			for _, b := range ps {
+				if math.Hypot(a.x-b.x, a.y-b.y) <= riverReachM {
+					out[a.key] = append(out[a.key], samples[b.key]...)
+				}
+			}
+		}
+	}
+	return out
 }

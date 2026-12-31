@@ -113,6 +113,10 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 			grade = math.Min(grade, tt.Tunnel.MaxGrade)
 		}
 		pts, zs := EdgePts(ed), edgeZ(ed)
+		if e.steepArtery(ed, pts, zs) {
+			// A stacked junction of a city with arteries: over the limit it only warns.
+			grade = math.Max(grade, steepArteryGrade)
+		}
 		for k := 1; k < len(pts); k++ {
 			l := pts[k].Dist(pts[k-1])
 			// Heights are stored in decimetres: allow the rounding plus the clamp tolerance, which
@@ -164,7 +168,29 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	// (bridge.clear_road_m / bridge.max_grade); a road crossed there meets the deck about at grade
 	// (Jiráskův most over Masarykovo nábřeží), so its clearance only warns.
 	ramp := tt.Bridge.ClearRoadM / tt.Bridge.MaxGrade
+	// Where a deck comes straight out of a tunnel (the Yamate tunnel's ramps in the middle of
+	// Yamate-dōri) it climbs from below the street: that long it only warns too.
+	var portals []geo.Pt
+	if e.C.City.Arteries != nil {
+		nt := make([]bool, len(g.Nodes))
+		for _, ed := range g.Edges {
+			if ed.Tunnel || ed.LayerFrom < 0 || ed.LayerTo < 0 {
+				nt[ed.From], nt[ed.To] = true, true
+			}
+		}
+		for n := range g.Nodes {
+			if nb[n] && nt[n] {
+				portals = append(portals, geo.Pt{X: float64(g.Nodes[n].X) / 10, Y: float64(g.Nodes[n].Y) / 10})
+			}
+		}
+	}
+	climb := (tt.Bridge.ClearRoadM + tt.Tunnel.DepthLandM) / tt.Bridge.MaxGrade
 	nearLanding := func(q geo.Pt) bool {
+		for _, p := range portals {
+			if p.Dist(q) < climb {
+				return true
+			}
+		}
 		for _, l := range landings {
 			if l.Dist(q) < ramp {
 				return true
@@ -178,7 +204,7 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 		switch {
 		case z < below+tp.BridgeMinClearM-0.1 && !soft:
 			lowDeck++
-			if lowDeck <= 10 {
+			if lowDeck <= 10 || os.Getenv("CITYPACK_DEBUG") != "" {
 				slog.Warn("validate: bridge too low over "+what, "edge", i, "name", g.Names[g.Edges[i].Name], "deck_m", z, "below_m", below, "min_m", tp.BridgeMinClearM)
 			}
 		case z < below+want-tol-0.1:
@@ -251,6 +277,9 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	lowDeckOK := 0
 	if v := e.C.City.ValidateTerrain; v != nil {
 		lowDeckOK = v.LowDeckSamples
+	}
+	if a := e.C.City.Arteries; a != nil {
+		lowDeckOK = max(lowDeckOK, a.LowDeckSamples)
 	}
 	if lowDeck > lowDeckOK {
 		fail("%d bridge samples are less than %.1f m above water or a road", lowDeck, tp.BridgeMinClearM)
