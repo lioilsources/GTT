@@ -93,6 +93,7 @@ double scene3dCarZ(MetropoleGame game) {
   var z = game.city.terrain.enabled ? d.jump.z : 0.0;
   // On the ground the car is drawn on the upper of overlapping roads (specs/traffic.md v11).
   if (!d.jump.airborne) z = game.city.terrain.topZ(d.car.x, d.car.y, z, d.car.layer);
+  if (game.city.terrain.enabled) z += d.jump.lift;
   if (d.hop.airborne) z += hopArc(d.hop.t, t.hop.airS, t.hop.heightM);
   return z;
 }

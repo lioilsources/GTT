@@ -60,6 +60,15 @@ class JumpState {
   /// z − g after the last step (drives the shadow).
   double gap = 0;
 
+  /// Drawn height above [z] (m): a step between two ride surfaces, easing out (specs/terrain.md v8).
+  double lift = 0;
+
+  /// Above this [lift] (m) the car on the ground cannot take off.
+  static const double liftHold = 0.1;
+
+  /// Height the body is drawn at.
+  double get shownZ => z + lift;
+
   /// Was airborne since the last ground contact (a landing is reported at the next contact).
   bool _flew = false;
 
@@ -69,12 +78,27 @@ class JumpState {
     vz = 0;
     gPrev = g;
     gap = 0;
+    lift = 0;
     airborne = false;
     _flew = false;
   }
 
-  /// On a surface change (ramp) g_prev is taken on the new surface: no false ground speed.
-  void rebase(double g) => gPrev = g;
+  /// On a surface change (ramp) g_prev is taken on the new surface: no false ground speed. A car on
+  /// the ground takes a step of at most [maxStep] with it, and only its drawn height eases there.
+  void rebase(double g, [double maxStep = 0]) {
+    final d = g - gPrev;
+    if (!airborne && d.abs() <= maxStep) {
+      z += d;
+      lift -= d;
+    }
+    gPrev = g;
+  }
+
+  /// Eases [lift] out over the time constant [blendS].
+  void ease(double dt, double blendS) {
+    lift *= math.exp(-dt / blendS);
+    if (lift.abs() < 0.005) lift = 0;
+  }
 
   /// One step with ground height [g]: returns the landing speed (m/s, positive) when the body
   /// touches the ground after having been airborne, else null.
@@ -82,6 +106,11 @@ class JumpState {
     final vg = (g - gPrev) / dt;
     vz -= gravity * dt;
     z += vz * dt;
+    // Still easing from a step between surfaces: the wheels hold the ground, no kick off its edge.
+    if (lift.abs() > liftHold && !airborne) {
+      z = g;
+      vz = 0;
+    }
     double? landing;
     if (z <= g) {
       if (_flew) landing = vg - vz;
