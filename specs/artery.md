@@ -1,7 +1,8 @@
 # Tepny – rychlá jízda po okruzích a dálnicích
 
-**version: 1** · P1 (±5 %) · čísla `drive.artery` v `content/tuning.yaml` · parita F-245
-· M30 V0, `Prompts/12-METROPOLE_ARTERIES_PLAN.md` · hrany `Edge.artery` ze `specs/citypack.md` v9
+**version: 2** · P1 (±5 %) · čísla `drive.artery` v `content/tuning.yaml` · parita F-245 (jízda), F-246 (provoz), F-247 (navigace a mapa)
+· `traffic.artery`, `route.fast`, `phone.map_artery_px`
+· M30, `Prompts/12-METROPOLE_ARTERIES_PLAN.md` · hrany `Edge.artery` ze `specs/citypack.md` v9
 
 ## Účel
 Z ucpané ulice nájezdem na okruh a tam svižně. Rychlost patří silnici: na tepně jede auto samo 100 km/h
@@ -18,6 +19,29 @@ Podíl `mix ∈ [0, 1]` se každý pevný krok posune o `dt / blend_s` nahoru, k
   2 · `axle_offset` · půldélka. Ve 220 km/h tak plný rejd auto neroztočí.
 - **Vybavení ulice:** na tepnu se nedávají lampy, koše ani zaparkovaná auta a nic z toho nestojí v jejím
   koridoru, ani když patří sousední silnici (směry dálnice leží blíž než šířka koridoru).
+
+## Provoz (v2)
+Doplňuje `specs/traffic.md`; bez tepen v balíčku se nic nemění.
+- **Rychlost** auta na tepně je `traffic.artery.speed_mps` místo `class_speed_mps`.
+- **Volný levý pruh:** na jednosměrné tepně s `n` pruhy auto při vzniku losuje pruh jen z
+  `max(1, n − free_lanes)` krajních; na další hraně platí totéž omezení. Hráč má kudy předjíždět.
+- **Bez semaforů:** uzel, ve kterém se potkává ponechaná tepna, semafor nemá.
+- **Vznik dál před autem:** `r_min = max(spawn_min_m, mix · (v + speed_mps) · lead_s)`, `r_max = r_min +
+  (spawn_max_m − spawn_min_m)`, `v` = rychlost hráče. Je-li `r_min > spawn_min_m`, auta vznikají jen v
+  polorovině před hráčem. Mizí za `max(despawn_m, r_max + despawn_m − spawn_max_m)`. Ve 220 km/h je to
+  520 m, protijedoucí auto je vidět aspoň 6 s předem.
+
+## Navigace (v2)
+Hledání trasy je `specs/route.md` beze změny, mění se jen ceny hran:
+- **rychlejší** (výchozí): `route.class_cost`, na tepně `route.fast.artery_cost`;
+- **kratší:** `route.fast.short_cost` pro každou hranu.
+V balíčku bez tepen existuje jen dnešní trasa s `class_cost` a volba se neukazuje.
+- **Čas** trasy = Σ délka / (`artery_mps` na tepně, jinak `city_mps`), v minutách zaokrouhlený nahoru.
+- **Volba:** v aplikaci Mapa, když je cíl a obě trasy se liší: dvě tlačítka „Rychlejší · 6 min“ a „Kratší ·
+  9 min“, vybrané je zvýrazněné. Volba platí i pro další cíle a přepočty, dokud ji hráč nezmění; neukládá se.
+
+## Mapa v telefonu (v2)
+Tepny se kreslí přes ostatní silnice barvou `color.phone.mapArtery` a šířkou `map_artery_px`.
 
 ## Hraniční případy
 - Nájezdy a rampy tepnou nejsou: auto na nich zpomalí k městskému tempu, `mix` klesá plynule.

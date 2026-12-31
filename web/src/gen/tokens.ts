@@ -998,6 +998,7 @@ export const tokens = {
   colorPhoneLiked: "#FF5A8A",
   colorPhoneMapLand: "#E9E1D2",
   colorPhoneMapRoad: "#8D8780",
+  colorPhoneMapArtery: "#E2822E",
   colorPhoneMapSpot: "#9C9087",
   colorPhoneMapGame: "#F4C430",
   colorPhoneMapPlayer: "#FF2A2A",

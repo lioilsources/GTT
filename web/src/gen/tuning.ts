@@ -5853,6 +5853,8 @@ export class TuningMinigamesPipa {
  */
 export class TuningRoute {
   classCost: number[];
+  /** the faster of the two routes (specs/artery.md v2) */
+  readonly fast: TuningRouteFast;
   rerouteM: number;
   rerouteS: number;
   arriveM: number;
@@ -5860,6 +5862,7 @@ export class TuningRoute {
 
   constructor(r: R) {
     this.classCost = r.il('class_cost');
+    this.fast = new TuningRouteFast(r.sub('fast'));
     this.rerouteM = r.d('reroute_m');
     this.rerouteS = r.d('reroute_s');
     this.arriveM = r.d('arrive_m');
@@ -5869,10 +5872,38 @@ export class TuningRoute {
   toJson(): Record<string, unknown> {
     return {
       class_cost: this.classCost,
+      fast: this.fast.toJson(),
       reroute_m: this.rerouteM,
       reroute_s: this.rerouteS,
       arrive_m: this.arriveM,
       line_width_m: this.lineWidthM,
+    };
+  }
+}
+
+/** the faster of the two routes (specs/artery.md v2) */
+export class TuningRouteFast {
+  /** instead of class_cost on a fast road: 100 against 50 km/h */
+  arteryCost: number;
+  /** the shorter one: the same for every road */
+  shortCost: number;
+  /** minutes shown to the driver */
+  arteryMps: number;
+  cityMps: number;
+
+  constructor(r: R) {
+    this.arteryCost = r.i('artery_cost');
+    this.shortCost = r.i('short_cost');
+    this.arteryMps = r.d('artery_mps');
+    this.cityMps = r.d('city_mps');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      artery_cost: this.arteryCost,
+      short_cost: this.shortCost,
+      artery_mps: this.arteryMps,
+      city_mps: this.cityMps,
     };
   }
 }
@@ -6028,6 +6059,8 @@ export class TuningPhone {
   mapSpotPx: number;
   mapPlayerPx: number;
   mapRoutePx: number;
+  /** fast roads on the Map (specs/artery.md v2) */
+  mapArteryPx: number;
   /** controller zoom of the Map, times the whole-city scale (specs/phone.md v11) */
   mapZoomMax: number;
   /** a fully pressed trigger multiplies the scale by this per second */
@@ -6057,6 +6090,7 @@ export class TuningPhone {
     this.mapSpotPx = r.d('map_spot_px');
     this.mapPlayerPx = r.d('map_player_px');
     this.mapRoutePx = r.d('map_route_px');
+    this.mapArteryPx = r.d('map_artery_px');
     this.mapZoomMax = r.d('map_zoom_max');
     this.mapZoomRate = r.d('map_zoom_rate');
     this.mapPanPxS = r.d('map_pan_px_s');
@@ -6085,6 +6119,7 @@ export class TuningPhone {
       map_spot_px: this.mapSpotPx,
       map_player_px: this.mapPlayerPx,
       map_route_px: this.mapRoutePx,
+      map_artery_px: this.mapArteryPx,
       map_zoom_max: this.mapZoomMax,
       map_zoom_rate: this.mapZoomRate,
       map_pan_px_s: this.mapPanPxS,
@@ -6229,6 +6264,8 @@ export class TuningTraffic {
   /** before car_scale */
   carLengthM: number;
   carWidthM: number;
+  /** fast roads (specs/artery.md v2) */
+  readonly artery: TuningTrafficArtery;
   /** spawn ring around the player, outside the view */
   spawnMinM: number;
   spawnMaxM: number;
@@ -6295,6 +6332,7 @@ export class TuningTraffic {
     this.classSpeedMps = r.dl('class_speed_mps');
     this.carLengthM = r.d('car_length_m');
     this.carWidthM = r.d('car_width_m');
+    this.artery = new TuningTrafficArtery(r.sub('artery'));
     this.spawnMinM = r.d('spawn_min_m');
     this.spawnMaxM = r.d('spawn_max_m');
     this.despawnM = r.d('despawn_m');
@@ -6349,6 +6387,7 @@ export class TuningTraffic {
       class_speed_mps: this.classSpeedMps,
       car_length_m: this.carLengthM,
       car_width_m: this.carWidthM,
+      artery: this.artery.toJson(),
       spawn_min_m: this.spawnMinM,
       spawn_max_m: this.spawnMaxM,
       despawn_m: this.despawnM,
@@ -6391,6 +6430,30 @@ export class TuningTraffic {
       light_side_m: this.lightSideM,
       light_radius_m: this.lightRadiusM,
       light_draw_max: this.lightDrawMax,
+    };
+  }
+}
+
+/** fast roads (specs/artery.md v2) */
+export class TuningTrafficArtery {
+  /** 90 km/h, instead of class_speed_mps */
+  speedMps: number;
+  /** new cars appear at least this long before they meet the player */
+  leadS: number;
+  /** lanes on the passing side traffic leaves to the player */
+  freeLanes: number;
+
+  constructor(r: R) {
+    this.speedMps = r.d('speed_mps');
+    this.leadS = r.d('lead_s');
+    this.freeLanes = r.i('free_lanes');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      speed_mps: this.speedMps,
+      lead_s: this.leadS,
+      free_lanes: this.freeLanes,
     };
   }
 }
