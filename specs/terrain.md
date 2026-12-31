@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 7** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 8** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -122,6 +122,12 @@ hrana, `d` = vzdálenost středu auta od její osy):
   ani vodu, jako na mostě. Balíček bez výšek: polovina nájezdu ve vrstvě 0 má vrstvu nájezdu
   (`max`, tunel −1), ale jen když auto na hranu přijelo po grafu (ze sousední hrany), nikdy
   z cesty pod ní.
+- **Tunel drží auto (v8).** Dřív měl mělký tunel (povrch nejvýš `clear` pod terénem) a jeho vjezd
+  vrstvu 0, takže auto uvnitř narazilo do budovy, která stojí nad tunelem (test jízdy: 51 míst ve
+  22 městech). Když je `E` tunel, sledovaná vrstva je 0, auto na hranu přijelo po grafu a je na
+  jejím povrchu (jako výše), má vrstvu −1 při `d ≤ width/2` a vzdálenosti aspoň
+  `m = min(layers.tunnel_mouth_m, délka / 3)` od obou konců hrany; jednou nastavená vrstva −1 vydrží
+  na tunelové hraně až do konce (`d ≤ width/2 + margin`).
 - **Povrch jen ve výšce auta.** Z terénu na povrch hrany auto přejde, jen když není víc než
   `clear` pod ním. Na mostovku se tedy dostane jen nájezdem a cesta pod mostem projede ve vrstvě
   0. Pozemní hrana, jejíž profil se od terénu liší o víc než `clear` (chybí příznak mostu, schod
@@ -141,7 +147,7 @@ hrana, `d` = vzdálenost středu auta od její osy):
   auta (`clear`) má přednost před nejbližší pozemní. Přesun na silnici dál hledá jen vrstvu 0.
 
 Testy W: `web/test/bridges.test.ts` (čisté funkce `structureLayer`, `flatStructureLayer`,
-`onSurface`; přejezdy všech mostů všech balíčků z břehu na břeh, cesty pod mosty a sjezd z břehu
+`onSurface`, `tunnelHolds`; přejezdy všech mostů všech balíčků z břehu na břeh, cesty pod mosty a sjezd z břehu
 do vody na skutečných balíčcích). F: parita F-070 (todo do vystřelení, L3).
 
 ## Svah (krok jízdy, po kroku 5 „Pneumatiky“ ve `specs/drive.md`)
@@ -185,6 +191,13 @@ g_prev   = g
   žádnou sílu (zrychlení z kroku 2 `drive.md` je 0: ruční brzda na místě, vstup `coast`).
 - Při přechodu na jiný `surface` (nájezd) se `g_prev` přepočítá na novém povrchu, aby přechod
   nevytvořil falešné `vg`.
+- **Schod mezi povrchy (v8).** Na zemi se při změně povrchu (i po načtení terénu) o
+  `δ = g − g_prev`, `|δ| ≤ slope_physics.step_blend_max_m`, posune i `z` o `δ` (žádný pád ani
+  `airborne`) a zobrazená výška se vyrovná plynule: `lift −= δ`, každý krok
+  `lift = lift · e^(−dt / slope_physics.step_blend_s)`, pod 5 mm 0. Karoserie i kamera se kreslí ve
+  výšce `z + lift`; pravidla dál počítají se `z`. Dokud je `|lift| > 0,1 m`, auto na zemi se od ní
+  neodlepí (`z = g`, `vz = 0`): strmý terén u paty konstrukce by ho jinak vymrštil. Větší schod je skutečný pád nebo hrana. Teleport
+  dává `lift = 0`.
 
 ### Kontrolní hodnoty (akceptace, krok 1/60 s, `gravity` 20, `suspension_travel` 0,5)
 | Situace | Výsledek |

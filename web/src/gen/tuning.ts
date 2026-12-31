@@ -1637,6 +1637,8 @@ export class TuningLayers {
   /** outward velocity removed (1 = stop, >1 = bounce back) */
   railBounce: number;
   spawnSearchM: number;
+  /** this far in from its ends a tunnel edge holds the car between its walls (specs/terrain.md v8) */
+  tunnelMouthM: number;
   /** bridge deck height per layer in the 3D client W (DUALSTACK 6.2) */
   deckLiftM: number;
 
@@ -1646,6 +1648,7 @@ export class TuningLayers {
     this.railMargin = r.d('rail_margin');
     this.railBounce = r.d('rail_bounce');
     this.spawnSearchM = r.d('spawn_search_m');
+    this.tunnelMouthM = r.d('tunnel_mouth_m');
     this.deckLiftM = r.d('deck_lift_m');
   }
 
@@ -1656,6 +1659,7 @@ export class TuningLayers {
       rail_margin: this.railMargin,
       rail_bounce: this.railBounce,
       spawn_search_m: this.spawnSearchM,
+      tunnel_mouth_m: this.tunnelMouthM,
       deck_lift_m: this.deckLiftM,
     };
   }
@@ -1673,6 +1677,8 @@ export class TuningLayers {
         return this.railBounce;
       case 'spawn_search_m':
         return this.spawnSearchM;
+      case 'tunnel_mouth_m':
+        return this.tunnelMouthM;
       case 'deck_lift_m':
         return this.deckLiftM;
       default:
@@ -1680,7 +1686,7 @@ export class TuningLayers {
     }
   }
 
-  static readonly keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'deck_lift_m'] as const;
+  static readonly keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'] as const;
 }
 
 export class TuningControls {
@@ -10931,6 +10937,10 @@ export class TuningSlopePhysics {
   /** m/s² in game units */
   gravity: number;
   slopeForceScale: number;
+  /** a change of ride surface eases out over this time constant (specs/terrain.md v8) */
+  stepBlendS: number;
+  /** a higher step is a real drop or wall, never eased */
+  stepBlendMaxM: number;
   /** m the wheels follow the ground before the car flies */
   suspensionTravel: number;
   /** m/s landing speed counted as hard (speed x 0.85, camera shake) */
@@ -10939,6 +10949,8 @@ export class TuningSlopePhysics {
   constructor(r: R) {
     this.gravity = r.d('gravity');
     this.slopeForceScale = r.d('slope_force_scale');
+    this.stepBlendS = r.d('step_blend_s');
+    this.stepBlendMaxM = r.d('step_blend_max_m');
     this.suspensionTravel = r.d('suspension_travel');
     this.hardLanding = r.d('hard_landing');
   }
@@ -10947,6 +10959,8 @@ export class TuningSlopePhysics {
     return {
       gravity: this.gravity,
       slope_force_scale: this.slopeForceScale,
+      step_blend_s: this.stepBlendS,
+      step_blend_max_m: this.stepBlendMaxM,
       suspension_travel: this.suspensionTravel,
       hard_landing: this.hardLanding,
     };
@@ -10959,6 +10973,10 @@ export class TuningSlopePhysics {
         return this.gravity;
       case 'slope_force_scale':
         return this.slopeForceScale;
+      case 'step_blend_s':
+        return this.stepBlendS;
+      case 'step_blend_max_m':
+        return this.stepBlendMaxM;
       case 'suspension_travel':
         return this.suspensionTravel;
       case 'hard_landing':
@@ -10968,7 +10986,7 @@ export class TuningSlopePhysics {
     }
   }
 
-  static readonly keys = ['gravity', 'slope_force_scale', 'suspension_travel', 'hard_landing'] as const;
+  static readonly keys = ['gravity', 'slope_force_scale', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'] as const;
 }
 
 /**
