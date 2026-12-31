@@ -1,6 +1,6 @@
 # METROPOLE_ARTERIES_PLAN.md
 
-**Stav:** návrh nového milníku **M30 – Tepny města**. Čeká na odpovědi Ol1na (kap. 13). Doplňuje plány 00–11; kde se liší, platí tento.
+**Stav:** návrh nového milníku **M30 – Tepny města**. Otázky zodpovězené (kap. 13), staví se až na pokyn „implementuj“. Doplňuje plány 00–11; kde se liší, platí tento.
 **Datum:** 2026-12-31
 **Pro:** kódovací model. **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Čísla označená „odhad“ nejsou změřená.
 
@@ -61,9 +61,9 @@ Všechno odhad úměrou z kap. 3, bez obrázků fasád. Potvrdí ho V0.
 | A3 | **Centrum zůstává, jak je**, včetně památek, spotů, tratí a hustoty. Žádná dosavadní trať ani spot nezmizí. |
 | A4 | Kolem tepny je pás **250 m na každou stranu** (vyjde na 2 chunky). Na okraji pásu navazuje pozadí. |
 | A5 | V pásu jezdí jen tepna, nájezdy a silnice, které ji spojují s centrem a ostrůvky. Ostatní ulice končí uzavírkou jako dnes na okraji města. |
-| A6 | Rychlost patří silnici: na tepně jede auto samo rychleji než ve městě. |
+| A6 | Rychlost patří silnici: na tepně jede auto samo 100 km/h, s boostem **až 220 km/h**. V centru zůstává dnešní tempo i boost. |
 | A7 | **Srazy a závody na tepnách a ostrůvcích, klid v centru.** Závody v centru zůstávají jen dosavadní. |
-| A8 | Nejdřív **Praha celá**, pak Ol1nova jízda na telefonu, teprve potom další města. |
+| A8 | Pilot jsou **Praha a Tokio najednou**, pak Ol1nova jízda na telefonu, teprve potom další města. |
 | A9 | Bez značek aut, čerpacích stanic a tunerů (R10). |
 
 ## 6. Mapa a pipeline (`citypack`, specs/citypack.md nová verze)
@@ -74,7 +74,7 @@ Všechno odhad úměrou z kap. 3, bez obrázků fasád. Potvrdí ho V0.
 - `roads`: v pásu drží jen tepny, nájezdy a spojky. Největší souvislá komponenta musí obsahovat centrum, všechny tepny i ostrůvky.
 - `buildings`, `trees`: v pásu bez vnitrobloků a s nižším stropem stromů.
 - `validate` navíc: každá tepna souvislá v obou směrech; na každý nájezd a z každého sjezdu se dá dojet; z centra ke každému ostrůvku vede cesta; na tepně není semafor.
-- **Mimoúrovňové křižovatky a dlouhé tunely** jsou největší technické riziko: více vrstev nad sebou, změna vrstvy jen přes sousední hranu, tunelový komplex Blanka. OVĚŘ ve V0 na Městském okruhu.
+- **Mimoúrovňové křižovatky a dlouhé tunely** jsou největší technické riziko: více vrstev nad sebou, změna vrstvy jen přes sousední hranu, tunelový komplex Blanka. OVĚŘ ve V0 na Městském okruhu a na tokijské C1 (estakády nad ulicemi, jízda vlevo).
 - Terén: mosty a zářezy na dálnicích, stejná pravidla sklonu.
 
 ## 7. Klienti (F i W)
@@ -82,12 +82,16 @@ Všechno odhad úměrou z kap. 3, bez obrázků fasád. Potvrdí ho V0.
 - **Síť po částech:** mapa v telefonu, zaparkovaná auta a provoz nesmí při startu ani za jízdy procházet celý graf. Rejstřík hran po chuncích, výpočty jen v okolí.
 - **Prstenec blíž:** mimo pás začíná pozadí už 250 m od silnice. Přechod musí skrýt mlha, zeleň nebo protihlukové stěny. OVĚŘ v pohledu Za autem a z Kokpitu.
 - **Mapa v telefonu:** celý rámec, tepny výrazně, pozadí ztlumené.
-- **Vznik aut:** kruh vzniku (150–250 m) roste s rychlostí hráče, jinak se protijedoucí auta při 150 km/h objeví před nosem.
+- **Vznik aut:** kruh vzniku (dnes 150–250 m) roste s rychlostí hráče. Při 220 km/h proti autu jedoucímu 90 km/h se 250 m ujede za necelé 3 s; pro 6 s výhledu je potřeba asi 520 m.
+- **Načítání chunků:** 3 chunky vpřed (768 m) jsou při 220 km/h asi 12 s jízdy. OVĚŘ na slabším telefonu, jinak dohled vpřed zvětšit podle rychlosti.
 - **Rozpočet:** start hry nejvýš o 20 % delší než dnešní Praha, paměť nejvýš o 30 %, čas snímku beze změny.
 
 ## 8. Rychlá jízda
 
 - **Tempo podle silnice** (specs/drive.md nová verze): bez boostu dálnice 100, rychlostní 80, jinak 50 km/h. Přechod plynule na nájezdu.
+- **Boost na tepně až 220 km/h** (61 m/s) pro nejrychlejší auta; ostatní pod tím v dnešním pořadí, aby rozdíly mezi auty zůstaly. Dnes vychází nejvýš asi 170 km/h, takže se mění výkon nebo odpor na tepně, ne jen strop v tabulce aut. Platí i v závodech.
+- **Ovladatelnost ve 220:** citlivost řízení klesá s rychlostí, brzdná dráha a poloměry zatáček se ověří autopilotem na obou okruzích; náraz do svodidla auto zpomalí, nevyhodí z trati. Kolize OVĚŘ na průlet: za krok simulace nesmí auto přeskočit svodidlo ani jiné auto.
+- **Spolu:** polohy se posílají do 400 m, dvě auta proti sobě ve 220 to ujedou za 3,3 s. OVĚŘ, jestli na tepně dosah zvětšit.
 - **Provoz na tepně:** rychlejší (90 a 75 km/h), řidší, drží se vpravo (vlevo podle města), levý pruh volný na předjíždění.
 - **Bez semaforů** na tepně; semafor začíná až na konci sjezdu.
 - **Navigace „rychlejší“ a „kratší“:** dvě trasy s časem u každé. Dnešní GPS počítá cenu z délky a třídy, ne z času (specs/route.md nová verze + vektory).
@@ -154,14 +158,14 @@ U Havany, Bombaje a Ria má rozšíření nejmenší smysl. Tam rozhodnout až p
 
 | Fáze | Obsah | Velikost | Hotovo, když |
 |---|---|---|---|
-| **V0** | Prototyp: Městský okruh Prahy napojený na centrum. Změřit velikost, start, paměť, čas snímku; projet Blanku a velké křižovatky. | L | čísla v plánu, autopilot objede okruh v obou směrech bez vyproštění |
-| **V1** | Formát: rámec, tepny, ostrůvky, validace, specifikace | L | Praha projde `validate` |
+| **V0** | Prototyp: Městský okruh Prahy a tokijská C1, oba napojené na centrum. Změřit velikost, start, paměť, čas snímku; projet Blanku, velké křižovatky a estakády, i ve 220 km/h. | XL | čísla v plánu, autopilot objede oba okruhy v obou směrech bez vyproštění |
+| **V1** | Formát: rámec, tepny, ostrůvky, validace, specifikace | L | Praha a Tokio projdou `validate` |
 | **V2** | Klienti: síť po částech, prstenec u silnice, mapa v telefonu | L | rozpočet z kap. 7 |
-| **V3** | Rychlá jízda: tempo podle silnice, provoz, navigace, zvuk | M | z centra na druhý konec je to okruhem rychlejší než středem |
-| **V4** | Praha celá: 3–4 ostrůvky, Zkratka, build testerům | M | **Ol1n ji projede a řekne, jestli to baví** |
+| **V3** | Rychlá jízda: tempo podle silnice, provoz, navigace, zvuk | M | z centra na druhý konec je to okruhem rychlejší než středem; nejrychlejší auto dosáhne na rovině 220 km/h |
+| **V4** | Praha a Tokio celé: v každém 3–4 ostrůvky, Zkratka, build testerům | L | **Ol1n je projede a řekne, jestli to baví** |
 | **V5** | Závody `ring` a `dash`, rekordy úseků | L | autopilot projede tratě, vektory v obou klientech |
 | **V6** | Srazy a projížďky ve Spolu, server | L | test s boty a dvěma klienty |
-| **V7** | Dalších 9 Ol1nových měst po vlnách | XL | každé město `validate`, autopilot, náhled od Ol1na |
+| **V7** | Zbývajících 8 Ol1nových měst po vlnách | XL | každé město `validate`, autopilot, náhled od Ol1na |
 | **V8** | Zbývajících 12 měst podle výsledku pilotu | XL | stejně |
 
 Po V0 a V4 se dá skončit bez škody: centrum se nemění a nic se nepřepíná, dokud město nemá hotové tepny.
@@ -172,9 +176,11 @@ Po V0 a V4 se dá skončit bez škody: centrum se nemění a nic se nepřepíná
 
 **Mimo plán:** změna centra, nová města, hlasový chat, skutečné značky, pěší chůze.
 
-## 13. Otázky na Ol1na
+## 13. Odpovědi Ol1na (2026-12-31)
 
-1. Vrstvy (plné centrum, pásy kolem tepen, zbytek jako pozadí) místo 200 km² plného detailu? a) ano (doporučeno), b) plný detail všude
-2. Pilot jen Praha, další města až po tvé jízdě? a) ano (doporučeno), b) rovnou Praha a Tokio
-3. Auto na okruhu samo zrychlí na 100 km/h bez boostu? a) ano (doporučeno), b) ne, rychlost jen boostem
-4. Tuningové srazy: a) večer herního času a navíc tlačítkem (doporučeno), b) jen tlačítkem
+| # | Otázka | Odpověď | Kde v plánu |
+|---|---|---|---|
+| 1 | Vrstvy místo plného detailu všude? | **ano** | A2–A5 |
+| 2 | Pilot? | **Praha a Tokio najednou** | A8, V0–V4 |
+| 3 | Auto na okruhu samo 100 km/h? | **ano, boost až do 220** | A6, kap. 8 |
+| 4 | Kdy tuningové srazy? | **večer herního času a navíc tlačítkem** | kap. 10 |
