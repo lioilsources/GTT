@@ -56,6 +56,10 @@ func Lod(e *Env) error {
 		waterSel = fmt.Sprintf(`SELECT ST_GeomFromGeoJSON(geom::VARCHAR) AS g FROM read_json(%s, format='newline_delimited', columns={geom: 'JSON'})`,
 			duck.Quote(e.W("nature_water.jsonl")))
 	}
+	if g, w := e.farNatureSQL(); g != "" {
+		greenSel += "\n  UNION ALL " + g
+		waterSel += "\n  UNION ALL " + w
+	}
 	m := lt.BlockMergeM
 	sql := fmt.Sprintf(`
 CREATE TABLE cells AS
@@ -63,7 +67,7 @@ CREATE TABLE cells AS
   FROM range(%[2]d, %[3]d) t1(lx), range(%[4]d, %[5]d) t2(ly);
 CREATE TABLE b AS SELECT ST_MakeValid(ST_GeomFromGeoJSON(geom::VARCHAR)) AS g, h
   FROM read_json(%[6]s, format='newline_delimited', columns={h: 'DOUBLE', mh: 'DOUBLE', geom: 'JSON'}) WHERE mh < 0.5;
-CREATE TABLE bc AS SELECT *, ST_ClusterDBSCAN(g, %[7]f, 1) OVER () AS cl FROM b;
+%[14]sCREATE TABLE bc AS SELECT *, ST_ClusterDBSCAN(g, %[7]f, 1) OVER () AS cl FROM b;
 CREATE TABLE blocks AS
   SELECT ST_MakeValid(ST_Buffer(ST_MakeValid(ST_Buffer(ST_Union_Agg(g), %[8]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0)), -%[8]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0)) AS g,
          sum(h * ST_Area(g)) / sum(ST_Area(g)) AS h
@@ -89,7 +93,7 @@ COPY (
   ) ORDER BY ALL
 ) TO %[13]s (FORMAT json);
 `, tile, lx0, lx1+1, ly0, ly1+1, duck.Quote(e.W("buildings.jsonl")), 2*m, m, greenSel, waterSel,
-		pb.LodKind_LOD_BLOCK, lt.SimplifyM, duck.Quote(rowsPath))
+		pb.LodKind_LOD_BLOCK, lt.SimplifyM, duck.Quote(rowsPath), e.farBuildingsSQL())
 	if _, err := duck.Exec("lod", sql); err != nil {
 		return err
 	}

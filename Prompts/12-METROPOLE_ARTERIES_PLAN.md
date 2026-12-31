@@ -1,6 +1,6 @@
 # METROPOLE_ARTERIES_PLAN.md
 
-**Stav:** návrh nového milníku **M30 – Tepny města**. Otázky zodpovězené (kap. 13), staví se až na pokyn „implementuj“. Doplňuje plány 00–11; kde se liší, platí tento.
+**Stav:** návrh nového milníku **M30 – Tepny města**. Otázky zodpovězené (kap. 13), staví se od 2026-12-31 (stav a naměřená čísla V0: `plans/M30_TEPNY.md`). Doplňuje plány 00–11; kde se liší, platí tento.
 **Datum:** 2026-12-31
 **Pro:** kódovací model. **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Čísla označená „odhad“ nejsou změřená.
 
@@ -34,7 +34,7 @@ Hra zůstává jedna. Město má tři vrstvy a zážitek je v přechodu mezi nim
 | Silniční síť | `graph.pb` se načítá celý; mapa v telefonu, provoz, zaparkovaná auta i GPS procházejí všechny hrany | **hlavní riziko velkých map**: paměť a doba startu |
 | Velikost | Praha 30 km²: chunky 2,5 MB, síť 0,5 MB (0,9 MB rozbalená), prstenec 0,4 MB; Tokio 48 km²: 6,3 / 1,1 / 0,7 MB | asi 0,12–0,17 MB na km² plného detailu |
 | Provoz | cílová rychlost aut podle třídy: dálnice 22, rychlostní 17, hlavní 14 m/s | na tepně už dnes jede rychleji, ale jen 79 a 61 km/h |
-| Hráč | bez boostu 14 m/s (50 km/h) všude; s boostem běžná auta 90–120, supersporty do 170 km/h (výpočet z výkonu a odporu) | na okruhu by hráč bez boostu brzdil provoz |
+| Hráč | bez boostu 14 m/s (50 km/h) všude; s boostem běžná auta 90–125, supersporty nejvýš 132 km/h (změřeno; dřívější výpočet 170 byl špatně, brzdí je `speed_mps.top_default`) | na okruhu by hráč bez boostu brzdil provoz |
 | Strop rychlosti | žádný strop 70 km/h ve hře není, ani v závodech | není co rušit, chybí jen silnice |
 | Závody | uzavřené kolo nejvýš 12 km, `time_cap_s` 900 | velký okruh ani jízda z A do B se nevejdou |
 | Spolu | 24 lidí v místnosti, polohy do 400 m, srazy v celou hodinu u památky, společná fotka | základ pro srazy na okruhu |
@@ -50,7 +50,7 @@ Hra zůstává jedna. Město má tři vrstvy a zážitek je v přechodu mezi nim
 | Silniční síť v paměti | asi 7–9× dnešek | asi 2–3× dnešek |
 | Obsah | stovky km ulic bez památek a miniher | plocha roste jen tam, kde se jede |
 
-Všechno odhad úměrou z kap. 3, bez obrázků fasád. Potvrdí ho V0.
+Všechno odhad úměrou z kap. 3, bez obrázků fasád. V0 ho potvrdila: Praha 10,0 MB, Tokio 21,1 MB.
 
 ## 5. Rozhodnutí
 
@@ -89,7 +89,7 @@ Všechno odhad úměrou z kap. 3, bez obrázků fasád. Potvrdí ho V0.
 ## 8. Rychlá jízda
 
 - **Tempo podle silnice** (specs/drive.md nová verze): bez boostu dálnice 100, rychlostní 80, jinak 50 km/h. Přechod plynule na nájezdu.
-- **Boost na tepně až 220 km/h** (61 m/s) pro nejrychlejší auta; ostatní pod tím v dnešním pořadí, aby rozdíly mezi auty zůstaly. Dnes vychází nejvýš asi 170 km/h, takže se mění výkon nebo odpor na tepně, ne jen strop v tabulce aut. Platí i v závodech.
+- **Boost na tepně až 220 km/h** (61 m/s) pro nejrychlejší auta; ostatní pod tím v dnešním pořadí, aby rozdíly mezi auty zůstaly. Dnes jedou nejvýš 132 km/h, takže se mění výkon nebo odpor na tepně, ne jen strop v tabulce aut. Platí i v závodech.
 - **Ovladatelnost ve 220:** citlivost řízení klesá s rychlostí, brzdná dráha a poloměry zatáček se ověří autopilotem na obou okruzích; náraz do svodidla auto zpomalí, nevyhodí z trati. Kolize OVĚŘ na průlet: za krok simulace nesmí auto přeskočit svodidlo ani jiné auto.
 - **Spolu:** polohy se posílají do 400 m, dvě auta proti sobě ve 220 to ujedou za 3,3 s. OVĚŘ, jestli na tepně dosah zvětšit.
 - **Provoz na tepně:** rychlejší (90 a 75 km/h), řidší, drží se vpravo (vlevo podle města), levý pruh volný na předjíždění.

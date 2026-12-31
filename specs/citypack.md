@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 8** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 9** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -42,6 +42,24 @@ R = 6 371 008,8 m), v souborech decimetry `sint32`. Ploché seznamy `x0, y0, x1,
 
 - Tratě závodů (v8): `races.pb` (`Races`), viz „Tratě“. Balíček bez souboru = město bez závodů;
   klient bez podpory soubor ignoruje.
+
+- Tepny (v9, M30): `Edge.artery` = rychlá silnice s vlastním tempem (`specs/artery.md`). Balíček bez
+  pole = žádná tepna, vše jako ve v8. Viz „Tepny“.
+
+## Tepny (v9, Prompts/12 kap. 6) – prototyp V0
+Zdroj `content/cities/<město>/arteries.yaml` a `frame.geojson`. Čte je jen `citypack -arteries`, který staví
+do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteries`); vydávaný balíček se nemění.
+
+- **Rámec** (`frame`) nahradí oblast pro stažení dat, rozsah chunků a `Manifest.area`, `bounds`.
+- **Plný detail** (krok `detail`) = centrum (`area.geojson`) ∪ pás `corridor_m` na každou stranu od silnic
+  tříd `classes` a silnic jmenovaných ve `fast_names` a `link_names`, oříznuté rámcem. Zůstane jen část
+  spojená s centrem; díry menší než `min_hole_km2` se vyplní. Bod leží uvnitř, když je v lichém počtu
+  prstenců (vnější i díry).
+- **Silnice v pásu:** mimo centrum jen třídy `corridor_road_classes` a nájezdy; ostatní v balíčku nejsou.
+- **`Edge.artery`** = ponechaná hrana třídy z `classes` nebo se jménem ve `fast_names`, ne nájezd. V centru
+  jen dálnice a tunely: jeho ulice drží dnešní tempo.
+- **Pozadí:** mimo plný detail nejsou chunky, jen dlaždice `lod/` s hmotami budov, zelení a vodou
+  celého rámce.
 
 ## Tratě (v8, Prompts/10 kap. 4)
 Zdroj `content/cities/<město>/races.yaml` (`schema/races.schema.json`), pořadí v souboru je součást

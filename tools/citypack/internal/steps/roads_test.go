@@ -57,7 +57,7 @@ func testGraph() *workGraph {
 
 func TestClipToAreaMakesBorderNode(t *testing.T) {
 	area := []geo.Pt{{X: -10, Y: -10}, {X: 100, Y: -10}, {X: 100, Y: 100}, {X: -10, Y: 100}}
-	g := clipToArea(testGraph(), area)
+	g := clipToArea(testGraph(), [][]geo.Pt{area})
 	if len(g.edges) != 4 {
 		t.Fatalf("edges %d", len(g.edges))
 	}

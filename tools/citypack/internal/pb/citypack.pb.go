@@ -1181,6 +1181,7 @@ type Edge struct {
 	ZDm           []int32 `protobuf:"zigzag32,14,rep,packed,name=z_dm,json=zDm,proto3" json:"z_dm,omitempty"`
 	Stairs        bool    `protobuf:"varint,15,opt,name=stairs,proto3" json:"stairs,omitempty"`                        // steeper than terrain.max_grade allows: a wall for cars
 	MicroOnly     bool    `protobuf:"varint,16,opt,name=micro_only,json=microOnly,proto3" json:"micro_only,omitempty"` // alley narrower than flow.gap_close_m: micro vehicles only (bollards at both ends)
+	Artery        bool    `protobuf:"varint,17,opt,name=artery,proto3" json:"artery,omitempty"`                        // fast road (M30, specs/citypack.md v9): own cruise and top speed (specs/artery.md)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1323,6 +1324,13 @@ func (x *Edge) GetStairs() bool {
 func (x *Edge) GetMicroOnly() bool {
 	if x != nil {
 		return x.MicroOnly
+	}
+	return false
+}
+
+func (x *Edge) GetArtery() bool {
+	if x != nil {
+		return x.Artery
 	}
 	return false
 }
@@ -3428,7 +3436,7 @@ const file_citypack_proto_rawDesc = "" +
 	"\x01x\x18\x01 \x01(\x11R\x01x\x12\f\n" +
 	"\x01y\x18\x02 \x01(\x11R\x01y\x12\x16\n" +
 	"\x06border\x18\x03 \x01(\bR\x06border\x12\x11\n" +
-	"\x04z_dm\x18\x04 \x01(\x11R\x03zDm\"\x90\x03\n" +
+	"\x04z_dm\x18\x04 \x01(\x11R\x03zDm\"\xa8\x03\n" +
 	"\x04Edge\x12\x12\n" +
 	"\x04from\x18\x01 \x01(\rR\x04from\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\rR\x02to\x12\x16\n" +
@@ -3448,7 +3456,8 @@ const file_citypack_proto_rawDesc = "" +
 	"\x04z_dm\x18\x0e \x03(\x11R\x03zDm\x12\x16\n" +
 	"\x06stairs\x18\x0f \x01(\bR\x06stairs\x12\x1d\n" +
 	"\n" +
-	"micro_only\x18\x10 \x01(\bR\tmicroOnly\"\xc1\x02\n" +
+	"micro_only\x18\x10 \x01(\bR\tmicroOnly\x12\x16\n" +
+	"\x06artery\x18\x11 \x01(\bR\x06artery\"\xc1\x02\n" +
 	"\x05Chunk\x12\f\n" +
 	"\x01x\x18\x01 \x01(\x11R\x01x\x12\f\n" +
 	"\x01y\x18\x02 \x01(\x11R\x01y\x120\n" +

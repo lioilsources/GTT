@@ -20,6 +20,7 @@ type step struct {
 
 var pipeline = []step{
 	{"fetch", steps.Fetch},
+	{"detail", steps.Detail},
 	{"roads", steps.Roads},
 	{"widen", steps.Widen},
 	{"buildings", steps.Buildings},
@@ -55,6 +56,7 @@ func main() {
 	out := flag.String("out", "", "output directory (default build/packs/<city>)")
 	force := flag.Bool("force", false, "ignore cached step outputs (except downloads)")
 	refetch := flag.Bool("refetch", false, "re-download Overture layers")
+	arteries := flag.Bool("arteries", false, "build the wide map with city arteries (arteries.yaml, M30) into build/packs-arteries/<city>")
 	flag.Usage = usage
 	flag.Parse()
 	if flag.NArg() != 2 {
@@ -73,21 +75,31 @@ func main() {
 		}
 		return
 	}
-	if err := run(*root, *out, cmd, city, *force, *refetch); err != nil {
+	if err := run(*root, *out, cmd, city, *force, *refetch, *arteries); err != nil {
 		slog.Error("citypack failed", "err", err)
 		os.Exit(1)
 	}
 }
 
-func run(root, out, cmd, city string, force, refetch bool) error {
+func run(root, out, cmd, city string, force, refetch, arteries bool) error {
 	c, err := config.Load(filepath.Join(root, "content"), city)
 	if err != nil {
 		return err
 	}
-	if out == "" {
-		out = filepath.Join(root, "build", "packs", city)
+	packs, work := "packs", city
+	if arteries {
+		if cmd == "publish" {
+			return fmt.Errorf("publish: the arteries pack is a prototype, not released")
+		}
+		if err := c.EnableArteries(); err != nil {
+			return err
+		}
+		packs, work = "packs-arteries", city+"-arteries"
 	}
-	env, err := steps.NewEnv(c, filepath.Join(root, "run", "citypack", city), out, force)
+	if out == "" {
+		out = filepath.Join(root, "build", packs, city)
+	}
+	env, err := steps.NewEnv(c, filepath.Join(root, "run", "citypack", work), out, force)
 	if err != nil {
 		return err
 	}

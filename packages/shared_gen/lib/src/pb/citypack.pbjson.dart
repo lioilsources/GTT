@@ -396,6 +396,7 @@ const Edge$json = {
     {'1': 'z_dm', '3': 14, '4': 3, '5': 17, '10': 'zDm'},
     {'1': 'stairs', '3': 15, '4': 1, '5': 8, '10': 'stairs'},
     {'1': 'micro_only', '3': 16, '4': 1, '5': 8, '10': 'microOnly'},
+    {'1': 'artery', '3': 17, '4': 1, '5': 8, '10': 'artery'},
   ],
 };
 
@@ -408,7 +409,7 @@ final $typed_data.Uint8List edgeDescriptor = $convert.base64Decode(
     'KBFSB2xheWVyVG8SFgoGYnJpZGdlGAogASgIUgZicmlkZ2USFgoGdHVubmVsGAsgASgIUgZ0dW'
     '5uZWwSEgoEa2VwdBgMIAEoCFIEa2VwdBIXCgd3aWR0aF9tGA0gASgCUgZ3aWR0aE0SEQoEel9k'
     'bRgOIAMoEVIDekRtEhYKBnN0YWlycxgPIAEoCFIGc3RhaXJzEh0KCm1pY3JvX29ubHkYECABKA'
-    'hSCW1pY3JvT25seQ==');
+    'hSCW1pY3JvT25seRIWCgZhcnRlcnkYESABKAhSBmFydGVyeQ==');
 
 @$core.Deprecated('Use chunkDescriptor instead')
 const Chunk$json = {

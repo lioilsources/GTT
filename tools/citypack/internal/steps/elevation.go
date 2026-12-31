@@ -245,6 +245,9 @@ func Elevation(e *Env) error {
 		GradeTolM: tp.GradeTolM, GradePasses: tp.GradePasses, ZTolM: tp.ZTolM, FairPasses: tp.ProfileFairPasses,
 		CouplePasses: tp.ParallelRoads.Passes, CoupleMarginM: tp.ParallelRoads.MarginM, CoupleFootM: tp.ParallelRoads.FootM, CoupleTolM: tp.ParallelRoads.TolM, CoupleMaxM: tp.ParallelRoads.MaxM,
 	}
+	if e.C.City.Arteries != nil {
+		params.StallPasses = 200 // stacked junctions pin decks and tunnels against each other
+	}
 	decks := map[string]float64{}
 	for _, l := range e.C.Landmarks {
 		if l.DeckHeightM > 0 {
@@ -347,6 +350,10 @@ func Elevation(e *Env) error {
 		}
 		// Ends carry the node height exactly.
 		ed.ZDm[0], ed.ZDm[len(ed.ZDm)-1] = gz.Nodes[ed.From].ZDm, gz.Nodes[ed.To].ZDm
+		if res.Stairs[ei] && e.steepArtery(ed, res.EdgePts[ei], res.EdgeZ[ei]) {
+			slog.Warn("elevation: fast road over its grade, still drivable", "edge", ei, "name", g.Names[ed.Name])
+			continue
+		}
 		if res.Stairs[ei] {
 			ed.Stairs = true
 			rep.Stairs = append(rep.Stairs, fmt.Sprintf("%d %s", ei, g.Names[ed.Name]))

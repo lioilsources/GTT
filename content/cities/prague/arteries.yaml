@@ -1,0 +1,14 @@
+# City arteries (M30, Prompts/12 ch. 6). Read only by `citypack -arteries`; the shipped pack ignores it.
+frame: frame.geojson
+# Every road of these classes inside the frame is an artery and gets a corridor.
+classes: [motorway, trunk]
+# The inner ring (Městský okruh) is unfinished in the east: Kbelská and Průmyslová close it.
+fast_names: [V Holešovičkách, Povltavská, Kbelská, Průmyslová, 5. května, K Barrandovu, Strakonická, Spořilovská, Chlumecká]
+link_names: [Plzeňská, Bucharova, Nuselský most, Lahovický most]
+corridor_m: 250        # each side
+min_hole_km2: 0.5      # smaller gaps between corridors are filled with full detail
+# Roads kept inside a corridor outside the centre (plus every ramp); the rest is left out.
+corridor_road_classes: [motorway, trunk, primary, secondary]
+# Rings the autopilot laps in both directions (web/test/arteries.test.ts); via = [lon, lat], clockwise.
+rings:
+  - {id: mestsky, name: Městský okruh, via: [[14.4350, 50.1130], [14.5100, 50.1250], [14.5350, 50.0880], [14.4352, 50.0329], [14.4070, 50.0560], [14.3978, 50.0703], [14.3832, 50.0894]]}
