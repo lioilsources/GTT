@@ -287,8 +287,36 @@ void main() {
     });
   });
 
+  group('step between two ride surfaces (specs/terrain.md v8)', () {
+    test('the car takes a small step with it and only the drawn height eases', () {
+      for (final d in [1.9, -1.9]) {
+        final j = JumpState()..reset(10);
+        j.rebase(10 + d, 2.5);
+        expect(j.shownZ, closeTo(10, 1e-9));
+        j.step(10 + d, 1 / 60, 20, 0.5);
+        expect(j.airborne, isFalse);
+        expect(j.z, closeTo(10 + d, 1e-6));
+        var last = j.shownZ, most = 0.0;
+        for (var i = 0; i < 120; i++) {
+          j.ease(1 / 60, 0.3);
+          most = math.max(most, (j.shownZ - last).abs());
+          last = j.shownZ;
+        }
+        expect(most, lessThan(0.15));
+        expect(j.shownZ, closeTo(10 + d, 1e-9));
+      }
+    });
+    test('a higher step is a real drop', () {
+      final j = JumpState()..reset(10);
+      j.rebase(6, 2.5);
+      j.step(6, 1 / 60, 20, 0.5);
+      expect(j.airborne, isTrue);
+      expect(j.lift, 0);
+    });
+  });
+
   group('structure layer (specs/terrain.md v3 "Konstrukce")', () {
-    RoadEdge edge({bool bridge = true, int lf = 0, int lt = 0}) => RoadEdge(
+    RoadEdge edge({bool bridge = true, bool tunnel = false, int lf = 0, int lt = 0}) => RoadEdge(
       index: 0,
       from: 0,
       to: 1,
@@ -300,7 +328,7 @@ void main() {
       layerFrom: lf,
       layerTo: lt,
       bridge: bridge,
-      tunnel: false,
+      tunnel: tunnel,
       kept: true,
       width: 20,
       z: Float32List.fromList([0, 10]),
@@ -311,6 +339,18 @@ void main() {
       expect(structureLayer(e, 0, 2, 1, 8, 0, 0, 2.5), 0, reason: 'a car on the road under the deck');
       expect(structureLayer(e, 0, 30, 1, 8, 0, 8, 2.5), 0, reason: 'beside the deck');
       expect(structureLayer(edge(bridge: false), 0, 2, 1, 8, 0, 8, 2.5), 0, reason: 'a ground road');
+    });
+    test('a shallow tunnel holds the car between its walls (v8)', () {
+      final e = edge(bridge: false, tunnel: true);
+      bool holds(double along, double dist, {bool was = false, double car = 5}) =>
+          tunnelHolds(e, along, dist, 2, 4, was, 5, 5.5, car, 2);
+      expect(holds(3, 0), isFalse, reason: 'at the mouth');
+      expect(holds(5, 0), isTrue);
+      expect(holds(98, 0), isFalse, reason: 'entered beside the far mouth');
+      expect(holds(98, 0, was: true), isTrue, reason: 'held to the end');
+      expect(holds(50, 11), isFalse, reason: 'beside the road');
+      expect(holds(50, 0, car: 1), isFalse, reason: 'on a road under it');
+      expect(tunnelHolds(edge(), 50, 0, 2, 4, false, 5, 5.5, 5, 2), isFalse, reason: 'a bridge');
     });
     test('flat pack: the layer-0 half of a ramp only when linked', () {
       final e = edge(lt: 1);

@@ -353,14 +353,21 @@ class DriveWorld {
   }
 
   /// The car's collision layer: the tracker's, or ±1 on the layer-0 part of a bridge or ramp the
-  /// car is on (specs/terrain.md v3). [free] = a teleport: the car is on its edge.
+  /// car is on (specs/terrain.md v3), −1 between the walls of a tunnel (v8). [free] = a teleport: the car is on its edge.
   int _structureLayer({bool free = false}) {
     final h = layers.hit, l = layers.layer;
     if (h == null) return l;
     final e = h.edge, margin = tuning.layers.switchMarginM;
-    if (!terrain.enabled || e.z == null) return flatStructureLayer(e, l, h.dist, margin, free || layers.linked);
-    final ez = terrain.edgeZ(e, car.x, car.y);
-    return structureLayer(e, l, h.dist, margin, ez, terrain.terrainAt(car.x, car.y), free ? ez : jump.z, _clearM);
+    final high = terrain.enabled && e.z != null;
+    final ez = high ? terrain.edgeZ(e, car.x, car.y) : 0.0;
+    final tz = high ? terrain.terrainAt(car.x, car.y) : 0.0;
+    final z = free || !high ? ez : jump.z;
+    if (l == 0 && (free || layers.linked)) {
+      final was = !free && car.layer < 0, mouth = tuning.layers.tunnelMouthM;
+      if (tunnelHolds(e, h.t * e.length, h.dist, margin, mouth, was, ez, tz, z, _clearM)) return -1;
+    }
+    if (!high) return flatStructureLayer(e, l, h.dist, margin, free || layers.linked);
+    return structureLayer(e, l, h.dist, margin, ez, tz, z, _clearM);
   }
 
   /// Height test of the layer tracker (terrain packs): an edge at the car's height, so a car on a
@@ -391,8 +398,9 @@ class DriveWorld {
     if (!identical(surf, rideEdge) || terrain.version != _terrainVersion) {
       rideEdge = surf;
       _terrainVersion = terrain.version;
-      j.rebase(groundZ());
+      j.rebase(groundZ(), sp.stepBlendMaxM);
     }
+    j.ease(step, sp.stepBlendS);
     final was = j.airborne;
     final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel);
     if (!was && j.airborne) takeoffAt = time;
