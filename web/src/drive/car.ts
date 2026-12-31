@@ -60,6 +60,8 @@ export class Car {
   powerScale = 1;
   /** Derby damage (specs/raceworld.md "Zpomalení"): × top speed; 1 elsewhere. */
   topScale = 1;
+  /** Share of the artery numbers (specs/artery.md): 0 = city, 1 = on a fast road. */
+  arteryMix = 0;
   reversing = false;
   /** Longitudinal engine/brake acceleration of the last drive step (m/s²); 0 = no throttle. */
   accel = 0;
@@ -206,11 +208,14 @@ export class Car {
     const m = body.getMass();
     const speedF = vx * fx + vy * fy;
     const speed = Math.sqrt(vx * vx + vy * vy);
-    const topSpeed = Math.min(top, spec.top_speed) * this.topScale;
+    const am = this.arteryMix, art = t.artery;
+    const cityTop = Math.min(top, spec.top_speed);
+    const topSpeed = (cityTop + (spec.top_speed * art.topScale - cityTop) * am) * this.topScale;
     const px = this.x, py = this.y;
 
     // Steering: wheels turn at steer_speed, less lock at speed.
-    const lock = t.steerLockRad - t.steerLockDropRad * clamp(speed / Math.max(topSpeed, 1), 0, 1);
+    let lock = t.steerLockRad - t.steerLockDropRad * clamp(speed / Math.max(topSpeed, 1), 0, 1);
+    if (am > 0 && speed > 1) lock += (Math.min(lock, Math.atan((art.steerLatMps2 * 2 * this.axleOffset) / (speed * speed))) - lock) * am;
     let target = -input.steer * lock;
     const slip = this.slipAngle;
     if (speedF > t.countersteerMinMps && Math.abs(slip) > t.countersteerMinSlipRad &&
@@ -283,7 +288,7 @@ export class Car {
     body.applyForce(this.f, this.p, true);
 
     // Drag: rolling + air.
-    const drag = m * (t.dragLinear + t.dragQuadratic * speed);
+    const drag = m * (t.dragLinear + t.dragQuadratic * speed) * (1 + (art.dragScale - 1) * am);
     this.f.x = -vx * drag;
     this.f.y = -vy * drag;
     body.applyForceToCenter(this.f, true);

@@ -58,7 +58,7 @@ export function generateProps(graph: RoadGraph, cx: number, cy: number, tuning: 
   const props: Prop[] = [];
   const x0 = cx * chunkM, y0 = cy * chunkM;
   for (const e of graph.edges) {
-    if (!e.kept || !e.isGround || e.bridge) continue;
+    if (!e.kept || !e.isGround || e.bridge || e.artery) continue;
     const offset = e.width / 2 - tuning.sidewalkWidthM / 2;
     if (offset <= 0) continue;
     let along = 0;
@@ -77,8 +77,10 @@ export function generateProps(graph: RoadGraph, cx: number, cy: number, tuning: 
         for (const side of [-1, 1]) {
           if (unit() < t.skipChance) continue;
           const kind = pick();
+          const px = ax + (dx * d) / l + nx * offset * side, py = ay + (dy * d) / l + ny * offset * side;
+          if (graph.onArtery(px, py)) continue;
           props.push(
-            new Prop(kind, ax + (dx * d) / l + nx * offset * side, ay + (dy * d) / l + ny * offset * side,
+            new Prop(kind, px, py,
               t.radiusM[kind] * tuning.carScale, Math.atan2(dy, dx)),
           );
         }

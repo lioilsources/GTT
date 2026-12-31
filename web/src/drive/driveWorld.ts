@@ -232,10 +232,11 @@ export class DriveWorld {
     return new Car(this.world, this.spec, this.tuning.drive, x, y, h, this.tuning.carScale);
   }
 
-  spawn(x: number, y: number, heading: number): void {
+  /** New car at (x, y) on the nearest ground road, or with `edge` on that edge (a deck, a tunnel). */
+  spawn(x: number, y: number, heading: number, edge?: number): void {
     this.car.destroy();
     this.car = this.makeCar(x, y, heading);
-    this.layers.reset(x, y);
+    this.layers.reset(x, y, edge === undefined ? undefined : (h) => h.edge.index === edge);
     this.car.setLayer(this.structureLayer(true));
     this.lastSkid = null;
     this.flow.reset();
@@ -625,7 +626,10 @@ export class DriveWorld {
     // Slope pull along the heading for the cruise hold (specs/drive.md v2 step 2), same a_svah.
     const h = car.heading;
     const slopeF = this.terrain.enabled ? this.slopeA.x * Math.cos(h) + this.slopeA.y * Math.sin(h) : 0;
-    car.drive(this.input, 1 / this.tuning.drive.stepHz, this.tuning.speedMps.cruise * eff.speed, this.tuning.speedMps.topDefault * eff.speed, slopeF);
+    const step = 1 / this.tuning.drive.stepHz, art = this.tuning.drive.artery, city = this.tuning.speedMps.cruise;
+    const d = step / art.blendS;
+    car.arteryMix = Math.min(1, Math.max(0, car.arteryMix + (this.layers.edge?.artery ? d : -d)));
+    car.drive(this.input, step, (city + (Math.max(city, art.cruiseMps) - city) * car.arteryMix) * eff.speed, this.tuning.speedMps.topDefault * eff.speed, slopeF);
     if (!this.terrain.enabled) return;
     if (car.speed < this.tuning.drive.stopSpeedMps && car.accel === 0) return;
     const m = car.body.getMass();
