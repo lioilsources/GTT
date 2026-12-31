@@ -82,6 +82,9 @@ class Car {
   /// Top speed multiplier (a damaged car in a derby race, specs/raceworld.md "Zpomalení").
   double topScale = 1;
 
+  /// Share of the artery numbers (specs/artery.md): 0 = city, 1 = on a fast road.
+  double arteryMix = 0;
+
   /// Brake and engine multipliers of the surface under the car (specs/nature.md "Jízda"); 1 on asphalt.
   double brakeScale = 1;
   double powerScale = 1;
@@ -214,10 +217,15 @@ class Car {
     final m = body.mass;
     final speedF = v.x * fx + v.y * fy;
     final speed = v.length;
-    final topSpeed = math.min(top, spec.topSpeed) * topScale;
+    final am = arteryMix, art = t.artery;
+    final cityTop = math.min(top, spec.topSpeed);
+    final topSpeed = (cityTop + (spec.topSpeed * art.topScale - cityTop) * am) * topScale;
 
     // Steering: wheels turn at steer_speed, less lock at speed.
-    final lock = t.steerLockRad - t.steerLockDropRad * (speed / math.max(topSpeed, 1)).clamp(0.0, 1.0);
+    var lock = t.steerLockRad - t.steerLockDropRad * (speed / math.max(topSpeed, 1)).clamp(0.0, 1.0);
+    if (am > 0 && speed > 1) {
+      lock += (math.min(lock, math.atan(art.steerLatMps2 * 2 * axleOffset / (speed * speed))) - lock) * am;
+    }
     var target = -input.steer * lock;
     final slip = slipAngle;
     final d = drivetrain;
@@ -299,7 +307,7 @@ class Car {
     body.applyForce(Vector2(fx * accel * m, fy * accel * m), point: Vector2(x + fx * rearOff, y + fy * rearOff));
 
     // Drag: rolling + air.
-    final drag = m * (t.dragLinear + t.dragQuadratic * speed);
+    final drag = m * (t.dragLinear + t.dragQuadratic * speed) * (1 + (art.dragScale - 1) * am);
     body.applyForce(Vector2(-v.x * drag, -v.y * drag));
 
     // Lateral tyre impulses.

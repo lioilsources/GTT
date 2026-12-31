@@ -183,7 +183,8 @@ class NatureMeshes {
     final oy = sl > 1e-6 ? -sunY / sl * bridgeShadowOffsetM : 0.0;
     final cx0 = n.x * chunkM - 60, cy0 = n.y * chunkM - 60, cx1 = cx0 + chunkM + 120, cy1 = cy0 + chunkM + 120;
     final out = _Acc();
-    for (final e in graph.edges) {
+    for (final ei in graph.edgesIn(n.x, n.y, chunkM)) {
+      final e = graph.edges[ei];
       if (e.drawLayer <= 0) continue;
       final hw = e.width / 2 + bridgeShadowExtraM;
       for (var s = 0; s + 1 < e.pointCount; s++) {

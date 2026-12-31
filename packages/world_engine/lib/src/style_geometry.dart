@@ -185,10 +185,12 @@ double carriageHalfWidth(RoadEdge e, double sidewalkM, double laneM) => math.max
 /// split roads at every Overture connector, so a plain graph edge is often a few metres long
 /// even between junctions far apart (NYC: 11 % of junction approaches would get a crossing per
 /// single edge, 84 % per street).
-List<double> crosswalkQuads(RoadGraph g, CrosswalkParams p) {
+///
+/// [nodes] limits it to these junctions (ascending); null = all.
+List<double> crosswalkQuads(RoadGraph g, CrosswalkParams p, {List<int>? nodes}) {
   final out = <double>[];
   final line = <double>[];
-  for (var n = 0; n < g.nodeEdges.length; n++) {
+  for (final n in nodes ?? Iterable<int>.generate(g.nodeEdges.length)) {
     final ends = _groundEnds(g, n);
     if (ends.length < 3) continue;
     for (var k = 0; k < ends.length; k++) {

@@ -30,6 +30,7 @@ class RoadEdge {
     required this.width,
     this.z,
     this.stairs = false,
+    this.artery = false,
   }) {
     final n = pts.length ~/ 2;
     final c = Float64List(math.max(1, n));
@@ -68,6 +69,9 @@ class RoadEdge {
 
   /// Steeper than terrain.max_grade allows: a wall for cars (specs/terrain.md).
   final bool stairs;
+
+  /// Fast road (specs/citypack.md v9): own cruise and top speed (specs/artery.md).
+  final bool artery;
 
   /// Cumulative distance from `from` at each point (m).
   late final Float64List cum;
@@ -177,6 +181,7 @@ class RoadGraph {
             ? Float32List.fromList([for (final v in e.zDm) v / 10])
             : null,
         stairs: e.stairs,
+        artery: e.artery,
       ));
       nodeEdges[e.from].add(i);
       nodeEdges[e.to].add(i);
@@ -217,6 +222,37 @@ class RoadGraph {
       _cumLen.add(cum);
     }
   }
+
+  /// How far outside a chunk an edge still counts as its own (crossings and shadows reach past the edge).
+  static const double chunkEdgeM = 48;
+  Map<int, List<int>>? _byChunk;
+
+  /// Edges with a segment in chunk ([cx], [cy]) or within [chunkEdgeM] of it, ascending; so a chunk is
+  /// drawn and furnished without walking the whole network (Prompts/12 ch. 7).
+  List<int> edgesIn(int cx, int cy, double chunkM) => (_byChunk ??= _chunkIndex(chunkM))[City.chunkKey(cx, cy)] ?? const [];
+
+  Map<int, List<int>> _chunkIndex(double chunkM) {
+    final out = <int, List<int>>{};
+    for (final e in edges) {
+      for (var s = 0; s + 1 < e.pointCount; s++) {
+        final ax = e.pts[2 * s], ay = e.pts[2 * s + 1], bx = e.pts[2 * s + 2], by = e.pts[2 * s + 3];
+        final x0 = ((math.min(ax, bx) - chunkEdgeM) / chunkM).floor(), x1 = ((math.max(ax, bx) + chunkEdgeM) / chunkM).floor();
+        final y0 = ((math.min(ay, by) - chunkEdgeM) / chunkM).floor(), y1 = ((math.max(ay, by) + chunkEdgeM) / chunkM).floor();
+        for (var cx = x0; cx <= x1; cx++) {
+          for (var cy = y0; cy <= y1; cy++) {
+            final l = out[City.chunkKey(cx, cy)] ??= [];
+            if (l.isEmpty || l.last != e.index) l.add(e.index);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  late final bool _arteries = edges.any((e) => e.artery);
+
+  /// Whether (x, y) lies on the corridor of a fast road; false in a pack without them.
+  bool onArtery(double x, double y) => _arteries && near(x, y, 16).any((h) => h.edge.artery && h.dist <= h.edge.width / 2);
 
   /// Edges sharing a node with [edge] (including itself).
   Iterable<int> neighbours(int edge) sync* {
