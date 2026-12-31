@@ -71,8 +71,9 @@ List<ParkedCar> generateParked(
   final chunkM = tuning.chunkM.toDouble();
   final x0 = cx * chunkM, y0 = cy * chunkM;
   final segs = <(double, double, double, double, double, double)>[]; // ax, ay, dx, dy, l, width
-  for (final e in graph.edges) {
-    if (!e.kept || !e.isGround || e.bridge || !t.classes.contains(e.roadClass.value)) continue;
+  for (final ei in graph.edgesIn(cx, cy, chunkM)) {
+    final e = graph.edges[ei];
+    if (!e.kept || !e.isGround || e.bridge || e.artery || !t.classes.contains(e.roadClass.value)) continue;
     for (var s = 0; s + 1 < e.pointCount; s++) {
       final ax = e.pts[2 * s].toDouble(), ay = e.pts[2 * s + 1].toDouble();
       final bx = e.pts[2 * s + 2].toDouble(), by = e.pts[2 * s + 3].toDouble();

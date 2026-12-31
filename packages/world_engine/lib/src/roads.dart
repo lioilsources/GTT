@@ -118,20 +118,33 @@ class _Tris {
   }
 }
 
-/// Static road meshes bucketed by chunk, built once per city (and per palette switch).
+/// Static road meshes by chunk. A chunk is built when it is first drawn and the [keep] last used ones
+/// stay, so neither the start nor the memory grows with the size of the city (Prompts/12 ch. 7).
 class RoadMeshes {
-  RoadMeshes._(this._meshes);
+  RoadMeshes._(this._build);
 
-  final Map<int, Map<RoadPass, ReliefMesh>> _meshes;
+  /// Chunks kept; more than the streamer holds around the car (streaming.keep).
+  static const int keep = 96;
 
-  Map<RoadPass, ReliefMesh>? chunk(int key) => _meshes[key];
+  final Map<RoadPass, ReliefMesh> Function(int key) _build;
+  final Map<int, Map<RoadPass, ReliefMesh>> _meshes = {};
+
+  Map<RoadPass, ReliefMesh>? chunk(int key) {
+    final m = _meshes.remove(key) ?? _build(key);
+    _meshes[key] = m; // last used last
+    if (_meshes.length > keep) _disposeOf(_meshes.remove(_meshes.keys.first)!);
+    return m.isEmpty ? null : m;
+  }
+
+  static void _disposeOf(Map<RoadPass, ReliefMesh> m) {
+    for (final v in m.values) {
+      v.dispose();
+    }
+  }
 
   void dispose() {
-    for (final m in _meshes.values) {
-      for (final v in m.values) {
-        v.dispose();
-      }
-    }
+    _meshes.values.forEach(_disposeOf);
+    _meshes.clear();
   }
 
   /// [crosswalks] = zebra parameters when the city has them (`style.crosswalks`), else null.
@@ -144,17 +157,37 @@ class RoadMeshes {
     required double laneM,
     CrosswalkParams? crosswalks,
     bool relief = false,
+  }) => RoadMeshes._(
+    (key) => _buildChunk(graph, chunkM, key, sidewalkM: sidewalkM, laneM: laneM, crosswalks: crosswalks, relief: relief),
+  );
+
+  static Map<RoadPass, ReliefMesh> _buildChunk(
+    RoadGraph graph,
+    double chunkM,
+    int only, {
+    required double sidewalkM,
+    required double laneM,
+    required CrosswalkParams? crosswalks,
+    required bool relief,
   }) {
-    final acc = <int, Map<RoadPass, _Tris>>{};
-    _Tris tris(int key, RoadPass p) => (acc[key] ??= {})[p] ??= _Tris();
+    final acc = <RoadPass, _Tris>{};
+    // Pieces of the neighbours go to a bin.
+    final bin = _Tris();
+    _Tris tris(int key, RoadPass p) => key == only ? acc[p] ??= _Tris() : bin;
 
     // Within a pass later strips cover earlier ones: ground roads from the lowest up, so where they overlap
     // the upper one shows, on which the vehicles stand (specs/traffic.md v11). Kept edges with heights only.
-    final order = [for (var i = 0; i < graph.edges.length; i++) i];
+    final order = graph.edgesIn((only >> 16) - 32768, (only & 0xFFFF) - 32768, chunkM).toList();
+    if (order.isEmpty) return const {};
     if (relief) {
-      final mean = [for (final e in graph.edges) e.drawLayer == 0 && e.z != null ? e.zAt(e.length / 2) : double.negativeInfinity];
+      final mean = {
+        for (final i in order)
+          i: graph.edges[i].drawLayer == 0 && graph.edges[i].z != null
+              ? graph.edges[i].zAt(graph.edges[i].length / 2)
+              : double.negativeInfinity,
+      };
       order.sort((a, b) {
-        final c = mean[a].compareTo(mean[b]);
+        final c = mean[a]!.compareTo(mean[b]!);
         return c != 0 ? c : a - b;
       });
     }
@@ -194,7 +227,10 @@ class RoadMeshes {
       if (relief && layer >= 0 && !e.stairs) _uphillArrows(e, layer, chunkM, tris);
     }
     if (crosswalks != null) {
-      final q = crosswalkQuads(graph, crosswalks);
+      final nodes = {
+        for (final i in order) ...[graph.edges[i].from, graph.edges[i].to],
+      }.toList()..sort();
+      final q = crosswalkQuads(graph, crosswalks, nodes: nodes);
       for (var i = 0; i + 8 <= q.length; i += 8) {
         final key = _chunkKey((q[i] + q[i + 4]) / 2, (q[i + 1] + q[i + 5]) / 2, chunkM);
         final cx = (q[i] + q[i + 4]) / 2, cy = (q[i + 1] + q[i + 5]) / 2;
@@ -203,16 +239,12 @@ class RoadMeshes {
         tris(key, RoadPass.crosswalks).polygon(q, i, 4, z);
       }
     }
-    final out = <int, Map<RoadPass, ReliefMesh>>{};
-    acc.forEach((key, passes) {
-      final m = <RoadPass, ReliefMesh>{};
-      passes.forEach((p, t) {
-        final v = t.build();
-        if (v != null) m[p] = v;
-      });
-      out[key] = m;
+    final out = <RoadPass, ReliefMesh>{};
+    acc.forEach((p, t) {
+      final v = t.build();
+      if (v != null) out[p] = v;
     });
-    return RoadMeshes._(out);
+    return out;
   }
 
   static void _markings(

@@ -428,7 +428,8 @@ void addDeckSkirts(Mesh3 m, LoadedChunk c, RoadGraph graph, Palette pal) {
   final col = pal.bridgeEdge;
   const l = 0.8;
   final r = col.r * l, g = col.g * l, b = col.b * l;
-  for (final e in graph.edges) {
+  for (final ei in graph.edgesIn(c.data.x, c.data.y, cm)) {
+    final e = graph.edges[ei];
     if (e.drawLayer <= 0 || e.z == null) continue;
     final hw = e.width / 2 + 1.2; // the bridgeEdge band (roads.dart)
     for (var s = 0; s + 1 < e.pointCount; s++) {

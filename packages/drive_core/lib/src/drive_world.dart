@@ -301,14 +301,15 @@ class DriveWorld {
 
   TuningDrive get _d => tuning.drive;
 
-  void spawn(double x, double y, double heading) {
+  /// New car at (x, y) on the nearest ground road, or with [edge] on that edge (a deck, a tunnel).
+  void spawn(double x, double y, double heading, {int? edge}) {
     if (_spawned) car.destroy();
     hop
       ..air = 0
       ..t = 0;
     car = Car(world, _bodySpec, _d, x: x, y: y, heading: heading, scale: tuning.carScale)..gripScale = _gripScale;
     _spawned = true;
-    layers.reset(x, y);
+    layers.reset(x, y, onIt: edge == null ? null : (h) => h.edge.index == edge);
     car.setLayer(_structureLayer(free: true));
     _zoneMask();
     flow.reset();
@@ -443,10 +444,13 @@ class DriveWorld {
     // Slope pull along the heading for the cruise hold (specs/drive.md v2 step 2), same a_svah.
     final h = car.heading;
     final slopeF = _slopeAx * math.cos(h) + _slopeAy * math.sin(h);
+    final art = _d.artery, city = tuning.speedMps.cruise;
+    final dMix = step / art.blendS;
+    car.arteryMix = (car.arteryMix + ((layers.edge?.artery ?? false) ? dMix : -dMix)).clamp(0.0, 1.0);
     car.drive(
       input,
       step,
-      cruise: tuning.speedMps.cruise * eff.speed,
+      cruise: (city + (math.max(city, art.cruiseMps) - city) * car.arteryMix) * eff.speed,
       top: tuning.speedMps.topDefault * eff.speed,
       slopeF: slopeF,
     );

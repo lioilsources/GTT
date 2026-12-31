@@ -48,8 +48,9 @@ PropSet generateProps(RoadGraph graph, int cx, int cy, Tuning tuning) {
 
   final props = <Prop>[];
   final x0 = cx * chunkM, y0 = cy * chunkM;
-  for (final e in graph.edges) {
-    if (!e.kept || !e.isGround || e.bridge) continue;
+  for (final ei in graph.edgesIn(cx, cy, chunkM)) {
+    final e = graph.edges[ei];
+    if (!e.kept || !e.isGround || e.bridge || e.artery) continue;
     final offset = e.width / 2 - tuning.sidewalkWidthM / 2;
     if (offset <= 0) continue;
     var along = 0.0;
@@ -70,7 +71,9 @@ PropSet generateProps(RoadGraph graph, int cx, int cy, Tuning tuning) {
           final kind = pick();
           final r = t.radiusM[kind.name];
           if (r == null) throw FormatException('tuning.yaml: props.radius_m.${kind.name} missing');
-          props.add(Prop(kind, ax + dx * d / l + nx * offset * side, ay + dy * d / l + ny * offset * side,
+          final px = ax + dx * d / l + nx * offset * side, py = ay + dy * d / l + ny * offset * side;
+          if (graph.onArtery(px, py)) continue;
+          props.add(Prop(kind, px, py,
               r * tuning.carScale, math.atan2(dy, dx)));
         }
       }
