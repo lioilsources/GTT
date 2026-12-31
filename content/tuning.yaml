@@ -1220,6 +1220,11 @@ minigames:
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.
 route:
   class_cost: [12, 8, 8, 9, 10, 10, 12, 14]
+  fast:                         # the faster of the two routes (specs/artery.md v2)
+    artery_cost: 4              # instead of class_cost on a fast road: 100 against 50 km/h
+    short_cost: 10              # the shorter one: the same for every road
+    artery_mps: 26.0            # minutes shown to the driver
+    city_mps: 10.0
   reroute_m: 30.0
   reroute_s: 2.0
   arrive_m: 18.0
@@ -1282,6 +1287,7 @@ phone:
   map_spot_px: 5.0
   map_player_px: 7.0
   map_route_px: 3.0
+  map_artery_px: 2.5        # fast roads on the Map (specs/artery.md v2)
   map_zoom_max: 12.0        # controller zoom of the Map, times the whole-city scale (specs/phone.md v11)
   map_zoom_rate: 3.0        # a fully pressed trigger multiplies the scale by this per second
   map_pan_px_s: 600.0       # Map pan at full stick deflection (screen px/s)
@@ -1332,6 +1338,10 @@ traffic:
   class_speed_mps: [8.0, 22.0, 17.0, 14.0, 13.0, 11.0, 9.0, 6.0]
   car_length_m: 4.6             # before car_scale
   car_width_m: 1.9
+  artery:                       # fast roads (specs/artery.md v2)
+    speed_mps: 25.0             # 90 km/h, instead of class_speed_mps
+    lead_s: 6.0                 # new cars appear at least this long before they meet the player
+    free_lanes: 1               # lanes on the passing side traffic leaves to the player
   spawn_min_m: 150.0            # spawn ring around the player, outside the view
   spawn_max_m: 250.0
   despawn_m: 280.0

@@ -230,6 +230,8 @@
   "@distanceMi": {"placeholders":{"mi":{"type":"String"}}},
   "arrived": "You have arrived",
   "routeCancel": "Cancel route",
+  "routeFast": "Faster · {min} min",
+  "routeShort": "Shorter · {min} min",
   "pedestrianBubble": "!!",
   "phone": "Phone",
   "app_feed": "Feed",

@@ -186,6 +186,8 @@ export type MessageKey =
   | "distanceMi"
   | "arrived"
   | "routeCancel"
+  | "routeFast"
+  | "routeShort"
   | "pedestrianBubble"
   | "phone"
   | "app_feed"
@@ -2892,6 +2894,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     distanceMi: "{mi} mi",
     arrived: "Jsi v cíli",
     routeCancel: "Zrušit trasu",
+    routeFast: "Rychlejší · {min} min",
+    routeShort: "Kratší · {min} min",
     pedestrianBubble: "!!",
     phone: "Telefon",
     app_feed: "Feed",
@@ -5596,6 +5600,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     distanceMi: "{mi} mi",
     arrived: "You have arrived",
     routeCancel: "Cancel route",
+    routeFast: "Faster · {min} min",
+    routeShort: "Shorter · {min} min",
     pedestrianBubble: "!!",
     phone: "Phone",
     app_feed: "Feed",

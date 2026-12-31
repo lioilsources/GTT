@@ -999,6 +999,7 @@ abstract final class Tokens {
   static const int colorPhoneLiked = 0xFFFF5A8A;
   static const int colorPhoneMapLand = 0xFFE9E1D2;
   static const int colorPhoneMapRoad = 0xFF8D8780;
+  static const int colorPhoneMapArtery = 0xFFE2822E;
   static const int colorPhoneMapSpot = 0xFF9C9087;
   static const int colorPhoneMapGame = 0xFFF4C430;
   static const int colorPhoneMapPlayer = 0xFFFF2A2A;

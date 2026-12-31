@@ -6511,12 +6511,16 @@ class TuningMinigamesPipa {
 class TuningRoute {
   TuningRoute._(_R r)
       : classCost = r.il('class_cost'),
+        fast = TuningRouteFast._(r.sub('fast')),
         rerouteM = r.d('reroute_m'),
         rerouteS = r.d('reroute_s'),
         arriveM = r.d('arrive_m'),
         lineWidthM = r.d('line_width_m');
 
   List<int> classCost;
+
+  /// the faster of the two routes (specs/artery.md v2)
+  final TuningRouteFast fast;
 
   double rerouteM;
 
@@ -6528,10 +6532,38 @@ class TuningRoute {
 
   Map<String, Object> toJson() => {
         'class_cost': classCost,
+        'fast': fast.toJson(),
         'reroute_m': rerouteM,
         'reroute_s': rerouteS,
         'arrive_m': arriveM,
         'line_width_m': lineWidthM,
+      };
+}
+
+/// the faster of the two routes (specs/artery.md v2)
+class TuningRouteFast {
+  TuningRouteFast._(_R r)
+      : arteryCost = r.i('artery_cost'),
+        shortCost = r.i('short_cost'),
+        arteryMps = r.d('artery_mps'),
+        cityMps = r.d('city_mps');
+
+  /// instead of class_cost on a fast road: 100 against 50 km/h
+  int arteryCost;
+
+  /// the shorter one: the same for every road
+  int shortCost;
+
+  /// minutes shown to the driver
+  double arteryMps;
+
+  double cityMps;
+
+  Map<String, Object> toJson() => {
+        'artery_cost': arteryCost,
+        'short_cost': shortCost,
+        'artery_mps': arteryMps,
+        'city_mps': cityMps,
       };
 }
 
@@ -6694,6 +6726,7 @@ class TuningPhone {
         mapSpotPx = r.d('map_spot_px'),
         mapPlayerPx = r.d('map_player_px'),
         mapRoutePx = r.d('map_route_px'),
+        mapArteryPx = r.d('map_artery_px'),
         mapZoomMax = r.d('map_zoom_max'),
         mapZoomRate = r.d('map_zoom_rate'),
         mapPanPxS = r.d('map_pan_px_s');
@@ -6756,6 +6789,9 @@ class TuningPhone {
 
   double mapRoutePx;
 
+  /// fast roads on the Map (specs/artery.md v2)
+  double mapArteryPx;
+
   /// controller zoom of the Map, times the whole-city scale (specs/phone.md v11)
   double mapZoomMax;
 
@@ -6787,6 +6823,7 @@ class TuningPhone {
         'map_spot_px': mapSpotPx,
         'map_player_px': mapPlayerPx,
         'map_route_px': mapRoutePx,
+        'map_artery_px': mapArteryPx,
         'map_zoom_max': mapZoomMax,
         'map_zoom_rate': mapZoomRate,
         'map_pan_px_s': mapPanPxS,
@@ -6946,6 +6983,7 @@ class TuningTraffic {
         classSpeedMps = r.dl('class_speed_mps'),
         carLengthM = r.d('car_length_m'),
         carWidthM = r.d('car_width_m'),
+        artery = TuningTrafficArtery._(r.sub('artery')),
         spawnMinM = r.d('spawn_min_m'),
         spawnMaxM = r.d('spawn_max_m'),
         despawnM = r.d('despawn_m'),
@@ -7009,6 +7047,9 @@ class TuningTraffic {
   double carLengthM;
 
   double carWidthM;
+
+  /// fast roads (specs/artery.md v2)
+  final TuningTrafficArtery artery;
 
   /// spawn ring around the player, outside the view
   double spawnMinM;
@@ -7117,6 +7158,7 @@ class TuningTraffic {
         'class_speed_mps': classSpeedMps,
         'car_length_m': carLengthM,
         'car_width_m': carWidthM,
+        'artery': artery.toJson(),
         'spawn_min_m': spawnMinM,
         'spawn_max_m': spawnMaxM,
         'despawn_m': despawnM,
@@ -7159,6 +7201,29 @@ class TuningTraffic {
         'light_side_m': lightSideM,
         'light_radius_m': lightRadiusM,
         'light_draw_max': lightDrawMax,
+      };
+}
+
+/// fast roads (specs/artery.md v2)
+class TuningTrafficArtery {
+  TuningTrafficArtery._(_R r)
+      : speedMps = r.d('speed_mps'),
+        leadS = r.d('lead_s'),
+        freeLanes = r.i('free_lanes');
+
+  /// 90 km/h, instead of class_speed_mps
+  double speedMps;
+
+  /// new cars appear at least this long before they meet the player
+  double leadS;
+
+  /// lanes on the passing side traffic leaves to the player
+  int freeLanes;
+
+  Map<String, Object> toJson() => {
+        'speed_mps': speedMps,
+        'lead_s': leadS,
+        'free_lanes': freeLanes,
       };
 }
 

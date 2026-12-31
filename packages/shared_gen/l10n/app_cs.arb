@@ -183,6 +183,8 @@
   "distanceMi": "{mi} mi",
   "arrived": "Jsi v cíli",
   "routeCancel": "Zrušit trasu",
+  "routeFast": "Rychlejší · {min} min",
+  "routeShort": "Kratší · {min} min",
   "pedestrianBubble": "!!",
   "phone": "Telefon",
   "app_feed": "Feed",
