@@ -19,6 +19,8 @@ type NaturePiece struct {
 	Class  int // pb.WaterClass or pb.GreenClass
 	Name   string
 	Rings  [][]geo.Pt
+	// Reach: a named river of a city with arteries, its level is taken per piece (riverReachM).
+	Reach bool
 }
 
 // NatureName is one named body for labels and spots.area_name (nature_names.jsonl).
@@ -284,6 +286,7 @@ func (e *Env) LoadNaturePieces(name string) ([]NaturePiece, error) {
 		}
 		r.Name = e.C.City.DisplayName(r.Name) // city.yaml name_replace, name_block
 		p := NaturePiece{CX: r.CX, CY: r.CY, Class: r.Cls, Name: r.Name, Rings: rings(r.Geom.Coordinates)}
+		p.Reach = e.C.City.Arteries != nil && name == "nature_water.jsonl" && r.Name != "" && pb.WaterClass(r.Cls) == pb.WaterClass_WATER_RIVER
 		if len(p.Rings) > 0 {
 			out = append(out, p)
 		}

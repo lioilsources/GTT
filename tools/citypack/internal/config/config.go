@@ -723,6 +723,25 @@ type Arteries struct {
 	CorridorM           float64  `yaml:"corridor_m"`
 	MinHoleKm2          float64  `yaml:"min_hole_km2"`
 	CorridorRoadClasses []string `yaml:"corridor_road_classes"`
+	Islands             []Island `yaml:"islands"`
+	Rings               []Ring   `yaml:"rings"`
+	// LowDeckSamples: bridge samples under the hard clearance a stacked junction may keep.
+	LowDeckSamples int `yaml:"low_deck_samples"`
+}
+
+// Island is a small full-detail area by an artery: a place to go and to meet (Prompts/12 ch. 2).
+type Island struct {
+	ID      string     `yaml:"id"`
+	Name    string     `yaml:"name"`
+	At      [2]float64 `yaml:"at"` // lon, lat
+	RadiusM float64    `yaml:"radius_m"`
+}
+
+// Ring is a closed lap over arteries through its points (lon, lat, clockwise), checked both ways.
+type Ring struct {
+	ID   string       `yaml:"id"`
+	Name string       `yaml:"name"`
+	Via  [][2]float64 `yaml:"via"`
 }
 
 // EnableArteries switches the city to its frame: AreaRing (bbox, chunk range) becomes the frame
@@ -734,6 +753,16 @@ func (c *Content) EnableArteries() error {
 	}
 	if a.CorridorM <= 0 || len(a.Classes) == 0 || len(a.CorridorRoadClasses) == 0 {
 		return fmt.Errorf("arteries.yaml: classes, corridor_m and corridor_road_classes are required")
+	}
+	for _, i := range a.Islands {
+		if i.ID == "" || i.Name == "" || i.RadiusM <= 0 {
+			return fmt.Errorf("arteries.yaml: island %q needs id, name and radius_m", i.ID)
+		}
+	}
+	for _, r := range a.Rings {
+		if r.ID == "" || len(r.Via) < 3 {
+			return fmt.Errorf("arteries.yaml: ring %q needs an id and at least 3 via points", r.ID)
+		}
 	}
 	ring, err := readAreaRing(filepath.Join(c.City.Dir, a.Frame))
 	if err != nil {

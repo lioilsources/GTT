@@ -121,6 +121,7 @@ func Validate(e *Env) error {
 		fail("%d bridge/tunnel ends are not connected", loose)
 	}
 
+	e.validateArteries(g, geo.Pt{X: float64(p.Manifest.Start.X) / 10, Y: float64(p.Manifest.Start.Y) / 10}, fail)
 	// 3. A route exists from the start to every spot over kept roads, respecting one-ways.
 	startEdge, _, _ := nearestKept(g, geo.Pt{X: float64(p.Manifest.Start.X) / 10, Y: float64(p.Manifest.Start.Y) / 10})
 	if startEdge < 0 {

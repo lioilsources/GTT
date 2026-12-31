@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 9** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 10** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -46,7 +46,7 @@ R = 6 371 008,8 m), v souborech decimetry `sint32`. Ploché seznamy `x0, y0, x1,
 - Tepny (v9, M30): `Edge.artery` = rychlá silnice s vlastním tempem (`specs/artery.md`). Balíček bez
   pole = žádná tepna, vše jako ve v8. Viz „Tepny“.
 
-## Tepny (v9, Prompts/12 kap. 6) – prototyp V0
+## Tepny (v9, v10; Prompts/12 kap. 6)
 Zdroj `content/cities/<město>/arteries.yaml` a `frame.geojson`. Čte je jen `citypack -arteries`, který staví
 do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteries`); vydávaný balíček se nemění.
 
@@ -58,6 +58,15 @@ do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteri
 - **Silnice v pásu:** mimo centrum jen třídy `corridor_road_classes` a nájezdy; ostatní v balíčku nejsou.
 - **`Edge.artery`** = ponechaná hrana třídy z `classes` nebo se jménem ve `fast_names`, ne nájezd. V centru
   jen dálnice a tunely: jeho ulice drží dnešní tempo.
+- **Ostrůvky** (v10, `islands`: `id`, `name`, `at` = [lon, lat], `radius_m`): malé oblasti plného detailu se všemi
+  ulicemi u tepny, cíle cest a místa srazů.
+- **Řeky** (v10): pojmenovaná řeka nemá v rámci jednu hladinu, každý její díl bere dolní kvartil břehů do
+  1 200 m. Vltava tak v rámci Prahy klesá o 12 m jako přes jezy.
+- **Strmé stavby** (v10): most nebo tunel dálnice, kterému výšky skládané křižovatky nevyjdou do povoleného
+  sklonu, zůstává sjízdný do 20 % (6 m na 30 m); víc jsou schody.
+- **Validace** (v10): každý okruh z `rings` (`via` = [lon, lat] po směru hodin) se musí uzavřít oběma směry po
+  ponechaných hranách bez schodů, aspoň z 90 % po tepnách; na každý ostrůvek vede cesta ze startu a zpět.
+  Mostovka, která vychází z tunelu, smí být do 200 m od portálu nízko nad ulicí (jen varování).
 - **Pozadí:** mimo plný detail nejsou chunky, jen dlaždice `lod/` s hmotami budov, zelení a vodou
   celého rámce.
 
