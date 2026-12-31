@@ -83,3 +83,28 @@ describe('slope force and helpers (specs/terrain.md)', () => {
     expect(projectionScale(1000, 250)).toBeCloseTo(5, 9);
   });
 });
+
+describe('step between two ride surfaces (specs/terrain.md v8)', () => {
+  it('the car takes a small step with it and only the drawn height eases', () => {
+    for (const d of [1.9, -1.9]) {
+      const j = new JumpState();
+      j.reset(10);
+      j.rebase(10 + d, sp.stepBlendMaxM);
+      expect(j.z + j.lift).toBeCloseTo(10, 9);
+      j.step(10 + d, 1 / 60, sp.gravity, sp.suspensionTravel);
+      expect(j.airborne).toBe(false);
+      for (let i = 0; i < 120; i++) j.ease(1 / 60, sp.stepBlendS);
+      expect(j.lift).toBe(0);
+      expect(j.z).toBeCloseTo(10 + d, 6);
+    }
+  });
+
+  it('a higher step is a real drop', () => {
+    const j = new JumpState();
+    j.reset(10);
+    j.rebase(6, sp.stepBlendMaxM);
+    j.step(6, 1 / 60, sp.gravity, sp.suspensionTravel);
+    expect(j.airborne).toBe(true);
+    expect(j.lift).toBe(0);
+  });
+});

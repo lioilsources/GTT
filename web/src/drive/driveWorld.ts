@@ -14,7 +14,7 @@ import { Traffic } from '../traffic/traffic';
 import { Trams } from '../trams/trams';
 import { ZoneWorld } from './zones';
 import { JumpState, slopeAccel, TERRAIN_SPEC } from './slope';
-import { flatStructureLayer, onSurface, ridesEdge, structureLayer, type Terrain } from '../world/terrain';
+import { flatStructureLayer, onSurface, ridesEdge, structureLayer, tunnelHolds, type Terrain } from '../world/terrain';
 import { surfaceEffect, TreeContacts, WaterFall } from './nature';
 import { NatureMap, type SurfaceName, type Tree } from '../world/nature';
 import { WaterClass } from '../gen/pb/citypack_pb';
@@ -285,16 +285,24 @@ export class DriveWorld {
 
   /**
    * The car's collision layer (structureLayer / flatStructureLayer in world/terrain.ts): the
-   * tracker's, or ±1 on the layer-0 part of a bridge or ramp the car is on. `free` = a teleport:
+   * tracker's, or ±1 on the layer-0 part of a bridge or ramp the car is on, −1 between the walls of
+   * a tunnel (specs/terrain.md v8). `free` = a teleport:
    * the car is on its edge.
    */
   private structureLayer(free = false): number {
     const h = this.layers.hit, l = this.layers.layer;
     if (h === null) return l;
     const car = this.car, e = h.edge, margin = this.tuning.layers.switchMarginM;
-    if (!this.terrain.enabled || e.z === null) return flatStructureLayer(e, l, h.dist, margin, free || this.layers.linked);
-    const ez = this.terrain.edgeZ(e, car.x, car.y);
-    return structureLayer(e, l, h.dist, margin, ez, this.terrain.terrainAt(car.x, car.y), free ? ez : this.jump.z, this.clearM);
+    const high = this.terrain.enabled && e.z !== null;
+    const ez = high ? this.terrain.edgeZ(e, car.x, car.y) : 0;
+    const tz = high ? this.terrain.terrainAt(car.x, car.y) : 0;
+    const z = free || !high ? ez : this.jump.z;
+    if (l === 0 && (free || this.layers.linked)) {
+      const was = !free && car.layer < 0, mouth = this.tuning.layers.tunnelMouthM;
+      if (tunnelHolds(e, h.t * e.length, h.dist, margin, mouth, was, ez, tz, z, this.clearM)) return -1;
+    }
+    if (!high) return flatStructureLayer(e, l, h.dist, margin, free || this.layers.linked);
+    return structureLayer(e, l, h.dist, margin, ez, tz, z, this.clearM);
   }
 
   /**
@@ -334,8 +342,9 @@ export class DriveWorld {
     if (surf !== this.rideEdge || this.terrain.version !== this.terrainVersion) {
       this.rideEdge = surf;
       this.terrainVersion = this.terrain.version;
-      j.rebase(this.groundZ());
+      j.rebase(this.groundZ(), sp.stepBlendMaxM);
     }
+    j.ease(step, sp.stepBlendS);
     const was = j.airborne;
     const landing = j.step(this.groundZ(), step, sp.gravity, sp.suspensionTravel);
     if (!was && j.airborne) this.takeoffAt = this.time;

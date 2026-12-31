@@ -220,6 +220,23 @@ export function structureLayer(
 }
 
 /**
+ * Whether a tunnel edge holds the car between its walls (specs/terrain.md v8): in from `mouth`
+ * metres of its ends (a third of a short one), within the road and on its surface. Its layer
+ * is then −1 however shallow the tunnel is: the buildings over it leave the car alone and rails keep
+ * it on the road. `was` = held in the last step: it lasts to the end of the tunnel.
+ */
+export function tunnelHolds(
+  e: RoadEdge, along: number, dist: number, margin: number, mouth: number, was: boolean,
+  edgeZ: number, terrainZ: number | null, carZ: number, clear: number,
+): boolean {
+  if (!e.tunnel) return false;
+  if (e.z !== null && !onSurface(edgeZ, terrainZ, carZ, clear)) return false;
+  if (was) return dist <= e.width / 2 + margin;
+  const m = Math.min(mouth, e.length / 3);
+  return dist <= e.width / 2 && along >= m && along <= e.length - m;
+}
+
+/**
  * The car (body height carZ) is on an edge surface at edgeZ, or over it: not more than `clear`
  * below it (a car on the road under a deck is not on the deck; one flying over it will land
  * there). A surface sunk under the terrain (a tunnel mouth) needs both ways, so a car on the

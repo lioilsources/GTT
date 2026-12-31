@@ -12,7 +12,7 @@ import { chunkPath, type PackSource } from '../src/world/citypack';
 import { prepareChunk, type ChunkData } from '../src/world/chunk';
 import { City, RoadEdge, type EdgeHit } from '../src/world/model';
 import { NatureMap, type Tree } from '../src/world/nature';
-import { flatStructureLayer, onSurface, structureLayer } from '../src/world/terrain';
+import { flatStructureLayer, onSurface, structureLayer, tunnelHolds } from '../src/world/terrain';
 import { RoadClass, WaterClass } from '../src/gen/pb/citypack_pb';
 
 // Bridge hotfix (dogfooding: "nebyl jsem schopen přejet ani jeden most"): on the layer-0 half of a
@@ -67,6 +67,17 @@ describe('structure layer (pure)', () => {
     expect(structureLayer(t, 0, 3, MARGIN, 2, 10, 10, CLEAR)).toBe(0); // on the street above
     expect(onSurface(2, 10, 10, CLEAR)).toBe(false);
     expect(onSurface(30, 5, 40, CLEAR)).toBe(true);
+  });
+  it('a shallow tunnel holds the car between its walls (v8)', () => {
+    const t = edge({ tunnel: true });
+    const holds = (along: number, dist: number, was = false, car = 5): boolean => tunnelHolds(t, along, dist, MARGIN, 4, was, 5, 5.5, car, CLEAR);
+    expect(holds(3, 0)).toBe(false); // at the mouth
+    expect(holds(5, 0)).toBe(true);
+    expect(holds(98, 0)).toBe(false); // entered beside the far mouth
+    expect(holds(98, 0, true)).toBe(true); // held to the end
+    expect(holds(50, 11)).toBe(false); // beside the road
+    expect(holds(50, 0, false, 1)).toBe(false); // on a road under it
+    expect(tunnelHolds(edge({ bridge: true }), 50, 0, MARGIN, 4, false, 5, 5.5, 5, CLEAR)).toBe(false);
   });
   it('ground edges, other layers and flat packs keep the tracker layer', () => {
     expect(structureLayer(edge({}), 0, 0, MARGIN, 10, 0, 10, CLEAR)).toBe(0);

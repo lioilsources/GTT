@@ -1212,7 +1212,7 @@ export class WorldView {
     // Relief: the body at z (specs/terrain.md "Skok"); flat pack: bridges at deck_lift_m.
     const j = this.drive.jump;
     // On the ground it stands on the upper of overlapping roads, as traffic does (specs/traffic.md v11).
-    const lift = this.relief ? (j.airborne ? j.z : this.city.terrain.topZ(car.x, car.y, j.z, car.layer)) + VEHICLE_LIFT : car.layer > 0 ? this.tuning.layers.deckLiftM * car.layer : 0;
+    const lift = this.relief ? (j.airborne ? j.z : this.city.terrain.topZ(car.x, car.y, j.z, car.layer)) + j.lift + VEHICLE_LIFT : car.layer > 0 ? this.tuning.layers.deckLiftM * car.layer : 0;
     this.carRoot.position.set(car.x, lift + Z.car, car.y);
     // Babylon rotates about +Y clockwise seen from above; world headings are CCW.
     this.carRoot.rotation.y = -car.heading;
@@ -1590,7 +1590,7 @@ export class WorldView {
     this.reliefFrame = now;
     const rig = this.rig, d = this.drive;
     if (!this.relief) return;
-    const g = d.jump.z - d.jump.gap;
+    const g = d.jump.z - d.jump.gap + d.jump.lift;
     // A teleport (respawn, rescue, metro) snaps z_ref instead of gliding.
     const moved = Math.hypot(d.car.x - this.lastCarX, d.car.y - this.lastCarY) > 60;
     this.lastCarX = d.car.x;
@@ -1614,7 +1614,7 @@ export class WorldView {
 
   /** Snaps z_ref to the ground under the car (teleports). */
   snapRelief(): void {
-    this.rig.z = this.drive.jump.z - this.drive.jump.gap;
+    this.rig.z = this.drive.jump.z - this.drive.jump.gap + this.drive.jump.lift;
   }
 
   /** In a tunnel, everything but the world layer draws in group 1 (after the depth clear). */
