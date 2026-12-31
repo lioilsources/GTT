@@ -134,7 +134,46 @@ export class Navigator {
     private readonly rg: RouteGraph,
     private readonly route: TuningRoute,
     private readonly nav: TuningNav,
+    /** Costs of the shorter route in a city with fast roads (specs/artery.md v2); null = one route only. */
+    private readonly short: RouteGraph | null = null,
   ) {}
+
+  /** The route the driver wants; holds for later targets and re-plans too. */
+  mode: 'fast' | 'short' = 'fast';
+
+  private get costs(): RouteGraph {
+    return this.mode === 'short' && this.short ? this.short : this.rg;
+  }
+
+  /**
+   * Minutes of the faster and the shorter way from here to the target; null without fast roads, a
+   * target or a road there, and when both ways are the same.
+   */
+  choices(x: number, y: number, heading: number, hit: EdgeHit | null): { fast: number; short: number } | null {
+    if (!this.short || !this.target) return null;
+    const s = navStart(this.g, hit, x, y, heading, this.nav.searchM), goal = navGoal(this.g, this.target);
+    if (!s) return null;
+    const a = findRoute(this.rg, s.node, goal.node), b = findRoute(this.short, s.node, goal.node);
+    if (a.cost < 0 || b.cost < 0 || (a.edges.length === b.edges.length && a.edges.every((e, i) => e === b.edges[i]))) return null;
+    return { fast: this.minutes(a), short: this.minutes(b) };
+  }
+
+  private minutes(r: Route): number {
+    const f = this.route.fast;
+    let s = 0;
+    for (const i of r.edges) {
+      const e = this.g.edges[i]!;
+      s += e.length / (e.artery ? f.arteryMps : f.cityMps);
+    }
+    return Math.max(1, Math.ceil(s / 60));
+  }
+
+  /** Switches between the two ways and plans again from (x, y). */
+  setMode(m: 'fast' | 'short', x: number, y: number, heading: number, hit: EdgeHit | null): void {
+    if (m === this.mode) return;
+    this.mode = m;
+    if (this.target) this.plan(x, y, heading, hit);
+  }
 
   get active(): boolean {
     return this.target !== null;
@@ -175,7 +214,7 @@ export class Navigator {
     const t = this.target!;
     const s = navStart(this.g, hit, x, y, heading, this.nav.searchM);
     const goal = navGoal(this.g, t);
-    const r = s ? findRoute(this.rg, s.node, goal.node) : null;
+    const r = s ? findRoute(this.costs, s.node, goal.node) : null;
     this.setPath(s && r && r.cost >= 0 ? navPath(this.g, s, r, goal, t.parkX / 10, t.parkY / 10) : [], x, y);
   }
 

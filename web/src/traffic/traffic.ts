@@ -8,8 +8,8 @@ import { TERRAIN_SPEC } from '../drive/slope';
 import { Prng } from '../rules/prng';
 import type { City, RoadEdge, RoadGraph } from '../world/model';
 import {
-  buildSignals, canLeave, chooseNext, chooseToward, laneOffset, lanesPerDir, LIGHT_AMBER, LIGHT_GREEN, lightState,
-  signalClockMs, swerveShift, type Signals,
+  buildSignals, canLeave, chooseNext, chooseToward, laneOffset, LIGHT_AMBER, LIGHT_GREEN, lightState,
+  signalClockMs, swerveShift, trafficLanes, type Signals,
 } from './roadRules';
 
 /** What traffic needs of a parked car (specs/traffic.md step 8); hl/hw default to a traffic car. */
@@ -208,6 +208,10 @@ export class Traffic {
   /** Seconds since the switch went off. */
   private offT = 0;
 
+  /** Inner radius of the spawn ring and the direction the player moves in (specs/artery.md v2). */
+  private spawnMin = 0;
+  private spawnDir = 0;
+
   /** Removes all cars and refills around the player on the next step. */
   reset(): void {
     for (const c of this.cars) this.world.destroyBody(c.body);
@@ -235,7 +239,12 @@ export class Traffic {
     const off = !this.live_;
     if (off) this.offT += dt;
     const gone = off && this.offT >= t.offClearS;
-    const d2 = off ? t.spawnMinM * t.spawnMinM : t.despawnM * t.despawnM;
+    // A fast player meets new cars further away, and only ahead (specs/artery.md v2).
+    this.spawnMin = Math.max(t.spawnMinM, player.arteryMix * (player.speed + t.artery.speedMps) * t.artery.leadS);
+    const v = player.body.getLinearVelocity();
+    this.spawnDir = Math.atan2(v.y, v.x);
+    const gone2 = Math.max(t.despawnM, this.spawnMin + t.despawnM - t.spawnMinM);
+    const d2 = off ? t.spawnMinM * t.spawnMinM : gone2 * gone2;
     for (let i = this.cars.length - 1; i >= 0; i--) {
       const c = this.cars[i]!;
       const dx = c.x - px, dy = c.y - py;
@@ -379,12 +388,14 @@ export class Traffic {
     this.spawnTimer += dt;
     if (this.spawnTimer < t.spawnIntervalS) return;
     this.spawnTimer = 0;
-    for (let i = 0; i < t.spawnTries && this.cars.length < this.target(); i++) this.trySpawn(px, py, t.spawnMinM);
+    for (let i = 0; i < t.spawnTries && this.cars.length < this.target(); i++) this.trySpawn(px, py, this.spawnMin);
   }
 
   private trySpawn(px: number, py: number, rMin: number): boolean {
     const t = this.tuning.traffic;
-    const a = this.unit() * TWO_PI, r = rMin + this.unit() * (t.spawnMaxM - rMin);
+    const far = rMin > t.spawnMinM;
+    const a = far ? this.spawnDir + (this.unit() - 0.5) * Math.PI : this.unit() * TWO_PI;
+    const r = rMin + this.unit() * (far ? t.spawnMaxM - t.spawnMinM : t.spawnMaxM - rMin);
     const hit = this.graph.nearest(px + Math.cos(a) * r, py + Math.sin(a) * r, t.searchM, (e) => e.kept && e.length > 1);
     if (hit === null) return false;
     const e = hit.edge;
@@ -394,7 +405,7 @@ export class Traffic {
     const fwd = canLeave(e, e.from), back = canLeave(e, e.to);
     if (!fwd && !back) return false;
     const dir = fwd && back ? (this.rng.nextInt(2) === 0 ? 1 : -1) : fwd ? 1 : -1;
-    const lane = this.rng.nextInt(lanesPerDir(e, this.tuning));
+    const lane = this.rng.nextInt(trafficLanes(e, this.tuning));
     return this.addCar(e.index, dir, dir > 0 ? hit.t * e.length : (1 - hit.t) * e.length, lane) !== null;
   }
 
@@ -418,7 +429,7 @@ export class Traffic {
       filterCategoryBits: CAT_TRAFFIC,
       filterMaskBits: CAT_CAR | CAT_PARKED | CAT_FLYING,
     });
-    const ln = Math.max(0, Math.min(lane, lanesPerDir(e, this.tuning) - 1));
+    const ln = Math.max(0, Math.min(lane, trafficLanes(e, this.tuning) - 1));
     const c = new TrafficCar(this.nextId++, e, dir, Math.max(0, Math.min(s, e.length)), ln, carRng, colour, this.halfLength, this.halfWidth, body, fixture);
     c.seg = dir > 0 ? 0 : e.pointCount - 2;
     c.segStart = dir > 0 ? 0 : e.length - segLen(e, c.seg);
@@ -496,7 +507,7 @@ export class Traffic {
       c.speed = 0;
     } else {
       const gap = this.gapAhead(c, player);
-      let vmax = c.pursuing ? this.pursuitSpeed(c) : (t.classSpeedMps[c.edge.roadClass] ?? t.classSpeedMps[0]!);
+      let vmax = c.pursuing ? this.pursuitSpeed(c) : c.edge.artery ? t.artery.speedMps : (t.classSpeedMps[c.edge.roadClass] ?? t.classSpeedMps[0]!);
       // Uphill steeper than 8 % at 0.8 × speed (specs/terrain.md "Svah"; no slope force for AI).
       if (c.edge.gradeOfSeg(c.seg) * c.dir > TERRAIN_SPEC.aiUphillGrade) vmax *= TERRAIN_SPEC.aiUphillFactor;
       const free = Math.max(0, gap - t.minGapM);
@@ -517,7 +528,7 @@ export class Traffic {
       const e = this.graph.edges[next]!;
       c.edge = e;
       c.dir = e.from === node ? 1 : -1;
-      c.lane = Math.min(c.lane, lanesPerDir(e, this.tuning) - 1);
+      c.lane = Math.min(c.lane, trafficLanes(e, this.tuning) - 1);
       c.seg = c.dir > 0 ? 0 : e.pointCount - 2;
       c.segStart = c.dir > 0 ? 0 : e.length - segLen(e, c.seg);
     }

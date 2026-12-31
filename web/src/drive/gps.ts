@@ -59,12 +59,19 @@ function build(
   return g;
 }
 
-export function routeGraphFromPb(pb: Graph, classCost: readonly number[]): RouteGraph {
-  return build(
+/** [arteryCost] replaces the class cost on fast roads (specs/artery.md v2); without it they count as their class. */
+export function routeGraphFromPb(pb: Graph, classCost: readonly number[], arteryCost?: number): RouteGraph {
+  const g = build(
     pb.nodes.length,
     pb.edges.map((e) => ({ from: e.from, to: e.to, cls: e.class, oneway: e.oneway, kept: e.kept, points: e.points })),
     classCost,
   );
+  if (arteryCost !== undefined) {
+    pb.edges.forEach((e, i) => {
+      if (e.artery) g.cost[i] = polylineDm(e.points) * arteryCost;
+    });
+  }
+  return g;
 }
 
 /** Vector config form: nodes [x, y, …], edges [[from, to, class, oneway, kept(0/1), x0, y0, …]]. */

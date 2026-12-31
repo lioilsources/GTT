@@ -134,6 +134,35 @@
   height: 100%;
 }
 
+/* The faster and the shorter way over the Map (specs/artery.md v2). */
+.map-routes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.map-routes[hidden] {
+  display: none;
+}
+
+.map-route {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-phone-screen);
+  color: var(--color-ui-text);
+  font: 600 13px system-ui, sans-serif;
+}
+
+.map-route.on {
+  background: var(--color-phone-map-artery);
+  color: var(--color-phone-map-land);
+}
+
 /* Feed */
 /* Feed: a vertical ring of pages (prev / current / next), moved by transforms only (specs/phone.md v10);
    the pages are a gap apart, so the phone screen shows between two cards. */
