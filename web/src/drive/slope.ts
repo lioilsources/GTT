@@ -42,6 +42,9 @@ export function slopeAccel(gx: number, gy: number, t: TuningSlopePhysics, out: {
   return k;
 }
 
+/** Above this `lift` (m) the car on the ground cannot take off (specs/terrain.md v8). */
+const LIFT_HOLD = 0.1;
+
 /**
  * Vertical state of the player's car (specs/terrain.md "Skok"): body height z and speed vz,
  * airborne past the suspension travel. step() runs after the horizontal move of each step.
@@ -54,6 +57,8 @@ export class JumpState {
   gPrev = 0;
   /** z − g after the last step (drives the shadow). */
   gap = 0;
+  /** Drawn height above z (m): a step between two ride surfaces, easing out (specs/terrain.md v8). */
+  lift = 0;
   /** Was airborne since the last ground contact (a landing is reported at the next contact). */
   private flew = false;
 
@@ -63,13 +68,28 @@ export class JumpState {
     this.vz = 0;
     this.gPrev = g;
     this.gap = 0;
+    this.lift = 0;
     this.airborne = false;
     this.flew = false;
   }
 
-  /** On a surface change (ramp) g_prev is taken on the new surface: no false ground speed. */
-  rebase(g: number): void {
+  /**
+   * On a surface change (ramp) g_prev is taken on the new surface: no false ground speed. A car on
+   * the ground takes a step of at most `maxStep` with it, and only its drawn height eases there.
+   */
+  rebase(g: number, maxStep = 0): void {
+    const d = g - this.gPrev;
+    if (!this.airborne && Math.abs(d) <= maxStep) {
+      this.z += d;
+      this.lift -= d;
+    }
     this.gPrev = g;
+  }
+
+  /** Eases `lift` out over the time constant `blendS`. */
+  ease(dt: number, blendS: number): void {
+    this.lift *= Math.exp(-dt / blendS);
+    if (Math.abs(this.lift) < 0.005) this.lift = 0;
   }
 
   /**
@@ -80,6 +100,11 @@ export class JumpState {
     const vg = (g - this.gPrev) / dt;
     this.vz -= gravity * dt;
     this.z += this.vz * dt;
+    // Still easing from a step between surfaces: the wheels hold the ground, no kick off its edge.
+    if (Math.abs(this.lift) > LIFT_HOLD && !this.airborne) {
+      this.z = g;
+      this.vz = 0;
+    }
     let landing: number | null = null;
     if (this.z <= g) {
       if (this.flew) landing = vg - this.vz;
