@@ -1,0 +1,306 @@
+# Landmark models (specs/models.md v7 "Ruční modely").
+# No open official 3-D city model of Mexico City with a checked licence, so the landmarks are
+# hand-built from parametric low-poly shapes (`source: manual`) like Moscow, Istanbul and Rio.
+# Footprints, positions and the tiers of the Palacio de Bellas Artes, the Torre Latinoamericana, the
+# cathedral and the Monumento a la Revolución follow the OSM buildings and building parts that
+# Overture carries (ODbL, NOTICE); the rest is drawn after public dimensions on the Overture
+# footprints. No third-party 3-D models, no signs, letters, flags or emblems (R10).
+#
+# Colours (design/tokens.json color.city.mexicocity.model<Role>, by day): wall = pale marble and
+# cream limestone, stone = grey chiluca stone, copper = orange tiles and copper of the big domes,
+# gold = the gilded Victory, glass = blue-grey curtain wall, slate = dark roofs, roof = red tezontle.
+source: manual
+models:
+  catedral_metropolitana_mx:
+    # Metropolitan Cathedral (1573–1813): nave and transept on the OSM parts, two 64 m towers with
+    # their bell-shaped caps facing the Zócalo, the clock pavilion between them, the octagonal dome
+    # and lantern over the crossing; beside it the Sagrario, a Greek cross in red tezontle with its dome.
+    max_tris: 6000
+    manual:
+      origin: [-99.133100, 19.434400]
+      rot: -7.7
+      parts:
+        - id: catedral_metropolitana_mx
+          shapes:
+            - {kind: prism, from: 9240639b-6946-4a3e-a121-547869279b68, simplify: 0.8, h: 17, walls: stone, roof: slate}
+            - {kind: gable, at: [4, -4], size: [18, 124], z: 17, h: 6, ridge: 4, walls: stone, roof: slate}
+            - {kind: gable, at: [4, -1], size: [56, 17], z: 17, h: 6, ridge: 4, walls: stone, roof: slate}
+            - {kind: lathe, at: [-7.5, -38], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [-7.5, -26], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [-7.5, -14], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [-7.5, 12], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [-7.5, 24], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [-7.5, 36], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, -38], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, -26], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, -14], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, 12], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, 24], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: lathe, at: [15.5, 36], sides: 8, r: 4, z: 17, h: 3.2, profile: dome, roof: stone}
+            - {kind: prism, at: [4, -1], sides: 8, r: 9.5, rot: 22.5, z: 17, h: 17, walls: stone, roof: stone}
+            - {kind: lathe, at: [4, -1], sides: 8, r: 9.8, rot: 22.5, z: 34, h: 10, profile: dome, roof: stone}
+            - {kind: prism, at: [4, -1], sides: 8, r: 2.2, z: 43, h: 5.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [4, -1], sides: 8, r: 2.4, z: 48.5, h: 3.5, profile: dome, roof: stone}
+            - {kind: prism, at: [28.8, -60.3], size: [13.5, 14.5], h: 30, walls: stone, roof: stone}
+            - {kind: prism, at: [28.8, -60.3], size: [14.5, 15.5], z: 30, h: 1.2, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [24.2, -65.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [24.2, -55.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [33.4, -65.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [33.4, -55.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [28.8, -60.3], size: [7, 7.6], z: 31.2, h: 12.5, walls: slate, roof: slate}
+            - {kind: prism, at: [28.8, -60.3], size: [13.4, 14.2], z: 43.7, h: 1.2, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [28.8, -60.3], sides: 8, r: 5.6, rot: 22.5, z: 44.9, h: 8.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [28.8, -60.3], sides: 8, r: 6.3, rot: 22.5, z: 53.4, h: 8.6, prof: [[1, 0], [0.93, 0.18], [0.8, 0.42], [0.7, 0.62], [0.56, 0.8], [0.3, 0.94], [0, 1]], roof: stone}
+            - {kind: lathe, at: [28.8, -60.3], sides: 6, r: 1, z: 61.6, h: 2.2, profile: dome, roof: stone}
+            - {kind: prism, at: [28.8, -60.3], size: [0.5, 0.5], z: 63.6, h: 3.2, walls: stone, roof: stone}
+            - {kind: prism, at: [-20.9, -60.3], size: [13.5, 14.5], h: 30, walls: stone, roof: stone}
+            - {kind: prism, at: [-20.9, -60.3], size: [14.5, 15.5], z: 30, h: 1.2, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-25.5, -65.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-25.5, -55.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-16.3, -65.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-16.3, -55.3], size: [3.2, 3.4], z: 31.2, h: 12.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-20.9, -60.3], size: [7, 7.6], z: 31.2, h: 12.5, walls: slate, roof: slate}
+            - {kind: prism, at: [-20.9, -60.3], size: [13.4, 14.2], z: 43.7, h: 1.2, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-20.9, -60.3], sides: 8, r: 5.6, rot: 22.5, z: 44.9, h: 8.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-20.9, -60.3], sides: 8, r: 6.3, rot: 22.5, z: 53.4, h: 8.6, prof: [[1, 0], [0.93, 0.18], [0.8, 0.42], [0.7, 0.62], [0.56, 0.8], [0.3, 0.94], [0, 1]], roof: stone}
+            - {kind: lathe, at: [-20.9, -60.3], sides: 6, r: 1, z: 61.6, h: 2.2, profile: dome, roof: stone}
+            - {kind: prism, at: [-20.9, -60.3], size: [0.5, 0.5], z: 63.6, h: 3.2, walls: stone, roof: stone}
+            - {kind: gable, at: [4, -67.5], size: [17, 4.5], h: 27, across: true, ridge: 4, walls: stone, roof: stone}
+            - {kind: prism, at: [4, -66], size: [7.5, 6], z: 27, h: 8, walls: stone, roof: stone}
+            - {kind: lathe, at: [4, -66], sides: 8, r: 3.6, z: 35, h: 2.5, profile: dome, roof: stone}
+            - {kind: prism, at: [-9.5, -67], size: [8, 4], h: 23, walls: stone, roof: stone}
+            - {kind: prism, at: [17.5, -67], size: [8, 4], h: 23, walls: stone, roof: stone}
+        - id: sagrario
+          shapes:
+            - {kind: prism, from: 39aa43f7-0356-302c-bad2-fe202f7c84b0, simplify: 0.3, h: 13, walls: roof, roof: slate}
+            - {kind: prism, from: 6c1ba624-0d37-36c6-9db7-b3a0b7073fad, simplify: 0.5, h: 19, walls: roof, roof: slate}
+            - {kind: prism, from: a9fc3257-bbb4-3682-9702-c14f1d23b870, simplify: 0.5, h: 19, walls: roof, roof: slate}
+            - {kind: prism, at: [58.7, -69.04], size: [13, 4], h: 22, walls: stone, roof: stone}
+            - {kind: prism, at: [83.2, -44.54], size: [4, 13], h: 22, walls: stone, roof: stone}
+            - {kind: prism, at: [58.7, -44.54], sides: 8, r: 8, rot: 22.5, z: 19, h: 6, walls: stone, roof: stone}
+            - {kind: lathe, at: [58.7, -44.54], sides: 8, r: 8, rot: 22.5, z: 25, h: 7, profile: dome, roof: copper}
+            - {kind: prism, at: [58.7, -44.54], sides: 6, r: 1.4, z: 31.5, h: 3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [58.7, -44.54], sides: 6, r: 1.6, z: 34.5, h: 1.6, roof: copper}
+  bellas_artes_mx:
+    # Palacio de Bellas Artes (1934): the white marble block on its OSM footprint, the stepped hall
+    # and stage tower behind, the curved entrance portico to the south and the tiled main dome between
+    # its two half-height side domes (OSM building parts; 53 m with the lantern).
+    max_tris: 5000
+    manual:
+      origin: [-99.141260, 19.435470]
+      rot: -8.8
+      parts:
+        - id: bellas_artes_mx
+          shapes:
+            - {kind: prism, from: 95365607-2b77-4022-a8e5-e4b3dcf3d3d4, simplify: 0.5, h: 19, walls: wall, roof: wall}
+            - {kind: prism, from: 29a27e14-e2d5-3d42-ae9a-1bd04e2adf03, simplify: 0.5, z: 19, h: 5, walls: wall, roof: slate}
+            - {kind: prism, from: a024bd71-a4bb-3206-8e43-735a1b248934, simplify: 0.5, z: 24, h: 4, walls: wall, roof: slate}
+            - {kind: prism, from: 646b06c3-2571-3bd6-bca1-54f1e659fc83, simplify: 0.5, z: 19, h: 16, walls: wall, roof: slate}
+            - {kind: prism, from: 39ef8a0f-b86f-3dee-8adc-a45fbc687bf1, simplify: 0.5, z: 19, h: 8, walls: wall, roof: wall}
+            - {kind: prism, at: [-0.49, -23.65], size: [27, 25], z: 27, h: 6, walls: wall, roof: wall}
+            - {kind: prism, at: [-0.49, -23.65], sides: 16, r: 12.6, z: 33, h: 4, walls: wall, roof: wall}
+            - {kind: lathe, at: [-0.49, -23.65], sides: 16, r: 12.8, z: 37, h: 9, profile: dome, roof: copper}
+            - {kind: prism, at: [-0.49, -23.65], sides: 10, r: 3, z: 45, h: 3.2, walls: wall, roof: wall}
+            - {kind: lathe, at: [-0.49, -23.65], sides: 10, r: 3, z: 48.2, h: 2.4, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-0.49, -23.65], sides: 6, r: 0.9, z: 50.4, h: 2.6, roof: gold}
+            - {kind: prism, at: [-20.49, -23.65], sides: 12, r: 8, z: 27, h: 2, walls: wall, roof: wall}
+            - {kind: lathe, at: [-20.49, -23.65], sides: 12, r: 8, z: 29, h: 6.5, profile: dome, roof: copper}
+            - {kind: prism, at: [-20.49, -23.65], sides: 6, r: 1.2, z: 35, h: 2, walls: wall, roof: wall}
+            - {kind: prism, at: [19.51, -23.65], sides: 12, r: 8, z: 27, h: 2, walls: wall, roof: wall}
+            - {kind: lathe, at: [19.51, -23.65], sides: 12, r: 8, z: 29, h: 6.5, profile: dome, roof: copper}
+            - {kind: prism, at: [19.51, -23.65], sides: 6, r: 1.2, z: 35, h: 2, walls: wall, roof: wall}
+            - {kind: gable, at: [-0.23, -43.33], size: [18, 18], z: 19, h: 5, across: false, ridge: 6, walls: wall, roof: copper}
+            - {kind: prism, at: [-0.03, -50.12], sides: 12, r: 8.6, h: 20, walls: wall, roof: wall}
+            - {kind: prism, at: [-7.23, -54.72], sides: 6, r: 0.7, h: 15, walls: wall, roof: wall}
+            - {kind: prism, at: [-3.63, -55.72], sides: 6, r: 0.7, h: 15, walls: wall, roof: wall}
+            - {kind: prism, at: [-0.03, -56.72], sides: 6, r: 0.7, h: 15, walls: wall, roof: wall}
+            - {kind: prism, at: [3.57, -55.72], sides: 6, r: 0.7, h: 15, walls: wall, roof: wall}
+            - {kind: prism, at: [7.17, -54.72], sides: 6, r: 0.7, h: 15, walls: wall, roof: wall}
+            - {kind: gable, at: [35.9, -23.38], size: [5, 16], h: 21, across: true, ridge: 3.5, walls: wall, roof: copper}
+            - {kind: gable, at: [-36.11, -23.6], size: [5, 16], h: 21, across: true, ridge: 3.5, walls: wall, roof: copper}
+            - {kind: prism, at: [-22.16, -39.86], size: [8, 8], z: 19, h: 4, walls: wall, roof: wall}
+            - {kind: pyramid, at: [-22.16, -39.86], size: [8, 8], z: 23, h: 3, roof: copper}
+            - {kind: prism, at: [26.34, -39.43], size: [8, 8], z: 19, h: 4, walls: wall, roof: wall}
+            - {kind: pyramid, at: [26.34, -39.43], size: [8, 8], z: 23, h: 3, roof: copper}
+  torre_latinoamericana:
+    # Torre Latinoamericana (1956): the glass and aluminium tower on its OSM parts: podium, step,
+    # slender shaft to 160 m, the wider observation floors to 176 m, the cap and the mast at 204 m.
+    max_tris: 2000
+    manual:
+      origin: [-99.140610, 19.433870]
+      rot: -8
+      parts:
+        - id: torre_latinoamericana
+          shapes:
+            - {kind: prism, from: c0d93e9a-b5e4-41be-ab6f-85d81b9d9ede, simplify: 0.3, h: 33, walls: glass, roof: slate}
+            - {kind: prism, from: c3cf1dc7-1b8c-3f42-970e-ce246d7c107c, simplify: 0.3, z: 33, h: 21, walls: glass, roof: slate}
+            - {kind: prism, from: d65548c2-be95-308c-92db-09642f630293, simplify: 0.3, z: 54, h: 106, walls: glass, roof: slate}
+            - {kind: prism, at: [-11.76, -0.63], size: [0.8, 23.4], z: 54, h: 106, walls: wall, roof: wall}
+            - {kind: prism, at: [-4.06, -0.63], size: [0.8, 23.4], z: 54, h: 106, walls: wall, roof: wall}
+            - {kind: prism, at: [3.74, -0.63], size: [0.8, 23.4], z: 54, h: 106, walls: wall, roof: wall}
+            - {kind: prism, at: [11.44, -0.63], size: [0.8, 23.4], z: 54, h: 106, walls: wall, roof: wall}
+            - {kind: prism, at: [-0.16, -0.63], size: [25.4, 23.6], z: 105, h: 3, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-0.16, -0.63], size: [23, 21], z: 160, h: 16, walls: glass, roof: slate}
+            - {kind: prism, at: [-0.16, -0.63], size: [25.5, 23.5], z: 160, h: 2, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-0.16, -0.63], size: [25, 23], z: 168.5, h: 1.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-0.16, -0.63], size: [24, 22], z: 175, h: 1.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-0.16, -0.63], size: [11, 10], z: 176.5, h: 5.5, walls: wall, roof: slate}
+            - {kind: prism, at: [-0.16, -0.63], size: [3.4, 3.4], z: 182, h: 11, top: 0.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-0.16, -0.63], size: [1.6, 1.6], z: 193, h: 11, top: 0.25, walls: stone, roof: stone}
+  angel_independencia:
+    # Ángel de la Independencia (1910): the stepped base with its four corner pedestals, the chiluca
+    # column and capital, and the gilded winged Victory on top, 45 m in all, facing down the Paseo.
+    max_tris: 2500
+    manual:
+      origin: [-99.167670, 19.427002]
+      rot: 24.6
+      parts:
+        - id: angel_independencia
+          shapes:
+            - {kind: prism, at: [0, 0], sides: 16, r: 13, h: 0.8, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], sides: 16, r: 11, z: 0.8, h: 0.8, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], sides: 16, r: 9.2, z: 1.6, h: 0.8, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], size: [9, 9], z: 2.4, h: 2.2, walls: wall, roof: wall}
+            - {kind: prism, at: [0, 0], size: [6.6, 6.6], z: 4.6, h: 4.8, walls: wall, roof: wall}
+            - {kind: prism, at: [0, 0], size: [7.4, 7.4], z: 9.4, h: 0.8, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-5.2, -5.2], size: [2.6, 2.6], z: 2.4, h: 3.2, walls: wall, roof: wall}
+            - {kind: pyramid, at: [-5.2, -5.2], size: [1.9, 1.9], z: 5.6, h: 2.6, top: 0.35, roof: slate}
+            - {kind: prism, at: [-5.2, 5.2], size: [2.6, 2.6], z: 2.4, h: 3.2, walls: wall, roof: wall}
+            - {kind: pyramid, at: [-5.2, 5.2], size: [1.9, 1.9], z: 5.6, h: 2.6, top: 0.35, roof: slate}
+            - {kind: prism, at: [5.2, -5.2], size: [2.6, 2.6], z: 2.4, h: 3.2, walls: wall, roof: wall}
+            - {kind: pyramid, at: [5.2, -5.2], size: [1.9, 1.9], z: 5.6, h: 2.6, top: 0.35, roof: slate}
+            - {kind: prism, at: [5.2, 5.2], size: [2.6, 2.6], z: 2.4, h: 3.2, walls: wall, roof: wall}
+            - {kind: pyramid, at: [5.2, 5.2], size: [1.9, 1.9], z: 5.6, h: 2.6, top: 0.35, roof: slate}
+            - {kind: prism, at: [0, 0], sides: 12, r: 2.5, z: 10.2, h: 2.2, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], sides: 12, r: 1.9, z: 12.4, h: 20.6, top: 0.88, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], sides: 12, r: 2.05, z: 18, h: 1, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [0, 0], sides: 12, r: 2, z: 25, h: 0.7, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [0, 0], sides: 12, r: 1.7, z: 33, h: 2.2, top: 1.5, walls: stone, roof: stone}
+            - {kind: prism, at: [0, 0], size: [5, 5], z: 35.2, h: 1, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [0, 0], sides: 10, r: 1.5, z: 36.2, h: 2, top: 0.8, walls: stone, roof: stone}
+            - {kind: lathe, at: [0, 0], sides: 8, r: 1.15, z: 38.2, h: 5.6, prof: [[1, 0], [0.75, 0.35], [0.6, 0.6], [0.75, 0.8], [0.35, 0.9], [0.42, 0.95], [0, 1]], roof: gold}
+            - {kind: prism, ring: [[-0.9, -0.3], [-0.5, -0.3], [-1, -3], [-1.3, -3]], z: 41.2, h: 2.2, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, ring: [[-1, -1.6], [-0.7, -1.6], [-1.3, -3.7], [-1.6, -3.7]], z: 42.2, h: 2.6, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, ring: [[-0.9, 0.3], [-0.5, 0.3], [-1, 3], [-1.3, 3]], z: 41.2, h: 2.2, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, ring: [[-1, 1.6], [-0.7, 1.6], [-1.3, 3.7], [-1.6, 3.7]], z: 42.2, h: 2.6, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, at: [1, -0.5], size: [2, 0.45], z: 42.6, h: 0.5, walls: gold, roof: gold, bottom: true}
+  monumento_revolucion:
+    # Monumento a la Revolución (1938): four great piers of chiluca stone carrying the tallest
+    # triumphal arch in the world (18 m openings, 27 m high), the attic and the copper double dome with
+    # its lantern at 67 m (OSM building parts).
+    max_tris: 4000
+    manual:
+      origin: [-99.154620, 19.436170]
+      rot: -9.6
+      parts:
+        - id: monumento_revolucion
+          shapes:
+            - {kind: prism, from: 7714dca8-86a6-3620-ab5a-b68b69aeab28, simplify: 0.3, h: 27.2, walls: stone, roof: stone}
+            - {kind: prism, from: aa6a81fc-fc2b-3c64-9647-57c9cd3c467e, simplify: 0.3, h: 27.2, walls: stone, roof: stone}
+            - {kind: prism, from: 80bc899e-2c28-31f0-a9e2-0842d327bdc0, simplify: 0.3, h: 27.2, walls: stone, roof: stone}
+            - {kind: prism, from: cd19adf2-6d42-3a95-976e-98ded8da8cd3, simplify: 0.3, h: 27.2, walls: stone, roof: stone}
+            - {kind: prism, at: [-9.14, -13.04], size: [0.78, 7.5], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [8.68, -13.04], size: [0.78, 7.5], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-8.41, -13.04], size: [2.23, 7.5], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [7.95, -13.04], size: [2.23, 7.5], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-6.91, -13.04], size: [5.25, 7.5], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [6.45, -13.04], size: [5.25, 7.5], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, -8.75], size: [7.5, 0.78], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, 9.08], size: [7.5, 0.78], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, -8.02], size: [7.5, 2.23], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, 8.35], size: [7.5, 2.23], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, -6.51], size: [7.5, 5.25], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-13.43, 6.84], size: [7.5, 5.25], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-9.14, 13.36], size: [0.78, 7.5], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [8.68, 13.36], size: [0.78, 7.5], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-8.41, 13.36], size: [2.23, 7.5], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [7.95, 13.36], size: [2.23, 7.5], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-6.91, 13.36], size: [5.25, 7.5], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [6.45, 13.36], size: [5.25, 7.5], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, -8.75], size: [7.5, 0.78], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, 9.08], size: [7.5, 0.78], z: 20.1, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, -8.02], size: [7.5, 2.23], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, 8.35], size: [7.5, 2.23], z: 22.4, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, -6.51], size: [7.5, 5.25], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [12.97, 6.84], size: [7.5, 5.25], z: 24.7, h: 2.3, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, from: dec54cd8-fd7b-3f76-bc43-3daca19c351d, simplify: 0.3, z: 27, h: 14, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, from: 22e9796b-cfee-3b9b-b30a-cbef85a18092, simplify: 0.3, z: 41, h: 3, walls: stone, roof: stone}
+            - {kind: prism, at: [10.97, 11.36], size: [5.6, 5.6], z: 41, h: 8.5, top: 0.85, walls: stone, roof: stone}
+            - {kind: prism, at: [-11.43, 11.36], size: [5.6, 5.6], z: 41, h: 8.5, top: 0.85, walls: stone, roof: stone}
+            - {kind: prism, at: [-11.43, -11.04], size: [5.6, 5.6], z: 41, h: 8.5, top: 0.85, walls: stone, roof: stone}
+            - {kind: prism, at: [10.97, -11.04], size: [5.6, 5.6], z: 41, h: 8.5, top: 0.85, walls: stone, roof: stone}
+            - {kind: prism, at: [-0.23, 0.16], sides: 20, r: 13.4, z: 44, h: 8, walls: stone, roof: stone}
+            - {kind: prism, at: [-0.23, 0.16], sides: 20, r: 14, z: 51, h: 1, walls: copper, roof: copper, bottom: true}
+            - {kind: lathe, at: [-0.23, 0.16], sides: 20, r: 13.3, z: 52, h: 10.8, profile: dome, roof: copper}
+            - {kind: prism, at: [-0.23, 0.16], sides: 10, r: 3.4, z: 61.5, h: 3, walls: copper, roof: copper}
+            - {kind: lathe, at: [-0.23, 0.16], sides: 10, r: 3.4, z: 64.5, h: 2.5, profile: dome, roof: copper}
+  castillo_chapultepec:
+    # Chapultepec Castle (1785–1864) on its hill: the long terraced college block and the Alcázar on
+    # the cliff edge, its upper gallery round the roof garden and the round Caballero Alto tower in the
+    # middle of it, on the Overture footprint.
+    max_tris: 5000
+    manual:
+      origin: [-99.181870, 19.420490]
+      rot: 20.5
+      parts:
+        - id: castillo_chapultepec
+          shapes:
+            - {kind: prism, from: 7fdef336-ec74-4030-aef8-4e194da72ee1, simplify: 0.5, h: 11, walls: wall, roof: stone}
+            - {kind: prism, at: [59.05, 10.33], size: [48, 6], z: 11, h: 5.5, walls: wall, roof: stone}
+            - {kind: prism, at: [59.05, -25.67], size: [34, 6], z: 11, h: 5.5, walls: wall, roof: stone}
+            - {kind: prism, at: [37.55, -7.67], size: [6, 42], z: 11, h: 5.5, walls: wall, roof: stone}
+            - {kind: prism, at: [80.55, -7.67], size: [6, 42], z: 11, h: 5.5, walls: wall, roof: stone}
+            - {kind: prism, at: [59.05, -7.67], sides: 14, r: 5.2, z: 11, h: 13, walls: wall, roof: stone}
+            - {kind: prism, at: [59.05, -7.67], sides: 14, r: 5.9, z: 23, h: 1, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [59.05, -7.67], sides: 10, r: 3.2, z: 24, h: 4, walls: wall, roof: stone}
+            - {kind: prism, at: [59.05, -7.67], sides: 6, r: 0.25, z: 28, h: 7, walls: stone, roof: stone}
+            - {kind: prism, at: [37.55, -25.67], sides: 8, r: 3.6, z: 11, h: 8, walls: wall, roof: stone}
+            - {kind: prism, at: [37.55, 10.33], sides: 8, r: 3.6, z: 11, h: 8, walls: wall, roof: stone}
+            - {kind: prism, at: [80.55, -25.67], sides: 8, r: 3.6, z: 11, h: 8, walls: wall, roof: stone}
+            - {kind: prism, at: [80.55, 10.33], sides: 8, r: 3.6, z: 11, h: 8, walls: wall, roof: stone}
+            - {kind: prism, at: [-39.1, 0.94], size: [66, 18], z: 11, h: 5, walls: wall, roof: stone}
+            - {kind: prism, at: [-71.1, 0.94], sides: 8, r: 4, z: 11, h: 9, walls: wall, roof: stone}
+            - {kind: prism, at: [-7.1, 0.94], sides: 8, r: 4, z: 11, h: 9, walls: wall, roof: stone}
+  museo_antropologia:
+    # National Museum of Anthropology (1964): the long low halls round the patio and the Paraguas, the
+    # 84 by 54 m roof over the patio that stands on a single carved column.
+    max_tris: 2000
+    manual:
+      origin: [-99.186840, 19.426080]
+      rot: -9.1
+      parts:
+        - id: museo_antropologia
+          shapes:
+            - {kind: prism, from: 903f8df0-0a0c-4612-84f6-d9f7c6fbbf73, simplify: 0.5, h: 11, walls: wall, roof: slate}
+            - {kind: prism, from: 903f8df0-0a0c-4612-84f6-d9f7c6fbbf73, simplify: 0.5, scale: 0.98, z: 11, h: 1.2, walls: stone, roof: slate}
+        - id: paraguas
+          shapes:
+            - {kind: prism, at: [76.32, 2.81], sides: 12, r: 2.6, h: 15, walls: copper, roof: copper}
+            - {kind: prism, at: [76.32, 2.81], sides: 12, r: 2.6, z: 11.5, h: 3.5, top: 2.2, walls: copper, roof: copper}
+            - {kind: prism, from: 85c6798f-c0e8-4c7f-a74c-c9991023cf7a, simplify: 0.5, z: 15, h: 3.2, walls: wall, roof: slate, bottom: true}
+            - {kind: pyramid, from: 85c6798f-c0e8-4c7f-a74c-c9991023cf7a, simplify: 0.5, z: 18.2, h: 1.6, top: 0.55, roof: slate}
+            - {kind: prism, at: [76.32, 2.81], sides: 8, r: 1.2, z: 18.2, h: 5, walls: copper, roof: copper}
+  palacio_postal:
+    # Palacio Postal (1907): the cream stone palazzo on its Overture footprint with the arcaded top
+    # loggia, the lace cresting and the chamfered corner tower towards Bellas Artes.
+    max_tris: 2000
+    manual:
+      origin: [-99.140290, 19.435630]
+      rot: -9.3
+      parts:
+        - id: palacio_postal
+          shapes:
+            - {kind: prism, from: a94d3047-2c3d-4cfc-b8a9-cf6f45235007, simplify: 0.5, h: 20, walls: wall, roof: slate}
+            - {kind: prism, from: a94d3047-2c3d-4cfc-b8a9-cf6f45235007, simplify: 0.5, scale: 1.02, z: 15.5, h: 0.8, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, from: a94d3047-2c3d-4cfc-b8a9-cf6f45235007, simplify: 0.5, scale: 1.03, z: 20, h: 1, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, from: a94d3047-2c3d-4cfc-b8a9-cf6f45235007, simplify: 0.5, scale: 0.95, z: 21, h: 4, walls: wall, roof: slate}
+            - {kind: prism, at: [-17.57, -33.78], sides: 8, r: 6.2, rot: 22.5, h: 27, walls: wall, roof: stone}
+            - {kind: prism, at: [-17.57, -33.78], sides: 8, r: 6.8, rot: 22.5, z: 26.5, h: 1, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-17.57, -33.78], sides: 8, r: 4, rot: 22.5, z: 27.5, h: 3, walls: wall, roof: wall}
+            - {kind: pyramid, at: [-17.57, -33.78], sides: 8, r: 4.6, rot: 22.5, z: 30.5, h: 3.5, roof: copper}
+            - {kind: prism, at: [17.74, -34.08], size: [7, 7], z: 20, h: 7, walls: wall, roof: stone}
+            - {kind: pyramid, at: [17.74, -34.08], size: [7.6, 7.6], z: 27, h: 2, roof: copper}
+            - {kind: prism, at: [17.89, 34.34], size: [7, 7], z: 20, h: 7, walls: wall, roof: stone}
+            - {kind: pyramid, at: [17.89, 34.34], size: [7.6, 7.6], z: 27, h: 2, roof: copper}
+            - {kind: prism, at: [-19.63, 33.26], size: [7, 7], z: 20, h: 7, walls: wall, roof: stone}
+            - {kind: pyramid, at: [-19.63, 33.26], size: [7.6, 7.6], z: 27, h: 2, roof: copper}
