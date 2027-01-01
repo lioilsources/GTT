@@ -1,11 +1,12 @@
 # Builds the wide maps (citypack -arteries, docs/citypack.md "Tepny") of many cities at once and drives
-# a tour through each of them. Started by a push to the branch that changes this file; nothing is published.
+# a tour through each of them. Started by hand; nothing is published (docs/citypack.md "Tepny").
 name: arteries-packs
 on:
   workflow_dispatch:
-  push:
-    branches: [shared/m30-cities]
-    paths: [.github/workflows/arteries-packs.yml]
+    inputs:
+      cities:
+        description: 'JSON list of cities'
+        default: '["hongkong", "istanbul", "tehran", "rio", "paris"]'
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,7 @@ jobs:
       matrix:
         # all: jakarta nyc miami rio buenosaires istanbul hongkong havana paris rome berlin london tehran
         # sydney moscow. Not here: cairo mumbai mexicocity bangkok seoul (the GHSL server refuses the runners).
-        city: [hongkong, istanbul, tehran, rio, paris]
+        city: ${{ fromJSON(inputs.cities) }}
     env:
       CITY: ${{ matrix.city }}
       GH_TOKEN: ${{ github.token }}
