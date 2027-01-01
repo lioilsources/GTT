@@ -10,11 +10,11 @@
   "fuente_cibeles": 3111,
   "glorieta_insurgentes": 3112,
   "la_profesa": 3111,
-  "lago_chapultepec": 3111,
-  "mercado_san_juan": 3111,
+  "lago_chapultepec": 3112,
+  "mercado_san_juan": 3112,
   "monumento_cuauhtemoc": 3112,
   "monumento_revolucion": 3112,
-  "museo_antropologia": 3111,
+  "museo_antropologia": 3112,
   "museo_franz_mayer": 3111,
   "palacio_iturbide": 3111,
   "palacio_postal": 3112,
@@ -23,10 +23,10 @@
   "plaza_rio_de_janeiro": 3111,
   "san_ildefonso": 3111,
   "templo_mayor": 3112,
-  "torre_latinoamericana": 3111,
+  "torre_latinoamericana": 3112,
   "zocalo_mx": 3111
  },
- "_fix": {"postcards/lago_chapultepec": [[408, 84, 444, 117, "row"]]},
+ "_fix": {},
  "_crop": {},
  "_autocrop": true
 }

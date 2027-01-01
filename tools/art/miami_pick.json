@@ -1,0 +1,63 @@
+{
+ "postcards": {
+  "arsht_center": 3211,
+  "bass_museum": 3211,
+  "bayfront_park": 3211,
+  "brickell_key": 3211,
+  "collins_park": 3211,
+  "design_district": 3211,
+  "domino_park": 3211,
+  "espanola_way": 3211,
+  "flamingo_park": 3211,
+  "freedom_tower": 3212,
+  "frost_science": 3211,
+  "gesu_church": 3211,
+  "lincoln_road": 3211,
+  "lummus_lifeguard_towers": 3211,
+  "macarthur_causeway": 3211,
+  "miami_river": 3211,
+  "miami_tower": 3211,
+  "ocean_drive_deco": 3211,
+  "olympia_theater": 3211,
+  "perez_art_museum": 3211,
+  "south_pointe_pier": 3211,
+  "tower_theater_miami": 3211,
+  "venetian_causeway": 3211,
+  "watson_island": 3211,
+  "wynwood_murals": 3211
+ },
+ "_fix": {
+  "postcards/miami_river": [
+   [
+    334,
+    194,
+    422,
+    284,
+    "row"
+   ],
+   [
+    614,
+    156,
+    692,
+    266,
+    "row"
+   ],
+   [
+    616,
+    266,
+    631,
+    283,
+    "row"
+   ],
+   [
+    446,
+    283,
+    506,
+    348,
+    "row"
+   ]
+  ]
+ },
+ "_crop": {},
+ "_autocrop": true
+}

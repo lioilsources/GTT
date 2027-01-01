@@ -163,7 +163,7 @@ CITY = {
                          "carried by one single carved bronze column with a ring of falling water around it, long "
                          "low modern stone wings and a reed pond",
    "lago_chapultepec": "the lake in Chapultepec park, calm green water with small colourful rowing boats and pedal "
-                       "boats, adult couples rowing, ahuehuete trees around and a castle on a hill behind",
+                       "boats, adult couples rowing, dense green trees around and a pale castle on a green forested hill behind",
    "plaza_garibaldi": "Plaza Garibaldi at dusk, a paved square with arcades and colourful low buildings with warm "
                       "windows, a group of adult mariachi musicians in elegant dark charro suits playing violins, "
                       "guitar and trumpet",
@@ -176,7 +176,7 @@ CITY = {
                         "garden plaza, a carved stone portal, a fountain and a leaning church tower beside it",
    "la_profesa": "La Profesa church, a baroque church of dark red tezontle with a richly carved grey stone portal set "
                  "on a street corner, a short bell tower and a tiled dome",
-   "mercado_san_juan": "the San Juan market hall inside, long aisles of market stalls with pyramids of mangoes, "
+   "mercado_san_juan": "the inside of a covered market hall with a steel truss roof and skylights, aisles of stalls with pyramids of mangoes, "
                        "papayas, dragon fruit, avocados, chillies and flowers, plain coloured awnings, adult vendors "
                        "in aprons",
    "parque_mexico": "Parque Mexico in the Condesa, an art deco open-air theatre with a pergola and tall pillars, a "
@@ -253,9 +253,9 @@ CITY = {
                         "octagonal lamp posts linking green islands with villas and palms over a turquoise bay",
    "watson_island": "Watson Island in Biscayne Bay, a green island with palms and a marina of white sailing boats and "
                     "yachts, a small white seaplane on the water, skyline behind",
-   "freedom_tower": "the Freedom Tower in Miami, a 1920s Mediterranean revival tower of pale yellow stucco with a "
-                    "wide base building and a slender square tower with a tiered ornate cupola on top, inspired by "
-                    "a Spanish cathedral bell tower, palms",
+   "freedom_tower": "a tall seventeen-storey 1920s office tower of pale yellow stucco with many rows of small windows, a "
+                    "wide three-storey base building with arched windows, and on top of the square shaft a slender "
+                    "ornate three-tiered Spanish baroque lantern with a small round dome, palms in front",
    "bayfront_park": "Bayfront Park, a waterfront park with curved paths, a white spiral sculpture tower, palms, a "
                     "round fountain and an open lawn by the turquoise bay with downtown glass towers",
    "perez_art_museum": "the Perez Art Museum, a modern low concrete and glass museum on a raised platform under a wide "
@@ -273,7 +273,7 @@ CITY = {
                    "sharp geometric setbacks and an old slim octagonal art deco tower in front, a plaza with palms",
    "brickell_key": "a small round green island with a cluster of tall white residential towers, a palm-lined "
                    "waterfront walk and a short bridge, surrounded by the turquoise bay",
-   "miami_river": "the Miami River between tall glass towers, an open bascule bridge with raised white leaves, a small "
+   "miami_river": "the Miami River between tall glass towers, an open drawbridge with two raised white road decks, a small "
                   "tugboat and sailing boats, a palm-lined river walk",
    "domino_park": "a small open-air park pavilion with a red tile roof, elderly adult men and women "
                   "in light shirts and straw hats playing dominoes at small tables, colourful plain mosaic paving, "
