@@ -237,6 +237,23 @@ export function tunnelHolds(
 }
 
 /**
+ * The height of a road under the car changed by `dz` over `moved` m: too steep for a road, so its axis projection
+ * jumped (2 cm of slack for a car nearly standing).
+ */
+export function axisJumps(dz: number, moved: number, maxGrade: number): boolean {
+  return Math.abs(dz) > moved * maxGrade + 0.02;
+}
+
+/**
+ * A ground road `dz` above the terrain (negative = under it) is a surface of its own (specs/terrain.md v10). It is
+ * drawn at its own height, so the car follows it from `follow` m up, and once on it (`on`) until half of that. Under
+ * the terrain only from `clear`: a higher road drawn over this one holds the car till then.
+ */
+export function leavesTerrain(dz: number, on: boolean, follow: number, clear: number): boolean {
+  return dz > (on ? follow / 2 : follow) || dz < -clear;
+}
+
+/**
  * The car (body height carZ) is on an edge surface at edgeZ, or over it: not more than `clear`
  * below it (a car on the road under a deck is not on the deck; one flying over it will land
  * there). A surface sunk under the terrain (a tunnel mouth) needs both ways, so a car on the

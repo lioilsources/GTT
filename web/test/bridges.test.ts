@@ -12,7 +12,7 @@ import { chunkPath, type PackSource } from '../src/world/citypack';
 import { prepareChunk, type ChunkData } from '../src/world/chunk';
 import { City, RoadEdge, type EdgeHit } from '../src/world/model';
 import { NatureMap, type Tree } from '../src/world/nature';
-import { flatStructureLayer, onSurface, structureLayer, tunnelHolds } from '../src/world/terrain';
+import { axisJumps, flatStructureLayer, leavesTerrain, onSurface, structureLayer, tunnelHolds } from '../src/world/terrain';
 import { RoadClass, WaterClass } from '../src/gen/pb/citypack_pb';
 
 // Bridge hotfix (dogfooding: "nebyl jsem schopen přejet ani jeden most"): on the layer-0 half of a
@@ -78,6 +78,16 @@ describe('structure layer (pure)', () => {
     expect(holds(50, 11)).toBe(false); // beside the road
     expect(holds(50, 0, false, 1)).toBe(false); // on a road under it
     expect(tunnelHolds(edge({ bridge: true }), 50, 0, MARGIN, 4, false, 5, 5.5, 5, CLEAR)).toBe(false);
+  });
+  it('a ground road above the terrain carries the car from half a metre, one under it from the clearance (v10)', () => {
+    const rides = (dz: number, on = false): boolean => leavesTerrain(dz, on, 0.5, CLEAR);
+    expect([rides(0.4), rides(0.6), rides(1.9)]).toEqual([false, true, true]);
+    expect([rides(0.3, true), rides(0.2, true)]).toEqual([true, false]); // no flicker at the limit
+    expect([rides(-CLEAR + 0.1), rides(-CLEAR - 0.1)]).toEqual([false, true]);
+  });
+  it('a road height moving faster than a road can climb is a jump of the projection (v10)', () => {
+    expect(axisJumps(0.05, 0.25, 0.5)).toBe(false); // 20 % at 15 m/s
+    expect([axisJumps(0.2, 0.25, 0.5), axisJumps(-3, 0.25, 0.5)]).toEqual([true, true]);
   });
   it('ground edges, other layers and flat packs keep the tracker layer', () => {
     expect(structureLayer(edge({}), 0, 0, MARGIN, 10, 0, 10, CLEAR)).toBe(0);
