@@ -43,10 +43,10 @@ packs:
         sha256: cbafce47427c8064eb5ec9b987d913ca5be27eb272c1e899100f4236580ed592
         overture_release: 2026-11-18.0
     jakarta:
-        version: 58f80a3011be
-        tag: pack-jakarta-58f80a3011be
-        asset: jakarta-58f80a3011be.tar.gz
-        sha256: 58f80a3011bea1937bee3fc71bf236cd1b106140199d55e883a135fe4e525648
+        version: d1008eff35e8
+        tag: pack-jakarta-d1008eff35e8
+        asset: jakarta-d1008eff35e8.tar.gz
+        sha256: d1008eff35e8cf0c4532dcfc2a111ea41158e50c5286b709ac0ebc312888b155
         overture_release: 2026-11-18.0
     london:
         version: dd5ceb306244
