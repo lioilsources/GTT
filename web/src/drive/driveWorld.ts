@@ -354,7 +354,7 @@ export class DriveWorld {
     }
     j.ease(step, sp.stepBlendS);
     const was = j.airborne;
-    const landing = j.step(this.groundZ(), step, sp.gravity, sp.suspensionTravel);
+    const landing = j.step(this.groundZ(), step, sp.gravity, sp.suspensionTravel, surf?.artery ?? false);
     if (!was && j.airborne) this.takeoffAt = this.time;
     if (landing !== null) {
       this.lastLanding = landing;
