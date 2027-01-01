@@ -1,0 +1,32 @@
+{
+ "postcards": {
+  "alameda_central": 3111,
+  "angel_independencia": 3112,
+  "bellas_artes_mx": 3111,
+  "casa_azulejos": 3111,
+  "castillo_chapultepec": 3111,
+  "catedral_metropolitana_mx": 3111,
+  "diana_cazadora": 3111,
+  "fuente_cibeles": 3111,
+  "glorieta_insurgentes": 3112,
+  "la_profesa": 3111,
+  "lago_chapultepec": 3111,
+  "mercado_san_juan": 3111,
+  "monumento_cuauhtemoc": 3112,
+  "monumento_revolucion": 3112,
+  "museo_antropologia": 3111,
+  "museo_franz_mayer": 3111,
+  "palacio_iturbide": 3111,
+  "palacio_postal": 3112,
+  "parque_mexico": 3111,
+  "plaza_garibaldi": 3112,
+  "plaza_rio_de_janeiro": 3111,
+  "san_ildefonso": 3111,
+  "templo_mayor": 3112,
+  "torre_latinoamericana": 3111,
+  "zocalo_mx": 3111
+ },
+ "_fix": {"postcards/lago_chapultepec": [[408, 84, 444, 117, "row"]]},
+ "_crop": {},
+ "_autocrop": true
+}

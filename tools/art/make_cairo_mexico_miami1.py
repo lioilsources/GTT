@@ -125,9 +125,9 @@ CITY = {
                           "red and Nile green",
   }},
  "mexicocity": {
-  "seed": 3111, "light": "bright clear high-altitude afternoon sun, blue sky", "neg": ", sombrero caricature, cactus, skull, car, taxi, pigeon swarm, red white and green stripes",
-  "pal": ("strictly limited palette: red-brown volcanic tezontle stone, grey cantera stone, vivid rosa mexicano "
-          "pink, yellow and ochre walls, marigold orange, lake green, dark green"),
+  "seed": 3111, "light": "bright clear high-altitude afternoon sun, blue sky", "neg": ", sombrero caricature, cactus, skull, car, taxi, pigeon swarm, red white and green stripes, lava, volcano, canal, gondola, greek helmet, roman armour",
+  "pal": ("strictly limited palette: dark red-brown stone, pale grey stone, ochre and cream walls, "
+          "marigold orange, vivid pink only for small accents, lake green, dark green"),
   "postcards": {
    "zocalo_mx": "the Zocalo in Mexico City, a vast open paved stone square, empty and wide, with a long arcaded "
                 "red-brown stone building on one side and the towers of a baroque cathedral at the back, small adult "
@@ -143,8 +143,9 @@ CITY = {
    "torre_latinoamericana": "the Torre Latinoamericana, a tall slender 1950s glass and aluminium skyscraper with "
                             "stepped setbacks in blue-grey panels and a tall antenna spire, towering over low "
                             "colonial buildings",
-   "palacio_postal": "the Palacio Postal, an ornate palace of creamy pale stone on a street corner with Venetian "
-                     "gothic pointed arches, carved window tracery, iron lamps and a small corner clockless turret",
+   "palacio_postal": "the Palacio Postal, an ornate palace of creamy pale stone on a paved city street corner with a "
+                     "chamfered entrance, rows of pointed arch windows with carved stone tracery, a low top gallery "
+                     "and iron lamps",
    "casa_azulejos": "the Casa de los Azulejos, an eighteenth century palace whose whole facade is covered with blue "
                     "and white geometric tiles, carved stone window frames, black iron balconies and a wavy parapet",
    "alameda_central": "Alameda Central park, straight paths of pale stone between tall shady trees and blooming "
@@ -153,8 +154,8 @@ CITY = {
    "angel_independencia": "a very tall slender stone column on a round stepped base in the middle of a broad avenue, "
                           "crowned by a golden winged figure in a long draped robe holding a laurel wreath, "
                           "glass towers in the distance",
-   "monumento_revolucion": "the Monumento a la Revolucion, a colossal square art deco triumphal arch of dark volcanic "
-                           "and grey stone open on four sides under a huge ribbed copper dome, a wide plaza with "
+   "monumento_revolucion": "the Monumento a la Revolucion, a colossal square art deco triumphal arch of dark grey and "
+                           "brown stone open on four sides under a huge ribbed copper dome, a wide plaza with "
                            "low water jets",
    "castillo_chapultepec": "Chapultepec Castle, a pale neoclassical castle with terraces, arcades and a round tower "
                            "on top of a steep hill covered by dense green forest",
@@ -187,12 +188,13 @@ CITY = {
                      "in a chariot drawn by two lions, arching water jets, a leafy roundabout",
    "diana_cazadora": "a big round fountain on a broad tree-lined avenue with many water jets and in the centre a "
                      "bronze statue of a huntress in a short tunic aiming a bow at the sky, glass towers behind",
-   "monumento_cuauhtemoc": "a monument on a broad avenue, a stepped grey stone pedestal with Aztec-style geometric "
-                           "reliefs and a bronze statue of a standing warrior in a cloak and feather headdress with "
-                           "a raised spear, jacaranda trees",
-   "glorieta_insurgentes": "the Glorieta de Insurgentes seen from above at an angle, a large sunken round pedestrian "
-                           "plaza with a low round metro station building in the middle, decorated by plain geometric "
-                           "stone relief, ringed by a road and apartment blocks",
+   "monumento_cuauhtemoc": "a monument on a broad tree-lined avenue, a tall grey stone pedestal with Mesoamerican "
+                           "geometric step-fret reliefs and small columns, on top a bronze statue of an Aztec ruler "
+                           "with a fan-shaped crown of long quetzal feathers and a long cloak, holding a raised spear, "
+                           "blooming violet jacaranda trees",
+   "glorieta_insurgentes": "a large sunken round paved pedestrian plaza with a low round stone metro pavilion with "
+                           "geometric relief in the middle, trees in planters, adult people walking, a ring of "
+                           "city apartment blocks around it",
   },
   "photos": {
    "photo_zocalo_catedral": "a big grey baroque cathedral with two bell towers across a vast empty paved square",
