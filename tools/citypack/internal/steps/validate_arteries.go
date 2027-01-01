@@ -14,6 +14,7 @@ const (
 	ringViaM     = 120.0 // an artery this near a via point serves it
 	ringStreetX  = 8.0   // cost of a metre off the arteries on a lap
 	ringArteryLo = 0.9   // least share of a lap on arteries
+	islandSpotM  = 350.0 // its parking, on a road reached from the start, at most this far
 	islandRoadM  = 150.0 // a kept road this near the island's point
 )
 

@@ -96,11 +96,24 @@ func Spots(e *Env) error {
 	}
 	// Islands of a city with arteries go last: Spolu and saves use the index (only append).
 	if a := e.C.City.Arteries; a != nil {
+		// The start as Pack puts it; an island's parking has to be on a road reached from there.
+		st := e.C.City.Start
+		si, _, _ := nearestKeptNamed(g, e.Proj.Forward(st.Lon, st.Lat), st.Street)
+		if si < 0 {
+			return fmt.Errorf("start: no kept road named %q", st.Street)
+		}
+		seen := reachable(g, si)
+		rg := &pb.Graph{Names: g.Names, Edges: make([]*pb.Edge, len(g.Edges))}
+		for i, ed := range g.Edges {
+			if rg.Edges[i] = ed; !seen[ed.From] || !seen[ed.To] {
+				rg.Edges[i] = &pb.Edge{}
+			}
+		}
 		for _, i := range a.Islands {
 			p := e.Proj.Forward(i.At[0], i.At[1])
-			ei, q, dir := nearestKept(g, p)
-			if ei < 0 || q.Dist(p) > islandRoadM {
-				return fmt.Errorf("island %s: no kept road within %.0f m", i.ID, islandRoadM)
+			ei, q, dir := nearestKept(rg, p)
+			if ei < 0 || q.Dist(p) > islandSpotM {
+				return fmt.Errorf("island %s: no road reached from the start within %.0f m", i.ID, islandSpotM)
 			}
 			item := &pb.Spot{Id: "island_" + i.ID, Kind: "island", Name: i.Name, X: geo.DM(p.X), Y: geo.DM(p.Y),
 				Edge: uint32(ei), ParkX: geo.DM(q.X), ParkY: geo.DM(q.Y), ParkHeading: float32(math.Atan2(dir.Y, dir.X))}

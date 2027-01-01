@@ -1686,6 +1686,8 @@ export class TuningDriveDrivetrainAwd {
 /** Bridges and tunnels: layer tracking and rails. */
 export class TuningLayers {
   searchM: number;
+  /** a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3) */
+  arteryKeepM: number;
   /** an edge counts while within half width + this */
   switchMarginM: number;
   /** fraction of the car half width kept inside the deck edge */
@@ -1700,6 +1702,7 @@ export class TuningLayers {
 
   constructor(r: R) {
     this.searchM = r.d('search_m');
+    this.arteryKeepM = r.d('artery_keep_m');
     this.switchMarginM = r.d('switch_margin_m');
     this.railMargin = r.d('rail_margin');
     this.railBounce = r.d('rail_bounce');
@@ -1711,6 +1714,7 @@ export class TuningLayers {
   toJson(): Record<string, unknown> {
     return {
       search_m: this.searchM,
+      artery_keep_m: this.arteryKeepM,
       switch_margin_m: this.switchMarginM,
       rail_margin: this.railMargin,
       rail_bounce: this.railBounce,
@@ -1725,6 +1729,8 @@ export class TuningLayers {
     switch (key) {
       case 'search_m':
         return this.searchM;
+      case 'artery_keep_m':
+        return this.arteryKeepM;
       case 'switch_margin_m':
         return this.switchMarginM;
       case 'rail_margin':
@@ -1742,7 +1748,7 @@ export class TuningLayers {
     }
   }
 
-  static readonly keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'] as const;
+  static readonly keys = ['search_m', 'artery_keep_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'] as const;
 }
 
 export class TuningControls {

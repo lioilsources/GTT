@@ -1728,6 +1728,7 @@ class TuningDriveDrivetrainAwd {
 class TuningLayers {
   TuningLayers._(_R r)
       : searchM = r.d('search_m'),
+        arteryKeepM = r.d('artery_keep_m'),
         switchMarginM = r.d('switch_margin_m'),
         railMargin = r.d('rail_margin'),
         railBounce = r.d('rail_bounce'),
@@ -1736,6 +1737,9 @@ class TuningLayers {
         deckLiftM = r.d('deck_lift_m');
 
   double searchM;
+
+  /// a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3)
+  double arteryKeepM;
 
   /// an edge counts while within half width + this
   double switchMarginM;
@@ -1756,6 +1760,7 @@ class TuningLayers {
 
   Map<String, Object> toJson() => {
         'search_m': searchM,
+        'artery_keep_m': arteryKeepM,
         'switch_margin_m': switchMarginM,
         'rail_margin': railMargin,
         'rail_bounce': railBounce,
@@ -1767,6 +1772,7 @@ class TuningLayers {
   /// Value by YAML key, null when the key is unknown.
   double? operator [](String key) => switch (key) {
         'search_m' => searchM,
+        'artery_keep_m' => arteryKeepM,
         'switch_margin_m' => switchMarginM,
         'rail_margin' => railMargin,
         'rail_bounce' => railBounce,
@@ -1776,7 +1782,7 @@ class TuningLayers {
         _ => null,
       };
 
-  static const keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'];
+  static const keys = ['search_m', 'artery_keep_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'];
 }
 
 class TuningControls {
