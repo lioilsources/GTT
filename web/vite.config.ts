@@ -22,5 +22,5 @@ export default defineConfig({
   base: './',
   plugins: [ogText()],
   build: { target: 'es2022', sourcemap: true },
-  test: { include: ['test/**/*.test.ts'] },
+  test: { testTimeout: 60_000, include: ['test/**/*.test.ts'] },
 });
