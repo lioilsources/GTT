@@ -101,13 +101,14 @@ class JumpState {
   }
 
   /// One step with ground height [g]: returns the landing speed (m/s, positive) when the body
-  /// touches the ground after having been airborne, else null.
-  double? step(double g, double dt, double gravity, double travel) {
+  /// touches the ground after having been airborne, else null. [hold] keeps a car on the ground there
+  /// (decks and tunnels of fast roads, specs/artery.md v3).
+  double? step(double g, double dt, double gravity, double travel, {bool hold = false}) {
     final vg = (g - gPrev) / dt;
     vz -= gravity * dt;
     z += vz * dt;
     // Still easing from a step between surfaces: the wheels hold the ground, no kick off its edge.
-    if (lift.abs() > liftHold && !airborne) {
+    if ((hold || lift.abs() > liftHold) && !airborne) {
       z = g;
       vz = 0;
     }

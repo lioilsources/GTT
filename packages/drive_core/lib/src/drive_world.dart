@@ -410,7 +410,7 @@ class DriveWorld {
     }
     j.ease(step, sp.stepBlendS);
     final was = j.airborne;
-    final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel);
+    final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel, hold: surf?.artery ?? false);
     if (!was && j.airborne) takeoffAt = time;
     if (landing != null) {
       lastLanding = landing;
