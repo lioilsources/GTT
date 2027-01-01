@@ -268,7 +268,8 @@ export class DriveWorld {
       // flag, a step in the data): the car keeps to the road where the graph puts it.
       ez = t.edgeZ(e, car.x, car.y);
       tz = t.terrainAt(car.x, car.y);
-      rides = tz !== null && Math.abs(ez - tz) > this.clearM;
+      // Without the terrain under it (a chunk not loaded yet at speed) the road is all there is.
+      rides = tz === null || Math.abs(ez - tz) > this.clearM;
     }
     if (!rides) return null;
     if (free || e === this.rideEdge || car.layer !== 0) return e;
@@ -321,6 +322,9 @@ export class DriveWorld {
     return this.terrain.enabled ? this.reachZ : undefined;
   }
 
+  /** No terrain under the car in the last step. */
+  private bare = false;
+
   /** Ground height under the car on its surface (0 in a flat pack). */
   groundZ(): number {
     return this.terrain.groundZ(this.car.x, this.car.y, this.rideEdge);
@@ -340,7 +344,10 @@ export class DriveWorld {
   private jumpStep(step: number): void {
     const sp = this.tuning.slopePhysics, j = this.jump;
     const surf = this.pickSurface();
-    if (surf !== this.rideEdge || this.terrain.version !== this.terrainVersion) {
+    // Off the road over a missing chunk the height comes from the nearest node and may step: never a jump.
+    const bare = surf === null && this.terrain.terrainAt(this.car.x, this.car.y) === null;
+    if (surf !== this.rideEdge || this.terrain.version !== this.terrainVersion || bare || this.bare) {
+      this.bare = bare;
       this.rideEdge = surf;
       this.terrainVersion = this.terrain.version;
       j.rebase(this.groundZ(), sp.stepBlendMaxM);
