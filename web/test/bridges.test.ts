@@ -699,6 +699,18 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // Tunnel approach that owns the grid there. Whether the car steps up onto it hangs on centimetres
   // around terrain.pipeline.bridge_min_clear_m; a dead end cannot be flagged as a bridge.
   nyc: [{ label: /^West 38th Street #5719$/, rev: false }],
+  // Prague and Tokyo with arteries (M30, plans/M30_TEPNY.md "Známé"): exit ramps that fork from a fast
+  // road on a slope, where the two carriageways overlap for the first tens of metres. The rings themselves
+  // are clean (test/arteries.test.ts). Open.
+  prague: [
+    { label: /^bridge #186$/, rev: true },
+    { label: /^Strakonická #3672$/, rev: false },
+    { label: /^Strakonická #3672$/, rev: true },
+  ],
+  tokyo: [
+    { label: /^Shuto Expressway Route 1 Haneda Line #20788$/, rev: false },
+    { label: /^Bayshore Route #20869$/, rev: true },
+  ],
   // Jakarta (M19, plans/M19_JAKARTA.md "Známé"): short canal bridges in Kota and Pekojan where Overture
   // joins the deck to the bank road with a step; the scripted driver falls off the abutment. Open.
   jakarta: [
@@ -737,6 +749,8 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
 };
 /** Underpasses the scripted driver cannot pass cleanly (open, see the plans' "Známé"). */
 const KNOWN_UNDER: Record<string, RegExp[]> = {
+  // Prague (M30): a slip road under the western end of the arteries, 1.5 m beside a pier. Open.
+  prague: [/^\d+ under \d+ at \(-9323, -1212\)/],
   // Jakarta (M19): edge 3786 runs under the Satrio and Hamka flyovers beside their ramp piers.
   jakarta: [/^3786 under Jalan Profesor Doktor (Satrio|Hamka) /],
   // Buenos Aires (M20): a slip road under an unnamed deck in Retiro, named by its place (edge numbers move with the pack).

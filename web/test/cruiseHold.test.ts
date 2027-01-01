@@ -26,15 +26,19 @@ const dt = 1 / tuning.drive.stepHz;
 const cruise = tuning.speedMps.cruise;
 const TOL = 1.5;
 
-/** Polyline of the edges in order, each flipped to continue from the previous end. */
-function chain(city: City, ids: number[], startNode: number): RoutePath {
+/**
+ * Polyline of the street's edges through the points in order (edge numbers move with every pack), each
+ * flipped to continue from the previous end.
+ */
+function chain(city: City, street: string, mids: [number, number][]): RoutePath {
   const out: number[] = [];
-  let at = startNode;
-  for (const id of ids) {
-    const e = city.graph.edges[id]!;
+  const edges = mids.map(([x, y]) => city.graph.near(x, y, 10).filter((h) => h.edge.name === street).sort((a, b) => a.dist - b.dist)[0]!.edge);
+  const [e0, e1] = [edges[0]!, edges[1]!];
+  let at = e0.to === e1.from || e0.to === e1.to ? e0.from : e0.to;
+  for (const e of edges) {
     const n = e.pts.length >> 1;
     const rev = e.to === at;
-    if (!rev && e.from !== at) throw new Error(`edge ${id} does not continue the chain`);
+    if (!rev && e.from !== at) throw new Error(`edge ${e.index} does not continue the chain`);
     for (let k = 0; k < n; k++) {
       const i = rev ? n - 1 - k : k;
       if (out.length > 0 && k === 0) continue;
@@ -161,14 +165,14 @@ describe.skipIf(!existsSync(join(dir, 'manifest.pb')) || cruise > 20)('cruise ho
 
   it('Nerudova downhill (from the castle end, no input): cruise ± 1.5 m/s', async () => {
     // Upper Nerudova is one-way uphill; ridden down here (traffic off) for the steepest stretch.
-    const t = await ride(city, chain(city, [5678, 6051, 6052, 6053, 6054], 4915), cruise);
+    const t = await ride(city, chain(city, 'Nerudova', [[-1645, 108.1], [-1526.8, 112.8], [-1511, 112.9], [-1423, 118.7], [-1372.4, 122.4]]), cruise);
     show('Nerudova', t);
     expect(t.max).toBeLessThanOrEqual(cruise + TOL);
     expect(t.min).toBeGreaterThanOrEqual(cruise - TOL);
   }, 120000);
 
   it('Chotkova descent (castle to Klárov, no input): cruise ± 1.5 m/s', async () => {
-    const t = await ride(city, chain(city, [6523, 6544, 6515, 6516, 6517], 5643), cruise);
+    const t = await ride(city, chain(city, 'Chotkova', [[-928.4, 817.5], [-866.1, 802.4], [-880.4, 665.2], [-1041.7, 579.8], [-871.1, 570.8]]), cruise);
     show('Chotkova', t);
     expect(t.max).toBeLessThanOrEqual(cruise + TOL);
     expect(t.min).toBeGreaterThanOrEqual(cruise - TOL);
