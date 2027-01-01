@@ -70,6 +70,9 @@ export class LayerTracker {
     const cur = this.edge;
     const cands = this.graph.near(x, y, this.t.searchM);
     const onIt = (h: EdgeHit): boolean => h.dist <= h.edge.width / 2 + this.t.switchMarginM;
+    // A car on a fast road takes a ramp only when it is clearly nearer (specs/artery.md v3).
+    const keep = cur?.artery ? this.t.arteryKeepM : 0;
+    const far = (h: EdgeHit): number => h.dist + (h.edge.artery ? 0 : keep);
     let best: EdgeHit | null = null;
     let linked = true;
     if (cur !== null) {
@@ -79,7 +82,7 @@ export class LayerTracker {
       for (const strict of reach ? [true, false] : [false]) {
         for (const h of cands) {
           if (!adj.has(h.edge.index) || !onIt(h) || (strict && !reach!(h))) continue;
-          if (best === null || h.dist < best.dist) best = h;
+          if (best === null || far(h) < far(best)) best = h;
         }
         if (best !== null) break;
       }
