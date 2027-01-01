@@ -172,7 +172,7 @@ func Models(e *Env) error {
 			return fmt.Errorf("models %s: no source buildings selected", id)
 		}
 		if len(mc.Drop) > 0 {
-			picked[i] = e.dropPolys(id, picked[i], mc.Drop)
+			picked[i] = e.dropPolys(id, picked[i], mc.Drop, mc.Manual != nil)
 		}
 		for k := range mc.Parts {
 			lp := e.Proj.Forward(mc.Parts[k].At[0], mc.Parts[k].At[1])
@@ -366,9 +366,10 @@ func (e *Env) pickSource(mf *config.ModelsFile, ids []string, srs string, latLon
 }
 
 // dropPolys removes the source polygons whose vertex mean lies inside a models.yaml `drop` ring
-// (v6; a wall shared with the kept building lies on the ring's edge and stays). The
+// (v6; a wall shared with the kept building lies on the ring's edge and stays). In a hand-built
+// model a single vertex inside is enough: the rings hold only far counterweights there. The
 // buildings are copied: another model may hold the same source building.
-func (e *Env) dropPolys(id string, bs []*srcBuilding, drop [][][2]float64) []*srcBuilding {
+func (e *Env) dropPolys(id string, bs []*srcBuilding, drop [][][2]float64, manual bool) []*srcBuilding {
 	rings := make([][]geo.Pt, len(drop))
 	for k, r := range drop {
 		for _, ll := range r {
@@ -381,7 +382,7 @@ func (e *Env) dropPolys(id string, bs []*srcBuilding, drop [][][2]float64) []*sr
 		c := *b
 		c.Polys, c.Roles = make([]citygml.Poly, 0, len(b.Polys)), nil
 		for k, p := range b.Polys {
-			if polyInside(p, rings) {
+			if polyInside(p, rings) || manual && vertexInside(p, rings) {
 				n++
 				continue
 			}
@@ -405,6 +406,17 @@ func polyInside(p citygml.Poly, rings [][]geo.Pt) bool {
 	for _, r := range rings {
 		if len(r) >= 3 && geo.PointInRing(c, r) {
 			return true
+		}
+	}
+	return false
+}
+
+func vertexInside(p citygml.Poly, rings [][]geo.Pt) bool {
+	for _, v := range p.Rings[0] {
+		for _, r := range rings {
+			if len(r) >= 3 && geo.PointInRing(geo.Pt{X: v.X, Y: v.Y}, r) {
+				return true
+			}
 		}
 	}
 	return false
