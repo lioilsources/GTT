@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 11** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 12** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -48,17 +48,22 @@ R = 6 371 008,8 m), v souborech decimetry `sint32`. Ploché seznamy `x0, y0, x1,
 
 ## Tepny (v9, v10; Prompts/12 kap. 6)
 Zdroj `content/cities/<město>/arteries.yaml` a `frame.geojson`. Čte je jen `citypack -arteries`, který staví
-do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteries`); vydávaný balíček se nemění.
+do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteries`). Od M30 V4 se z něj vydává
+(`citypack -arteries publish <město>`); stavba bez `-arteries` se nemění.
 
 - **Rámec** (`frame`) nahradí oblast pro stažení dat, rozsah chunků a `Manifest.area`, `bounds`.
 - **Plný detail** (krok `detail`) = centrum (`area.geojson`) ∪ pás `corridor_m` na každou stranu od silnic
   tříd `classes` a silnic jmenovaných ve `fast_names` a `link_names`, oříznuté rámcem. Zůstane jen část
   spojená s centrem; díry menší než `min_hole_km2` se vyplní. Bod leží uvnitř, když je v lichém počtu
   prstenců (vnější i díry).
+- **Okruh mimo centrum** (v12): tepny delší než 3 km, kterých se centrum nedotýká, se k němu připojí
+  nejlevnější cestou tam a nejlevnější cestou zpět po silnicích aspoň třídy tertiary; ty dostanou pás 150 m.
+  `fast_names` a `link_names` platí pro zobrazené i místní jméno silnice.
 - **Silnice v pásu:** mimo centrum jen třídy `corridor_road_classes` a nájezdy; ostatní v balíčku nejsou.
 - **Rozestup směrů** (v11): jednosměrné tepny se posunou ke svému okraji, aby mezi vozovkami (`lanes` ×
   `lane_width_m`) zbylo `median_m`. Hra kreslí pruhy 2,5krát širší, směry by se jinak překrývaly. Posun se
   podél silnice vyhladí a na napojených silnicích do 250 m zmizí. `lanes` = pruhy jednoho směru.
+  S `tunnels_stay` (v12) tunely zůstanou na své ose, když by odsunutý tubus běžel pod vlastním nájezdem (Sydney).
 - **Díly pod silnicí** (v11): každý chunk, kterým vede silnice, v balíčku je, i když v něm nic nestojí.
 - **`Edge.artery`** = ponechaná hrana třídy z `classes` nebo se jménem ve `fast_names`, ne nájezd. V centru
   jen dálnice a tunely: jeho ulice drží dnešní tempo.
@@ -66,10 +71,12 @@ do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteri
   ulicemi u tepny, cíle cest a místa srazů. V `spots.pb` jsou na konci jako druh `island`, `id` = `island_<id>`.
 - **Řeky** (v10): pojmenovaná řeka nemá v rámci jednu hladinu, každý její díl bere dolní kvartil břehů do
   1 200 m. Vltava tak v rámci Prahy klesá o 12 m jako přes jezy.
-- **Strmé stavby** (v10): most nebo tunel dálnice, kterému výšky skládané křižovatky nevyjdou do povoleného
-  sklonu, zůstává sjízdný do 20 % (6 m na 30 m); víc jsou schody.
+- **Strmé silnice** (v10, v12 i na zemi a pro třídu primary): silnice třídy motorway, trunk a primary, které
+  výšky nevyjdou do povoleného sklonu, zůstává sjízdná do 20 % (6 m na 30 m); víc jsou schody.
 - **Validace** (v10): každý okruh z `rings` (`via` = [lon, lat] po směru hodin) se musí uzavřít oběma směry po
   ponechaných hranách bez schodů, aspoň z 90 % po tepnách; na každý ostrůvek vede cesta ze startu a zpět.
+  Meze v rámci (v12): nejvýš 20 vzorků mostů pod tvrdou výškou (víc jen s `low_deck_samples`), jednotlivý
+  vzorek vozovky do 15 m od terénu, nejvýš 2 hrany nad sklonem; velká voda beze jména je jen varování.
   Mostovka, která vychází z tunelu, smí být do 200 m od portálu nízko nad ulicí (jen varování).
 - **Pozadí:** mimo plný detail nejsou chunky, jen dlaždice `lod/` s hmotami budov, zelení a vodou
   celého rámce.
