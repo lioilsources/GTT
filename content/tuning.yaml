@@ -223,6 +223,7 @@ drive:
 # Bridges and tunnels: layer tracking and rails.
 layers:
   search_m: 30.0
+  artery_keep_m: 4.0              # a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3)
   switch_margin_m: 2.0            # an edge counts while within half width + this
   rail_margin: 0.6              # fraction of the car half width kept inside the deck edge
   rail_bounce: 1.25             # outward velocity removed (1 = stop, >1 = bounce back)
