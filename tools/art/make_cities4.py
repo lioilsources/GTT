@@ -186,7 +186,7 @@ CITIES = {
         "a mast, on a grassy hill with huge fig trees and a white bandstand rotunda, a steel arch bridge behind",
    "royal_botanic_garden": "a waterside botanic garden with curved paths, palm trees, a giant fig tree, flower beds and "
         "ponds with white ibis birds, a low sandstone sea wall, city towers behind",
-   "mrs_macquaries_chair": "a broad bench with steps cut by hand into a honey coloured sandstone rock ledge on a green "
+   "mrs_macquaries_chair": "a wide low seat-shaped ledge carved into one solid natural honey sandstone rock outcrop on a green "
         "harbour headland under big fig trees, blue harbour with sailing boats and a distant steel arch bridge",
    "art_gallery_nsw": "a classical honey sandstone art museum with a portico of Ionic columns and long plain windowless "
         "wings, wide steps, green lawn and fig trees",
