@@ -1305,6 +1305,7 @@ Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
   vyproštění, pád do vody nebo 12 s bez postupu.
 - **Ověření:** každé místo se zkusí ještě 6× (4 auta, jiná stopa). `traps` selhala aspoň 4× na
   rovné silnici, `corners` v ostré zatáčce, `maybe` selhala jen někdy. Vydat jde balíček s 0 `traps`.
+  Past na odbočce z mostu se zapíše do `arteries.yaml` → `forks` a město se postaví znovu.
 - **Čas:** 3–40 minut na město, jedno jádro, asi 2 GB paměti.
 - Provoz a tramvaje jsou průjezdné. Klienta F test nekryje.
 

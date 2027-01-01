@@ -740,6 +740,9 @@ type Arteries struct {
 	CorridorRoadClasses []string `yaml:"corridor_road_classes"`
 	Islands             []Island `yaml:"islands"`
 	Rings               []Ring   `yaml:"rings"`
+	// Forks (lon, lat): places where a car got stuck between a deck and the ramp that leaves it
+	// (specs/terrain.md v9, web/scripts/driveAll.ts).
+	Forks [][2]float64 `yaml:"forks"`
 	// LowDeckSamples: bridge samples under the hard clearance a stacked junction may keep.
 	LowDeckSamples int `yaml:"low_deck_samples"`
 }

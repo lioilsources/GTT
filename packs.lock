@@ -1,10 +1,10 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     bangkok:
-        version: 41361efa864f
-        tag: pack-bangkok-41361efa864f
-        asset: bangkok-41361efa864f.tar.gz
-        sha256: 41361efa864fc90951dd9ab3d503ceba299d1d7bdb6d50157fc0a515476ef905
+        version: 9d7eda4e37eb
+        tag: pack-bangkok-9d7eda4e37eb
+        asset: bangkok-9d7eda4e37eb.tar.gz
+        sha256: 9d7eda4e37eb7a7a643ff70f263b371400aad9aa895e3bc057cabef9d09a572e
         overture_release: 2026-11-18.0
     berlin:
         version: 40851b63b038
@@ -31,10 +31,10 @@ packs:
         sha256: 21fdd3abfd89a942db05be902eaad6ad3e6da76905677be80645e099761c58d8
         overture_release: 2026-11-18.0
     hongkong:
-        version: db6eab29e392
-        tag: pack-hongkong-db6eab29e392
-        asset: hongkong-db6eab29e392.tar.gz
-        sha256: db6eab29e392049279ea201f21bee8af8d78d214170a763e9cab4e6fc1c1c4d4
+        version: a46c8b11d601
+        tag: pack-hongkong-a46c8b11d601
+        asset: hongkong-a46c8b11d601.tar.gz
+        sha256: a46c8b11d601a12d754339fd2f56d017679a5b80e1f9fcec941421ab3948e2c3
         overture_release: 2026-11-18.0
     istanbul:
         version: cbafce47427c
@@ -55,10 +55,10 @@ packs:
         sha256: dd5ceb306244c2842e46631a8d975979ff01195f667f8df582c6cc1dbc07f438
         overture_release: 2026-11-18.0
     mexicocity:
-        version: 69ce07b9d035
-        tag: pack-mexicocity-69ce07b9d035
-        asset: mexicocity-69ce07b9d035.tar.gz
-        sha256: 69ce07b9d035fcea0f6fe9577c62bb68efa8559ed08dca48a35c4f610d3efbb1
+        version: f92204ddd800
+        tag: pack-mexicocity-f92204ddd800
+        asset: mexicocity-f92204ddd800.tar.gz
+        sha256: f92204ddd8005dfddc2128f856b1772def1a2cf0b34aa95c0e85fb3f626ee0ad
         overture_release: 2026-11-18.0
     miami:
         version: 1144b154328f
@@ -79,10 +79,10 @@ packs:
         sha256: 523a738f89128b6e30cf79343d25acc99dcff664431e76728594af0289f47c54
         overture_release: 2026-11-18.0
     nyc:
-        version: 2b60d1da04cd
-        tag: pack-nyc-2b60d1da04cd
-        asset: nyc-2b60d1da04cd.tar.gz
-        sha256: 2b60d1da04cd6a76b1a1de622a53f2cc9239fb486c1ef253e915ebce760e07e5
+        version: 9df9634e19a8
+        tag: pack-nyc-9df9634e19a8
+        asset: nyc-9df9634e19a8.tar.gz
+        sha256: 9df9634e19a8738b9ce76d8c02b7c99e6bbbe3f2afaa48bcac1b4b12ced7efec
         overture_release: 2026-11-18.0
     paris:
         version: d079fb6eeb3e
@@ -103,10 +103,10 @@ packs:
         sha256: 876206fe381f257288289309bc1a590144ce18a4af729fe2a36dae75ccb648a5
         overture_release: 2026-11-18.0
     rome:
-        version: 2e655ba96b77
-        tag: pack-rome-2e655ba96b77
-        asset: rome-2e655ba96b77.tar.gz
-        sha256: 2e655ba96b77437a5d9121ff6d7d6347a52d933ac365db73c2f632d9838865b6
+        version: 53e0eead848f
+        tag: pack-rome-53e0eead848f
+        asset: rome-53e0eead848f.tar.gz
+        sha256: 53e0eead848f771f502d919e194f2f808008e228914a579da221bf605c249609
         overture_release: 2026-11-18.0
     seoul:
         version: 9badcf5c672c
@@ -115,10 +115,10 @@ packs:
         sha256: 9badcf5c672cede1dde86317c3a04d8b6c5ca5506d07cf62b724fed0d0d50ae1
         overture_release: 2026-11-18.0
     sydney:
-        version: e72b9cc0a243
-        tag: pack-sydney-e72b9cc0a243
-        asset: sydney-e72b9cc0a243.tar.gz
-        sha256: e72b9cc0a24307efad823a31543f123294d8a1d7e0af706fb390131a52c0796d
+        version: b027a18de1f9
+        tag: pack-sydney-b027a18de1f9
+        asset: sydney-b027a18de1f9.tar.gz
+        sha256: b027a18de1f99896644e3c23b352e6c6473d62d3c875624f9cca258c11361c16
         overture_release: 2026-11-18.0
     tehran:
         version: 835b528fe3f2

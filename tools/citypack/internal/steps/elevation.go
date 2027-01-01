@@ -266,6 +266,11 @@ func Elevation(e *Env) error {
 	splitWaterRamps(g, wi, tp.BridgeRampMinM)
 	splitSelfCrossing(g)
 	in := terrain.Input{Ground: ground, Z0: z0, Water: wi.level}
+	if a := e.C.City.Arteries; a != nil {
+		for _, f := range a.Forks {
+			in.Forks = append(in.Forks, e.Proj.Forward(f[0], f[1]))
+		}
+	}
 	for _, n := range g.Nodes {
 		in.Nodes = append(in.Nodes, geo.Pt{X: float64(n.X) / 10, Y: float64(n.Y) / 10})
 	}

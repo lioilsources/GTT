@@ -11,13 +11,15 @@ import (
 // car on the ramp's axis is still on the deck's carriageway. If the two heights part there, the car stays
 // on the deck's surface and its railing holds it (the layer tracker takes an edge at the car's height
 // only). The lower of the two therefore stays at most ForkTolM under the other while they overlap, when
-// they part within ForkM.
+// they part within ForkM. Most forks are fine as they are and a change reaches other decks around, so this
+// is done only at the places where the drive over every street got stuck (arteries.yaml `forks`).
 
 const (
 	forkAngle  = math.Pi / 4 // branches closer than this at their node are a fork
 	forkTurn   = math.Pi / 3 // a branch goes on over a node while it turns less
 	forkSlackM = 15.0        // two samples are side by side when as far from the fork
-	forkRounds = 4           // the raised ramp may meet its next fork
+	forkNearM  = 350.0       // a listed place belongs to the forks this near
+	forkRounds = 3           // the raised ramp may meet its next fork
 )
 
 // branchLink is a link of one branch with the distance of its nearer end from the fork.
@@ -76,10 +78,55 @@ func branch(vs []vtx, links []link, adj [][]int, edges []Edge, n, k int, r float
 
 // forkLifts raises the floor of samples that run on under the other branch of a fork. lift keeps the
 // floors of earlier rounds; the result is the number of floors set or raised.
-func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, tol float64, lift map[int]float64) int {
+func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, places []geo.Pt, r, tol, landM float64, lift map[int]float64) int {
 	structure := func(k int) bool {
 		e := edges[links[k].edge]
 		return e.Bridge || e.LayerFrom > 0 || e.LayerTo > 0
+	}
+	// On the ground only a fast road rises, and only near a landing, where a road under a deck may meet it
+	// at grade (the same distance as in validate): a street would take the clearance of the decks over it.
+	// A ramp that comes down to such a street while still under the deck keeps its slope to the end.
+	onDeck, onGround := make([]bool, nodes), make([]bool, nodes)
+	street, slow := make([]bool, len(vs)), make([]bool, len(vs))
+	for i := range street {
+		street[i] = true
+	}
+	for k, l := range links {
+		for _, i := range [2]int{l.a, l.b} {
+			if structure(k) {
+				street[i] = false
+			}
+			if c := edges[l.edge].Class; c != "motorway" && c != "trunk" {
+				slow[i] = true
+			}
+			if i < nodes && structure(k) {
+				onDeck[i] = true
+			} else if i < nodes && !edges[l.edge].Tunnel {
+				onGround[i] = true
+			}
+		}
+	}
+	var landings []geo.Pt
+	for i := range onDeck {
+		if onDeck[i] && onGround[i] {
+			landings = append(landings, vs[i].p)
+		}
+	}
+	nearLanding := func(p geo.Pt) bool {
+		for _, l := range landings {
+			if l.Dist(p) < landM {
+				return true
+			}
+		}
+		return false
+	}
+	listed := func(p geo.Pt) bool {
+		for _, q := range places {
+			if q.Dist(p) < forkNearM {
+				return true
+			}
+		}
+		return false
 	}
 	n := 0
 	type floor struct {
@@ -115,7 +162,7 @@ func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, 
 				continue
 			}
 			over[i] = true
-			if ds >= r {
+			if ds >= r || street[i] && (slow[i] || !nearLanding(vs[i].p)) {
 				for v, ok := i, true; ok; v, ok = prev[v] {
 					along[v] = true
 				}
@@ -134,7 +181,7 @@ func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, 
 		}
 	}
 	for v := 0; v < nodes; v++ {
-		if len(adj[v]) < 3 {
+		if len(adj[v]) < 3 || !listed(vs[v].p) {
 			continue
 		}
 		for x, ka := range adj[v] {

@@ -10783,7 +10783,10 @@ export class TuningTerrainPipeline {
   profileFairPasses: number;
   /** ground roads drawn over each other share one height (v7); pairs further apart than max_m are real */
   readonly parallelRoads: TuningTerrainPipelineParallelRoads;
-  /** a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9) */
+  /**
+   * at arteries.yaml `forks`: a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+   * tol_m under bridge_min_clear_m, the height at which the car changes surface
+   */
   readonly fork: TuningTerrainPipelineFork;
   /** road strip samples that fit the grid nodes to the road profile */
   readonly conformFit: TuningTerrainPipelineConformFit;
@@ -11036,7 +11039,10 @@ export class TuningTerrainPipelineParallelRoads {
   }
 }
 
-/** a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9) */
+/**
+ * at arteries.yaml `forks`: a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+ * tol_m under bridge_min_clear_m, the height at which the car changes surface
+ */
 export class TuningTerrainPipelineFork {
   withinM: number;
   tolM: number;
