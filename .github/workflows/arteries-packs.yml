@@ -6,9 +6,6 @@ on:
   push:
     branches: [shared/m30-cities]
     paths: [.github/workflows/arteries-packs.yml]
-concurrency:
-  group: arteries-packs-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -19,8 +16,9 @@ jobs:
       fail-fast: false
       max-parallel: 14
       matrix:
-        city: [jakarta, nyc, cairo, miami, rio, buenosaires, istanbul, mumbai, hongkong, mexicocity, havana,
-          paris, rome, berlin, london, tehran, sydney, moscow, bangkok, seoul]
+        # all: jakarta nyc miami rio buenosaires istanbul hongkong havana paris rome berlin london tehran
+        # sydney moscow. Not here: cairo mumbai mexicocity bangkok seoul (the GHSL server refuses the runners).
+        city: [hongkong, istanbul, tehran, rio, paris]
     env:
       CITY: ${{ matrix.city }}
       GH_TOKEN: ${{ github.token }}

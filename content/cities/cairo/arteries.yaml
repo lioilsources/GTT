@@ -8,3 +8,4 @@ corridor_m: 250        # each side
 min_hole_km2: 0.5      # smaller gaps between corridors are filled with full detail
 # Roads kept inside a corridor outside the centre (plus every ramp); the rest is left out.
 corridor_road_classes: [motorway, trunk, primary, secondary]
+low_deck_samples: 60   # low bridges over the canals: the surface model puts the water 0.5 m over the deck

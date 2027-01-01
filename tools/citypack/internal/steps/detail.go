@@ -269,11 +269,11 @@ func spreadSteps(ed *pb.Edge) {
 	ed.Points, ed.ZDm = op, oz
 }
 
-// steepArtery: a motorway or trunk deck or tunnel (its ramps too) whose pins a stacked junction does
+// steepArtery: a motorway, trunk or primary road (its ramps too) whose pins a stacked junction does
 // not let settle, but which climbs at most steepArteryRise over any steepArteryM, is a steep road and
 // not stairs (a wall for cars would cut the ring: C1 at Kitanomaru, C2 at Nishi-Shinjuku).
 func (e *Env) steepArtery(ed *pb.Edge, pts []geo.Pt, z []float64) bool {
-	if e.C.City.Arteries == nil || groundEdge(ed) || (ed.Class != pb.RoadClass_MOTORWAY && ed.Class != pb.RoadClass_TRUNK) {
+	if e.C.City.Arteries == nil || (ed.Class != pb.RoadClass_MOTORWAY && ed.Class != pb.RoadClass_TRUNK && ed.Class != pb.RoadClass_PRIMARY) {
 		return false
 	}
 	for i := range pts {
