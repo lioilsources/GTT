@@ -40,7 +40,7 @@ Pražský okruh trvá 24 min základním tempem a 14 min s boostem.
 - **Sjezd ve 220** po estakádě netrefí ani pilot, zpomaluje před ním na 100.
 
 ## Co přidala V1
-- **Ostrůvky:** Letňany, Barrandovské terasy, soutok v Lahovicích; Tatsumi, Odaiba, Arakawa.
+- **Ostrůvky:** Letňany, Barrandovské terasy, soutok v Lahovicích; Tatsumi, Odaiba, Ōi.
 - **`validate`** hlídá uzavření okruhů oběma směry a cestu na ostrůvky a zpět.
 - **Řeky** klesají po trase: jedna hladina Vltavy topila most Barikádníků.
 - **Nishi-Shinjuku a tunel Yamate:** strmé rampy do 20 % zůstávají sjízdné, schod ve výšce se rozloží na
