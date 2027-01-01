@@ -134,9 +134,9 @@ cities:
         sha256: 441b26d068e20bfbfea9aaf4847acc406da68ca6d618a96b737de1d33c27ca95
         bytes: 18560434
     tokyo:
-        version: 1108343e54ee
-        content: 1108343e54eea9b86a3137ae96b840ab5f5d8f283ed8a8c666a232e560f24c8c
-        tag: city-tokyo-1108343e54ee
-        asset: city-tokyo-1108343e54ee.tar.gz
-        sha256: 126300eb4d8c9d1a30ee57ee2f77400e5ec24df5044261016f20e8a75ab86a48
-        bytes: 21811963
+        version: 7e359f66207a
+        content: 7e359f66207ae9b87bda42a99c059fecc69f7452150bb0de409a6e4d082387ef
+        tag: city-tokyo-7e359f66207a
+        asset: city-tokyo-7e359f66207a.tar.gz
+        sha256: 064dfd929ded14f18d33920b90107030a8471efa4b8d5f599bdbc125a590d0db
+        bytes: 35063745

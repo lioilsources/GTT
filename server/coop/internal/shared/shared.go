@@ -532,7 +532,7 @@ var Cities = []City{
 	},
 	{
 		ID: "prague", OriginLat: 50.0875, OriginLon: 14.4213,
-		MinXDm: -25898, MinYDm: -31691, MaxXDm: 39026, MaxYDm: 22239,
+		MinXDm: -112939, MinYDm: -121314, MaxXDm: 130275, MaxYDm: 67273,
 		Landmarks: []Place{
 			{ID: "prague_castle", XDm: -14840, YDm: 3781},
 			{ID: "old_town_square", XDm: 0, YDm: 0},
@@ -625,7 +625,7 @@ var Cities = []City{
 	},
 	{
 		ID: "tokyo", OriginLat: 35.6812, OriginLon: 139.7671,
-		MinXDm: -38025, MinYDm: -34693, MaxXDm: 43264, MaxYDm: 45368,
+		MinXDm: -82553, MinYDm: -109194, MaxXDm: 97637, MaxYDm: 106525,
 		Landmarks: []Place{
 			{ID: "tokyo_tower", XDm: -19573, YDm: -25152},
 			{ID: "skytree", XDm: 39380, YDm: 32091},

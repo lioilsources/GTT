@@ -46,12 +46,14 @@ Pražský okruh trvá 24 min základním tempem a 14 min s boostem.
 - **Nishi-Shinjuku a tunel Yamate:** strmé rampy do 20 % zůstávají sjízdné, schod ve výšce se rozloží na
   10 m, mostovka u portálu smí být nízko nad ulicí. Výjimka `low_deck_samples: 6` platí jen pro Tokio.
 
-## Zbývá pro V2–V3
-- Kresba: zábradlí napříč Barrandovským mostem, zdvojené šipky a pruhy tam, kde se koridory směrů překrývají,
-  dům mezi směry Jižní spojky.
-- Vznik provozu dál před autem (kap. 7 plánu), protijedoucí auta ve 220 nikdo neměřil.
-- Klient F tepny ještě neumí (parita F-245).
-- V prototypu Tokia chybí modely tří památek (soubory PLATEAU nejsou v lokální cache).
+## V2–V4
+
+- Praha 10,1 MB a Tokio 21,3 MB jsou vydané balíčky (`packs.lock`): `citypack -arteries publish <město>`.
+- Směry tepen se v datech ve hře překrývaly (pruhy jsou 2,5× širší); `spread.go` je odsune.
+- Sjezd z tepny se bere, jen když je o `layers.artery_keep_m` blíž; jinak auto zůstane na tepně.
+- Modely památek, ke kterým chybí zdrojový soubor, se berou z dosud vydaného balíčku.
+- Server Spolu počítá s celým rámcem (`metro gen`, `frame.geojson`).
+- Neuděláno: zvuk rychlosti, odjezd kamery, měření na telefonech.
 
 ## Jak to spustit
 ```
