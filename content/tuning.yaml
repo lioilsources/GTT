@@ -223,6 +223,7 @@ drive:
 # Bridges and tunnels: layer tracking and rails.
 layers:
   search_m: 30.0
+  artery_keep_m: 4.0              # a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3)
   switch_margin_m: 2.0            # an edge counts while within half width + this
   rail_margin: 0.6              # fraction of the car half width kept inside the deck edge
   rail_bounce: 1.25             # outward velocity removed (1 = stop, >1 = bounce back)
@@ -1220,6 +1221,11 @@ minigames:
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.
 route:
   class_cost: [12, 8, 8, 9, 10, 10, 12, 14]
+  shortcut:                     # the daily Shortcut (specs/artery.md v3)
+    start_search_m: 300.0       # a landmark starts at its nearest street within this
+    start_m: 40.0               # this near the start the clock waits
+    finish_m: 50.0              # this near the goal it stops
+    toast_s: 4.0
   fast:                         # the faster of the two routes (specs/artery.md v2)
     artery_cost: 4              # instead of class_cost on a fast road: 100 against 50 km/h
     short_cost: 10              # the shorter one: the same for every road

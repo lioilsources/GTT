@@ -1686,6 +1686,8 @@ export class TuningDriveDrivetrainAwd {
 /** Bridges and tunnels: layer tracking and rails. */
 export class TuningLayers {
   searchM: number;
+  /** a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3) */
+  arteryKeepM: number;
   /** an edge counts while within half width + this */
   switchMarginM: number;
   /** fraction of the car half width kept inside the deck edge */
@@ -1700,6 +1702,7 @@ export class TuningLayers {
 
   constructor(r: R) {
     this.searchM = r.d('search_m');
+    this.arteryKeepM = r.d('artery_keep_m');
     this.switchMarginM = r.d('switch_margin_m');
     this.railMargin = r.d('rail_margin');
     this.railBounce = r.d('rail_bounce');
@@ -1711,6 +1714,7 @@ export class TuningLayers {
   toJson(): Record<string, unknown> {
     return {
       search_m: this.searchM,
+      artery_keep_m: this.arteryKeepM,
       switch_margin_m: this.switchMarginM,
       rail_margin: this.railMargin,
       rail_bounce: this.railBounce,
@@ -1725,6 +1729,8 @@ export class TuningLayers {
     switch (key) {
       case 'search_m':
         return this.searchM;
+      case 'artery_keep_m':
+        return this.arteryKeepM;
       case 'switch_margin_m':
         return this.switchMarginM;
       case 'rail_margin':
@@ -1742,7 +1748,7 @@ export class TuningLayers {
     }
   }
 
-  static readonly keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'] as const;
+  static readonly keys = ['search_m', 'artery_keep_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'] as const;
 }
 
 export class TuningControls {
@@ -5853,6 +5859,8 @@ export class TuningMinigamesPipa {
  */
 export class TuningRoute {
   classCost: number[];
+  /** the daily Shortcut (specs/artery.md v3) */
+  readonly shortcut: TuningRouteShortcut;
   /** the faster of the two routes (specs/artery.md v2) */
   readonly fast: TuningRouteFast;
   rerouteM: number;
@@ -5862,6 +5870,7 @@ export class TuningRoute {
 
   constructor(r: R) {
     this.classCost = r.il('class_cost');
+    this.shortcut = new TuningRouteShortcut(r.sub('shortcut'));
     this.fast = new TuningRouteFast(r.sub('fast'));
     this.rerouteM = r.d('reroute_m');
     this.rerouteS = r.d('reroute_s');
@@ -5872,6 +5881,7 @@ export class TuningRoute {
   toJson(): Record<string, unknown> {
     return {
       class_cost: this.classCost,
+      shortcut: this.shortcut.toJson(),
       fast: this.fast.toJson(),
       reroute_m: this.rerouteM,
       reroute_s: this.rerouteS,
@@ -5879,6 +5889,51 @@ export class TuningRoute {
       line_width_m: this.lineWidthM,
     };
   }
+}
+
+/** the daily Shortcut (specs/artery.md v3) */
+export class TuningRouteShortcut {
+  /** a landmark starts at its nearest street within this */
+  startSearchM: number;
+  /** this near the start the clock waits */
+  startM: number;
+  /** this near the goal it stops */
+  finishM: number;
+  toastS: number;
+
+  constructor(r: R) {
+    this.startSearchM = r.d('start_search_m');
+    this.startM = r.d('start_m');
+    this.finishM = r.d('finish_m');
+    this.toastS = r.d('toast_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      start_search_m: this.startSearchM,
+      start_m: this.startM,
+      finish_m: this.finishM,
+      toast_s: this.toastS,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'start_search_m':
+        return this.startSearchM;
+      case 'start_m':
+        return this.startM;
+      case 'finish_m':
+        return this.finishM;
+      case 'toast_s':
+        return this.toastS;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['start_search_m', 'start_m', 'finish_m', 'toast_s'] as const;
 }
 
 /** the faster of the two routes (specs/artery.md v2) */

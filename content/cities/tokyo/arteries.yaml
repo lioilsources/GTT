@@ -2,16 +2,18 @@
 frame: frame.geojson
 # Every road of these classes inside the frame is an artery and gets a corridor.
 classes: [motorway]    # the Shuto expressways; trunk roads here are streets with signals
+lanes: 2               # the Shuto has two lanes each way
+median_m: 2
 corridor_m: 250        # each side
 min_hole_km2: 0.5      # smaller gaps between corridors are filled with full detail
 # Roads kept inside a corridor outside the centre (plus every ramp); the rest is left out.
 corridor_road_classes: [motorway, trunk, primary]
-low_deck_samples: 6    # Nishi-Shinjuku junction: one ramp crosses Yamate-dōri at grade
+low_deck_samples: 7    # Nishi-Shinjuku: one ramp crosses Yamate-dōri at grade (6); Yaesu Route 1.8 m over a canal
 # Small full-detail places by the arteries, at = [lon, lat].
 islands:
   - {id: tatsumi, name: Tatsumi, at: [139.8105, 35.6440], radius_m: 400}
   - {id: odaiba, name: Odaiba, at: [139.7755, 35.6290], radius_m: 400}
-  - {id: arakawa, name: Arakawa, at: [139.8495, 35.7140], radius_m: 350}
+  - {id: kasai, name: Kasai, at: [139.8583, 35.6458], radius_m: 400}
 # Rings the autopilot laps in both directions (web/test/arteries.test.ts, citypack validate); via = [lon, lat], clockwise.
 rings:
   - {id: c1, name: C1, via: [[139.7702, 35.6865], [139.7550, 35.6531], [139.7436, 35.6716]]}

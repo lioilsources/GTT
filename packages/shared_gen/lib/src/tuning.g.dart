@@ -1728,6 +1728,7 @@ class TuningDriveDrivetrainAwd {
 class TuningLayers {
   TuningLayers._(_R r)
       : searchM = r.d('search_m'),
+        arteryKeepM = r.d('artery_keep_m'),
         switchMarginM = r.d('switch_margin_m'),
         railMargin = r.d('rail_margin'),
         railBounce = r.d('rail_bounce'),
@@ -1736,6 +1737,9 @@ class TuningLayers {
         deckLiftM = r.d('deck_lift_m');
 
   double searchM;
+
+  /// a car on a fast road takes a ramp only when it is this much nearer (specs/artery.md v3)
+  double arteryKeepM;
 
   /// an edge counts while within half width + this
   double switchMarginM;
@@ -1756,6 +1760,7 @@ class TuningLayers {
 
   Map<String, Object> toJson() => {
         'search_m': searchM,
+        'artery_keep_m': arteryKeepM,
         'switch_margin_m': switchMarginM,
         'rail_margin': railMargin,
         'rail_bounce': railBounce,
@@ -1767,6 +1772,7 @@ class TuningLayers {
   /// Value by YAML key, null when the key is unknown.
   double? operator [](String key) => switch (key) {
         'search_m' => searchM,
+        'artery_keep_m' => arteryKeepM,
         'switch_margin_m' => switchMarginM,
         'rail_margin' => railMargin,
         'rail_bounce' => railBounce,
@@ -1776,7 +1782,7 @@ class TuningLayers {
         _ => null,
       };
 
-  static const keys = ['search_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'];
+  static const keys = ['search_m', 'artery_keep_m', 'switch_margin_m', 'rail_margin', 'rail_bounce', 'spawn_search_m', 'tunnel_mouth_m', 'deck_lift_m'];
 }
 
 class TuningControls {
@@ -6511,6 +6517,7 @@ class TuningMinigamesPipa {
 class TuningRoute {
   TuningRoute._(_R r)
       : classCost = r.il('class_cost'),
+        shortcut = TuningRouteShortcut._(r.sub('shortcut')),
         fast = TuningRouteFast._(r.sub('fast')),
         rerouteM = r.d('reroute_m'),
         rerouteS = r.d('reroute_s'),
@@ -6518,6 +6525,9 @@ class TuningRoute {
         lineWidthM = r.d('line_width_m');
 
   List<int> classCost;
+
+  /// the daily Shortcut (specs/artery.md v3)
+  final TuningRouteShortcut shortcut;
 
   /// the faster of the two routes (specs/artery.md v2)
   final TuningRouteFast fast;
@@ -6532,12 +6542,51 @@ class TuningRoute {
 
   Map<String, Object> toJson() => {
         'class_cost': classCost,
+        'shortcut': shortcut.toJson(),
         'fast': fast.toJson(),
         'reroute_m': rerouteM,
         'reroute_s': rerouteS,
         'arrive_m': arriveM,
         'line_width_m': lineWidthM,
       };
+}
+
+/// the daily Shortcut (specs/artery.md v3)
+class TuningRouteShortcut {
+  TuningRouteShortcut._(_R r)
+      : startSearchM = r.d('start_search_m'),
+        startM = r.d('start_m'),
+        finishM = r.d('finish_m'),
+        toastS = r.d('toast_s');
+
+  /// a landmark starts at its nearest street within this
+  double startSearchM;
+
+  /// this near the start the clock waits
+  double startM;
+
+  /// this near the goal it stops
+  double finishM;
+
+  double toastS;
+
+  Map<String, Object> toJson() => {
+        'start_search_m': startSearchM,
+        'start_m': startM,
+        'finish_m': finishM,
+        'toast_s': toastS,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'start_search_m' => startSearchM,
+        'start_m' => startM,
+        'finish_m' => finishM,
+        'toast_s' => toastS,
+        _ => null,
+      };
+
+  static const keys = ['start_search_m', 'start_m', 'finish_m', 'toast_s'];
 }
 
 /// the faster of the two routes (specs/artery.md v2)
