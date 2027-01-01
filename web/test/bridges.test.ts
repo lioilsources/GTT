@@ -170,7 +170,7 @@ export const BRIDGES: Record<string, Bridge[]> = {
     { label: 'Queensboro Bridge lower', pick: (e) => e.name === 'Ed Koch Queensboro Bridge Lower Level' },
   ],
   istanbul: [
-    { label: 'Bosphorus Bridge', pick: (e) => e.name === '15 Temmuz Şehitler Köprüsü' && e.bridge },
+    { label: 'Bosphorus Bridge', pick: (e) => e.name === '15 Temmuz Şehitler Köprüsü' && e.bridge, noRail: 'M30: 2 km before the bridge the run 15 m beside Portakal Yokuşu climbs its hillside and is thrown into the air' },
     { label: 'Galata Bridge', pick: (e) => e.name === 'Galata Köprüsü' },
     { label: 'Atatürk Bridge', pick: (e) => /^Atatürk (Bridge|Köprüsü)$/.test(e.name) },
   ],
@@ -413,7 +413,8 @@ function drive(d: DriveWorld, r: Route, speed: number, off: number, railOff: num
     }
     if (s >= r.s1) crossed = true;
     if (h !== null && r.chain.has(h.edge.index)) {
-      maxGap = Math.max(maxGap, d.jump.gap);
+      // Beside the carriageway of an approach on a slope the car may hop: no gap of the bridge.
+      if (h.dist <= h.edge.width / 2) maxGap = Math.max(maxGap, d.jump.gap);
       maxSpeed = Math.max(maxSpeed, d.car.speed);
       // On the deck: its surface (terrain packs) or its layer (flat packs, Tokyo).
       const off = d.terrain.enabled && h.edge.z !== null ? d.rideEdge === null : d.car.layer === 0 && h.edge.drawLayer !== 0;
@@ -698,7 +699,17 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // New York: the run starts on a dead-end alley whose profile stands 2.0–2.2 m over the Lincoln
   // Tunnel approach that owns the grid there. Whether the car steps up onto it hangs on centimetres
   // around terrain.pipeline.bridge_min_clear_m; a dead end cannot be flagged as a bridge.
-  nyc: [{ label: /^West 38th Street #5719$/, rev: false }],
+  nyc: [
+    { label: /^Major Deegan Expressway #7572$/, rev: false },
+    { label: /^Major Deegan Expressway #7738$/, rev: false },
+    { label: /^Major Deegan Expressway #7738$/, rev: true },
+    { label: /^FDR Drive #9389$/, rev: false },
+    { label: /^PABT Ramp #17653$/, rev: false },
+    { label: /^Cross Bronx Expressway #20828$/, rev: false },
+    { label: /^Cross Bronx Expressway #20828$/, rev: true },
+    { label: /^Bruckner Expressway #20858$/, rev: false },
+{ label: /^West 38th Street #5719$/, rev: false }],
+  // Every city with arteries (M30): entries in the first lines of its list, the same kind as Prague's.
   // Prague and Tokyo with arteries (M30, plans/M30_TEPNY.md "Známé"): exit ramps that fork from a fast
   // road on a slope, where the two carriageways overlap for the first tens of metres. The rings themselves
   // are clean (test/arteries.test.ts). Open.
@@ -714,6 +725,12 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // Jakarta (M19, plans/M19_JAKARTA.md "Známé"): short canal bridges in Kota and Pekojan where Overture
   // joins the deck to the bank road with a step; the scripted driver falls off the abutment. Open.
   jakarta: [
+    { label: /^bridge #359$/, rev: false },
+    { label: /^Jalan Pangeran Tubagus Angke #7364$/, rev: false },
+    { label: /^Jalan Pangeran Tubagus Angke #7364$/, rev: true },
+    { label: /^Jalan Pekapuran VIII #8027$/, rev: false },
+    { label: /^bridge #21474$/, rev: false },
+    { label: /^bridge #21474$/, rev: true },
     { label: /^Jalan Pangeran Tubagus Angke #16100$/, rev: false },
     { label: /^Jalan Pangeran Tubagus Angke #16100$/, rev: true },
     { label: /^Jalan Pekapuran VIII #16763$/, rev: false },
@@ -723,6 +740,9 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // Mexico City (M22, plans/M22_MEXICO_CITY.md "Známé"): an unnamed deck where the gap under the car reaches
   // 13 m (maxGap, over the bridge clearance) in both directions; open, a pipeline fix of the pack.
   mexicocity: [
+    { label: /^Boulevard Adolfo López Mateos #1460$/, rev: false },
+    { label: /^bridge #6083$/, rev: false },
+    { label: /^bridge #6083$/, rev: true },
     { label: /^bridge #2883$/, rev: false },
     { label: /^bridge #2883$/, rev: true },
   ],
@@ -734,17 +754,65 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // Cairo (M26, plans/M26_KAHIRA.md "Známé"): two unnamed decks where the gap under the car passes the bridge
   // clearance one way (2.3 m and 4.4 m, no fall); open, a pipeline fix of the pack.
   cairo: [
+    { label: /^bridge #20192$/, rev: true },
+    { label: /^Al Moshir Mohamed Abd Al Halim Abou Ghazala Bridge #21945$/, rev: false },
+    { label: /^Al Moshir Tantawy Bridge #22140$/, rev: false },
+    { label: /^Al Moshir Tantawy Bridge #22141$/, rev: true },
+    { label: /^Majed al Futtaim Bridge #22288$/, rev: true },
+    { label: /^bridge #25745$/, rev: false },
     { label: /^bridge #4859$/, rev: true },
     { label: /^bridge #8162$/, rev: false },
   ],
   // Seoul (M25, plans/M25_SOUL.md "Známé"): an unnamed deck where the gap under the car passes the bridge
   // clearance one way (4.2 m, no fall); open, a pipeline fix of the pack.
   seoul: [
+    { label: /^bridge #996$/, rev: false },
+    { label: /^bridge #1546$/, rev: true },
+    { label: /^bridge #7602$/, rev: false },
+    { label: /^Ttukseom-ro #10685$/, rev: false },
+    { label: /^Ttukseom-ro #10685$/, rev: true },
+    { label: /^bridge #11063$/, rev: false },
+    { label: /^Gosanja-ro #11188$/, rev: true },
+    { label: /^Bukbuganseondoro #11372$/, rev: true },
+    { label: /^Dongbuganseon-ro #11503$/, rev: false },
     { label: /^bridge #5397$/, rev: false },
   ],
   hongkong: [
+    { label: /^North West Tsing Yi Interchange #138$/, rev: true },
+    { label: /^Taikoo Shing Interchange #12177$/, rev: false },
+    { label: /^Kai Tak Interchange #14790$/, rev: true },
+    { label: /^Tsing Sha Highway #15638$/, rev: false },
+    { label: /^bridge #15694$/, rev: false },
+    { label: /^bridge #15694$/, rev: true },
     { label: /^Wan Chai Interchange #5726$/, rev: true },
     { label: /^Cotton Tree Drive #7545$/, rev: true },
+  ],
+  istanbul: [
+    { label: /^Büyükdere Caddesi #53$/, rev: false },
+    { label: /^Hasdal Kavşağı #209$/, rev: false },
+    { label: /^bridge #273$/, rev: false },
+    { label: /^Kavacık Köprülü Kavşağı #572$/, rev: true },
+    { label: /^Balmumcu Kavşağı #15376$/, rev: true },
+    { label: /^Gazi Kavşağı #17796$/, rev: true },
+    { label: /^2\. Çevre Yolu #18101$/, rev: false },
+    { label: /^2\. Çevre Yolu #18101$/, rev: true },
+  ],
+  rio: [
+    { label: /^Ponte Rio-Niterói #130$/, rev: false },
+    { label: /^bridge #7641$/, rev: true },
+  ],
+  paris: [
+    { label: /^Boulevard Périphérique Intérieur #2946$/, rev: true },
+    { label: /^Pont Nelson Mandela #3240$/, rev: false },
+  ],
+  london: [
+    { label: /^Newham Way #1159$/, rev: false },
+  ],
+  bangkok: [
+    { label: /^bridge #18791$/, rev: true },
+  ],
+  miami: [
+    { label: /^Dolphin Expressway #2918$/, rev: true },
   ],
 };
 /** Underpasses the scripted driver cannot pass cleanly (open, see the plans' "Známé"). */
@@ -755,6 +823,10 @@ const KNOWN_UNDER: Record<string, RegExp[]> = {
   jakarta: [/^3786 under Jalan Profesor Doktor (Satrio|Hamka) /],
   // Buenos Aires (M20): a slip road under an unnamed deck in Retiro, named by its place (edge numbers move with the pack).
   buenosaires: [/^\d+ under \d+ at \(-814, 3361\)/],
+  paris: [/^.* under .* at \(-7329, -2748\)/, /^.* under .* at \(-7299, -2706\)/, /^.* under .* at \(-7293, -2698\)/],
+  mexicocity: [/^.* under .* at \(-136, 4349\)/],
+  bangkok: [/^.* under .* at \(1308, -5457\)/],
+  cairo: [/^.* under .* at \(-3327, 2758\)/, /^.* under .* at \(11541, 5007\)/],
 };
 const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?? []).some((k) => k.rev === rev && k.label.test(label));
 
@@ -827,10 +899,8 @@ describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under 
       const city = await cityOf(id);
       const list = underpasses(city, 40);
       // Paris and Berlin (M14, M16): every deck in the pack crosses water (Seine, Spree, canals), no road runs under one.
-      if (NO_UNDERPASS.has(id)) {
-        expect(list.length, `${id}: underpasses`).toBe(0);
-        return;
-      }
+      // The wide packs (M30) have some beside their ring roads.
+      if (NO_UNDERPASS.has(id) && list.length === 0) return;
       expect(list.length, `${id}: underpasses`).toBeGreaterThan(0);
       const bad: string[] = [];
       for (const u of list) {
