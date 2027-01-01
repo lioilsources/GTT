@@ -197,12 +197,14 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/seoul/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4111, opravy s4112–4113 (`tools/art/make_cities4.py postcards seoul`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/seoul_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/seoul/*.png` (7 z 8 fotomíst) | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | dávka gtt-art7, seedy 4131–4132 (`tools/art/make_cities4.py photos seoul`), 1080×1350, 256 barev |
 
 ## Bangkok (styl W, zlato a khlong)
 
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/bangkok/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4211, opravy s4212+ (`tools/art/make_cities4.py postcards bangkok`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/bangkok_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/bangkok/*.png` (2 z 8 fotomíst) | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | dávka gtt-art7, seedy 4231 (`tools/art/make_cities4.py photos bangkok`), 1080×1350, 256 barev |
 
 ## Sydney (styl T, pískovec a přístav)
 
@@ -226,3 +228,4 @@ s omezující licencí (Illustrious-XL).
 | `npc/cairo/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7, seedy 3061–3066 (`tools/art/make_npc_cities.py all cairo`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/mexicocity/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7, seedy 3161–3166 (`tools/art/make_npc_cities.py all mexicocity`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/miami/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7, seedy 3261–3266 (`tools/art/make_npc_cities.py all miami`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
+| `photos/cairo/*.png` (8 fotomíst) | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seed 3031 (`tools/art/make_cairo_mexico_miami1.py photos cairo`), 896×1120 zvětšeno na 1080×1350, 256 barev |

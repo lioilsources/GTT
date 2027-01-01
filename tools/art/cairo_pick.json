@@ -80,5 +80,15 @@
    1295
   ]
  },
- "_autocrop": true
+ "_autocrop": true,
+ "photos": {
+  "photo_bab_zuweila": 3031,
+  "photo_cairo_tower": 3031,
+  "photo_citadel_domes": 3031,
+  "photo_giza_sphinx": 3031,
+  "photo_ibn_tulun_minaret": 3031,
+  "photo_muizz_minarets": 3031,
+  "photo_nile_feluccas": 3031,
+  "photo_sultan_hasan": 3031
+ }
 }

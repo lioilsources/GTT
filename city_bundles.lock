@@ -85,12 +85,12 @@ cities:
         sha256: 7206803a26b3a1dc6a1fb921015dec19125bd3d3cb1a1d96e160ddcbb978e1be
         bytes: 26939298
     mumbai:
-        version: f7b72b915858
-        content: f7b72b91585876115125949a48d28fa01b44b797ecd29efc4d3eda97109c6e91
-        tag: city-mumbai-f7b72b915858
-        asset: city-mumbai-f7b72b915858.tar.gz
-        sha256: 1873ba7f6724c3656224ace983153c5124855dfccdf55b2e47b790c0e3337c4e
-        bytes: 22441793
+        version: 885c8db338af
+        content: 885c8db338afa682de00331078a239af55cefd37ffb7a9a175887cd86955374a
+        tag: city-mumbai-885c8db338af
+        asset: city-mumbai-885c8db338af.tar.gz
+        sha256: 9cb4caa47f0c9700fb7a5390cabe965f961baad54411f754ff0231b71a85d651
+        bytes: 22441773
     paris:
         version: d6928e82540a
         content: d6928e82540ab1707729c70506e57eeaab126470abb39a2fa4d89f7717fc3ed3
