@@ -67,6 +67,14 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onTapUp: (d) => _tap(d.localPosition),
+    // Fingers (specs/phone.md "Přiblížení a posun prstem"): one drags, two zoom round their middle.
+    onScaleStart: (_) => _pinch = 1,
+    onScaleUpdate: (d) {
+      final s = _painter._size, p = d.localFocalPoint, m = d.focalPointDelta;
+      camera.touch(s.width, s.height, p.dx, p.dy, m.dx, m.dy, d.scale / _pinch);
+      _pinch = d.scale;
+      _tick.value++;
+    },
     child: Stack(
       children: [
         ClipRect(child: CustomPaint(painter: _painter, child: const SizedBox.expand())),
@@ -83,10 +91,27 @@ class _MapScreenState extends State<MapScreen> {
                 _routeButton(context, true, phoneText(context, MessageKey.routeShort, {'min': '${r.short}'})),
               ],
             ),
+          )
+        else if (widget.phone.shortcutOffer case final o?)
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: Center(
+              child: _button(
+                phoneText(context, MessageKey.shortcutOffer, {'from': o.from, 'to': o.to}) +
+                    (o.best == null ? '' : ' · ${phoneText(context, MessageKey.shortcutBest, {'time': o.best!})}'),
+                on: true,
+                onTap: widget.phone.startShortcut,
+              ),
+            ),
           ),
       ],
     ),
   );
+
+  /// Scale of the running pinch at its last update.
+  double _pinch = 1;
 
   /// The faster and the shorter way to the target (specs/artery.md v2); the game stands still under
   /// the phone, so once per opening is enough.
@@ -97,12 +122,16 @@ class _MapScreenState extends State<MapScreen> {
 
   Widget _routeButton(BuildContext context, bool shorter, String text) {
     final nav = widget.phone.nav, on = nav.shorter == shorter;
+    return _button(text, on: on, onTap: () {
+      final d = widget.phone.game.drive;
+      setState(() => nav.setShorter(shorter, d.car.x, d.car.y, d.car.heading, d.layers.hit));
+      _tick.value++;
+    });
+  }
+
+  Widget _button(String text, {required bool on, required VoidCallback onTap}) {
     return GestureDetector(
-      onTap: () {
-        final d = widget.phone.game.drive;
-        setState(() => nav.setShorter(shorter, d.car.x, d.car.y, d.car.heading, d.layers.hit));
-        _tick.value++;
-      },
+      onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Color(on ? Tokens.colorPhoneMapArtery : Tokens.colorPhoneScreen),
