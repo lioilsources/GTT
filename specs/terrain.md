@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 9** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 10** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -206,8 +206,18 @@ g_prev   = g
   `airborne`) a zobrazená výška se vyrovná plynule: `lift −= δ`, každý krok
   `lift = lift · e^(−dt / slope_physics.step_blend_s)`, pod 5 mm 0. Karoserie i kamera se kreslí ve
   výšce `z + lift`; pravidla dál počítají se `z`. Dokud je `|lift| > 0,1 m`, auto na zemi se od ní
-  neodlepí (`z = g`, `vz = 0`): strmý terén u paty konstrukce by ho jinak vymrštil. Větší schod je skutečný pád nebo hrana. Teleport
+  neodlepí (`z = g`, `vz = 0`): strmý terén u paty konstrukce by ho jinak vymrštil. Větší schod dolů je skutečný pád nebo hrana, nahoru se vyrovná každý (v10). Teleport
   dává `lift = 0`.
+- **Silnice nad terénem (v10).** Pozemní silnice se kreslí ve své výšce, kdežto mřížka terénu po 8 m pod
+  ní může ležet níž (buňku sdílí jiná silnice, svah, zářez). Auto na ní (do poloviny šířky +
+  `layers.switch_margin_m`) proto jede po povrchu hrany, jakmile je hrana nad terénem víc než
+  `slope_physics.road_follow_m`, a vrátí se na terén pod polovinou té hodnoty. Silnice pod terénem má
+  vlastní povrch až od `bridge_min_clear_m`: do té doby auto drží výš kreslená silnice přes ni. Dřív platilo
+  `bridge_min_clear_m` oběma směry a auto na rychlostních silnicích poskakovalo o 1,6–2 m.
+- **Skok průmětu v zatáčce (v10).** Na vnitřní straně zatáčky přeskočí průmět na osu (`groundZ`) lom, ve
+  vlásence rovnou na druhé rameno silnice. Když se výška téže hrany za krok změní o víc než
+  `v · dt · slope_physics.edge_max_grade + 2 cm`, platí pravidlo pro schod mezi povrchy (`g_prev` na nové
+  výšce), ne rychlost země: auto to dřív vymrštilo až na 6 s do vzduchu.
 
 ### Kontrolní hodnoty (akceptace, krok 1/60 s, `gravity` 20, `suspension_travel` 0,5)
 | Situace | Výsledek |

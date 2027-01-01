@@ -1806,8 +1806,10 @@ terrain:
 slope_physics:
   gravity: 20.0                 # m/s² in game units
   slope_force_scale: 0.6
+  road_follow_m: 0.5            # a ground road this far above the terrain is the car's surface (specs/terrain.md v10)
+  edge_max_grade: 0.5           # a road surface rising or falling faster is a jump of its axis projection in a bend, not a slope (v10)
   step_blend_s: 0.3             # a change of ride surface eases out over this time constant (specs/terrain.md v8)
-  step_blend_max_m: 2.5         # a higher step is a real drop or wall, never eased
+  step_blend_max_m: 2.5         # a higher step down is a real drop, never eased; up always (v10)
   suspension_travel: 0.5        # m the wheels follow the ground before the car flies
   hard_landing: 10.0            # m/s landing speed counted as hard (speed x 0.85, camera shake)
 
