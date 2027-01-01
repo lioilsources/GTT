@@ -225,7 +225,8 @@ const cities = (process.env.ARTERY_CITY ?? 'prague,tokyo').split(',');
 for (const id of cities) {
   const pack = join(packs, id);
   describe.skipIf(!existsSync(join(pack, 'graph.pb')))(`rings of ${id} on the arteries pack`, () => {
-    const rings = (parse(readFileSync(join(root, 'content', 'cities', id, 'arteries.yaml'), 'utf8')) as { rings?: Ring[] }).rings ?? [{ id: 'tour', name: 'Tour', via: [] }];
+    const file = join(root, 'content', 'cities', id, 'arteries.yaml');
+    const rings = (existsSync(file) ? (parse(readFileSync(file, 'utf8')) as { rings?: Ring[] }) : {}).rings ?? [{ id: 'tour', name: 'Tour', via: [] }];
     const source: PackSource = { read: async (p) => new Uint8Array(readFileSync(join(pack, p))) };
     const cases = rings.flatMap((r) => [false, true].flatMap((back) => [false, true].map((boost) => ({ ring: r, back, boost, n: `${r.id} ${back ? 'anticlockwise' : 'clockwise'} ${boost ? 'boost' : 'cruise'}` }))));
 
