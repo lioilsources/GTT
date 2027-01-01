@@ -1,0 +1,84 @@
+{
+ "postcards": {
+  "egyptian_museum": 3011,
+  "cairo_tower": 3011,
+  "cairo_opera_house": 3011,
+  "qasr_al_nil_bridge": 3011,
+  "talaat_harb_square": 3011,
+  "khan_el_khalili": 3011,
+  "al_azhar_mosque": 3011,
+  "al_muizz_street": 3011,
+  "bab_zuweila": 3011,
+  "al_hakim_mosque": 3011,
+  "islamic_art_museum": 3011,
+  "al_azhar_park": 3011,
+  "sultan_hasan_mosque": 3011,
+  "muhammad_ali_mosque": 3011,
+  "bab_al_futuh": 3012,
+  "al_rifai_mosque": 3012,
+  "ibn_tulun_mosque": 3012,
+  "manial_palace": 3012,
+  "nilometer": 3012,
+  "hanging_church": 3012,
+  "coptic_museum": 3012,
+  "ben_ezra_synagogue": 3012,
+  "amr_ibn_al_as_mosque": 3012,
+  "great_pyramid": 3012,
+  "great_sphinx": 3012
+ },
+ "_fix": {
+  "postcards/egyptian_museum": [
+   [
+    408,
+    416,
+    668,
+    462
+   ]
+  ],
+  "postcards/khan_el_khalili": [
+   [
+    108,
+    1232,
+    212,
+    1292,
+    [
+     150,
+     1212
+    ]
+   ]
+  ],
+  "postcards/qasr_al_nil_bridge": [
+   [
+    264,
+    56,
+    824,
+    156,
+    "vert"
+   ]
+  ],
+  "postcards/bab_zuweila": [
+   [
+    400,
+    56,
+    676,
+    122,
+    "vert"
+   ],
+   [
+    424,
+    738,
+    656,
+    804
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/al_azhar_park": [
+   50,
+   60,
+   1038,
+   1295
+  ]
+ },
+ "_autocrop": true
+}

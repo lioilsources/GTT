@@ -189,3 +189,4 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `cities/{cairo,mexicocity,miami}/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cairo_mexico_miami.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 3051–3053, 3151–3153, 3251–3253, 512² bezešvé, palety `color.city.<město>`; `surface/` z nich `tools/art/surface_detail.py` |
+| `postcards/cairo/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7: várka s3011 (3 karty bez LoRA), opravy s3012 (`tools/art/make_cairo_mexico_miami1.py postcards cairo`), výběr, ořez papírového okraje a ploché přebarvení falešných nápisů (`tools/art/cairo_pick.json`, `post_cities8.py`), 896×1120 zvětšeno na 1080×1350, 256 barev |

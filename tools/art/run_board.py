@@ -9,7 +9,8 @@ BASE = os.environ.get("COMFY_BASE", "http://127.0.0.1:8188")
 
 
 def wf(j, prefix):
-    return {
+    """Optional job keys: steps (24), cfg (3.0), lora (name of a LoRA for the model, e.g. Qwen-Image-Lightning)."""
+    g = {
         "u": {"class_type": "UNETLoader", "inputs": {"unet_name": "qwen_image_fp8_e4m3fn.safetensors", "weight_dtype": "default"}},
         "c": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "type": "qwen_image"}},
         "v": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
@@ -17,12 +18,17 @@ def wf(j, prefix):
         "p": {"class_type": "CLIPTextEncode", "inputs": {"text": j["prompt"], "clip": ["c", 0]}},
         "n": {"class_type": "CLIPTextEncode", "inputs": {"text": j["neg"], "clip": ["c", 0]}},
         "l": {"class_type": "EmptySD3LatentImage", "inputs": {"width": j["w"], "height": j["h"], "batch_size": 1}},
-        "k": {"class_type": "KSampler", "inputs": {"seed": j["seed"], "steps": 24, "cfg": 3.0, "sampler_name": "euler",
+        "k": {"class_type": "KSampler", "inputs": {"seed": j["seed"], "steps": j.get("steps", 24), "cfg": j.get("cfg", 3.0), "sampler_name": "euler",
               "scheduler": "simple", "denoise": 1.0, "model": ["ms", 0], "positive": ["p", 0],
               "negative": ["n", 0], "latent_image": ["l", 0]}},
         "d": {"class_type": "VAEDecode", "inputs": {"samples": ["k", 0], "vae": ["v", 0]}},
         "s": {"class_type": "SaveImage", "inputs": {"images": ["d", 0], "filename_prefix": prefix}},
     }
+    if j.get("lora"):
+        g["lo"] = {"class_type": "LoraLoaderModelOnly",
+                   "inputs": {"model": ["u", 0], "lora_name": j["lora"], "strength_model": 1.0}}
+        g["ms"]["inputs"]["model"] = ["lo", 0]
+    return g
 
 
 def call(path, body=None):
