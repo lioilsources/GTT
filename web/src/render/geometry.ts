@@ -271,6 +271,9 @@ function roadsFor(city: City, tuning: Tuning, pal: Palette, region: RoadRegion |
   }
 }
 
+/** How far below the rim of a bridge deck its joint discs lie (m). */
+const RIM_SINK = 0.6;
+
 function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift: number, base: number, region: RoadRegion | null): Map<number, RoadChunk> {
   const graph = city.graph;
   const cm = city.chunkM;
@@ -325,12 +328,14 @@ function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift
         const t = bucket((p.ax + p.bx) / 2, (p.ay + p.by) / 2)[which];
         t.kind = kind;
         t.quad(p.ax, p.ay, p.bx, p.by, r, h, col, 0, p.az, p.bz);
-        if (p.first && (!relief || p.seg === 0 || turn(p.seg) > 0.1)) t.disc(p.ax, p.ay, r, h + p.az, col, 10, ...(relief ? slope(p.seg) : [0, 0] as const));
-        if (p.last && p.seg + 2 === e.pointCount) t.disc(p.bx, p.by, r, h + p.bz, col, 10, ...(relief ? slope(p.seg + 1) : [0, 0] as const));
+        // The dark rim's discs stay well under the deck: on a crest they would show as an arc across it.
+        const sink = relief && col === pal.bridgeEdge ? RIM_SINK : 0;
+        if (p.first && (!relief || p.seg === 0 || turn(p.seg) > 0.1)) t.disc(p.ax, p.ay, r, h + p.az - sink, col, 10, ...(relief ? slope(p.seg) : [0, 0] as const));
+        if (p.last && p.seg + 2 === e.pointCount) t.disc(p.bx, p.by, r, h + p.bz - sink, col, 10, ...(relief ? slope(p.seg + 1) : [0, 0] as const));
         t.kind = SURFACE_NONE;
       }
     }
-    if (relief && layer > 0) bridgeSides(pieces, hw + 1.2, base, pal, (x, y) => bucket(x, y).bridge);
+    if (relief && layer > 0) bridgeSides(graph, e, pieces, hw + 1.2, base, pal, (x, y) => bucket(x, y).bridge);
     if (e.kept) markings(e, pieces, layer, carriage, laneM, base, layer > 0 ? lift : 0, pal, bucket);
     if (relief && layer >= 0 && !e.stairs) uphillArrows(e, layer, base, pal, bucket);
   }
@@ -353,7 +358,7 @@ function dim(c: Rgba, k: number): Rgba {
  * Bridge sides on relief (specs/terrain.md "Vykreslení terénu", W): a railing on both deck edges
  * and a fascia wall hanging 2 m under the deck, so the profile reads in the perspective view.
  */
-function bridgeSides(pieces: Piece[], half: number, base: number, pal: Palette, put: (x: number, y: number) => Tris): void {
+function bridgeSides(g: RoadGraph, e: RoadEdge, pieces: Piece[], half: number, base: number, pal: Palette, put: (x: number, y: number) => Tris): void {
   const rail = dim(pal.bridgeEdge, 0.55), wall = dim(pal.bridgeEdge, 0.75);
   for (const p of pieces) {
     const dx = p.bx - p.ax, dy = p.by - p.ay;
@@ -361,7 +366,10 @@ function bridgeSides(pieces: Piece[], half: number, base: number, pal: Palette, 
     if (l < 1e-3) continue;
     const nx = -dy / l, ny = dx / l;
     const t = put((p.ax + p.bx) / 2, (p.ay + p.by) / 2);
+    const mx = (p.ax + p.bx) / 2, my = (p.ay + p.by) / 2, mz = (p.az + p.bz) / 2;
     for (const side of [-1, 1]) {
+      // No side where another deck joins at this height: it would stand across its carriageway.
+      if (onOtherDeck(g, e, mx + nx * side * half, my + ny * side * half, mz)) continue;
       // Railing: a 0.7 m band 1.1 m above the deck at the outer edge.
       t.quad(p.ax, p.ay, p.bx, p.by, 0.35, base + RZ.bridgeRails + 1.1, rail, side * (half - 0.35), p.az, p.bz);
       // Fascia: a vertical wall along the edge, both faces.
@@ -372,6 +380,12 @@ function bridgeSides(pieces: Piece[], half: number, base: number, pal: Palette, 
       t.idx.push(v0, v1, v2, v0, v2, v3, v0, v2, v1, v0, v3, v2);
     }
   }
+}
+
+/** Whether (x, y) lies on the carriageway of another road off the ground within 1.5 m of height z. */
+function onOtherDeck(g: RoadGraph, e: RoadEdge, x: number, y: number, z: number): boolean {
+  return g.near(x, y, 20).some((h) =>
+    h.edge !== e && h.edge.kept && h.edge.drawLayer > 0 && h.dist < h.edge.width / 2 - 1 && Math.abs(h.edge.zAt(h.t * h.edge.length) - z) < 1.5);
 }
 
 /**

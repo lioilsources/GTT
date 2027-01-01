@@ -59,6 +59,18 @@ export class MapCamera {
     return { s, ox: w / 2 - x * s, oy: h / 2 + y * s };
   }
 
+  /** Fingers moved the map by (dx, dy) px and stretched it `k` times round (x, y) px: what was under them stays there. */
+  touch(w: number, h: number, x: number, y: number, dx: number, dy: number, k: number): void {
+    if (!Number.isFinite(this.b[0])) return;
+    const f = this.fit(w, h);
+    const mx = (x - dx - f.ox) / f.s, my = -(y - dy - f.oy) / f.s;
+    this.zoom = Math.min(this.t.mapZoomMax, Math.max(1, this.zoom * k));
+    const s = mapFit(this.ring, w, h, this.t.mapPaddingPx).s * this.zoom;
+    this.cx = mx - (x - w / 2) / s;
+    this.cy = my + (y - h / 2) / s;
+    [this.cx, this.cy] = this.centre(w, h, s);
+  }
+
   /** One frame: [zoomIn], [zoomOut] 0..1 (triggers), the stick sum (px right, py up); true = the view changed. */
   step(dt: number, w: number, h: number, zoomIn: number, zoomOut: number, px: number, py: number): boolean {
     const t = this.t;

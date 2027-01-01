@@ -12,6 +12,7 @@ import type { City } from '../world/model';
 import { buildCandidates, feedConfig, FeedRules, type FeedState } from './feed';
 import { mountFeed } from './feedView';
 import { mountMap } from './mapView';
+import { keepShortcut, localDay, pickShortcut, readShortcut, Shortcut, shortcutTime } from './shortcut';
 import type { MapNatureSource } from './mapNature';
 import { edgeArrow, edgeLengthsDm, feedDistDm, formatDistance, navGoal, navStart, Navigator, type NavTarget } from './nav';
 import { Phone, registerPhoneApp } from './phone';
@@ -193,6 +194,12 @@ export function installPhone(env: PhoneEnv): PhoneApi {
       lines: () => api.mapLines.flatMap((f) => f()),
       tap: (x, y, r) => api.mapTaps.some((f) => f(x, y, r)),
       nature: env.mapNature ?? null,
+      offer: () => {
+        if (!pair || nav.active) return null;
+        const best = readShortcut(store, city.id, pair.key);
+        const text = t('shortcutOffer', { from: pair.from.name, to: pair.to.name });
+        return { text: best === null ? text : `${text} · ${t('shortcutBest', { time: shortcutTime(best / 1000) })}`, pick: startShortcut };
+      },
       routes: () => {
         const c = drive.car, m = nav.choices(c.x, c.y, c.heading, drive.layers.hit);
         if (!m) return null;
@@ -250,6 +257,40 @@ export function installPhone(env: PhoneEnv): PhoneApi {
     return navigateTo(target(id), false);
   }
 
+  // ---------- the daily Shortcut (specs/artery.md v3)
+  const store = ((): Storage | null => {
+    try {
+      return window.localStorage;
+    } catch {
+      return null;
+    }
+  })();
+  const pair = pickShortcut(city, tuning.route.shortcut, localDay(new Date()));
+  const shortcut = pair ? new Shortcut(pair, tuning.route.shortcut, tuning.traffic.teleportM) : null;
+  const startShortcut = (): void => {
+    if (!shortcut) return;
+    phone.close();
+    shortcut.begin();
+    navigateTo(shortcut.target, true);
+  };
+  const stepShortcut = (dt: number): void => {
+    if (!shortcut || shortcut.phase === 'idle') return;
+    // Cancelled, or the driver goes somewhere else.
+    if (nav.target?.id !== shortcut.target.id) {
+      shortcut.stop();
+      return;
+    }
+    const c = drive.car, ev = shortcut.step(dt, c.x, c.y);
+    if (ev === 'start') navigateTo(shortcut.target, true);
+    else if (ev === 'lost') stopNav();
+    else if (ev === 'done') {
+      const time = shortcutTime(shortcut.time);
+      stopNav();
+      showToast(t(keepShortcut(store, city.id, shortcut.pair.key, Math.round(shortcut.time * 1000)) ? 'shortcutRecord' : 'shortcutDone', { time }));
+      toastTimer = tuning.route.shortcut.toastS;
+    }
+  };
+
   const api: PhoneApi = {
     phone,
     nav,
@@ -289,6 +330,7 @@ export function installPhone(env: PhoneEnv): PhoneApi {
       lastX = c.x;
       lastY = c.y;
       if (toastTimer > 0 && (toastTimer -= dt) <= 0) toast.hidden = true;
+      if (dt > 0) stepShortcut(dt);
       if (!nav.active) return;
       const ev = nav.update(c.x, c.y, c.heading, drive.layers.hit, dt);
       if (ev === 'arrived' && (silent || routeOnly)) {
@@ -309,7 +351,9 @@ export function installPhone(env: PhoneEnv): PhoneApi {
         return;
       }
       const d = formatDistance(nav.remaining, city.imperial, tuning.nav);
-      pillText.textContent = t('routeTo', { place: nav.target!.name, distance: t(d.key, d.args) });
+      pillText.textContent = shortcut && (shortcut.phase === 'run' || shortcut.phase === 'atStart')
+        ? t('shortcutRun', { time: shortcutTime(shortcut.time), to: nav.target!.name })
+        : t('routeTo', { place: nav.target!.name, distance: t(d.key, d.args) });
     },
     draw(ctx, w, hgt) {
       if (!nav.active) return;
