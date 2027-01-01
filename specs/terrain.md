@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 8** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 9** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -83,6 +83,14 @@ Záruky dat (v2–v6, `citypack validate`):
   rozdělí na tři hrany v třetině a dvou třetinách smyčky mezi oběma průjezdy; prostřední uzly
   dostanou vrstvu konstrukce. Průmět na osu jedné hrany (`groundZ`) jinak skákal mezi průjezdy
   (schod 1,7 m vystřelil auto 250 m nad mostovku).
+- **Odbočka z mostu klesá, až když se oddělí (v9).** Nájezd opouští mostovku pod malým úhlem, takže
+  auto na jeho ose je prvních pár desítek metrů ještě na vozovce mostu. Když se výšky rozejdou už
+  tam, auto zůstane na povrchu mostu a zábradlí ho nepustí (test všech ulic: 6 míst ve 22 městech,
+  třeba Warringah Freeway v Sydney). Dvě ponechané silnice, které vycházejí z uzlu do 45° od sebe a
+  aspoň jedna je konstrukce (ne tunel): dokud osa jedné leží na vozovce druhé (do poloviny šířky),
+  je nižší z nich nejvýš `terrain.pipeline.fork.tol_m` pod druhou. Platí to jen pro odbočky, které
+  se oddělí do `within_m`; ulice, která vede pod estakádou dál, svou výšku nemění. Přednost má
+  `max_grade`.
 - **Silnice kreslené přes sebe mají jednu výšku (v7).** Silnice jsou v mapě rozšířené, takže se
   souběžné pozemní silnice (obě vozovky bulváru, obslužná ulice podél třídy) kreslí přes sebe.
   Každá měla výšku vyhlazenou jen po své ose: vyšší pak zakryla nižší i s autem (Teherán, Azadi
