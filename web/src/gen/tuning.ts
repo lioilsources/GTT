@@ -10783,6 +10783,8 @@ export class TuningTerrainPipeline {
   profileFairPasses: number;
   /** ground roads drawn over each other share one height (v7); pairs further apart than max_m are real */
   readonly parallelRoads: TuningTerrainPipelineParallelRoads;
+  /** a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9) */
+  readonly fork: TuningTerrainPipelineFork;
   /** road strip samples that fit the grid nodes to the road profile */
   readonly conformFit: TuningTerrainPipelineConformFit;
   readonly sun: TuningTerrainPipelineSun;
@@ -10813,6 +10815,7 @@ export class TuningTerrainPipeline {
     this.bridgeRampMinM = r.d('bridge_ramp_min_m');
     this.profileFairPasses = r.i('profile_fair_passes');
     this.parallelRoads = new TuningTerrainPipelineParallelRoads(r.sub('parallel_roads'));
+    this.fork = new TuningTerrainPipelineFork(r.sub('fork'));
     this.conformFit = new TuningTerrainPipelineConformFit(r.sub('conform_fit'));
     this.sun = new TuningTerrainPipelineSun(r.sub('sun'));
     this.shadeStrength = r.d('shade_strength');
@@ -10843,6 +10846,7 @@ export class TuningTerrainPipeline {
       bridge_ramp_min_m: this.bridgeRampMinM,
       profile_fair_passes: this.profileFairPasses,
       parallel_roads: this.parallelRoads.toJson(),
+      fork: this.fork.toJson(),
       conform_fit: this.conformFit.toJson(),
       sun: this.sun.toJson(),
       shade_strength: this.shadeStrength,
@@ -11030,6 +11034,38 @@ export class TuningTerrainPipelineParallelRoads {
       share: this.share,
     };
   }
+}
+
+/** a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9) */
+export class TuningTerrainPipelineFork {
+  withinM: number;
+  tolM: number;
+
+  constructor(r: R) {
+    this.withinM = r.d('within_m');
+    this.tolM = r.d('tol_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      within_m: this.withinM,
+      tol_m: this.tolM,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'within_m':
+        return this.withinM;
+      case 'tol_m':
+        return this.tolM;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['within_m', 'tol_m'] as const;
 }
 
 /** road strip samples that fit the grid nodes to the road profile */

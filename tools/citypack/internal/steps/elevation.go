@@ -247,6 +247,7 @@ func Elevation(e *Env) error {
 		StepM: tp.ProfileStepM, WindowM: window, ElevatedM: tp.ElevatedM,
 		GradeTolM: tp.GradeTolM, GradePasses: tp.GradePasses, ZTolM: tp.ZTolM, FairPasses: tp.ProfileFairPasses,
 		CouplePasses: tp.ParallelRoads.Passes, CoupleMarginM: tp.ParallelRoads.MarginM, CoupleFootM: tp.ParallelRoads.FootM, CoupleTolM: tp.ParallelRoads.TolM, CoupleMaxM: tp.ParallelRoads.MaxM,
+		ForkM: tp.Fork.WithinM, ForkTolM: tp.Fork.TolM,
 	}
 	if e.C.City.Arteries != nil {
 		params.StallPasses = 200 // stacked junctions pin decks and tunnels against each other
@@ -282,7 +283,7 @@ func Elevation(e *Env) error {
 	// First without pulling parallel roads together: an unflagged deck is found by how far it stands
 	// over the road below, which the pull would lessen (NYC West 38th Street).
 	free := params
-	free.CouplePasses = 0
+	free.CouplePasses, free.ForkM = 0, 0
 	res := terrain.Profile(in, free)
 
 	// 7. conform (run here, before graph_z, because the deck check below reads its result).
@@ -408,7 +409,7 @@ func Elevation(e *Env) error {
 	if res.Residual > tp.GradeTolM {
 		slog.Warn("elevation: grade conflict", "worst", res.Worst)
 	}
-	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed, "coupled", res.Coupled,
+	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed, "coupled", res.Coupled, "fork_lifts", res.Forks,
 		"residual_m", fmt.Sprintf("%.3f", rep.ResidualM), "stairs", len(rep.Stairs),
 		"terrain_m", fmt.Sprintf("%.1f..%.1f", rep.MinZ, rep.MaxZ))
 	return writeJSON(out, rep)

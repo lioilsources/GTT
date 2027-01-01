@@ -1293,6 +1293,21 @@ Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, bez čísel a barev linek, X9); spot
   `bukchon_yutnori` (dvůr hanoku v Gahoe-dongu) pro místní minihru yut nori.
 
+## Projetí všech ulic
+`web/scripts/driveAll.ts` projede bez obrazu každou ulici města v obou směrech fyzikou klienta W
+(`DriveWorld`) a vypíše místa, kde auto uvízne. Běží po každé stavbě balíčku, před vydáním:
+
+```
+(cd web && npx tsx scripts/driveAll.ts --packs ../build/packs-arteries --out ../run/drive-all --cities sydney)
+```
+
+- **Jízda:** každá trasa jednou běžným autem v tempu a jednou nejrychlejším s boostem. Událost je
+  vyproštění, pád do vody nebo 12 s bez postupu.
+- **Ověření:** každé místo se zkusí ještě 6× (4 auta, jiná stopa). `traps` selhala aspoň 4× na
+  rovné silnici, `corners` v ostré zatáčce, `maybe` selhala jen někdy. Vydat jde balíček s 0 `traps`.
+- **Čas:** 3–40 minut na město, jedno jádro, asi 2 GB paměti.
+- Provoz a tramvaje jsou průjezdné. Klienta F test nekryje.
+
 ## Portály tunelů
 
 Overture dělí silnice jen v křižovatkách, začátek tunelu (`road_flags: is_tunnel`, `between`) může ležet mezi nimi.

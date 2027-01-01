@@ -11744,6 +11744,7 @@ class TuningTerrainPipeline {
         bridgeRampMinM = r.d('bridge_ramp_min_m'),
         profileFairPasses = r.i('profile_fair_passes'),
         parallelRoads = TuningTerrainPipelineParallelRoads._(r.sub('parallel_roads')),
+        fork = TuningTerrainPipelineFork._(r.sub('fork')),
         conformFit = TuningTerrainPipelineConformFit._(r.sub('conform_fit')),
         sun = TuningTerrainPipelineSun._(r.sub('sun')),
         shadeStrength = r.d('shade_strength');
@@ -11821,6 +11822,9 @@ class TuningTerrainPipeline {
   /// ground roads drawn over each other share one height (v7); pairs further apart than max_m are real
   final TuningTerrainPipelineParallelRoads parallelRoads;
 
+  /// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+  final TuningTerrainPipelineFork fork;
+
   /// road strip samples that fit the grid nodes to the road profile
   final TuningTerrainPipelineConformFit conformFit;
 
@@ -11853,6 +11857,7 @@ class TuningTerrainPipeline {
         'bridge_ramp_min_m': bridgeRampMinM,
         'profile_fair_passes': profileFairPasses,
         'parallel_roads': parallelRoads.toJson(),
+        'fork': fork.toJson(),
         'conform_fit': conformFit.toJson(),
         'sun': sun.toJson(),
         'shade_strength': shadeStrength,
@@ -12010,6 +12015,31 @@ class TuningTerrainPipelineParallelRoads {
         'over_m': overM,
         'share': share,
       };
+}
+
+/// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+class TuningTerrainPipelineFork {
+  TuningTerrainPipelineFork._(_R r)
+      : withinM = r.d('within_m'),
+        tolM = r.d('tol_m');
+
+  double withinM;
+
+  double tolM;
+
+  Map<String, Object> toJson() => {
+        'within_m': withinM,
+        'tol_m': tolM,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'within_m' => withinM,
+        'tol_m' => tolM,
+        _ => null,
+      };
+
+  static const keys = ['within_m', 'tol_m'];
 }
 
 /// road strip samples that fit the grid nodes to the road profile

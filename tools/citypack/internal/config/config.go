@@ -391,6 +391,10 @@ type TerrainTuning struct {
 			OverM   float64 `yaml:"over_m"`
 			Share   float64 `yaml:"share"`
 		} `yaml:"parallel_roads"`
+		Fork struct {
+			WithinM float64 `yaml:"within_m"`
+			TolM    float64 `yaml:"tol_m"`
+		} `yaml:"fork"`
 		ElevatedFlag struct {
 			AboveM  float64 `yaml:"above_m"`
 			RunM    float64 `yaml:"run_m"`
@@ -499,6 +503,7 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.trench.margin_m": tp.Trench.MarginM, "terrain.pipeline.trench.max_m": tp.Trench.MaxM, "terrain.pipeline.trench.share": tp.Trench.Share,
 		"terrain.pipeline.parallel_roads.passes": float64(tp.ParallelRoads.Passes), "terrain.pipeline.parallel_roads.margin_m": tp.ParallelRoads.MarginM, "terrain.pipeline.parallel_roads.max_m": tp.ParallelRoads.MaxM,
 		"terrain.pipeline.parallel_roads.foot_m": tp.ParallelRoads.FootM, "terrain.pipeline.parallel_roads.tol_m": tp.ParallelRoads.TolM, "terrain.pipeline.parallel_roads.over_m": tp.ParallelRoads.OverM, "terrain.pipeline.parallel_roads.share": tp.ParallelRoads.Share,
+		"terrain.pipeline.fork.within_m": tp.Fork.WithinM, "terrain.pipeline.fork.tol_m": tp.Fork.TolM,
 		"terrain.pipeline.conform_fit.passes": float64(tp.ConformFit.Passes), "terrain.pipeline.sun.altitude_deg": tp.Sun.AltitudeDeg,
 		"terrain.lod.grid_m": tt.Lod.GridM, "terrain.lod.chunks": float64(tt.Lod.Chunks), "terrain.lod.block_merge_m": tt.Lod.BlockMergeM,
 		"terrain.lod.simplify_m": tt.Lod.SimplifyM, "terrain.lod.parkland_height_m": tt.Lod.ParklandHeightM,

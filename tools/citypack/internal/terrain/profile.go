@@ -68,6 +68,8 @@ type Params struct {
 	CoupleFootM   float64 // ground this close to a bridge end keeps its height
 	CoupleTolM    float64 // a difference this small is left as it is
 	CoupleMaxM    float64 // pairs further apart than this stay apart
+	ForkM         float64 // a fork keeps its branches together this far (v9); 0 = off
+	ForkTolM      float64 // the lower branch at most this far under the other while they overlap
 	FairPasses    int     // fairing after the clamp: Laplacian passes on chain samples (0 = off)
 }
 
@@ -115,6 +117,8 @@ type Result struct {
 	Coupled  int    // ground samples tied to a road drawn over them
 	// Ground marks samples on layer 0 per edge vertex (for conform).
 	GroundPt [][]bool
+	// Forks counts samples raised to the deck they leave.
+	Forks int
 }
 
 type vtx struct {
@@ -137,6 +141,17 @@ type link struct {
 
 // Profile runs profile → pins → exaggerate → grade_clamp (plan ch. 4 steps 3–6).
 func Profile(in Input, p Params) Result {
+	lift := map[int]float64{}
+	res, more := profile(in, p, lift)
+	for round := 0; more > 0 && round < forkRounds; round++ {
+		res, more = profile(in, p, lift)
+	}
+	res.Forks = len(lift)
+	return res
+}
+
+// profile is one run with the floors of lift (by sample); it returns how many floors it added to lift.
+func profile(in Input, p Params, lift map[int]float64) (Result, int) {
 	var vs []vtx
 	for _, n := range in.Nodes {
 		vs = append(vs, vtx{p: n, orig: true, lo: math.Inf(-1), hi: math.Inf(1)})
@@ -320,6 +335,13 @@ func Profile(in Input, p Params) Result {
 			v.hi = want
 			v.z = math.Min(v.z, want)
 		}
+	}
+
+	for i, z := range lift {
+		v := &vs[i]
+		v.lo = math.Max(v.lo, z)
+		v.hi = math.Max(v.hi, z)
+		v.z = math.Max(v.z, z)
 	}
 
 	// 6. grade_clamp.
@@ -532,7 +554,11 @@ func Profile(in Input, p Params) Result {
 			res.GroundPt[ei] = append(res.GroundPt[ei], vs[k].layer == 0)
 		}
 	}
-	return res
+	more := 0
+	if p.ForkM > 0 {
+		more = forkLifts(vs, links, adj, in.Edges, len(in.Nodes), p.ForkM, p.ForkTolM, lift)
+	}
+	return res, more
 }
 
 func grade(p Params, class string) float64 {
