@@ -349,7 +349,7 @@ class DriveWorld {
       tz = t.terrainAt(car.x, car.y);
       got = true;
       // Without the terrain under it (a chunk not loaded yet at speed) the road is all there is.
-      rides = tz == null || (ez - tz).abs() > _clearM;
+      rides = tz == null || leavesTerrain(ez - tz, identical(e, rideEdge), tuning.slopePhysics.roadFollowM, _clearM);
     }
     if (!rides) return null;
     if (free || identical(e, rideEdge) || car.layer != 0) return e;
@@ -405,12 +405,12 @@ class DriveWorld {
     final surf = _pickSurface();
     // Off the road over a missing chunk the height comes from the nearest node and may step: never a jump.
     final bare = surf == null && terrain.terrainAt(car.x, car.y) == null;
-    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion || bare || _bare) {
-      _bare = bare;
-      rideEdge = surf;
-      _terrainVersion = terrain.version;
-      j.rebase(groundZ(), sp.stepBlendMaxM);
-    }
+    final changed = !identical(surf, rideEdge) || terrain.version != _terrainVersion || bare || _bare;
+    _bare = bare;
+    rideEdge = surf;
+    _terrainVersion = terrain.version;
+    // On the inside of a bend the nearest point of the axis jumps ahead, in a hairpin to the other arm: no ground speed from that.
+    if (changed || (surf != null && axisJumps(groundZ() - j.gPrev, car.speed * step, sp.edgeMaxGrade))) j.rebase(groundZ(), sp.stepBlendMaxM);
     j.ease(step, sp.stepBlendS);
     final was = j.airborne;
     final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel, hold: surf?.artery ?? false);

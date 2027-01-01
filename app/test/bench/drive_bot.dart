@@ -201,7 +201,7 @@ class Bot {
     drive.update(_dt);
     final x = c.x, y = c.y;
     if (!x.isFinite || !y.isFinite || !c.speed.isFinite) throw StateError('car position is not a number near $_px,$_py');
-    final g = drive.jump.z - drive.jump.gap + drive.jump.lift; // as drawn
+    final g = drive.jump.shownZ; // as drawn, in the air too
     if (!_teleported) {
       final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
       metres += d;
