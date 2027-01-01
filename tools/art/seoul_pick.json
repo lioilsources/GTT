@@ -26,7 +26,15 @@
   "sungnyemun": 4111,
   "unhyeongung": 4111
  },
- "photos": {},
+ "photos": {
+  "photo_bukchon_roofs": 4131,
+  "photo_cheonggyecheon": 4131,
+  "photo_ddp_curves": 4131,
+  "photo_gwanghwamun_bugaksan": 4131,
+  "photo_heunginjimun": 4131,
+  "photo_namsan_tower": 4131,
+  "photo_naksan_wall": 4132
+ },
  "souvenirs": {},
  "_fix": {
   "postcards/changdeokgung": [
