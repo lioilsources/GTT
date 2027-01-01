@@ -16,8 +16,7 @@ p.on('pageerror', (e) => console.log('ERR', e.message));
 await p.addInitScript('window.__name = (f) => f;');
 await p.goto('http://localhost:5181/privacy.html');
 for (const c of CITIES) {
-  // Sydney still has the map of its centre (plans/M30_TEPNY.md).
-  const f = c !== 'sydney' && existsSync(C + c + '/frame.geojson') ? 'frame.geojson' : 'area.geojson';
+  const f = existsSync(C + c + '/frame.geojson') ? 'frame.geojson' : 'area.geojson';
   const g = JSON.parse(readFileSync(C + c + '/' + f, 'utf8')).features[0].geometry; const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
   const url = await p.evaluate(async ({ c, polys }) => {
     const M = await import('/src/world/model.ts' as any), N = await import('/src/phone/mapNature.ts' as any);
