@@ -19,6 +19,9 @@ Podíl `mix ∈ [0, 1]` se každý pevný krok posune o `dt / blend_s` nahoru, k
   2 · `axle_offset` · půldélka. Ve 220 km/h tak plný rejd auto neroztočí.
 - **Bez skoků (v3):** na mostě a v tunelu tepny drží auto povrch hrany (`z = g`, `vz = 0`), i když ve 220 přejíždí hranu
   sjezdu. Jinak by na vjezdu přeletělo portál a dopadlo na terén nad tunelem. Na tepně po zemi skáče dál.
+- **Sjezd jen schválně (v3):** sledování hrany bere nejbližší navazující silnici a sjezd začíná skoro ve stopě hlavního
+  směru. Auto na tepně proto přejde na hranu, která tepna není, až když je o `layers.artery_keep_m` blíž než každá
+  navazující tepna ve stejné výšce. Jedoucí rovně tak nespadne na sjezd.
 - **Vybavení ulice:** na tepnu se nedávají lampy, koše ani zaparkovaná auta a nic z toho nestojí v jejím
   koridoru, ani když patří sousední silnici (směry dálnice leží blíž než šířka koridoru).
 
