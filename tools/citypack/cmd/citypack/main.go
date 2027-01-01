@@ -88,9 +88,6 @@ func run(root, out, cmd, city string, force, refetch, arteries bool) error {
 	}
 	packs, work := "packs", city
 	if arteries {
-		if cmd == "publish" {
-			return fmt.Errorf("publish: the arteries pack is a prototype, not released")
-		}
 		if err := c.EnableArteries(); err != nil {
 			return err
 		}

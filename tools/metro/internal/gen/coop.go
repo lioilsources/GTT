@@ -244,49 +244,56 @@ func coopCity(root, id string, b *strings.Builder) error {
 	if area == "" {
 		area = "area.geojson"
 	}
-	ab, err := os.ReadFile(filepath.Join(dir, area))
-	if err != nil {
-		return err
-	}
-	var gj struct {
-		Features []struct {
-			Geometry struct {
-				Type        string          `json:"type"`
-				Coordinates json.RawMessage `json:"coordinates"`
-			} `json:"geometry"`
-		} `json:"features"`
-	}
-	if err := json.Unmarshal(ab, &gj); err != nil {
-		return fmt.Errorf("%s: %w", area, err)
-	}
 	minX, minY, maxX, maxY := int32(math.MaxInt32), int32(math.MaxInt32), int32(math.MinInt32), int32(math.MinInt32)
-	for _, f := range gj.Features {
-		var pts [][]float64
-		switch f.Geometry.Type {
-		case "Polygon":
-			var rings [][][]float64
-			if err := json.Unmarshal(f.Geometry.Coordinates, &rings); err != nil {
-				return err
-			}
-			for _, r := range rings {
-				pts = append(pts, r...)
-			}
-		case "MultiPolygon":
-			var polys [][][][]float64
-			if err := json.Unmarshal(f.Geometry.Coordinates, &polys); err != nil {
-				return err
-			}
-			for _, p := range polys {
-				for _, r := range p {
+	// A city with arteries (specs/citypack.md "Tepny") is driven in its whole frame.
+	files := []string{area}
+	if _, err := os.Stat(filepath.Join(dir, "frame.geojson")); err == nil {
+		files = append(files, "frame.geojson")
+	}
+	for _, area := range files {
+		ab, err := os.ReadFile(filepath.Join(dir, area))
+		if err != nil {
+			return err
+		}
+		var gj struct {
+			Features []struct {
+				Geometry struct {
+					Type        string          `json:"type"`
+					Coordinates json.RawMessage `json:"coordinates"`
+				} `json:"geometry"`
+			} `json:"features"`
+		}
+		if err := json.Unmarshal(ab, &gj); err != nil {
+			return fmt.Errorf("%s: %w", area, err)
+		}
+		for _, f := range gj.Features {
+			var pts [][]float64
+			switch f.Geometry.Type {
+			case "Polygon":
+				var rings [][][]float64
+				if err := json.Unmarshal(f.Geometry.Coordinates, &rings); err != nil {
+					return err
+				}
+				for _, r := range rings {
 					pts = append(pts, r...)
 				}
+			case "MultiPolygon":
+				var polys [][][][]float64
+				if err := json.Unmarshal(f.Geometry.Coordinates, &polys); err != nil {
+					return err
+				}
+				for _, p := range polys {
+					for _, r := range p {
+						pts = append(pts, r...)
+					}
+				}
+			default:
+				return fmt.Errorf("%s: geometry %s", area, f.Geometry.Type)
 			}
-		default:
-			return fmt.Errorf("%s: geometry %s", area, f.Geometry.Type)
-		}
-		for _, p := range pts {
-			x, y := dm(p[0], p[1])
-			minX, minY, maxX, maxY = min(minX, x), min(minY, y), max(maxX, x), max(maxY, y)
+			for _, p := range pts {
+				x, y := dm(p[0], p[1])
+				minX, minY, maxX, maxY = min(minX, x), min(minY, y), max(maxX, x), max(maxY, y)
+			}
 		}
 	}
 	if minX > maxX {

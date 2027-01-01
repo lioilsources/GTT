@@ -158,6 +158,14 @@ func Models(e *Env) error {
 			budget = mc.MaxTris
 		}
 		if len(picked[i]) == 0 && e.C.City.Arteries != nil {
+			// The wide map keeps the model of the released pack when its source file is not at hand.
+			m, err := e.releasedModel(id, tg)
+			if err != nil {
+				return err
+			}
+			total += int(m.Tris)
+			res.Models = append(res.Models, m)
+			slog.Info("models: kept from the released pack", "id", id, "tris", m.Tris)
 			continue
 		}
 		if len(picked[i]) == 0 {
@@ -224,6 +232,49 @@ func Models(e *Env) error {
 		slog.Info("models: cableway", "id", cw.ID, "stations", len(cw.Stations))
 	}
 	return writePB(out, res, false)
+}
+
+// releasedModel takes a model from build/packs/<city> (same origin) and sets it on this terrain.
+func (e *Env) releasedModel(id string, tg *TerrainGrid) (*pb.Model, error) {
+	path := filepath.Join(filepath.Dir(filepath.Dir(e.Out)), "packs", e.C.City.ID, "models.pb")
+	var old pb.Models
+	if err := ReadPB(path, &old); err != nil {
+		return nil, fmt.Errorf("models %s: no source buildings and no released model: %w", id, err)
+	}
+	for _, m := range old.Models {
+		if m.LandmarkId != id {
+			continue
+		}
+		m.Replaces = nil // pack finds them anew
+		if tg == nil {
+			return m, nil
+		}
+		shift := int32(0)
+		for _, p := range m.Parts {
+			at := func(i uint32) int32 {
+				q := geo.Pt{X: float64(p.AnchorX+p.Positions[3*i]) / 10, Y: float64(p.AnchorY+p.Positions[3*i+1]) / 10}
+				return geo.DM(tg.At(q))
+			}
+			if len(p.Foot) == 0 {
+				continue
+			}
+			ds := make([]int32, len(p.Foot))
+			for k, i := range p.Foot {
+				ds[k] = at(i) - p.BaseZDm - p.Positions[3*i+2]
+			}
+			slices.Sort(ds)
+			shift = ds[len(ds)/2]
+			p.BaseZDm += shift
+			for _, i := range p.Foot {
+				p.Positions[3*i+2] = min(p.Positions[3*i+2], at(i)-p.BaseZDm)
+			}
+		}
+		for _, pp := range m.RoofPlan {
+			pp.BaseZDm += shift
+		}
+		return m, nil
+	}
+	return nil, fmt.Errorf("models %s: no source buildings and not in %s", id, path)
 }
 
 // pickManual builds the source buildings of every model from its models.yaml `manual` block (v7).

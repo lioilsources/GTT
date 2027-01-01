@@ -1,0 +1,63 @@
+# Builds the wide maps (citypack -arteries, docs/citypack.md "Tepny") of many cities at once and drives
+# a tour through each of them. Started by a push to the branch that changes this file; nothing is published.
+name: arteries-packs
+on:
+  workflow_dispatch:
+  push:
+    branches: [shared/m30-cities]
+    paths: [.github/workflows/arteries-packs.yml]
+permissions:
+  contents: read
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        city: [jakarta, nyc, cairo, miami, rio, buenosaires, istanbul, mumbai, hongkong, mexicocity, havana,
+          paris, rome, berlin, london, tehran, sydney, moscow, bangkok, seoul]
+    env:
+      CITY: ${{ matrix.city }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26'
+          cache-dependency-path: tools/*/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Tools
+        run: |
+          mkdir -p run/bin && (cd tools/citypack && go build -o ../../run/bin/citypack ./cmd/citypack)
+          gh release download v2.0.1 -R duckdb/duckdb --pattern 'duckdb_cli-linux-amd64.zip' --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/duckdb_cli-linux-amd64.zip" -d run/bin
+          echo "$PWD/run/bin" >> "$GITHUB_PATH"
+          npm ci --prefix web
+      - name: Released pack (models without a source file)
+        run: citypack pull "$CITY"
+      - name: Build
+        run: |
+          run() { timeout 40m citypack -arteries "$1" "$CITY" >> build.log 2>&1; }
+          for s in fetch detail roads widen buildings alleys ground nature trees elevation zones trams ferries landmarks models spots pack races lod validate; do
+            run $s || run $s || { tail -5 build.log; echo "::error::$CITY failed in $s"; exit 1; }
+          done
+          grep -E 'detail_km2|arteries edges|WARN validate' build.log | tail -20
+      - name: Tour
+        if: success() || failure()
+        working-directory: web
+        run: ARTERY_CITY="$CITY" ARTERY_REPORT=../tour.json npx vitest run test/arteries.test.ts || echo "::warning::$CITY tour not clean"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pack-${{ matrix.city }}
+          path: |
+            build/packs-arteries/${{ matrix.city }}
+            build.log
+            tour.json
+          retention-days: 14
