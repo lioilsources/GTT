@@ -271,6 +271,9 @@ function roadsFor(city: City, tuning: Tuning, pal: Palette, region: RoadRegion |
   }
 }
 
+/** How far below the rim of a bridge deck its joint discs lie (m). */
+const RIM_SINK = 0.6;
+
 function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift: number, base: number, region: RoadRegion | null): Map<number, RoadChunk> {
   const graph = city.graph;
   const cm = city.chunkM;
@@ -325,8 +328,10 @@ function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift
         const t = bucket((p.ax + p.bx) / 2, (p.ay + p.by) / 2)[which];
         t.kind = kind;
         t.quad(p.ax, p.ay, p.bx, p.by, r, h, col, 0, p.az, p.bz);
-        if (p.first && (!relief || p.seg === 0 || turn(p.seg) > 0.1)) t.disc(p.ax, p.ay, r, h + p.az, col, 10, ...(relief ? slope(p.seg) : [0, 0] as const));
-        if (p.last && p.seg + 2 === e.pointCount) t.disc(p.bx, p.by, r, h + p.bz, col, 10, ...(relief ? slope(p.seg + 1) : [0, 0] as const));
+        // The dark rim's discs stay well under the deck: on a crest they would show as an arc across it.
+        const sink = relief && col === pal.bridgeEdge ? RIM_SINK : 0;
+        if (p.first && (!relief || p.seg === 0 || turn(p.seg) > 0.1)) t.disc(p.ax, p.ay, r, h + p.az - sink, col, 10, ...(relief ? slope(p.seg) : [0, 0] as const));
+        if (p.last && p.seg + 2 === e.pointCount) t.disc(p.bx, p.by, r, h + p.bz - sink, col, 10, ...(relief ? slope(p.seg + 1) : [0, 0] as const));
         t.kind = SURFACE_NONE;
       }
     }
