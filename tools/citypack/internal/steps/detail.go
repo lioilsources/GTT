@@ -20,6 +20,7 @@ import (
 type detailFile struct {
 	WKT   string         `json:"wkt"`   // WGS84
 	Rings [][][2]float64 `json:"rings"` // every ring (outer and holes) in local metres
+	Links [][]geo.Pt     `json:"links"` // roads that join a detached artery to the centre
 }
 
 // Detail computes the full-detail area of a city with arteries (Prompts/12 ch. 6): the centre plus
@@ -48,11 +49,18 @@ func Detail(e *Env) error {
 	for _, i := range a.Islands {
 		islands += fmt.Sprintf(" UNION ALL SELECT ST_Buffer(%s, %f, 8)", e.projSQL(fmt.Sprintf("ST_Point(%f, %f)", i.At[0], i.At[1])), i.RadiusM)
 	}
+	links, err := e.connectors()
+	if err != nil {
+		return err
+	}
+	for _, l := range links {
+		islands += fmt.Sprintf(" UNION ALL SELECT ST_Buffer(ST_GeomFromText('%s'), %f, 4)", lineWKT(l), linkCorridorM)
+	}
 	rows, err := duck.Query("detail", fmt.Sprintf(`
 CREATE TABLE frame AS SELECT %[1]s AS g;
 CREATE TABLE core AS SELECT %[2]s AS g;
 CREATE TABLE art AS SELECT ST_Buffer(%[3]s, %[4]f, 4) AS g FROM read_parquet(%[5]s)
-  WHERE subtype = 'road' AND (class IN (%[6]s) OR names.primary IN (%[8]s) AND class IN (%[9]s)) AND ST_Intersects(%[3]s, (SELECT g FROM frame));
+  WHERE subtype = 'road' AND (class IN (%[6]s) OR (%[11]s IN (%[8]s) OR names.primary IN (%[8]s)) AND class IN (%[9]s)) AND ST_Intersects(%[3]s, (SELECT g FROM frame));
 INSERT INTO art SELECT g FROM (%[10]s) WHERE g IS NOT NULL;
 CREATE TABLE u AS SELECT ST_Union(ST_Intersection((SELECT ST_Union_Agg(g) FROM art), (SELECT g FROM frame)), (SELECT g FROM core)) AS g;
 CREATE TABLE polys AS SELECT d.geom AS g FROM (SELECT unnest(ST_Dump(g)) AS d FROM u);
@@ -65,7 +73,7 @@ CREATE TABLE res AS SELECT ST_SimplifyPreserveTopology(
   ST_Difference(f.g, COALESCE((SELECT ST_Union_Agg(g) FROM holes), ST_GeomFromText('POLYGON EMPTY'))), 2) AS g FROM full_ f;`,
 		proj(e.C.City.AreaRing), proj(e.C.City.CoreRing), e.projSQL("geometry"), a.CorridorM,
 		duck.Quote(e.Raw("segment")), list(a.Classes...), a.MinHoleKm2*1e6,
-		list(append(slices.Clone(a.FastNames), a.LinkNames...)...), list(a.CorridorRoadClasses...), islands),
+		list(append(slices.Clone(a.FastNames), a.LinkNames...)...), list(a.CorridorRoadClasses...), islands, e.C.City.NameSQL()),
 		fmt.Sprintf(`SELECT ST_AsText(ST_Transform(g, '%s', 'OGC:CRS84')), ST_AsGeoJSON(g), ST_Area(g) / 1e6,
   (SELECT ST_Area(g) / 1e6 FROM frame), (SELECT ST_Area(g) / 1e6 FROM core), (SELECT count(*) FROM polys) FROM res`, e.C.City.ProjString()))
 	if err != nil {
@@ -82,7 +90,7 @@ CREATE TABLE res AS SELECT ST_SimplifyPreserveTopology(
 		return fmt.Errorf("detail: expected one polygon, got %s (%v)", g.Type, err)
 	}
 	slog.Info("detail", "detail_km2", rows[0][2], "frame_km2", rows[0][3], "core_km2", rows[0][4], "pieces", rows[0][5], "holes", len(g.Coordinates)-1)
-	if err := writeJSON(out, detailFile{WKT: rows[0][0], Rings: g.Coordinates}); err != nil {
+	if err := writeJSON(out, detailFile{WKT: rows[0][0], Rings: g.Coordinates, Links: links}); err != nil {
 		return err
 	}
 	return e.loadDetail()
@@ -98,6 +106,7 @@ func (e *Env) loadDetail() error {
 		return err
 	}
 	e.C.City.DetailWKT = d.WKT
+	e.links = d.Links
 	e.detail = nil
 	for _, r := range d.Rings {
 		ring := make([]geo.Pt, len(r))
@@ -140,7 +149,7 @@ func (e *Env) thinCorridors(g *workGraph) *workGraph {
 	for _, ed := range g.edges {
 		if ed.link || slices.Contains(a.CorridorRoadClasses, lower(pb.RoadClass_name[int32(ed.class)])) ||
 			geo.PointInRing(ed.pts[0], core) || geo.PointInRing(ed.pts[len(ed.pts)-1], core) ||
-			e.onIsland(ed.pts[0]) || e.onIsland(ed.pts[len(ed.pts)-1]) {
+			e.onIsland(ed.pts[0]) || e.onIsland(ed.pts[len(ed.pts)-1]) || e.onLink(ed.pts) {
 			out.edges = append(out.edges, ed)
 		}
 	}
@@ -177,12 +186,16 @@ func (e *Env) markArteries(g *workGraph) {
 	for i := range g.edges {
 		ed := &g.edges[i]
 		cls := lower(pb.RoadClass_name[int32(ed.class)])
-		fast := slices.Contains(a.Classes, cls) || slices.Contains(a.FastNames, ed.name) && slices.Contains(a.CorridorRoadClasses, cls)
+		fast := slices.Contains(a.Classes, cls) || namedFast(a, ed) && slices.Contains(a.CorridorRoadClasses, cls)
+		// An undivided trunk road is a street with oncoming traffic: a corridor, but no fast road.
+		if ed.class == pb.RoadClass_TRUNK && ed.oneway == 0 && !namedFast(a, ed) {
+			fast = false
+		}
 		if ed.link || !ed.kept || !fast {
 			continue
 		}
 		// A road named in fast_names is fast in the centre too (the Périphérique bounds the Paris centre).
-		if ed.class != pb.RoadClass_MOTORWAY && !ed.tunnel && !slices.Contains(a.FastNames, ed.name) && geo.PointInRing(ed.pts[len(ed.pts)/2], core) {
+		if ed.class != pb.RoadClass_MOTORWAY && !ed.tunnel && !namedFast(a, ed) && geo.PointInRing(ed.pts[len(ed.pts)/2], core) {
 			continue
 		}
 		ed.artery = true

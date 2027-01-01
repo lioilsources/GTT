@@ -22,6 +22,7 @@ type Env struct {
 	// Refetch re-downloads Overture layers; Force alone keeps them.
 	Refetch bool
 	detail  [][]geo.Pt // full-detail rings (detail step), nil = the area ring
+	links   [][]geo.Pt // roads joining detached arteries to the centre (detail step)
 }
 
 func NewEnv(c *config.Content, work, out string, force bool) (*Env, error) {

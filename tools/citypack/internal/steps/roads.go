@@ -59,6 +59,7 @@ type rawSegment struct {
 	Class      string `json:"class"`
 	Subclass   string `json:"subclass"`
 	Name       string `json:"name"`
+	Primary    string `json:"prim"` // names.primary: fast_names may use either
 	Connectors []struct {
 		ID string  `json:"connector_id"`
 		At float64 `json:"at"`
@@ -166,6 +167,7 @@ type workEdge struct {
 	pts            []geo.Pt
 	class          pb.RoadClass
 	name           string
+	prim           string
 	oneway         int
 	lf, lt         int
 	bridge, tunnel bool
@@ -237,7 +239,7 @@ func (e *Env) loadSegments() ([]rawSegment, error) {
 // flags is the flag column (road_flags for roads, rail_flags for rail), read as road_flags.
 func (e *Env) exportSegments(label, tmp, flags, where string) ([]rawSegment, error) {
 	sql := fmt.Sprintf(`COPY (
-  SELECT id, class, subclass, %s AS name, connectors, %s AS road_flags, level_rules, access_restrictions,
+  SELECT id, class, subclass, %s AS name, names.primary AS prim, connectors, %s AS road_flags, level_rules, access_restrictions,
          ST_AsGeoJSON(%s)::JSON AS geom
   FROM read_parquet(%s)
   WHERE %s
@@ -330,6 +332,7 @@ func (e *Env) buildGraph(segs []rawSegment) *workGraph {
 				pts:    piece,
 				class:  class,
 				name:   s.Name,
+				prim:   s.Primary,
 				oneway: ow,
 				lf:     s.level(a.At + 1e-6),
 				lt:     s.level(b.At - 1e-6),
