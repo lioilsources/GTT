@@ -67,7 +67,8 @@ function lap(g: RoadGraph, via: { x: number; y: number }[]): number[] {
   const cost = (i: number): number => g.edges[i]!.length * (g.edges[i]!.artery ? 1 : NON);
   const cands = via.map((p) => {
     const out: number[] = [];
-    for (const h of g.near(p.x, p.y, 120)) {
+    for (const h of g.near(p.x, p.y, 120).sort((a, b) => a.dist - b.dist)) {
+      if (out.length >= 12) break; // a stacked junction has dozens
       if (!h.edge.artery) continue;
       if (h.edge.oneway >= 0) out.push(2 * h.edge.index);
       if (h.edge.oneway <= 0) out.push(2 * h.edge.index + 1);
