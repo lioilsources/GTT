@@ -11,12 +11,14 @@ import (
 // car on the ramp's axis is still on the deck's carriageway. If the two heights part there, the car stays
 // on the deck's surface and its railing holds it (the layer tracker takes an edge at the car's height
 // only). The lower of the two therefore stays at most ForkTolM under the other while they overlap, when
-// they part within ForkM.
+// they part within ForkM. Most forks are fine as they are and a change reaches other decks around, so this
+// is done only at the places where the drive over every street got stuck (arteries.yaml `forks`).
 
 const (
 	forkAngle  = math.Pi / 4 // branches closer than this at their node are a fork
 	forkTurn   = math.Pi / 3 // a branch goes on over a node while it turns less
 	forkSlackM = 15.0        // two samples are side by side when as far from the fork
+	forkNearM  = 350.0       // a listed place belongs to the forks this near
 	forkRounds = 3           // the raised ramp may meet its next fork
 )
 
@@ -76,7 +78,7 @@ func branch(vs []vtx, links []link, adj [][]int, edges []Edge, n, k int, r float
 
 // forkLifts raises the floor of samples that run on under the other branch of a fork. lift keeps the
 // floors of earlier rounds; the result is the number of floors set or raised.
-func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, tol, landM float64, lift map[int]float64) int {
+func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, places []geo.Pt, r, tol, landM float64, lift map[int]float64) int {
 	structure := func(k int) bool {
 		e := edges[links[k].edge]
 		return e.Bridge || e.LayerFrom > 0 || e.LayerTo > 0
@@ -113,6 +115,14 @@ func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, 
 	nearLanding := func(p geo.Pt) bool {
 		for _, l := range landings {
 			if l.Dist(p) < landM {
+				return true
+			}
+		}
+		return false
+	}
+	listed := func(p geo.Pt) bool {
+		for _, q := range places {
+			if q.Dist(p) < forkNearM {
 				return true
 			}
 		}
@@ -171,7 +181,7 @@ func forkLifts(vs []vtx, links []link, adj [][]int, edges []Edge, nodes int, r, 
 		}
 	}
 	for v := 0; v < nodes; v++ {
-		if len(adj[v]) < 3 {
+		if len(adj[v]) < 3 || !listed(vs[v].p) {
 			continue
 		}
 		for x, ka := range adj[v] {

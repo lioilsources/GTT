@@ -11822,7 +11822,7 @@ class TuningTerrainPipeline {
   /// ground roads drawn over each other share one height (v7); pairs further apart than max_m are real
   final TuningTerrainPipelineParallelRoads parallelRoads;
 
-  /// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+  /// at arteries.yaml `forks`: a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
   /// tol_m under bridge_min_clear_m, the height at which the car changes surface
   final TuningTerrainPipelineFork fork;
 
@@ -12018,7 +12018,7 @@ class TuningTerrainPipelineParallelRoads {
       };
 }
 
-/// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+/// at arteries.yaml `forks`: a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
 /// tol_m under bridge_min_clear_m, the height at which the car changes surface
 class TuningTerrainPipelineFork {
   TuningTerrainPipelineFork._(_R r)

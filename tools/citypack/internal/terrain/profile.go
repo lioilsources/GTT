@@ -96,6 +96,8 @@ type Input struct {
 	// Water reports the real water level when p lies in a water body.
 	Water func(geo.Pt) (float64, bool)
 	Z0    float64
+	// Forks are the places where a ramp must keep the height of the deck it leaves (fork.go).
+	Forks []geo.Pt
 }
 
 // Game converts a real elevation to game metres (exaggerated, relative to z0).
@@ -555,8 +557,8 @@ func profile(in Input, p Params, lift map[int]float64) (Result, int) {
 		}
 	}
 	more := 0
-	if p.ForkM > 0 {
-		more = forkLifts(vs, links, adj, in.Edges, len(in.Nodes), p.ForkM, p.ForkTolM, p.ClearRoadM/p.BridgeGrade, lift)
+	if p.ForkM > 0 && len(in.Forks) > 0 {
+		more = forkLifts(vs, links, adj, in.Edges, len(in.Nodes), in.Forks, p.ForkM, p.ForkTolM, p.ClearRoadM/p.BridgeGrade, lift)
 	}
 	return res, more
 }
