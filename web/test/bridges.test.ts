@@ -465,7 +465,9 @@ export async function cross(city: City, b: Bridge, speed: number, rev: boolean, 
   return drive(d, r, speed, off, railOff);
 }
 
-const cities = Object.keys(BRIDGES).filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+// Every city takes up to a minute: bridges2–4.test.ts run the other quarters beside this file.
+const PART = (globalThis as { bridgePart?: number }).bridgePart ?? 0;
+const cities = Object.keys(BRIDGES).filter((id) => PART === 0 && existsSync(join(packDir(id), 'manifest.pb')));
 const loaded = new Map<string, Promise<City>>();
 const cityOf = (id: string): Promise<City> => {
   let c = loaded.get(id);
@@ -516,15 +518,19 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = (['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')))).filter((_, i) => i % 4 === PART);
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
-const worlds = new Map<string, Promise<DriveWorld>>();
+const worlds = new Map<string, { routes: number; world: Promise<DriveWorld> }>();
+const ROUTES_PER_WORLD = 8;
 const worldOf = (city: City): Promise<DriveWorld> => {
+  // A few routes share a world. Its physics tree numbers nodes upwards and slows down with age, and it keeps
+  // every chunk the routes passed: on a wide pack one world for all the bridges took minutes.
   let w = worlds.get(city.id);
-  if (!w) worlds.set(city.id, (w = world(city, 25)));
-  return w;
+  if (!w || w.routes >= ROUTES_PER_WORLD) worlds.set(city.id, (w = { routes: 0, world: world(city, 25) }));
+  w.routes++;
+  return w.world;
 };
 
 /**
