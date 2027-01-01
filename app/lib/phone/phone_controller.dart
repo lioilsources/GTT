@@ -10,15 +10,19 @@ import 'package:world_engine/world_engine.dart';
 
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
+import 'shortcut_store.dart';
 
 /// Phone apps in home-screen order (specs/phone.md "Telefon").
 enum PhoneAppId { feed, map, taxi, garage, passport, camera, contacts, wallet, travel, races, radio, settings }
 
 /// What the navigation pill shows; refreshed ~10× a second.
 class NavHudState {
-  const NavHudState(this.place, this.remainingM);
+  const NavHudState(this.place, this.remainingM, [this.clock]);
   final String place;
   final double remainingM;
+
+  /// Running time of the daily Shortcut instead of the distance (specs/artery.md v3).
+  final String? clock;
 }
 
 /// State of the in-game phone, the feed session and the GPS navigation (specs/phone.md).
@@ -39,6 +43,11 @@ class PhoneController extends ChangeNotifier {
           : null,
     );
     _spots = {for (final s in city.spots.items) s.id: s};
+    final pair = pickShortcut(city, tuning.route.shortcut, localDay(DateTime.now()));
+    if (pair != null) {
+      _shortcut = Shortcut(pair, tuning.route.shortcut, tuning.traffic.teleportM);
+      shortcuts.load();
+    }
     _lastX = game.drive.car.x;
     _lastY = game.drive.car.y;
     // The open phone pauses the game (phone.md v3, specs/pause.md); no slow motion any more.
@@ -49,6 +58,53 @@ class PhoneController extends ChangeNotifier {
   }
 
   final MetropoleGame game;
+
+  // ---------- the daily Shortcut (specs/artery.md v3)
+  Shortcut? _shortcut;
+  final ShortcutStore shortcuts = ShortcutStore();
+
+  /// Start, goal and record of today's Shortcut; null without one or while a route runs.
+  ({String from, String to, String? best})? get shortcutOffer {
+    final p = _shortcut?.pair;
+    if (p == null || nav.active) return null;
+    final ms = shortcuts.best(game.city.id, p.key);
+    return (from: p.from.name, to: p.to.name, best: ms == null ? null : shortcutTime(ms / 1000));
+  }
+
+  void startShortcut() {
+    final s = _shortcut;
+    if (s == null) return;
+    close();
+    s.begin();
+    navigateTo(s.target, silent: true);
+  }
+
+  void _stepShortcut(double dt) {
+    final s = _shortcut;
+    if (s == null || s.phase == ShortcutPhase.idle) return;
+    // Cancelled, or the driver goes somewhere else.
+    if (nav.target?.id != s.target.id) {
+      s.stop();
+      return;
+    }
+    final car = game.drive.car;
+    switch (s.step(dt, car.x, car.y)) {
+      case ShortcutEvent.start:
+        navigateTo(s.target, silent: true);
+      case ShortcutEvent.lost:
+        cancelNav();
+      case ShortcutEvent.done:
+        cancelNav();
+        final record = shortcuts.keep(game.city.id, s.pair.key, (s.time * 1000).round());
+        _showToast(
+          record ? MessageKey.shortcutRecord : MessageKey.shortcutDone,
+          seconds: tuning.route.shortcut.toastS,
+          args: {'time': shortcutTime(s.time)},
+        );
+      case null:
+        break;
+    }
+  }
   late final RouteGraph rg;
   late final Int32List _lens;
   late final Navigator nav;
@@ -261,7 +317,11 @@ class PhoneController extends ChangeNotifier {
   /// Shows a short HUD message (the route toast), e.g. the boost hint (specs/controls.md v2).
   void showToast(MessageKey k, {double? seconds}) => _showToast(k, seconds: seconds);
 
-  void _showToast(MessageKey k, {double? seconds}) {
+  /// Arguments of the toast's text.
+  Map<String, Object> toastArgs = const {};
+
+  void _showToast(MessageKey k, {double? seconds, Map<String, Object> args = const {}}) {
+    toastArgs = args;
     toast.value = k;
     _toastS = seconds ?? tuning.nav.toastS;
   }
@@ -273,7 +333,9 @@ class PhoneController extends ChangeNotifier {
     _lastY = car.y;
     if (_toastS > 0 && (_toastS -= dt) <= 0) toast.value = null;
     // Navigation timers are world clocks: they stand while the game is paused.
-    if (!nav.active || game.worldPaused) return;
+    if (game.worldPaused) return;
+    _stepShortcut(dt);
+    if (!nav.active) return;
     final ev = nav.update(car.x, car.y, car.heading, game.drive.layers.hit, dt);
     if (ev == NavEvent.arrived && _silent) {
       cancelNav();
@@ -296,7 +358,9 @@ class PhoneController extends ChangeNotifier {
     _hudS += dt;
     if (_hudS >= 0.1) {
       _hudS = 0;
-      navHud.value = NavHudState(nav.target!.name, nav.remaining);
+      final s = _shortcut;
+      final timed = s != null && (s.phase == ShortcutPhase.run || s.phase == ShortcutPhase.atStart);
+      navHud.value = NavHudState(nav.target!.name, nav.remaining, timed ? shortcutTime(s.time) : null);
     }
   }
 

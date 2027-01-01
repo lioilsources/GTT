@@ -20,10 +20,12 @@ class NavHud extends StatelessWidget {
             builder: (context, s, _) {
               if (s == null || !phone.nav.active) return const SizedBox.shrink();
               final d = formatDistance(s.remainingM, phone.game.city.imperial, phone.tuning.nav);
-              final text = phoneText(context, MessageKey.routeTo, {
-                'place': s.place,
-                'distance': phoneText(context, d.key, d.args),
-              });
+              final text = s.clock != null
+                  ? phoneText(context, MessageKey.shortcutRun, {'time': s.clock!, 'to': s.place})
+                  : phoneText(context, MessageKey.routeTo, {
+                      'place': s.place,
+                      'distance': phoneText(context, d.key, d.args),
+                    });
               return Positioned(
                 top: 96,
                 left: 20,
@@ -75,7 +77,7 @@ class NavHud extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Tokens.radiusPill),
                   ),
                   child: Text(
-                    phoneText(context, k),
+                    phoneText(context, k, phone.toastArgs),
                     style: const TextStyle(
                       color: Color(Tokens.colorUiText),
                       fontSize: Tokens.fontHud,

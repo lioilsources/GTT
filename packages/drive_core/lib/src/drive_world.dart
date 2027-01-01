@@ -328,6 +328,9 @@ class DriveWorld {
   /// Picks the surface under the car (specs/terrain.md: an edge on ramps, bridges and in tunnels).
   /// Onto an edge from another surface only at the car's height ([free]: a teleport puts it there),
   /// so a car under a deck or beside a ramp never pops up onto it.
+  /// No terrain under the car in the last step.
+  bool _bare = false;
+
   RoadEdge? _pickSurface({bool free = false}) {
     final h = layers.hit, e = layers.edge, t = terrain;
     final margin = tuning.layers.switchMarginM;
@@ -342,7 +345,8 @@ class DriveWorld {
       ez = t.edgeZ(e, car.x, car.y);
       tz = t.terrainAt(car.x, car.y);
       got = true;
-      rides = tz != null && (ez - tz).abs() > _clearM;
+      // Without the terrain under it (a chunk not loaded yet at speed) the road is all there is.
+      rides = tz == null || (ez - tz).abs() > _clearM;
     }
     if (!rides) return null;
     if (free || identical(e, rideEdge) || car.layer != 0) return e;
@@ -396,7 +400,10 @@ class DriveWorld {
   void _jumpStep(double step) {
     final sp = tuning.slopePhysics, j = jump;
     final surf = _pickSurface();
-    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion) {
+    // Off the road over a missing chunk the height comes from the nearest node and may step: never a jump.
+    final bare = surf == null && terrain.terrainAt(car.x, car.y) == null;
+    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion || bare || _bare) {
+      _bare = bare;
       rideEdge = surf;
       _terrainVersion = terrain.version;
       j.rebase(groundZ(), sp.stepBlendMaxM);
