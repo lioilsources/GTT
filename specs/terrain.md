@@ -89,7 +89,9 @@ Záruky dat (v2–v6, `citypack validate`):
   třeba Warringah Freeway v Sydney). Dvě ponechané silnice, které vycházejí z uzlu do 45° od sebe a
   aspoň jedna je konstrukce (ne tunel): dokud osa jedné leží na vozovce druhé (do poloviny šířky),
   je nižší z nich nejvýš `terrain.pipeline.fork.tol_m` pod druhou. Platí to jen pro odbočky, které
-  se oddělí do `within_m`; ulice, která vede pod estakádou dál, svou výšku nemění. Přednost má
+  se oddělí do `within_m`; ulice, která vede pod estakádou dál, svou výšku nemění. Na zemi se
+  zvedne jen dálnice nebo rychlostní silnice, a to do `bridge.clear_road_m / bridge.max_grade` od paty mostu; nájezd, který
+  na jinou ulici sjede ještě pod mostem, zůstane celý, jak je. Přednost má
   `max_grade`.
 - **Silnice kreslené přes sebe mají jednu výšku (v7).** Silnice jsou v mapě rozšířené, takže se
   souběžné pozemní silnice (obě vozovky bulváru, obslužná ulice podél třídy) kreslí přes sebe.

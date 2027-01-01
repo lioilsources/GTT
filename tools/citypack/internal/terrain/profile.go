@@ -556,7 +556,7 @@ func profile(in Input, p Params, lift map[int]float64) (Result, int) {
 	}
 	more := 0
 	if p.ForkM > 0 {
-		more = forkLifts(vs, links, adj, in.Edges, len(in.Nodes), p.ForkM, p.ForkTolM, lift)
+		more = forkLifts(vs, links, adj, in.Edges, len(in.Nodes), p.ForkM, p.ForkTolM, p.ClearRoadM/p.BridgeGrade, lift)
 	}
 	return res, more
 }

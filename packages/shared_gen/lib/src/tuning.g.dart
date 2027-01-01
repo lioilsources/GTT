@@ -11823,6 +11823,7 @@ class TuningTerrainPipeline {
   final TuningTerrainPipelineParallelRoads parallelRoads;
 
   /// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+  /// tol_m under bridge_min_clear_m, the height at which the car changes surface
   final TuningTerrainPipelineFork fork;
 
   /// road strip samples that fit the grid nodes to the road profile
@@ -12018,6 +12019,7 @@ class TuningTerrainPipelineParallelRoads {
 }
 
 /// a ramp leaving a deck stays within tol_m of it while the two overlap, when they part within within_m (v9)
+/// tol_m under bridge_min_clear_m, the height at which the car changes surface
 class TuningTerrainPipelineFork {
   TuningTerrainPipelineFork._(_R r)
       : withinM = r.d('within_m'),
