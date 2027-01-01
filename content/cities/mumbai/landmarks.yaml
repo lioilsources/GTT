@@ -6,7 +6,7 @@
 landmarks:
   - {id: gateway_of_india, name: Gateway of India, lat: 18.92196, lon: 72.83456, height_m: 26, hero: true}
   - {id: csmt_mumbai, name: Chhatrapati Shivaji Maharaj Terminus, lat: 18.93996, lon: 72.83653, height_m: 50, hero: true}
-  - {id: rajabai_clock_tower, name: Rajabai Clock Tower, lat: 18.92937, lon: 72.83083, height_m: 35, hero: true}   # one 5,000 m² Overture footprint for library and tower (no building_part): the 85 m tower would make it a slab, so library height
+  - {id: rajabai_clock_tower, name: Rajabai Clock Tower, lat: 18.92970, lon: 72.83028, height_m: 35, hero: true}   # one 5,000 m² Overture footprint for library and tower (no building_part): the 85 m tower would make it a slab, so library height
   - {id: flora_fountain, name: Flora Fountain, lat: 18.93262, lon: 72.83174, kind: plaza, hero: true}
   - {id: marine_drive_mumbai, name: Marine Drive, lat: 18.94200, lon: 72.82350, kind: plaza, hero: true}
   - {id: girgaum_chowpatty, name: Girgaum Chowpatty, lat: 18.95450, lon: 72.81400, kind: plaza, hero: true}

@@ -1945,7 +1945,7 @@ var Cities = []City{
 		Landmarks: []Place{
 			{ID: "gateway_of_india", XDm: 15313, YDm: -25619},
 			{ID: "csmt_mumbai", XDm: 17385, YDm: -5604},
-			{ID: "rajabai_clock_tower", XDm: 11390, YDm: -17380},
+			{ID: "rajabai_clock_tower", XDm: 10812, YDm: -17013},
 			{ID: "flora_fountain", XDm: 12347, YDm: -13766},
 			{ID: "marine_drive_mumbai", XDm: 3681, YDm: -3336},
 			{ID: "girgaum_chowpatty", XDm: -6310, YDm: 10564},
