@@ -130,8 +130,8 @@ CITIES = {
    "wat_traimit": "a tall white marble temple building of several storeys with wide stairs, golden trimmed windows, steep "
         "tiered roofs with golden finials and a slender golden spire on top, seen from outside",
    "hua_lamphong": "an old Italian-style railway station with a huge semicircular arched iron and stained glass hall "
-        "window, a long low portico with columns in front, palm trees and a tuk-tuk on the forecourt",
-   "talat_noi": "a narrow old riverside lane with weathered shophouses, stacks of old metal machine parts, a rusty little vintage "
+        "window, a long low portico with columns in front, palm trees and a tuk-tuk on a wide paved forecourt",
+   "talat_noi": "a narrow dry paved old lane with weathered shophouses, stacks of old metal machine parts, a rusty little vintage "
         "car overgrown by plants, a wall with a colourful abstract mural, hanging plants",
    "sampeng_lane": "a very narrow crowded covered market lane between old shophouses, rolls of bright fabric, ribbons, beads and "
         "baskets, plain awnings above, small adult shoppers, a porter with a hand cart",

@@ -193,3 +193,9 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/seoul/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4111, opravy s4112–4113 (`tools/art/make_cities4.py postcards seoul`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/seoul_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Bangkok (styl W, zlato a khlong)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/bangkok/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4211, opravy s4212+ (`tools/art/make_cities4.py postcards bangkok`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/bangkok_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
