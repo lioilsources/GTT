@@ -55,8 +55,8 @@ describe('Shortcut', () => {
     expect(shortcutTime(61.27)).toBe('1:01.2');
   });
 
-  it.skipIf(!existsSync(join(root, 'build/packs/prague/graph.pb')))('a city without islands has none', async () => {
-    expect(pickShortcut(await load('packs', 'prague'), t, 20454)).toBeNull();
+  it.skipIf(!existsSync(join(root, 'build/packs/nyc/graph.pb')))('a city without islands has none', async () => {
+    expect(pickShortcut(await load('packs', 'nyc'), t, 20454)).toBeNull();
   });
 
   it.skipIf(!existsSync(join(root, 'build/packs-arteries/prague/graph.pb')))('the pair changes with the day and every one has a road', async () => {

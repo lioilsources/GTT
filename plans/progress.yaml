@@ -790,9 +790,12 @@ items:
      evidence: "plans/M30_TEPNY.md (velikost, načtení, paměť, snímek na Macu); web/test/arteries.test.ts: Městský okruh, C1 a C2 oběma směry, 100 km/h i boost do 226 km/h, 12 jízd bez vyproštění; dnešní balíček Prahy beze změny; telefony neměřené (V2)"}
   - {id: M30-V1, milestone: M30, name: "formát: rámec, tepny, ostrůvky, validace, specifikace", size: L, status: hotovo, started: 2026-12-31T23:17, done: 2027-01-01T00:25,
      evidence: "citypack -arteries build prague i tokyo projde celý (validate: okruhy mestsky, c1, c2 oběma směry, 6 ostrůvků); specs/citypack.md v10; tools/citypack/internal/steps/detail_test.go; 12 kol pilota bez vyproštění"}
-  - {id: M30-V2, milestone: M30, name: "klienti: síť po částech, prstenec u silnice, mapa v telefonu", size: L, status: todo}
-  - {id: M30-V3, milestone: M30, name: "rychlá jízda: tempo podle silnice, provoz, navigace, zvuk", size: M, status: todo}
-  - {id: M30-V4, milestone: M30, name: "Praha a Tokio celé: ostrůvky, Zkratka, build testerům", size: L, status: todo}
+  - {id: M30-V2, milestone: M30, name: "klienti: síť po částech, prstenec u silnice, mapa v telefonu", size: L, status: hotovo, started: 2027-01-01T00:25, done: 2027-01-01T02:35,
+     evidence: "oba klienti: kusy pod každou silnicí, síť po částech; paměť W Praha 202 → 93 MB, Tokio 513 → 189 MB; web/test/roadChunks.test.ts; PR #882; telefony neměřené"}
+  - {id: M30-V3, milestone: M30, name: "rychlá jízda: tempo podle silnice, provoz, navigace, zvuk", size: M, status: hotovo, started: 2027-01-01T00:25, done: 2027-01-01T02:35,
+     evidence: "provoz 90 km/h s volným levým pruhem, rychlejší a kratší trasa, tepny na mapě v telefonu; web/test/arteryTraffic.test.ts, feed_hub/test/artery_routes_test.dart; PR #884, #885; zvuk rychlosti a odjezd kamery neuděláno"}
+  - {id: M30-V4, milestone: M30, name: "Praha a Tokio celé: ostrůvky, Zkratka, build testerům", size: L, status: hotovo, started: 2027-01-01T00:25, done: 2027-01-01T02:35,
+     evidence: "vydané balíčky Praha a Tokio (packs.lock), 6 ostrůvků, Zkratka dne v obou klientech, směry tepen odsunuté; 12 jízd pilota (Městský okruh, C1, C2, 100 km/h i boost) bez vyproštění; PR #886, #887, #888; na Ol1novi: jízda na telefonu"}
   - {id: M30-V5, milestone: M30, name: "závody ring a dash, rekordy úseků", size: L, status: todo}
   - {id: M30-V6, milestone: M30, name: "srazy a projížďky ve Spolu, server", size: L, status: todo}
   - {id: M30-V7, milestone: M30, name: "zbývajících 8 Ol1nových měst", size: L, status: todo}

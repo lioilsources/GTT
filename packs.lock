@@ -91,10 +91,10 @@ packs:
         sha256: d079fb6eeb3ec8a34d72b9c2286edaa849d963051928d24548502adfe6c05dd5
         overture_release: 2026-11-18.0
     prague:
-        version: 38e2e4d61a09
-        tag: pack-prague-38e2e4d61a09
-        asset: prague-38e2e4d61a09.tar.gz
-        sha256: 38e2e4d61a094a83b78ab38dcde8de32aac8143dc36f650048b752dfde88c9ea
+        version: a47906da3750
+        tag: pack-prague-a47906da3750
+        asset: prague-a47906da3750.tar.gz
+        sha256: a47906da3750fb0c713a2a4e1c13ffe2a2cc3e89f3c9eec8f9476c92775ecc25
         overture_release: 2026-11-18.0
     rio:
         version: 876206fe381f
@@ -127,8 +127,8 @@ packs:
         sha256: 835b528fe3f2fa1788258ec4bef3e158fc0222dd5fe96165cebf4c664dc73bc5
         overture_release: 2026-11-18.0
     tokyo:
-        version: 428ed01618af
-        tag: pack-tokyo-428ed01618af
-        asset: tokyo-428ed01618af.tar.gz
-        sha256: 428ed01618afab4ab7927653e9c340a8c9e39e716040b6323e2ece04da84ddde
+        version: b5d03c92374f
+        tag: pack-tokyo-b5d03c92374f
+        asset: tokyo-b5d03c92374f.tar.gz
+        sha256: b5d03c92374f94e1e73a2e247e5d90e4897c63f06a2a0d9a37f43bb0bc11faf4
         overture_release: 2026-11-18.0
