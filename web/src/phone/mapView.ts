@@ -27,6 +27,8 @@ export interface MapViewEnv {
   tap?: (x: number, y: number, radiusM: number) => boolean;
   /** The faster and the shorter way to the target (specs/artery.md v2); null = nothing to choose. */
   routes?: () => Array<{ text: string; on: boolean; pick: () => void }> | null;
+  /** The daily Shortcut (specs/artery.md v3); null = not now. */
+  offer?: () => { text: string; pick: () => void } | null;
 }
 
 /** Label sizes on the map by area (presentation): big bodies get the bigger font. */
@@ -278,7 +280,9 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
           showRoutes();
         },
       }, r.text)));
-    bar.hidden = list === null;
+    const offer = list === null ? env.offer?.() ?? null : null;
+    if (offer) bar.replaceChildren(h('button.map-route.on', { type: 'button', onclick: offer.pick }, offer.text));
+    bar.hidden = list === null && offer === null;
   };
   host.append(bar);
   showRoutes();
