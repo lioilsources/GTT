@@ -1693,7 +1693,7 @@ var Cities = []City{
 			{ID: "plaza_dorrego", XDm: 6132, YDm: -14122},
 			{ID: "plaza_san_martin_ba", XDm: 2196, YDm: 14122},
 			{ID: "torre_monumental", XDm: 3899, YDm: 17591},
-			{ID: "edificio_kavanagh", XDm: 3203, YDm: 13566},
+			{ID: "edificio_kavanagh", XDm: 3112, YDm: 14011},
 			{ID: "galerias_pacifico", XDm: 3112, YDm: 9896},
 			{ID: "cementerio_recoleta", XDm: -14003, YDm: 22795},
 			{ID: "basilica_del_pilar", XDm: -13060, YDm: 23640},

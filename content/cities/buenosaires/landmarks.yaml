@@ -21,7 +21,7 @@ landmarks:
   - {id: plaza_dorrego, name: Plaza Dorrego, lat: -34.62070, lon: -58.37130, kind: plaza, hero: true}
   - {id: plaza_san_martin_ba, name: Plaza San Martín, lat: -34.59530, lon: -58.37560, kind: plaza, hero: true}
   - {id: torre_monumental, name: Torre Monumental, lat: -34.59218, lon: -58.37374, height_m: 76, hero: true}
-  - {id: edificio_kavanagh, name: Edificio Kavanagh, lat: -34.59580, lon: -58.37450, height_m: 120, hero: true}
+  - {id: edificio_kavanagh, name: Edificio Kavanagh, lat: -34.5954, lon: -58.3746, height_m: 120, hero: true}
   - {id: galerias_pacifico, name: Galerías Pacífico, lat: -34.59910, lon: -58.37460, height_m: 25, hero: true}
   - {id: cementerio_recoleta, name: Cementerio de la Recoleta, lat: -34.58750, lon: -58.39330, kind: plaza, hero: true}
   - {id: basilica_del_pilar, name: Basílica del Pilar, lat: -34.58674, lon: -58.39227, height_m: 30, hero: true}

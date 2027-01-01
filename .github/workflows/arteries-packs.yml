@@ -6,6 +6,9 @@ on:
   push:
     branches: [shared/m30-cities]
     paths: [.github/workflows/arteries-packs.yml]
+concurrency:
+  group: arteries-packs-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
