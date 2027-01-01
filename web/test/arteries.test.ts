@@ -155,6 +155,40 @@ function lap(g: RoadGraph, via: { x: number; y: number }[]): number[] {
   return best.path;
 }
 
+/**
+ * A tour for a city without named rings: the farthest artery in each of 8 directions from the start,
+ * among the roads a car reaches and comes back from.
+ */
+function tour(g: RoadGraph, x0: number, y0: number): { x: number; y: number }[] {
+  const first = g.nearest(x0, y0, 300, (e) => e.kept && e.isGround)!.edge;
+  const walk = (back: boolean): Uint8Array => {
+    const seen = new Uint8Array(g.nodeEdges.length), q = [first.from];
+    seen[first.from] = 1;
+    while (q.length > 0) {
+      const n = q.pop()!;
+      for (const i of g.nodeEdges[n]!) {
+        const e = g.edges[i]!, out = e.from === n ? 1 : -1;
+        if (!e.kept || e.stairs || e.oneway === (back ? out : -out)) continue;
+        const m = out === 1 ? e.to : e.from;
+        if (!seen[m]) {
+          seen[m] = 1;
+          q.push(m);
+        }
+      }
+    }
+    return seen;
+  };
+  const there = walk(false), home = walk(true);
+  const far: ({ x: number; y: number; d: number } | undefined)[] = Array.from({ length: 8 });
+  for (const e of g.edges) {
+    if (!e.artery || e.length < 60 || ![e.from, e.to].every((n) => there[n] && home[n])) continue;
+    const k = 2 * (e.pointCount >> 1), x = e.pts[k]!, y = e.pts[k + 1]!, d = Math.hypot(x - x0, y - y0);
+    const a = Math.floor(((Math.atan2(y - y0, x - x0) + Math.PI) / (2 * Math.PI)) * 8) % 8;
+    if (d > 1000 && d > (far[a]?.d ?? 0)) far[a] = { x, y, d };
+  }
+  return far.filter((p) => p !== undefined);
+}
+
 function polyline(g: RoadGraph, path: number[]): RoutePath {
   const pts: number[] = [];
   for (const d of path) {
@@ -185,12 +219,13 @@ const report = process.env.ARTERY_REPORT;
 /** Pure pursuit reach per m/s, lateral acceleration of the speed plan, cost of a road off the arteries. */
 const LOOK = 0.6, LAT = 7, NON = 8;
 const rows: Record<string, unknown>[] = [];
+const packs = process.env.ARTERY_PACKS ?? join(root, 'build', 'packs-arteries');
 const cities = (process.env.ARTERY_CITY ?? 'prague,tokyo').split(',');
 
 for (const id of cities) {
-  const pack = join(root, 'build', 'packs-arteries', id);
+  const pack = join(packs, id);
   describe.skipIf(!existsSync(join(pack, 'graph.pb')))(`rings of ${id} on the arteries pack`, () => {
-    const rings = (parse(readFileSync(join(root, 'content', 'cities', id, 'arteries.yaml'), 'utf8')) as { rings: Ring[] }).rings;
+    const rings = (parse(readFileSync(join(root, 'content', 'cities', id, 'arteries.yaml'), 'utf8')) as { rings?: Ring[] }).rings ?? [{ id: 'tour', name: 'Tour', via: [] }];
     const source: PackSource = { read: async (p) => new Uint8Array(readFileSync(join(pack, p))) };
     const cases = rings.flatMap((r) => [false, true].flatMap((back) => [false, true].map((boost) => ({ ring: r, back, boost, n: `${r.id} ${back ? 'anticlockwise' : 'clockwise'} ${boost ? 'boost' : 'cruise'}` }))));
 
@@ -198,6 +233,7 @@ for (const id of cities) {
       const city = await City.load(source);
       const o = city.manifest, R = 6371008.8, k = Math.PI / 180;
       const via = ring.via.map(([lon, lat]) => ({ x: (lon - o.originLon) * k * R * Math.cos(o.originLat * k), y: (lat - o.originLat) * k * R }));
+      if (via.length === 0) via.push(...tour(city.graph, o.start!.x / 10, o.start!.y / 10));
       const path = lap(city.graph, back ? [...via].reverse() : via);
       const route = polyline(city.graph, path);
       const arteryM = path.reduce((s, d) => s + (city.graph.edges[d >> 1]!.artery ? city.graph.edges[d >> 1]!.length : 0), 0);
