@@ -97,10 +97,11 @@ CITIES = {
    "photo_bukchon_roofs": "a view down a steep lane over many dark slate curved hanok roofs to distant glass towers",
    "photo_cheonggyecheon": "large square stepping stones across a clear shallow city stream between stone walls, willows and glass towers above",
    "photo_namsan_tower": "a slim white observation tower on a green wooded hill seen at the end of a city shopping street",
-   "photo_sungnyemun": "an old granite gate with a two-tiered wooden pavilion standing among tall modern glass towers",
+   "photo_sungnyemun": "a wide old granite gate base with one arched passage and a large two-tiered wooden pavilion with two stacked dark "
+        "slate curved hipped roofs on top, green lawn around, among tall modern glass towers",
    "photo_heunginjimun": "an old stone city gate with a curved outer wall and a two-tiered pavilion glowing warmly at dusk",
    "photo_ddp_curves": "flowing silver curved metal walls of a futuristic building with a deep smooth overhang and a concrete ramp",
-   "photo_naksan_wall": "an old stone city wall climbing along a green ridge above dense city roofs at sunset"}},
+   "photo_naksan_wall": "an old city wall of large grey stone blocks climbing along a green ridge with a path beside it, above dense city roofs, orange sunset sky"}},
  "bangkok": {
   "seed": 4211, "name": "Bangkok", "neg": (", buddha, buddha statue, buddha image, buddha face, garuda, royal emblem, monk, "
         "elephant logo"),

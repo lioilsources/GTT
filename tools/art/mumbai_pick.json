@@ -29,6 +29,9 @@
  "photos": {},
  "souvenirs": {},
  "_fix": {
+  "npc/mumbai/iris_happy": [
+   [ 545, 206, 559, 222, "row" ]
+  ],
   "postcards/csmt_mumbai": [
    [ 539, 87, 556, 99, "row" ],
    [
