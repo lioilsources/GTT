@@ -432,6 +432,17 @@ def person(city, nid):
 
 
 mode = sys.argv[1]
+if mode == "fix-m30":  # Ray's bust in Sydney had a taxi roof sign with letters: no profession in the prompt, a new seed
+    d = NPC["sydney"]["ray"].replace("veteran Sydney taxi driver, ", "") + ", both hands in his pockets"
+    for s in (4376, 4386):
+        job(f"npc/sydney_fix/ray_bust_s{s}", 768, 1280, s,
+            f"waist-up character card of {d}, {EXPR['happy']}, confident pose, centered, nothing else in the picture, "
+            f"plain flat light grey background edge to edge. {STYLE}. {NOTXT}.",
+            NEG + NEG_CITY["sydney"] + ", taxi, yellow sign, steering wheel")
+    for j in out:
+        j.update(steps=8, cfg=2.5, lora="Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors")
+        print(json.dumps(j))
+    sys.exit()
 if mode == "fix-rio":  # rio-npc oprava (stejné seedy): bust Mayi s odhaleným břichem, cedule taxi s nápisem u Raye
     d = NPC["rio"]["maya"].replace("coral tank top", "long coral tank top tucked into high-waisted light trousers")
     job("npc/rio/maya_bust", 768, 1280, SEED0["rio"],
