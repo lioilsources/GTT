@@ -122,6 +122,9 @@ func (e *Env) spreadDirections(g *workGraph) {
 			continue
 		}
 		shift[i] = make([]float64, len(ed.pts))
+		if ed.tunnel && e.C.City.Arteries.TunnelsStay {
+			continue
+		}
 		for k, p := range ed.pts {
 			shift[i][k] = need(p, tangent(ed.pts, k).Mul(float64(ed.oneway)), half(ed))
 			if shift[i][k] > 0 {

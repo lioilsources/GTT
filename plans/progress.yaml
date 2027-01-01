@@ -799,9 +799,9 @@ items:
   - {id: M30-V5, milestone: M30, name: "závody ring a dash, rekordy úseků", size: L, status: todo}
   - {id: M30-V6, milestone: M30, name: "srazy a projížďky ve Spolu, server", size: L, status: todo}
   - {id: M30-V7, milestone: M30, name: "zbývajících 8 Ol1nových měst", size: L, status: hotovo, started: 2027-01-01T01:30, done: 2027-01-01T03:50,
-     evidence: "plans/M30_TEPNY.md tabulka 20 měst: citypack -arteries validate, okruh pilota oběma směry ve 100 km/h i s boostem (12 měst bez uváznutí, 13 známých míst v osmi), packs.lock; Sydney zatím s dnešní mapou; 3D modely památek ve všech 22 městech; na Ol1novi: jízda"}
+     evidence: "plans/M30_TEPNY.md tabulka 20 měst: citypack -arteries validate, okruh pilota oběma směry ve 100 km/h i s boostem (12 měst bez uváznutí, 12 známých míst v osmi), packs.lock; 3D modely památek ve všech 22 městech; na Ol1novi: jízda"}
   - {id: M30-V8, milestone: M30, name: "zbývajících 12 měst podle výsledku pilotu", size: L, status: hotovo, started: 2027-01-01T01:30, done: 2027-01-01T03:50,
-     evidence: "plans/M30_TEPNY.md tabulka 20 měst: citypack -arteries validate, okruh pilota oběma směry ve 100 km/h i s boostem (12 měst bez uváznutí, 13 známých míst v osmi), packs.lock; Sydney zatím s dnešní mapou; 3D modely památek ve všech 22 městech; na Ol1novi: jízda"}
+     evidence: "plans/M30_TEPNY.md tabulka 20 měst: citypack -arteries validate, okruh pilota oběma směry ve 100 km/h i s boostem (12 měst bez uváznutí, 12 známých míst v osmi), packs.lock; 3D modely památek ve všech 22 městech; na Ol1novi: jízda"}
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
