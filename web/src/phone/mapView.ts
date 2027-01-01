@@ -1,5 +1,6 @@
 import type { Spots } from '../gen/pb/citypack_pb';
 import { tokens } from '../gen/tokens';
+import { h } from '../minigames/dom';
 import type { TuningPhone } from '../gen/tuning';
 import type { RoadGraph } from '../world/model';
 import { padHooks } from '../gamepad/focus';
@@ -24,6 +25,8 @@ export interface MapViewEnv {
   lines?: () => Array<{ pts: ArrayLike<number>; color: string; widthPx: number }>;
   /** A tap on the map (world metres, and the tap radius in metres); true = handled. */
   tap?: (x: number, y: number, radiusM: number) => boolean;
+  /** The faster and the shorter way to the target (specs/artery.md v2); null = nothing to choose. */
+  routes?: () => Array<{ text: string; on: boolean; pick: () => void }> | null;
 }
 
 /** Label sizes on the map by area (presentation): big bodies get the bigger font. */
@@ -35,6 +38,7 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
   host.append(canvas);
   const ctx = canvas.getContext('2d')!;
   let roads: Path2D | null = null;
+  let arteries: Path2D | null = null;
   // The transform of this frame, and the whole-city one the cached layers are built in.
   let fit = { s: 1, ox: 0, oy: 0 };
   let base = fit;
@@ -60,12 +64,14 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     fit = base = mapFit(env.area, w, hgt, env.phone.mapPaddingPx);
     roads = new Path2D();
+    arteries = new Path2D();
     for (const e of env.graph.edges) {
       if (!e.kept) continue;
       for (let i = 0; i < e.pointCount; i++) {
         const x = e.pts[2 * i]! * fit.s + fit.ox, y = -e.pts[2 * i + 1]! * fit.s + fit.oy;
-        if (i === 0) roads.moveTo(x, y);
-        else roads.lineTo(x, y);
+        const p = e.artery ? arteries : roads;
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
       }
     }
   };
@@ -166,6 +172,11 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     ctx.strokeStyle = tokens.colorPhoneMapRoad;
     ctx.lineWidth = 1 / k;
     if (roads) ctx.stroke(roads);
+    if (arteries) {
+      ctx.strokeStyle = tokens.colorPhoneMapArtery;
+      ctx.lineWidth = env.phone.mapArteryPx / k;
+      ctx.stroke(arteries);
+    }
     ctx.restore();
     const route = env.route();
     if (route.length >= 4) {
@@ -254,8 +265,26 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
+  // Two ways to the target: the game stands still under the phone, so once per opening is enough.
+  const bar = h('div.map-routes', {});
+  const showRoutes = (): void => {
+    const list = env.routes?.() ?? null;
+    bar.replaceChildren(...(list ?? []).map((r) =>
+      h(`button.map-route${r.on ? '.on' : ''}`, {
+        type: 'button',
+        onclick: () => {
+          r.pick();
+          lastDraw = 0;
+          showRoutes();
+        },
+      }, r.text)));
+    bar.hidden = list === null;
+  };
+  host.append(bar);
+  showRoutes();
   return () => {
     cancelAnimationFrame(raf);
     canvas.remove();
+    bar.remove();
   };
 }

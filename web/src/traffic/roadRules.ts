@@ -120,6 +120,8 @@ export function buildSignals(g: RoadGraph, tuning: Tuning, leftHand: boolean): S
   for (let n = 0; n < g.nodeEdges.length; n++) {
     const kept = keptEdgesAt(g, n);
     if (kept.length < t.signalMinEdges) continue;
+    // The lights start at the end of the exit, never on a fast road (specs/artery.md v2).
+    if (kept.some((ei) => g.edges[ei]!.artery)) continue;
     let main = 0, ground = true;
     for (const ei of kept) {
       const e = g.edges[ei]!;
@@ -188,6 +190,12 @@ export function lanesPerDir(e: RoadEdge, tuning: Tuning): number {
   const c = carriageHalf(e, tuning);
   const l = Math.max(1, Math.round((2 * c) / tuning.laneWidthM));
   return e.oneway === 0 ? Math.max(1, Math.floor(l / 2)) : l;
+}
+
+/** Lanes traffic uses: on a one-way fast road the passing side stays free for the player (specs/artery.md v2). */
+export function trafficLanes(e: RoadEdge, tuning: Tuning): number {
+  const n = lanesPerDir(e, tuning);
+  return e.artery && e.oneway !== 0 ? Math.max(1, n - tuning.traffic.artery.freeLanes) : n;
 }
 
 /** Lateral offset of lane i from the centre line, + = right of the travel direction. */

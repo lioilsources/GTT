@@ -95,9 +95,11 @@ export interface PhoneApi {
 export function installPhone(env: PhoneEnv): PhoneApi {
   const { city, drive, tuning, t } = env;
   const g = city.graph;
-  const rg = routeGraphFromPb(city.graphPb, tuning.route.classCost);
+  const fast = tuning.route.fast, arteries = g.edges.some((e) => e.artery);
+  const rg = routeGraphFromPb(city.graphPb, tuning.route.classCost, fast.arteryCost);
+  const short = arteries ? routeGraphFromPb(city.graphPb, tuning.route.classCost.map(() => fast.shortCost)) : null;
   const lens = edgeLengthsDm(city.graphPb);
-  const nav = new Navigator(g, rg, tuning.route, tuning.nav);
+  const nav = new Navigator(g, rg, tuning.route, tuning.nav, short);
   const spotById = new Map(city.spots.items.map((s) => [s.id, s]));
   const target = (id: string): NavTarget => {
     const s = spotById.get(id)!;
@@ -191,6 +193,15 @@ export function installPhone(env: PhoneEnv): PhoneApi {
       lines: () => api.mapLines.flatMap((f) => f()),
       tap: (x, y, r) => api.mapTaps.some((f) => f(x, y, r)),
       nature: env.mapNature ?? null,
+      routes: () => {
+        const c = drive.car, m = nav.choices(c.x, c.y, c.heading, drive.layers.hit);
+        if (!m) return null;
+        return (['fast', 'short'] as const).map((k) => ({
+          text: t(k === 'fast' ? 'routeFast' : 'routeShort', { min: String(m[k]) }),
+          on: nav.mode === k,
+          pick: () => nav.setMode(k, drive.car.x, drive.car.y, drive.car.heading, drive.layers.hit),
+        }));
+      },
     }),
   );
 
