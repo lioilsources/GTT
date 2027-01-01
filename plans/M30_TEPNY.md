@@ -81,7 +81,7 @@ nejvzdálenější tepny v osmi směrech, oběma směry, 100 km/h i boost (`web/
 | Rio de Janeiro | 299 | 84 | 135 | 11,5 | 75,1 | 0 | 10 |
 | Roma | 139 | 43 | 74 | 6,1 | 48,1 | 1 (-2646, -6481) | 7 |
 | Seoul | 262 | 84 | 224 | 9,6 | 62,4 | 1 (-7217, -370) | 9 |
-| Sydney | 180 | 57 | 171 | 6,7 | 73,7 | 2 (562, 3854, 873, -1052) | 7 |
+| Sydney (nevydáno) | 180 | 57 | 171 | 6,7 | 73,7 | 2 (562, 3854, 873, -1052) | 7 |
 | Tehran | 110 | 75 | 136 | 7,7 | 56,3 | 2 (762, 5738, -6183, 5556) | 8 |
 
 - Okruh, kterého se centrum nedotýká (Périphérique, Třetí okruh), se připojí sám nejlevnější cestou tam
@@ -89,6 +89,9 @@ nejvzdálenější tepny v osmi směrech, oběma směry, 100 km/h i boost (`web/
 - Hlavní silnice se v rámci s tepnami nikdy nezmění ve schody (Gloucester Road, O-1 v Istanbulu).
 - Balíčky staví workflow `arteries-packs` na strojích GitHubu: domácí linka dvacet stahování neunese. Města
   s výškami GHSL (Káhira, Bombaj, Mexiko, Bangkok, Soul) se staví doma, server GHSL stroje GitHubu odmítá.
+- **Sydney zůstává na dnešní mapě** (přibyly jen 3D modely): odsunutý tunel Eastern Distributor běží pod vlastním
+  výjezdem na William Street a auto v závodě `sydney_harbour_grand` tam uvázne. Užší odsun (`lanes: 1`, `2`)
+  zhoršil jiná místa. Oprava: neodsouvat tunel, který má v dosahu vlastní rampu.
 - **Známé:** místa v tabulce jsou nájezdy, kde se větev prvních pár desítek metrů překrývá s hlavní silnicí;
   hra auto vyprostí. Mosty a podjezdy stejného druhu jsou v `KNOWN` v `web/test/bridges.test.ts`. V Paříži
   prosvítají na nábřeží Seiny trojúhelníky terénu do okraje vozovky.

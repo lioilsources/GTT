@@ -22,12 +22,12 @@ cities:
         sha256: 9eb0cf44b1f75fc3b1081d74f592f9fb1771e9579dcc2cea3c7095ad6063f5a0
         bytes: 26739491
     cairo:
-        version: a6ffe1d762b6
-        content: a6ffe1d762b661370c8c7ab9d785cf6f5546eb239c05d9f2912ac05af228a86e
-        tag: city-cairo-a6ffe1d762b6
-        asset: city-cairo-a6ffe1d762b6.tar.gz
-        sha256: fe4694eaae78046b23343491c2bc4fa1d900f5cca517aa73cd1b27aca1605191
-        bytes: 6660285
+        version: 8fc231763359
+        content: 8fc2317633590fe465586abad7c6ec69b0fbb55455a2a0e55a4ee51b96dbe293
+        tag: city-cairo-8fc231763359
+        asset: city-cairo-8fc231763359.tar.gz
+        sha256: cec7de5f4e723f9b5246bd5405dbefe374e0ff74315b0c01fbe8c3f4ea2ff825
+        bytes: 30013409
     havana:
         version: b1e07d6ee2b4
         content: b1e07d6ee2b42616080de513f06c2f54492504db171ee54fbdd66c1f8092a63f
@@ -64,19 +64,19 @@ cities:
         sha256: f9042d6b2af2180e4f4c0d2d860066379b71dca2b359e2846d07b06f0c3095a9
         bytes: 25299609
     mexicocity:
-        version: f72c23fdfbfe
-        content: f72c23fdfbfea92f52fd6dca65fab8f895d8338caa0476ff4df5383cc927cdb3
-        tag: city-mexicocity-f72c23fdfbfe
-        asset: city-mexicocity-f72c23fdfbfe.tar.gz
-        sha256: a4a6a4032d2d97bbfa0cb9c4843bf9042784777de22f1c2bf672ba254d1f1f0e
-        bytes: 2787946
+        version: 32a70177dab5
+        content: 32a70177dab52a110c31baadbeebf0f41718f8969f745b14675946b0dd68893c
+        tag: city-mexicocity-32a70177dab5
+        asset: city-mexicocity-32a70177dab5.tar.gz
+        sha256: 4d237784fd9b61f3583991170299b3f534c03450a8ba43736a1806f322eeee97
+        bytes: 25369546
     miami:
-        version: 35085f9beee6
-        content: 35085f9beee66c96f521f3460dabac5a4acca82d0c8e879b2e6710fd7cfc904f
-        tag: city-miami-35085f9beee6
-        asset: city-miami-35085f9beee6.tar.gz
-        sha256: 5bf6b41ba130acef3b4fdbefcad2fcd34ec9c00a2276a554074d57da0e1cca6e
-        bytes: 2600709
+        version: 2b89e49c4792
+        content: 2b89e49c4792f7038bba3093f6efdb5933c838d5c386135dcb33cd96f8e77b45
+        tag: city-miami-2b89e49c4792
+        asset: city-miami-2b89e49c4792.tar.gz
+        sha256: 1f00f6c94339cee8d992dd2188a5ac441e4eb1068ddc9fa267583f9bc46a2bfd
+        bytes: 17090850
     moscow:
         version: 312af996629b
         content: 312af996629b0e29c0bec8990069784f56238905ebea7f75b1375b0775f4f843
