@@ -199,3 +199,9 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/bangkok/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4211, opravy s4212+ (`tools/art/make_cities4.py postcards bangkok`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/bangkok_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Sydney (styl T, pískovec a přístav)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/sydney/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4311, opravy s4312+ (`tools/art/make_cities4.py postcards sydney`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/sydney_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |

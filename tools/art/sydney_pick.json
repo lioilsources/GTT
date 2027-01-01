@@ -1,0 +1,87 @@
+{
+ "postcards": {
+  "anzac_bridge": 4311,
+  "archibald_fountain": 4311,
+  "art_gallery_nsw": 4311,
+  "barangaroo_reserve": 4311,
+  "central_station": 4311,
+  "chinese_garden_of_friendship": 4311,
+  "circular_quay": 4311,
+  "customs_house_sydney": 4311,
+  "darling_harbour": 4311,
+  "finger_wharf": 4311,
+  "maritime_museum": 4311,
+  "mrs_macquaries_chair": 4312,
+  "museum_contemporary_art": 4311,
+  "observatory_hill": 4311,
+  "pyrmont_bridge": 4311,
+  "queen_victoria_building": 4311,
+  "royal_botanic_garden": 4311,
+  "st_andrews_cathedral": 4311,
+  "st_marys_cathedral": 4312,
+  "state_library_nsw": 4311,
+  "sydney_fish_market": 4311,
+  "sydney_harbour_bridge": 4311,
+  "sydney_tower": 4311,
+  "sydney_town_hall": 4311,
+  "the_rocks": 4311
+ },
+ "photos": {},
+ "souvenirs": {},
+ "_fix": {
+  "postcards/circular_quay": [
+   [
+    596,
+    1030,
+    657,
+    1049,
+    [ 591, 1040 ]
+   ]
+  ],
+  "postcards/sydney_harbour_bridge": [
+   [ 347, 142, 393, 211, "row" ]
+  ],
+  "postcards/the_rocks": [
+   [ 920, 101, 955, 138, "row" ]
+  ],
+  "postcards/museum_contemporary_art": [
+   [ 458, 44, 498, 88, "row" ]
+  ],
+  "postcards/maritime_museum": [
+   [
+    297,
+    141,
+    338,
+    179,
+    [ "row", 345 ]
+   ]
+  ],
+  "postcards/pyrmont_bridge": [
+   [
+    446,
+    140,
+    485,
+    176,
+    [ "row", 492 ]
+   ]
+  ],
+  "postcards/mrs_macquaries_chair": [
+   [ 812, 318, 846, 343, "row" ]
+  ],
+  "postcards/art_gallery_nsw": [
+   [ 45, 28, 520, 58, "vert" ]
+  ]
+ },
+ "_crop": {
+  "postcards/anzac_bridge": [ 57, 70, 1033, 1290 ],
+  "postcards/chinese_garden_of_friendship": [ 58, 72, 1031, 1289 ],
+  "postcards/circular_quay": [ 58, 71, 1032, 1289 ],
+  "postcards/maritime_museum": [ 57, 71, 1031, 1289 ],
+  "postcards/mrs_macquaries_chair": [ 47, 60, 1041, 1303 ],
+  "postcards/observatory_hill": [ 56, 69, 1033, 1291 ],
+  "postcards/pyrmont_bridge": [ 57, 70, 1033, 1290 ],
+  "postcards/royal_botanic_garden": [ 57, 70, 1033, 1290 ],
+  "postcards/st_marys_cathedral": [ 52, 64, 1036, 1294 ],
+  "postcards/sydney_harbour_bridge": [ 55, 68, 1035, 1293 ]
+ }
+}
