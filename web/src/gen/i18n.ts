@@ -188,6 +188,11 @@ export type MessageKey =
   | "routeCancel"
   | "routeFast"
   | "routeShort"
+  | "shortcutOffer"
+  | "shortcutBest"
+  | "shortcutRun"
+  | "shortcutDone"
+  | "shortcutRecord"
   | "pedestrianBubble"
   | "phone"
   | "app_feed"
@@ -2896,6 +2901,11 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     routeCancel: "Zrušit trasu",
     routeFast: "Rychlejší · {min} min",
     routeShort: "Kratší · {min} min",
+    shortcutOffer: "Zkratka dne: {from} → {to}",
+    shortcutBest: "rekord {time}",
+    shortcutRun: "{time} · {to}",
+    shortcutDone: "V cíli za {time}",
+    shortcutRecord: "Nový rekord: {time}",
     pedestrianBubble: "!!",
     phone: "Telefon",
     app_feed: "Feed",
@@ -5602,6 +5612,11 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     routeCancel: "Cancel route",
     routeFast: "Faster · {min} min",
     routeShort: "Shorter · {min} min",
+    shortcutOffer: "Shortcut of the day: {from} → {to}",
+    shortcutBest: "record {time}",
+    shortcutRun: "{time} · {to}",
+    shortcutDone: "Finished in {time}",
+    shortcutRecord: "New record: {time}",
     pedestrianBubble: "!!",
     phone: "Phone",
     app_feed: "Feed",

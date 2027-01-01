@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 10** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 11** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -56,10 +56,14 @@ do `build/packs-arteries/<město>` (pracovní data `run/citypack/<město>-arteri
   spojená s centrem; díry menší než `min_hole_km2` se vyplní. Bod leží uvnitř, když je v lichém počtu
   prstenců (vnější i díry).
 - **Silnice v pásu:** mimo centrum jen třídy `corridor_road_classes` a nájezdy; ostatní v balíčku nejsou.
+- **Rozestup směrů** (v11): jednosměrné tepny se posunou ke svému okraji, aby mezi vozovkami (`lanes` ×
+  `lane_width_m`) zbylo `median_m`. Hra kreslí pruhy 2,5krát širší, směry by se jinak překrývaly. Posun se
+  podél silnice vyhladí a na napojených silnicích do 250 m zmizí. `lanes` = pruhy jednoho směru.
+- **Díly pod silnicí** (v11): každý chunk, kterým vede silnice, v balíčku je, i když v něm nic nestojí.
 - **`Edge.artery`** = ponechaná hrana třídy z `classes` nebo se jménem ve `fast_names`, ne nájezd. V centru
   jen dálnice a tunely: jeho ulice drží dnešní tempo.
 - **Ostrůvky** (v10, `islands`: `id`, `name`, `at` = [lon, lat], `radius_m`): malé oblasti plného detailu se všemi
-  ulicemi u tepny, cíle cest a místa srazů.
+  ulicemi u tepny, cíle cest a místa srazů. V `spots.pb` jsou na konci jako druh `island`, `id` = `island_<id>`.
 - **Řeky** (v10): pojmenovaná řeka nemá v rámci jednu hladinu, každý její díl bere dolní kvartil břehů do
   1 200 m. Vltava tak v rámci Prahy klesá o 12 m jako přes jezy.
 - **Strmé stavby** (v10): most nebo tunel dálnice, kterému výšky skládané křižovatky nevyjdou do povoleného

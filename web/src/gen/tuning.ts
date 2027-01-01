@@ -5853,6 +5853,8 @@ export class TuningMinigamesPipa {
  */
 export class TuningRoute {
   classCost: number[];
+  /** the daily Shortcut (specs/artery.md v3) */
+  readonly shortcut: TuningRouteShortcut;
   /** the faster of the two routes (specs/artery.md v2) */
   readonly fast: TuningRouteFast;
   rerouteM: number;
@@ -5862,6 +5864,7 @@ export class TuningRoute {
 
   constructor(r: R) {
     this.classCost = r.il('class_cost');
+    this.shortcut = new TuningRouteShortcut(r.sub('shortcut'));
     this.fast = new TuningRouteFast(r.sub('fast'));
     this.rerouteM = r.d('reroute_m');
     this.rerouteS = r.d('reroute_s');
@@ -5872,6 +5875,7 @@ export class TuningRoute {
   toJson(): Record<string, unknown> {
     return {
       class_cost: this.classCost,
+      shortcut: this.shortcut.toJson(),
       fast: this.fast.toJson(),
       reroute_m: this.rerouteM,
       reroute_s: this.rerouteS,
@@ -5879,6 +5883,51 @@ export class TuningRoute {
       line_width_m: this.lineWidthM,
     };
   }
+}
+
+/** the daily Shortcut (specs/artery.md v3) */
+export class TuningRouteShortcut {
+  /** a landmark starts at its nearest street within this */
+  startSearchM: number;
+  /** this near the start the clock waits */
+  startM: number;
+  /** this near the goal it stops */
+  finishM: number;
+  toastS: number;
+
+  constructor(r: R) {
+    this.startSearchM = r.d('start_search_m');
+    this.startM = r.d('start_m');
+    this.finishM = r.d('finish_m');
+    this.toastS = r.d('toast_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      start_search_m: this.startSearchM,
+      start_m: this.startM,
+      finish_m: this.finishM,
+      toast_s: this.toastS,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'start_search_m':
+        return this.startSearchM;
+      case 'start_m':
+        return this.startM;
+      case 'finish_m':
+        return this.finishM;
+      case 'toast_s':
+        return this.toastS;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['start_search_m', 'start_m', 'finish_m', 'toast_s'] as const;
 }
 
 /** the faster of the two routes (specs/artery.md v2) */
