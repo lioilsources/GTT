@@ -1,0 +1,103 @@
+{
+ "postcards": {
+  "afghan_church": 4411,
+  "banganga_tank": 4411,
+  "churchgate_station": 4411,
+  "crawford_market": 4411,
+  "csmt_mumbai": 4411,
+  "csmvs_museum": 4411,
+  "david_sassoon_library": 4411,
+  "flora_fountain": 4411,
+  "gateway_of_india": 4411,
+  "girgaum_chowpatty": 4411,
+  "haji_ali_dargah": 4411,
+  "hanging_gardens_mumbai": 4412,
+  "jehangir_art_gallery": 4411,
+  "kamala_nehru_park": 4412,
+  "keneseth_eliyahoo": 4411,
+  "mahalakshmi_temple": 4411,
+  "mani_bhavan": 4411,
+  "marine_drive_mumbai": 4411,
+  "mumba_devi_temple": 4411,
+  "oval_maidan_art_deco": 4411,
+  "rajabai_clock_tower": 4411,
+  "sassoon_docks": 4411,
+  "st_thomas_cathedral_mumbai": 4411,
+  "wankhede_stadium": 4411,
+  "wellington_fountain": 4411
+ },
+ "photos": {},
+ "souvenirs": {},
+ "_fix": {
+  "postcards/csmt_mumbai": [
+   [ 539, 87, 556, 99, "row" ],
+   [
+    562,
+    87,
+    580,
+    99,
+    [ "row", 584 ]
+   ]
+  ],
+  "postcards/rajabai_clock_tower": [
+   [ 531, 90, 543, 104, "row" ],
+   [
+    548,
+    90,
+    560,
+    104,
+    [ "row", 564 ]
+   ]
+  ],
+  "postcards/david_sassoon_library": [
+   [ 543, 118, 556, 132, "row" ],
+   [
+    568,
+    118,
+    581,
+    132,
+    [ "row", 586 ]
+   ]
+  ],
+  "postcards/wellington_fountain": [
+   [ 180, 143, 188, 153, "row" ],
+   [
+    195,
+    143,
+    202,
+    153,
+    [ "row", 206 ]
+   ],
+   [ 899, 140, 907, 151, "row" ],
+   [
+    914,
+    140,
+    922,
+    151,
+    [ "row", 926 ]
+   ]
+  ],
+  "postcards/churchgate_station": [
+   [
+    287,
+    1022,
+    316,
+    1052,
+    [ 284, 1037 ]
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/crawford_market": [ 44, 55, 1044, 1305 ],
+  "postcards/csmvs_museum": [ 56, 70, 1032, 1290 ],
+  "postcards/gateway_of_india": [ 74, 145, 1013, 1318 ],
+  "postcards/hanging_gardens_mumbai": [ 57, 72, 1031, 1290 ],
+  "postcards/mahalakshmi_temple": [ 45, 57, 1044, 1306 ],
+  "postcards/oval_maidan_art_deco": [ 44, 55, 1044, 1305 ],
+  "postcards/rajabai_clock_tower": [ 59, 74, 1029, 1287 ],
+  "postcards/st_thomas_cathedral_mumbai": [ 46, 56, 1044, 1304 ],
+  "postcards/wankhede_stadium": [ 44, 55, 1044, 1305 ],
+  "postcards/david_sassoon_library": [ 50, 54, 1038, 1289 ],
+  "postcards/csmt_mumbai": [ 50, 54, 1038, 1289 ]
+ }
+}

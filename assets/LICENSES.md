@@ -20,6 +20,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2861–2866 (`tools/art/make_npc_cities.py all buenosaires`, oprava `fix-cities8b`), alfa přes BiRefNet; bust Mayi oříznutý nad pasem (`_crop`), 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/jakarta/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2761–2766 (`tools/art/make_npc_cities.py all jakarta`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/tehran/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2661–2666 (`tools/art/make_npc_cities.py all tehran`), současné oblečení, ženy s volným šátkem, alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/seoul/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka gtt-art7 (L40S), 1. 1. 2027, seedy 4161–4166 (`tools/art/make_npc_cities.py all seoul`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
 | `postcards/nyc/{guggenheim,msg}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 214 (guggenheim) a 211 (msg), styl A, `tools/art/make_fix2.py` |
@@ -73,6 +74,10 @@ s omezující licencí (Illustrious-XL).
 | `cities/tehran/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_tehran.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 2651–2653, 512² bezešvé, styl N, perská dlaždice a tyrkys (paleta `color.city.tehran`); `surface/` z nich `tools/art/surface_detail.py` |
 | `cities/jakarta/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_jakarta.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 2751–2753, 512² bezešvé, styl O, batik a tropická zeleň (paleta `color.city.jakarta`); `surface/` z nich `tools/art/surface_detail.py` |
 | `cities/buenosaires/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_buenosaires.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 2851–2853, 512² bezešvé, styl P, tango a filete porteño (paleta `color.city.buenosaires`); `surface/` z nich `tools/art/surface_detail.py` |
+| `cities/seoul/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cities4.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 4151–4153, 512² bezešvé, styl U, dančchong a sklo (paleta `color.city.seoul`); `surface/` z nich `tools/art/surface_detail.py` |
+| `cities/bangkok/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cities4.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 4251–4253, 512² bezešvé, styl W, zlato a khlong (paleta `color.city.bangkok`); `surface/` z nich `tools/art/surface_detail.py` |
+| `cities/sydney/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cities4.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 4351–4353, 512² bezešvé, styl T, pískovec a přístav (paleta `color.city.sydney`); `surface/` z nich `tools/art/surface_detail.py` |
+| `cities/mumbai/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cities4.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 4451–4453, 512² bezešvé, styl Q, gotika a monzun (paleta `color.city.mumbai`); `surface/` z nich `tools/art/surface_detail.py` |
 
 ## Tokio (styl D, anime cel)
 
@@ -183,3 +188,27 @@ s omezující licencí (Illustrious-XL).
 | `souvenirs/souvenir_{carnaby,charing_cross_books,tower_hill}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | london, seedy 2341–2342 (`tools/art/make_london1.py souvenirs`): model dvoupatráku, svázané knihy, telefonní budka (koruna přebarvená); alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{checkpoint,hackescher,linden}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | berlin, seedy 2441–2442 (`tools/art/make_berlin1.py souvenirs`): úlomek pomalovaného betonu, model věže, plyšový medvěd; alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{coronari,margutta,porta_portese}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | rome, seedy 2541–2542 (`tools/art/make_rome1.py souvenirs`): mosazný klíč, akvarel střech, moka konvička bez značky; alfa přes BiRefNet, ořez 512² |
+
+## Soul (styl U, dančchong a sklo)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/seoul/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4111, opravy s4112–4113 (`tools/art/make_cities4.py postcards seoul`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/seoul_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Bangkok (styl W, zlato a khlong)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/bangkok/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4211, opravy s4212+ (`tools/art/make_cities4.py postcards bangkok`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/bangkok_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Sydney (styl T, pískovec a přístav)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/sydney/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4311, opravy s4312+ (`tools/art/make_cities4.py postcards sydney`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/sydney_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Bombaj (styl Q, gotika a monzun)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/mumbai/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4411, opravy s4412+ (`tools/art/make_cities4.py postcards mumbai`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/mumbai_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
