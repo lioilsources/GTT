@@ -14,7 +14,7 @@ import { Traffic } from '../traffic/traffic';
 import { Trams } from '../trams/trams';
 import { ZoneWorld } from './zones';
 import { JumpState, slopeAccel, TERRAIN_SPEC } from './slope';
-import { flatStructureLayer, onSurface, ridesEdge, structureLayer, tunnelHolds, type Terrain } from '../world/terrain';
+import { axisJumps, flatStructureLayer, leavesTerrain, onSurface, ridesEdge, structureLayer, type Terrain, tunnelHolds } from '../world/terrain';
 import { surfaceEffect, TreeContacts, WaterFall } from './nature';
 import { NatureMap, type SurfaceName, type Tree } from '../world/nature';
 import { WaterClass } from '../gen/pb/citypack_pb';
@@ -272,7 +272,7 @@ export class DriveWorld {
       ez = t.edgeZ(e, car.x, car.y);
       tz = t.terrainAt(car.x, car.y);
       // Without the terrain under it (a chunk not loaded yet at speed) the road is all there is.
-      rides = tz === null || Math.abs(ez - tz) > this.clearM;
+      rides = tz === null || leavesTerrain(ez - tz, e === this.rideEdge, this.tuning.slopePhysics.roadFollowM, this.clearM);
     }
     if (!rides) return null;
     if (free || e === this.rideEdge || car.layer !== 0) return e;
@@ -349,12 +349,12 @@ export class DriveWorld {
     const surf = this.pickSurface();
     // Off the road over a missing chunk the height comes from the nearest node and may step: never a jump.
     const bare = surf === null && this.terrain.terrainAt(this.car.x, this.car.y) === null;
-    if (surf !== this.rideEdge || this.terrain.version !== this.terrainVersion || bare || this.bare) {
-      this.bare = bare;
-      this.rideEdge = surf;
-      this.terrainVersion = this.terrain.version;
-      j.rebase(this.groundZ(), sp.stepBlendMaxM);
-    }
+    const changed = surf !== this.rideEdge || this.terrain.version !== this.terrainVersion || bare || this.bare;
+    this.bare = bare;
+    this.rideEdge = surf;
+    this.terrainVersion = this.terrain.version;
+    // On the inside of a bend the nearest point of the axis jumps ahead, in a hairpin to the other arm: no ground speed from that.
+    if (changed || (surf !== null && axisJumps(this.groundZ() - j.gPrev, this.car.speed * step, sp.edgeMaxGrade))) j.rebase(this.groundZ(), sp.stepBlendMaxM);
     j.ease(step, sp.stepBlendS);
     const was = j.airborne;
     const landing = j.step(this.groundZ(), step, sp.gravity, sp.suspensionTravel, surf?.artery ?? false);

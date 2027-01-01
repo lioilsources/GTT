@@ -107,4 +107,13 @@ describe('step between two ride surfaces (specs/terrain.md v8)', () => {
     expect(j.airborne).toBe(true);
     expect(j.lift).toBe(0);
   });
+
+  it('a higher step up eases too, a car never falls upwards (v10)', () => {
+    const j = new JumpState();
+    j.reset(10);
+    j.rebase(12.8, sp.stepBlendMaxM);
+    expect(j.z + j.lift).toBeCloseTo(10, 9);
+    j.step(12.8, 1 / 60, sp.gravity, sp.suspensionTravel);
+    expect(j.airborne).toBe(false);
+  });
 });

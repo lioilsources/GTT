@@ -75,11 +75,11 @@ export class JumpState {
 
   /**
    * On a surface change (ramp) g_prev is taken on the new surface: no false ground speed. A car on
-   * the ground takes a step of at most `maxStep` with it, and only its drawn height eases there.
+   * the ground takes a step up, or one of at most `maxStep` down, with it, and only its drawn height eases there.
    */
   rebase(g: number, maxStep = 0): void {
     const d = g - this.gPrev;
-    if (!this.airborne && Math.abs(d) <= maxStep) {
+    if (!this.airborne && d >= -maxStep) {
       this.z += d;
       this.lift -= d;
     }
