@@ -94,6 +94,20 @@ func Spots(e *Env) error {
 		item.AreaName, item.AreaWater = areaName(names, p, np.AreaNameParkM, np.AreaNameWaterM)
 		sp.Items = append(sp.Items, item)
 	}
+	// Islands of a city with arteries go last: Spolu and saves use the index (only append).
+	if a := e.C.City.Arteries; a != nil {
+		for _, i := range a.Islands {
+			p := e.Proj.Forward(i.At[0], i.At[1])
+			ei, q, dir := nearestKept(g, p)
+			if ei < 0 || q.Dist(p) > islandRoadM {
+				return fmt.Errorf("island %s: no kept road within %.0f m", i.ID, islandRoadM)
+			}
+			item := &pb.Spot{Id: "island_" + i.ID, Kind: "island", Name: i.Name, X: geo.DM(p.X), Y: geo.DM(p.Y),
+				Edge: uint32(ei), ParkX: geo.DM(q.X), ParkY: geo.DM(q.Y), ParkHeading: float32(math.Atan2(dir.Y, dir.X))}
+			item.AreaName, item.AreaWater = areaName(names, p, np.AreaNameParkM, np.AreaNameWaterM)
+			sp.Items = append(sp.Items, item)
+		}
+	}
 	return writePB(e.W("spots.pb"), sp, false)
 }
 
@@ -247,6 +261,17 @@ func Pack(e *Env) error {
 		c := &pb.Chunk{X: int32(x), Y: int32(y)}
 		chunks[k] = c
 		return c
+	}
+	// A road across an empty field still needs its chunk: the car rides the chunk's terrain.
+	if e.C.City.Arteries != nil {
+		for _, ed := range g.Edges {
+			pts := EdgePts(ed)
+			for k := 1; k < len(pts); k++ {
+				for _, p := range densify(pts[k-1:k+1], cm/4) {
+					chunk(int(math.Floor(p.X/cm)), int(math.Floor(p.Y/cm)))
+				}
+			}
+		}
 	}
 	failed := 0
 	for _, m := range masses {

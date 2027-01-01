@@ -5,6 +5,8 @@ classes: [motorway, trunk]
 # The inner ring (Městský okruh) is unfinished in the east: Kbelská and Průmyslová close it.
 fast_names: [V Holešovičkách, Povltavská, Kbelská, Průmyslová, 5. května, K Barrandovu, Strakonická, Spořilovská, Chlumecká]
 link_names: [Plzeňská, Bucharova, Nuselský most, Lahovický most]
+lanes: 3               # three lanes each way
+median_m: 2
 corridor_m: 250        # each side
 min_hole_km2: 0.5      # smaller gaps between corridors are filled with full detail
 # Roads kept inside a corridor outside the centre (plus every ramp); the rest is left out.

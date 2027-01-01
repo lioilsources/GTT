@@ -716,10 +716,13 @@ func Load(contentDir, cityID string) (*Content, error) {
 
 // Arteries is arteries.yaml: the wide frame of a city and which roads carry it (Prompts/12 ch. 6).
 type Arteries struct {
-	Frame               string   `yaml:"frame"`
-	Classes             []string `yaml:"classes"`
-	FastNames           []string `yaml:"fast_names"` // further arteries by names.primary (closing a ring)
-	LinkNames           []string `yaml:"link_names"` // corridor only: roads joining an artery to the rest, city pace
+	Frame     string   `yaml:"frame"`
+	Classes   []string `yaml:"classes"`
+	FastNames []string `yaml:"fast_names"` // further arteries by names.primary (closing a ring)
+	LinkNames []string `yaml:"link_names"` // corridor only: roads joining an artery to the rest, city pace
+	// Lanes of a one-way fast road; 0 = roads.lanes_by_class.
+	Lanes               int      `yaml:"lanes"`
+	MedianM             float64  `yaml:"median_m"` // clear strip between the two directions
 	CorridorM           float64  `yaml:"corridor_m"`
 	MinHoleKm2          float64  `yaml:"min_hole_km2"`
 	CorridorRoadClasses []string `yaml:"corridor_road_classes"`

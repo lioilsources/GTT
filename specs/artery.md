@@ -1,6 +1,6 @@
 # Tepny – rychlá jízda po okruzích a dálnicích
 
-**version: 2** · P1 (±5 %) · čísla `drive.artery` v `content/tuning.yaml` · parita F-245 (jízda), F-246 (provoz), F-247 (navigace a mapa)
+**version: 3** · P1 (±5 %) · čísla `drive.artery` v `content/tuning.yaml` · parita F-245 (jízda), F-246 (provoz), F-247 (navigace a mapa), F-248 (Zkratka)
 · `traffic.artery`, `route.fast`, `phone.map_artery_px`
 · M30, `Prompts/12-METROPOLE_ARTERIES_PLAN.md` · hrany `Edge.artery` ze `specs/citypack.md` v9
 
@@ -42,6 +42,24 @@ V balíčku bez tepen existuje jen dnešní trasa s `class_cost` a volba se neuk
 
 ## Mapa v telefonu (v2)
 Tepny se kreslí přes ostatní silnice barvou `color.phone.mapArtery` a šířkou `map_artery_px`.
+
+## Zkratka (v3)
+Denní výzva: dojet z památky na ostrůvek co nejrychleji, trasa je na hráči. Jen v městě s ostrůvky (spoty druhu
+`island`, `specs/citypack.md` v10). Jen místní rekord, bez odměny.
+- **Dvojice dne:** `h = (den · 2654435761) mod 2^32`, `den` = počet dní od 1. 1. 1970 místního data. Start =
+  `památka[h mod n]`: památky s `hero` v pořadí `landmarks.pb`, které mají do `start_search_m` ponechanou pozemní silnici
+  mimo tepny; parkovací bod je její nejbližší místo. Cíl = `island[(h >>> 8) mod m]` v pořadí `spots.pb`.
+- **Zadání:** v Mapě, když neběží jiná navigace, tlačítko `shortcutOffer`. Stisk zavře telefon a naviguje na start.
+- **Běh:** do `start_m` od parkovacího bodu startu čas stojí a navigace přejde na cíl; hodiny se rozběhnou, jakmile
+  auto tento kruh opustí. HUD místo vzdálenosti ukazuje čas a cíl. Do `finish_m` od parkovacího bodu cíle hodiny
+  stojí. Čas je herní: v pauze a pod telefonem neběží.
+- **Výsledek:** hláška `shortcutDone`, při zlepšení `shortcutRecord`; rekord dvojice se pamatuje v zařízení (W
+  `localStorage` `metropole:shortcut:<město>`, F `shortcut.json`; mapa `start>cíl` → ms).
+- **Konec bez výsledku:** zrušení trasy, jiná navigace, přesun metrem nebo taxi, přepnutí města.
+
+## Chybějící díl mapy (v3)
+Když pod autem není načtený terén a auto je na silnici, jede po jejím výškovém profilu. Mimo silnici se výška bere od
+nejbližšího uzlu a její skok auto nikdy nevymrští.
 
 ## Hraniční případy
 - Nájezdy a rampy tepnou nejsou: auto na nich zpomalí k městskému tempu, `mix` klesá plynule.

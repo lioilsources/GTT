@@ -1220,6 +1220,11 @@ minigames:
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.
 route:
   class_cost: [12, 8, 8, 9, 10, 10, 12, 14]
+  shortcut:                     # the daily Shortcut (specs/artery.md v3)
+    start_search_m: 300.0       # a landmark starts at its nearest street within this
+    start_m: 40.0               # this near the start the clock waits
+    finish_m: 50.0              # this near the goal it stops
+    toast_s: 4.0
   fast:                         # the faster of the two routes (specs/artery.md v2)
     artery_cost: 4              # instead of class_cost on a fast road: 100 against 50 km/h
     short_cost: 10              # the shorter one: the same for every road
