@@ -391,3 +391,4 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Portréty NPC Káhiry (M30)**, 1. 1. 2027: `assets/npc/cairo/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, průhledné pozadí, 256 barev.
 - **Portréty NPC Mexico City (M30)**, 1. 1. 2027: `assets/npc/mexicocity/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, průhledné pozadí, 256 barev.
 - **Portréty NPC Miami (M30)**, 1. 1. 2027: `assets/npc/miami/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, průhledné pozadí, 256 barev.
+- **Fotomísta Káhiry**, 1. 1. 2027: `assets/photos/cairo/<id>.png` 1080×1350, 8 výhledů podle spotů `kind: photo`, styl V.
