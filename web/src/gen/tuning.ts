@@ -11153,9 +11153,13 @@ export class TuningSlopePhysics {
   /** m/s² in game units */
   gravity: number;
   slopeForceScale: number;
+  /** a ground road this far above the terrain is the car's surface (specs/terrain.md v10) */
+  roadFollowM: number;
+  /** a road surface rising or falling faster is a jump of its axis projection in a bend, not a slope (v10) */
+  edgeMaxGrade: number;
   /** a change of ride surface eases out over this time constant (specs/terrain.md v8) */
   stepBlendS: number;
-  /** a higher step is a real drop or wall, never eased */
+  /** a higher step down is a real drop, never eased; up always (v10) */
   stepBlendMaxM: number;
   /** m the wheels follow the ground before the car flies */
   suspensionTravel: number;
@@ -11165,6 +11169,8 @@ export class TuningSlopePhysics {
   constructor(r: R) {
     this.gravity = r.d('gravity');
     this.slopeForceScale = r.d('slope_force_scale');
+    this.roadFollowM = r.d('road_follow_m');
+    this.edgeMaxGrade = r.d('edge_max_grade');
     this.stepBlendS = r.d('step_blend_s');
     this.stepBlendMaxM = r.d('step_blend_max_m');
     this.suspensionTravel = r.d('suspension_travel');
@@ -11175,6 +11181,8 @@ export class TuningSlopePhysics {
     return {
       gravity: this.gravity,
       slope_force_scale: this.slopeForceScale,
+      road_follow_m: this.roadFollowM,
+      edge_max_grade: this.edgeMaxGrade,
       step_blend_s: this.stepBlendS,
       step_blend_max_m: this.stepBlendMaxM,
       suspension_travel: this.suspensionTravel,
@@ -11189,6 +11197,10 @@ export class TuningSlopePhysics {
         return this.gravity;
       case 'slope_force_scale':
         return this.slopeForceScale;
+      case 'road_follow_m':
+        return this.roadFollowM;
+      case 'edge_max_grade':
+        return this.edgeMaxGrade;
       case 'step_blend_s':
         return this.stepBlendS;
       case 'step_blend_max_m':
@@ -11202,7 +11214,7 @@ export class TuningSlopePhysics {
     }
   }
 
-  static readonly keys = ['gravity', 'slope_force_scale', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'] as const;
+  static readonly keys = ['gravity', 'slope_force_scale', 'road_follow_m', 'edge_max_grade', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'] as const;
 }
 
 /**

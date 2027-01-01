@@ -12115,6 +12115,8 @@ class TuningSlopePhysics {
   TuningSlopePhysics._(_R r)
       : gravity = r.d('gravity'),
         slopeForceScale = r.d('slope_force_scale'),
+        roadFollowM = r.d('road_follow_m'),
+        edgeMaxGrade = r.d('edge_max_grade'),
         stepBlendS = r.d('step_blend_s'),
         stepBlendMaxM = r.d('step_blend_max_m'),
         suspensionTravel = r.d('suspension_travel'),
@@ -12125,10 +12127,16 @@ class TuningSlopePhysics {
 
   double slopeForceScale;
 
+  /// a ground road this far above the terrain is the car's surface (specs/terrain.md v10)
+  double roadFollowM;
+
+  /// a road surface rising or falling faster is a jump of its axis projection in a bend, not a slope (v10)
+  double edgeMaxGrade;
+
   /// a change of ride surface eases out over this time constant (specs/terrain.md v8)
   double stepBlendS;
 
-  /// a higher step is a real drop or wall, never eased
+  /// a higher step down is a real drop, never eased; up always (v10)
   double stepBlendMaxM;
 
   /// m the wheels follow the ground before the car flies
@@ -12140,6 +12148,8 @@ class TuningSlopePhysics {
   Map<String, Object> toJson() => {
         'gravity': gravity,
         'slope_force_scale': slopeForceScale,
+        'road_follow_m': roadFollowM,
+        'edge_max_grade': edgeMaxGrade,
         'step_blend_s': stepBlendS,
         'step_blend_max_m': stepBlendMaxM,
         'suspension_travel': suspensionTravel,
@@ -12150,6 +12160,8 @@ class TuningSlopePhysics {
   double? operator [](String key) => switch (key) {
         'gravity' => gravity,
         'slope_force_scale' => slopeForceScale,
+        'road_follow_m' => roadFollowM,
+        'edge_max_grade' => edgeMaxGrade,
         'step_blend_s' => stepBlendS,
         'step_blend_max_m' => stepBlendMaxM,
         'suspension_travel' => suspensionTravel,
@@ -12157,7 +12169,7 @@ class TuningSlopePhysics {
         _ => null,
       };
 
-  static const keys = ['gravity', 'slope_force_scale', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'];
+  static const keys = ['gravity', 'slope_force_scale', 'road_follow_m', 'edge_max_grade', 'step_blend_s', 'step_blend_max_m', 'suspension_travel', 'hard_landing'];
 }
 
 /// Water and green (specs/nature.md, Prompts/03-METROPOLE_NATURE_PLAN.md + 04 forest decision).
