@@ -716,6 +716,9 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
     { label: /^Bruckner Expressway #20858$/, rev: false },
 { label: /^West 38th Street #5719$/, rev: false }],
   // Every city with arteries (M30): entries in the first lines of its list, the same kind as Prague's.
+  sydney: [
+    { label: /^Falcon Street Bus Ramp #13592$/, rev: false },
+  ],
   // Prague and Tokyo with arteries (M30, plans/M30_TEPNY.md "Známé"): exit ramps that fork from a fast
   // road on a slope, where the two carriageways overlap for the first tens of metres. The rings themselves
   // are clean (test/arteries.test.ts). Open.
