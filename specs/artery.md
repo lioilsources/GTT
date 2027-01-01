@@ -17,6 +17,8 @@ Podíl `mix ∈ [0, 1]` se každý pevný krok posune o `dt / blend_s` nahoru, k
 - **Odpor** (krok 4 jízdy) `× lerp(1, drag_scale, mix)`.
 - **Rejd** (krok 1 jízdy): `zámek = lerp(zámek, min(zámek, atan(steer_lat_mps2 · rozvor / v²)), mix)`, rozvor =
   2 · `axle_offset` · půldélka. Ve 220 km/h tak plný rejd auto neroztočí.
+- **Bez skoků (v3):** na mostě a v tunelu tepny drží auto povrch hrany (`z = g`, `vz = 0`), i když ve 220 přejíždí hranu
+  sjezdu. Jinak by na vjezdu přeletělo portál a dopadlo na terén nad tunelem. Na tepně po zemi skáče dál.
 - **Vybavení ulice:** na tepnu se nedávají lampy, koše ani zaparkovaná auta a nic z toho nestojí v jejím
   koridoru, ani když patří sousední silnici (směry dálnice leží blíž než šířka koridoru).
 
