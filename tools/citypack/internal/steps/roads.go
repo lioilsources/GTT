@@ -203,6 +203,7 @@ func Roads(e *Env) error {
 	g = largestComponent(g)
 	e.markKept(g)
 	e.markArteries(g)
+	e.spreadDirections(g)
 	connectKept(g)
 	connectKeptDirected(g)
 	gp := e.toProto(g)
@@ -692,7 +693,7 @@ func (e *Env) toProto(g *workGraph) *pb.Graph {
 		gp.Nodes = append(gp.Nodes, &pb.Node{X: geo.DM(p.X), Y: geo.DM(p.Y), Border: g.border[i]})
 	}
 	for _, ed := range g.edges {
-		lanes := edgeLanes(ed, t)
+		lanes := e.lanesOf(ed)
 		width := float64(lanes)*t.LaneWidthM + 2*t.SidewalkWidthM
 		if !ed.kept {
 			width = t.Roads.AlleyWidthLanes * t.LaneWidthM
