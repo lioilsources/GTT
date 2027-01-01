@@ -57,6 +57,9 @@ class LayerTracker {
     final cur = edge;
     final cands = graph.near(x, y, t.searchM);
     bool onIt(EdgeHit h) => h.dist <= h.edge.width / 2 + t.switchMarginM;
+    // A car on a fast road takes a ramp only when it is clearly nearer (specs/artery.md v3).
+    final keep = (cur?.artery ?? false) ? t.arteryKeepM : 0.0;
+    double far(EdgeHit h) => h.dist + (h.edge.artery ? 0.0 : keep);
     EdgeHit? best;
     var isLinked = true;
     if (cur != null) {
@@ -66,7 +69,7 @@ class LayerTracker {
       for (final strict in reach != null ? const [true, false] : const [false]) {
         for (final h in cands) {
           if (!adj.contains(h.edge.index) || !onIt(h) || (strict && !reach!(h))) continue;
-          if (best == null || h.dist < best.dist) best = h;
+          if (best == null || far(h) < far(best)) best = h;
         }
         if (best != null) break;
       }
@@ -328,6 +331,9 @@ class DriveWorld {
   /// Picks the surface under the car (specs/terrain.md: an edge on ramps, bridges and in tunnels).
   /// Onto an edge from another surface only at the car's height ([free]: a teleport puts it there),
   /// so a car under a deck or beside a ramp never pops up onto it.
+  /// No terrain under the car in the last step.
+  bool _bare = false;
+
   RoadEdge? _pickSurface({bool free = false}) {
     final h = layers.hit, e = layers.edge, t = terrain;
     final margin = tuning.layers.switchMarginM;
@@ -342,7 +348,8 @@ class DriveWorld {
       ez = t.edgeZ(e, car.x, car.y);
       tz = t.terrainAt(car.x, car.y);
       got = true;
-      rides = tz != null && (ez - tz).abs() > _clearM;
+      // Without the terrain under it (a chunk not loaded yet at speed) the road is all there is.
+      rides = tz == null || (ez - tz).abs() > _clearM;
     }
     if (!rides) return null;
     if (free || identical(e, rideEdge) || car.layer != 0) return e;
@@ -396,14 +403,17 @@ class DriveWorld {
   void _jumpStep(double step) {
     final sp = tuning.slopePhysics, j = jump;
     final surf = _pickSurface();
-    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion) {
+    // Off the road over a missing chunk the height comes from the nearest node and may step: never a jump.
+    final bare = surf == null && terrain.terrainAt(car.x, car.y) == null;
+    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion || bare || _bare) {
+      _bare = bare;
       rideEdge = surf;
       _terrainVersion = terrain.version;
       j.rebase(groundZ(), sp.stepBlendMaxM);
     }
     j.ease(step, sp.stepBlendS);
     final was = j.airborne;
-    final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel);
+    final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel, hold: surf?.artery ?? false);
     if (!was && j.airborne) takeoffAt = time;
     if (landing != null) {
       lastLanding = landing;

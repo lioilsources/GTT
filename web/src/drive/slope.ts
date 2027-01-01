@@ -94,14 +94,15 @@ export class JumpState {
 
   /**
    * One step with ground height g: returns the landing speed (m/s, positive) when the body
-   * touches the ground after having been airborne, else null.
+   * touches the ground after having been airborne, else null. `hold` keeps a car on the ground there
+   * (decks and tunnels of fast roads, specs/artery.md v3).
    */
-  step(g: number, dt: number, gravity: number, travel: number): number | null {
+  step(g: number, dt: number, gravity: number, travel: number, hold = false): number | null {
     const vg = (g - this.gPrev) / dt;
     this.vz -= gravity * dt;
     this.z += this.vz * dt;
     // Still easing from a step between surfaces: the wheels hold the ground, no kick off its edge.
-    if (Math.abs(this.lift) > LIFT_HOLD && !this.airborne) {
+    if ((hold || Math.abs(this.lift) > LIFT_HOLD) && !this.airborne) {
       this.z = g;
       this.vz = 0;
     }

@@ -37,6 +37,21 @@ class MapCamera {
     return (s: s, ox: w / 2 - x * s, oy: h / 2 + y * s);
   }
 
+  /// Fingers moved the map by ([dx], [dy]) px and stretched it [k] times round ([x], [y]) px: what was under
+  /// them stays there (specs/phone.md "Přiblížení a posun prstem").
+  void touch(double w, double h, double x, double y, double dx, double dy, double k) {
+    if (!_x0.isFinite) return;
+    final f = fit(w, h);
+    final mx = (x - dx - f.ox) / f.s, my = -(y - dy - f.oy) / f.s;
+    zoom = (zoom * k).clamp(1.0, zoomMax);
+    final s = mapFit(ring, w, h, pad).s * zoom;
+    cx = mx - (x - w / 2) / s;
+    cy = my + (y - h / 2) / s;
+    final (nx, ny) = _centre(w, h, s);
+    cx = nx;
+    cy = ny;
+  }
+
   /// One frame: [zoomIn], [zoomOut] 0..1 (the triggers), the stick sum ([px] right, [py] up).
   /// Returns true when the view changed.
   bool step(double dt, double w, double h, {double zoomIn = 0, double zoomOut = 0, double px = 0, double py = 0}) {

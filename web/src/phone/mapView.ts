@@ -27,6 +27,8 @@ export interface MapViewEnv {
   tap?: (x: number, y: number, radiusM: number) => boolean;
   /** The faster and the shorter way to the target (specs/artery.md v2); null = nothing to choose. */
   routes?: () => Array<{ text: string; on: boolean; pick: () => void }> | null;
+  /** The daily Shortcut (specs/artery.md v3); null = not now. */
+  offer?: () => { text: string; pick: () => void } | null;
 }
 
 /** Label sizes on the map by area (presentation): big bodies get the bigger font. */
@@ -242,14 +244,49 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     ctx.restore();
   };
 
+  let lastDraw = 0;
+  // Fingers and the mouse (specs/phone.md "Přiblížení a posun prstem").
+  const fingers = new Map<number, { x: number; y: number }>();
+  let moved = 0;
+  const middle = (): { x: number; y: number; d: number } => {
+    const p = [...fingers.values()], a = p[0]!, b = p[1] ?? a;
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+  };
+  const at = (e: PointerEvent | WheelEvent): { x: number; y: number } => {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (fingers.size === 0) moved = 0;
+    fingers.set(e.pointerId, at(e));
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    const a = middle();
+    fingers.set(e.pointerId, at(e));
+    const b = middle();
+    moved += Math.hypot(b.x - a.x, b.y - a.y) + Math.abs(b.d - a.d);
+    if (moved <= 8) return;
+    camera.touch(w, hgt, b.x, b.y, b.x - a.x, b.y - a.y, fingers.size > 1 && a.d > 1 ? b.d / a.d : 1);
+    lastDraw = 0;
+  });
+  const lift = (e: PointerEvent): void => void fingers.delete(e.pointerId);
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = at(e);
+    camera.touch(w, hgt, p.x, p.y, 0, 0, Math.exp(-e.deltaY / 400));
+    lastDraw = 0;
+  }, { passive: false });
   canvas.addEventListener('click', (e) => {
-    if (!env.tap) return;
+    if (!env.tap || moved > 8) return;
     const r = canvas.getBoundingClientRect();
     const px = e.clientX - r.left, py = e.clientY - r.top;
     env.tap((px - fit.ox) / fit.s, -(py - fit.oy) / fit.s, env.phone.mapSpotPx * 4 / Math.max(fit.s, 1e-6));
   });
   let raf = 0;
-  let lastDraw = 0;
   // Controller (specs/phone.md v11): triggers zoom, both sticks pan; a change draws the next frame.
   padHooks(canvas, {
     analog: (a) => {
@@ -278,7 +315,9 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
           showRoutes();
         },
       }, r.text)));
-    bar.hidden = list === null;
+    const offer = list === null ? env.offer?.() ?? null : null;
+    if (offer) bar.replaceChildren(h('button.map-route.on', { type: 'button', onclick: offer.pick }, offer.text));
+    bar.hidden = list === null && offer === null;
   };
   host.append(bar);
   showRoutes();

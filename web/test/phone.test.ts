@@ -356,3 +356,22 @@ describe('feed card gestures (specs/phone.md v5)', () => {
     expect(easeOutCubic(0.5)).toBeGreaterThan(0.5);
   });
 });
+
+describe('map fingers (specs/phone.md)', () => {
+  it('the point under the fingers stays there, zoom stays in its range', async () => {
+    const { MapCamera } = await import('../src/phone/mapCamera');
+    const t = { mapPaddingPx: 10, mapZoomMax: 12, mapZoomRate: 3, mapPanPxS: 600 };
+    const c = new MapCamera([0, 0, 20000, 0, 20000, 20000, 0, 20000], 9000, 9000, t);
+    c.touch(400, 800, 200, 400, 0, 0, 4);
+    expect(c.zoom).toBe(4);
+    const a = c.fit(400, 800), x = (220 - a.ox) / a.s, y = -(380 - a.oy) / a.s;
+    c.touch(400, 800, 240, 410, 20, 30, 1.5);
+    const b = c.fit(400, 800);
+    expect(x * b.s + b.ox).toBeCloseTo(240, 3);
+    expect(-y * b.s + b.oy).toBeCloseTo(410, 3);
+    c.touch(400, 800, 200, 400, 0, 0, 100);
+    expect(c.zoom).toBe(12);
+    c.touch(400, 800, 200, 400, 0, 0, 0.001);
+    expect(c.zoom).toBe(1);
+  });
+});
