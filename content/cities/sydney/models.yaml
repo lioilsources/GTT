@@ -436,110 +436,110 @@ models:
     # (positions of the OSM building parts).
     manual:
       origin: [151.206690, -33.871760]
-      rot: 3
+      rot: 2.7
       parts:
         - id: queen_victoria_building
           shapes:
             - {kind: prism, from: eed88091-58f7-4b15-adda-ca772256e103, simplify: 0.3, h: 19, walls: stone, roof: slate}
             - {kind: prism, from: a8bce38c-0748-3e82-8a3e-52f3b29ebb07, simplify: 0.3, z: 19, h: 4, walls: stone, roof: slate}
             - {kind: prism, from: 6398499e-da73-3e68-948b-67ee2a6ed574, simplify: 0.3, z: 19, h: 4, walls: stone, roof: slate}
-            - {kind: gable, at: [-0.089, -37.0461], size: [13, 52], z: 19, h: 1, ridge: 4.5, walls: glass, roof: copper}
-            - {kind: gable, at: [0.089, 37.0461], size: [13, 52], z: 19, h: 1, ridge: 4.5, walls: glass, roof: copper}
-            - {kind: prism, at: [-0.2468, -0.8883], size: [28, 27], z: 19, h: 5, walls: stone, roof: slate}
-            - {kind: prism, at: [-0.2468, -0.8883], sides: 16, r: 11, z: 24, h: 6, walls: stone, roof: stone}
-            - {kind: prism, at: [-0.2468, -0.8883], sides: 16, r: 11.4, z: 30, h: 1, walls: wall, roof: stone}
-            - {kind: lathe, at: [-0.2468, -0.8883], sides: 16, r: 10.9, z: 31, h: 13, profile: helmet, roof: copper}
-            - {kind: prism, at: [-0.2468, -0.8883], sides: 8, r: 2.4, z: 42.5, h: 4.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-0.2468, -0.8883], sides: 8, r: 2.7, z: 47, h: 3.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-0.2468, -0.8883], sides: 6, r: 0.4, z: 50, h: 4, roof: gold}
-            - {kind: prism, at: [9.7255, -80.0187], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [9.7255, -80.0187], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [9.7255, -80.0187], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-10.3613, 79.351], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-10.3613, 79.351], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-10.3613, 79.351], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [10.5457, -10.8668], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [10.5457, -10.8668], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [10.5457, -10.8668], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [10.9723, 8.7377], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [10.9723, 8.7377], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [10.9723, 8.7377], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [11.2332, 88.233], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [11.2332, 88.233], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [11.2332, 88.233], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.2653, 8.6014], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.2653, 8.6014], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.2653, 8.6014], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.3452, -10.1201], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.3452, -10.1201], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.3452, -10.1201], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [9.8541, -90.9404], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [9.8541, -90.9404], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [9.8541, -90.9404], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-10.2688, 88.7591], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-10.2688, 88.7591], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-10.2688, 88.7591], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.4482, -90.4248], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.4482, -90.4248], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.4482, -90.4248], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.2824, -79.6186], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.2824, -79.6186], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.2824, -79.6186], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [11.3456, 78.9144], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [11.3456, 78.9144], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [11.3456, 78.9144], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [9.9816, -50.2913], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [9.9816, -50.2913], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [9.9816, -50.2913], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [11.4261, 47.9677], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [11.4261, 47.9677], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [11.4261, 47.9677], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [11.3022, 37.9605], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [11.3022, 37.9605], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [11.3022, 37.9605], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [10.2054, -40.2893], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [10.2054, -40.2893], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [10.2054, -40.2893], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-10.9948, -49.2921], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-10.9948, -49.2921], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-10.9948, -49.2921], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-10.8814, -39.4846], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-10.8814, -39.4846], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-10.8814, -39.4846], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.1827, 38.8385], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.1827, 38.8385], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.1827, 38.8385], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-11.1691, 48.6512], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
-            - {kind: lathe, at: [-11.1691, 48.6512], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
-            - {kind: pyramid, at: [-11.1691, 48.6512], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
-            - {kind: prism, at: [-14.8468, -85.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -75.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -65.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -55.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -45.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -35.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, -25.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 24.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 34.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 44.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 54.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 64.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 74.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [-14.8468, 84.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -85.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -75.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -65.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -55.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -45.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -35.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, -25.8883], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 24.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 34.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 44.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 54.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 64.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 74.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
-            - {kind: prism, at: [14.3532, 84.1117], size: [0.5, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: gable, at: [0.105, -37.0461], size: [13, 52], z: 19, h: 1, ridge: 4.5, walls: glass, roof: copper}
+            - {kind: gable, at: [-0.105, 37.0461], size: [13, 52], z: 19, h: 1, ridge: 4.5, walls: glass, roof: copper}
+            - {kind: prism, at: [-0.2422, -0.8896], size: [28, 27], z: 19, h: 5, walls: stone, roof: slate}
+            - {kind: prism, at: [-0.2422, -0.8896], sides: 16, r: 11, z: 24, h: 6, walls: stone, roof: stone}
+            - {kind: prism, at: [-0.2422, -0.8896], sides: 16, r: 11.4, z: 30, h: 1, walls: wall, roof: stone}
+            - {kind: lathe, at: [-0.2422, -0.8896], sides: 16, r: 10.9, z: 31, h: 13, profile: helmet, roof: copper}
+            - {kind: prism, at: [-0.2422, -0.8896], sides: 8, r: 2.4, z: 42.5, h: 4.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-0.2422, -0.8896], sides: 8, r: 2.7, z: 47, h: 3.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-0.2422, -0.8896], sides: 6, r: 0.4, z: 50, h: 4, roof: gold}
+            - {kind: prism, at: [10.1443, -79.9666], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.1443, -79.9666], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.1443, -79.9666], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.7766, 79.2957], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.7766, 79.2957], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.7766, 79.2957], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.6025, -10.8114], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.6025, -10.8114], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.6025, -10.8114], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.9264, 8.7951], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.9264, 8.7951], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.9264, 8.7951], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.771, 88.2906], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.771, 88.2906], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.771, 88.2906], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-11.3102, 8.5423], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-11.3102, 8.5423], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-11.3102, 8.5423], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-11.292, -10.1794], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-11.292, -10.1794], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-11.292, -10.1794], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.3301, -90.8875], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.3301, -90.8875], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.3301, -90.8875], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.7334, 88.7041], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.7334, 88.7041], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.7334, 88.7041], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.9745, -90.4835], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.9745, -90.4835], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.9745, -90.4835], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.8653, -79.6766], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.8653, -79.6766], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.8653, -79.6766], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.9323, 78.9727], sides: 8, r: 2.9, rot: 22.5, z: 23, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.9323, 78.9727], sides: 8, r: 3.2, rot: 22.5, z: 26.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.9323, 78.9727], sides: 5, r: 0.35, z: 30.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.2448, -50.2384], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.2448, -50.2384], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.2448, -50.2384], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [11.1748, 48.0269], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [11.1748, 48.0269], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [11.1748, 48.0269], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [11.1033, 38.0192], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [11.1033, 38.0192], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [11.1033, 38.0192], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [10.4162, -40.2353], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [10.4162, -40.2353], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [10.4162, -40.2353], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.7366, -49.349], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.7366, -49.349], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.7366, -49.349], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-10.6745, -39.5411], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-10.6745, -39.5411], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-10.6745, -39.5411], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-11.3859, 38.7794], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-11.3859, 38.7794], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-11.3859, 38.7794], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-11.4237, 48.5921], sides: 8, r: 2.9, rot: 22.5, z: 19, h: 3.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-11.4237, 48.5921], sides: 8, r: 3.2, rot: 22.5, z: 22.5, h: 4.2, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-11.4237, 48.5921], sides: 5, r: 0.35, z: 26.5, h: 2.4, roof: gold}
+            - {kind: prism, at: [-15.1422, -85.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -75.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -65.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -55.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -45.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -35.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, -25.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 24.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 34.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 44.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 54.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 64.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 74.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [-15.1422, 84.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -85.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -75.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -65.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -55.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -45.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -35.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, -25.8896], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 24.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 34.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 44.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 54.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 64.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 74.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
+            - {kind: prism, at: [14.6578, 84.1104], size: [1, 5], z: 6, h: 10, walls: glass, roof: glass}
   st_marys_cathedral:
     # St Mary's Cathedral (1868-2000): the Gothic sandstone church on its Overture footprint: nave,
     # transept and choir under steep gables, the square tower over the crossing and the twin spires of
