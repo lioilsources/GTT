@@ -26,9 +26,18 @@ class NavHudState {
 class PhoneController extends ChangeNotifier {
   PhoneController(this.game, {int? feedSeed}) : _firstSeed = feedSeed {
     final city = game.city;
-    rg = RouteGraph.fromPb(city.graphPb, tuning.route.classCost);
+    final fast = tuning.route.fast;
+    rg = RouteGraph.fromPb(city.graphPb, tuning.route.classCost, arteryCost: fast.arteryCost);
     _lens = edgeLengthsDm(city.graphPb);
-    nav = Navigator(city.graph, rg, tuning.route, tuning.nav);
+    nav = Navigator(
+      city.graph,
+      rg,
+      tuning.route,
+      tuning.nav,
+      short: city.graph.edges.any((e) => e.artery)
+          ? RouteGraph.fromPb(city.graphPb, [for (final _ in tuning.route.classCost) fast.shortCost])
+          : null,
+    );
     _spots = {for (final s in city.spots.items) s.id: s};
     _lastX = game.drive.car.x;
     _lastY = game.drive.car.y;

@@ -45,9 +45,18 @@ class RouteGraph {
     return g;
   }
 
-  factory RouteGraph.fromPb(pb.Graph g, List<int> classCost) => _build(g.nodes.length, [
-    for (final e in g.edges) _E(e.from, e.to, e.class_4.value, e.oneway, e.kept, e.points),
-  ], classCost);
+  /// [arteryCost] replaces the class cost on fast roads (specs/artery.md v2); without it they count as their class.
+  factory RouteGraph.fromPb(pb.Graph g, List<int> classCost, {int? arteryCost}) {
+    final r = _build(g.nodes.length, [
+      for (final e in g.edges) _E(e.from, e.to, e.class_4.value, e.oneway, e.kept, e.points),
+    ], classCost);
+    if (arteryCost != null) {
+      for (var i = 0; i < g.edges.length; i++) {
+        if (g.edges[i].artery) r.cost[i] = (polylineDm(g.edges[i].points) * arteryCost).toDouble();
+      }
+    }
+    return r;
+  }
 
   /// Vector config form: nodes [x, y, …], edges [[from, to, class, oneway, kept(0/1), x0, y0, …]].
   factory RouteGraph.fromConfig(Map<String, Object?> c) {
