@@ -26,7 +26,10 @@
   "wat_traimit": 4211,
   "yaowarat_road": 4212
  },
- "photos": {},
+ "photos": {
+  "photo_golden_mount": 4231,
+  "photo_wat_arun_river": 4231
+ },
  "souvenirs": {},
  "_fix": {},
  "_crop": {
