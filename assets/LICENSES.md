@@ -183,3 +183,9 @@ s omezující licencí (Illustrious-XL).
 | `souvenirs/souvenir_{carnaby,charing_cross_books,tower_hill}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | london, seedy 2341–2342 (`tools/art/make_london1.py souvenirs`): model dvoupatráku, svázané knihy, telefonní budka (koruna přebarvená); alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{checkpoint,hackescher,linden}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | berlin, seedy 2441–2442 (`tools/art/make_berlin1.py souvenirs`): úlomek pomalovaného betonu, model věže, plyšový medvěd; alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{coronari,margutta,porta_portese}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | rome, seedy 2541–2542 (`tools/art/make_rome1.py souvenirs`): mosazný klíč, akvarel střech, moka konvička bez značky; alfa přes BiRefNet, ořez 512² |
+
+## Káhira (styl V), Mexico City (styl R), Miami (styl S) – M30, várka 2
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `cities/{cairo,mexicocity,miami}/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cairo_mexico_miami.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 3051–3053, 3151–3153, 3251–3253, 512² bezešvé, palety `color.city.<město>`; `surface/` z nich `tools/art/surface_detail.py` |
