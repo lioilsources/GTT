@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 11** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 12** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -98,6 +98,12 @@ ním“ (ve stejném městě navigace, v jiném přes Cesty) a odebrání. Bez S
 Pohled shora na celé město: ponechané silnice (`kept`), body spotů (s minihrou výrazněji),
 poloha a směr hráče, aktivní trasa. Měřítko: obrys oblasti města se vejde do plochy s okrajem
 `phone.map_padding_px`, sever nahoře.
+
+### Přiblížení a posun prstem (v12)
+
+Město s tepnami má stovky km² a na výšku telefonu se celé nedá přečíst. Dva prsty mapu přibližují kolem svého středu
+(`zoom ← clamp(zoom · poměr vzdáleností, 1, map_zoom_max)`), jeden ji posouvá; ve W totéž kolečko a tah myší. Bod pod prsty
+zůstává pod prsty, meze a střed jsou stejné jako u ovladače níže. Tah delší než 8 px není klepnutí.
 
 ### Přiblížení a posun ovladačem (v11)
 
