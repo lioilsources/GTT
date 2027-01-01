@@ -705,15 +705,16 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // New York: the run starts on a dead-end alley whose profile stands 2.0–2.2 m over the Lincoln
   // Tunnel approach that owns the grid there. Whether the car steps up onto it hangs on centimetres
   // around terrain.pipeline.bridge_min_clear_m; a dead end cannot be flagged as a bridge.
+  // Two numbers: the edge order of a map build is not fixed, the second is the map of 1 January 2027.
   nyc: [
     { label: /^Major Deegan Expressway #7572$/, rev: false },
     { label: /^Major Deegan Expressway #7738$/, rev: false },
     { label: /^Major Deegan Expressway #7738$/, rev: true },
     { label: /^FDR Drive #9389$/, rev: false },
-    { label: /^PABT Ramp #17653$/, rev: false },
-    { label: /^Cross Bronx Expressway #20828$/, rev: false },
-    { label: /^Cross Bronx Expressway #20828$/, rev: true },
-    { label: /^Bruckner Expressway #20858$/, rev: false },
+    { label: /^PABT Ramp #(17653|17520)$/, rev: false },
+    { label: /^Cross Bronx Expressway #(20828|22956)$/, rev: false },
+    { label: /^Cross Bronx Expressway #(20828|22956)$/, rev: true },
+    { label: /^Bruckner Expressway #(20858|22986)$/, rev: false },
 { label: /^West 38th Street #5719$/, rev: false }],
   // Every city with arteries (M30): entries in the first lines of its list, the same kind as Prague's.
   sydney: [
