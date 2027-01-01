@@ -313,6 +313,25 @@ void main() {
       expect(j.airborne, isTrue);
       expect(j.lift, 0);
     });
+    test('a higher step up eases too, a car never falls upwards (v10)', () {
+      final j = JumpState()..reset(10);
+      j.rebase(12.8, 2.5);
+      expect(j.shownZ, closeTo(10, 1e-9));
+      j.step(12.8, 1 / 60, 20, 0.5);
+      expect(j.airborne, isFalse);
+    });
+  });
+
+  test('a ground road above the terrain carries the car from half a metre, one under it from the clearance (v10)', () {
+    bool rides(double dz, [bool on = false]) => leavesTerrain(dz, on, 0.5, 2);
+    expect([rides(0.4), rides(0.6), rides(1.9)], [false, true, true]);
+    expect([rides(0.3, true), rides(0.2, true)], [true, false]); // no flicker at the limit
+    expect([rides(-1.9), rides(-2.1)], [false, true]);
+  });
+
+  test('a road height moving faster than a road can climb is a jump of the projection (v10)', () {
+    expect(axisJumps(0.05, 0.25, 0.5), isFalse); // 20 % at 15 m/s
+    expect([axisJumps(0.2, 0.25, 0.5), axisJumps(-3, 0.25, 0.5)], [true, true]);
   });
 
   group('structure layer (specs/terrain.md v3 "Konstrukce")', () {

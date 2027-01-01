@@ -246,6 +246,15 @@ bool tunnelHolds(
   return dist <= e.width / 2 && along >= m && along <= e.length - m;
 }
 
+/// The height of a road under the car changed by [dz] over [moved] m: too steep for a road, so its axis
+/// projection jumped (2 cm of slack for a car nearly standing).
+bool axisJumps(double dz, double moved, double maxGrade) => dz.abs() > moved * maxGrade + 0.02;
+
+/// A ground road [dz] above the terrain (negative = under it) is a surface of its own. It is drawn at its
+/// own height, so the car follows it from [follow] m up, and once on it ([on]) until half of that. Under
+/// the terrain only from [clear]: a higher road drawn over this one holds the car till then.
+bool leavesTerrain(double dz, bool on, double follow, double clear) => dz > (on ? follow / 2 : follow) || dz < -clear;
+
 /// The car (body height [carZ]) is on an edge surface at [edgeZ], or over it: not more than
 /// [clear] below it. A surface sunk under the terrain (a tunnel mouth) needs both ways.
 bool onSurface(double edgeZ, double? terrainZ, double carZ, double clear) {

@@ -84,10 +84,10 @@ class JumpState {
   }
 
   /// On a surface change (ramp) g_prev is taken on the new surface: no false ground speed. A car on
-  /// the ground takes a step of at most [maxStep] with it, and only its drawn height eases there.
+  /// the ground takes a step up, or one of at most [maxStep] down, with it, and only its drawn height eases there.
   void rebase(double g, [double maxStep = 0]) {
     final d = g - gPrev;
-    if (!airborne && d.abs() <= maxStep) {
+    if (!airborne && d >= -maxStep) {
       z += d;
       lift -= d;
     }
