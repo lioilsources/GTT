@@ -344,6 +344,74 @@ NEG_CITY.update({
            "badge, pin, flag, taxi sign, roof sign, car, frame, border, card, crop top, bare midriff"})
 FAST = {"seoul", "bangkok", "sydney", "mumbai"}  # 8 steps, cfg 2.5 with Qwen-Image-Lightning (run_board.py keys)
 # --- end of M30 art batch 1 ---
+
+# --- M30 art 2: cairo, mexicocity, miami (L40S, batch art7) ---
+# Rendered with steps 8, cfg 2.5 and lora Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors added to each job.
+NPC["cairo"] = {
+ "maya": "Maya, a 24-year-old adult Egyptian woman from Cairo, lifestyle influencer, long curly dark brown hair worn "
+         "loose, warm light brown skin, dark eyes, oversized sand-coloured linen shirt over a plain white t-shirt, "
+         "small gold hoop earrings, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Egyptian man, specialty coffee barista, short black curly hair, neatly trimmed short "
+         "beard, light brown skin, thin round metal glasses, plain teal green t-shirt under a brown canvas apron",
+ "ray": "Ray, a 58-year-old Egyptian man, veteran Cairo taxi driver, short grey hair, neat grey moustache, warm weathered "
+        "brown face with laugh lines, short-sleeved checked shirt in beige and blue, a plain wristwatch",
+ "iris": "Iris, a 29-year-old adult Egyptian woman, bookworm, wearing a soft olive green hijab neatly wrapped, warm light "
+         "brown skin, large round tortoiseshell glasses, loose cream long-sleeved blouse, the strap of a plain canvas "
+         "tote bag on her shoulder",
+ "jules": "Jules, a 31-year-old adult Egyptian man, street musician, medium-length wavy black hair, light stubble, brown "
+          "skin, open dark ochre overshirt over a plain white t-shirt, the strap of an oud lute across the chest",
+ "dana": "Dana, a 38-year-old adult Egyptian woman, busy corporate manager, sleek shoulder-length straight black hair, "
+         "olive skin, tailored deep blue-green blazer over an ivory blouse, small gold stud earrings, holding a "
+         "smartphone",
+}
+NPC["mexicocity"] = {
+ "maya": "Maya, a 24-year-old adult Mexican woman from Mexico City, lifestyle influencer, long straight dark brown hair "
+         "with a middle part, warm brown skin, oversized vivid pink linen shirt over a plain white t-shirt, small silver "
+         "hoop earrings, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Mexican man, specialty coffee barista, thick wavy black hair pushed back, short neat "
+         "beard, light brown skin, thin black round glasses, plain mustard t-shirt under a dark grey canvas apron",
+ "ray": "Ray, a 58-year-old Mexican man, veteran Mexico City taxi driver, short grey hair combed back, grey moustache, "
+        "warm weathered brown face with laugh lines, light blue collared shirt under a maroon knitted vest, a plain "
+        "wristwatch",
+ "iris": "Iris, a 29-year-old adult Mexican woman, bookworm, shoulder-length wavy black hair with a fringe, medium brown "
+         "skin, large clear-framed glasses, soft marigold cardigan over a white blouse, the strap of a plain canvas tote "
+         "bag on her shoulder",
+ "jules": "Jules, a 31-year-old adult Mexican man, street musician, chin-length dark hair tucked behind the ears, light "
+          "stubble, light brown skin, faded denim jacket over a plain dark green t-shirt, the strap of an acoustic guitar "
+          "across the chest",
+ "dana": "Dana, a 38-year-old adult Mexican woman, busy corporate manager, dark brown hair in a sleek low bun, olive skin, "
+         "tailored burgundy blazer over a cream blouse, small pearl stud earrings, holding a smartphone",
+}
+NPC["miami"] = {
+ "maya": "Maya, a 24-year-old adult Cuban American woman from Miami, lifestyle influencer, long honey brown wavy hair, "
+         "tanned skin, oversized pastel aquamarine linen shirt buttoned over a plain white t-shirt, small gold hoop "
+         "earrings, sunglasses pushed up on her head, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Haitian American man from Miami, specialty coffee barista, short black twisted curls, "
+         "neat short beard, dark brown skin, plain coral t-shirt under a sand-coloured canvas apron",
+ "ray": "Ray, a 58-year-old adult American man from Miami, veteran taxi driver, short white hair, clean-shaven, tanned "
+        "weathered kind face with crow's feet, short-sleeved pale yellow button-up shirt with a simple palm leaf pattern, "
+        "a plain wristwatch",
+ "iris": "Iris, a 29-year-old adult Black American woman from Miami, bookworm, natural curly black hair in a high puff, "
+         "brown skin, round gold-framed glasses, loose mint green blouse, the strap of a plain canvas tote bag on her "
+         "shoulder",
+ "jules": "Jules, a 31-year-old adult Colombian American man from Miami, street musician, medium-length dark curly hair, "
+          "light stubble, tan skin, loose white linen shirt over a plain light grey t-shirt, the strap of an acoustic "
+          "guitar across the chest",
+ "dana": "Dana, a 38-year-old adult American woman of Latin descent from Miami, busy corporate manager, sleek straight "
+         "blonde-brown shoulder-length hair, tailored white blazer over a flamingo pink blouse, small gold stud earrings, "
+         "holding a smartphone",
+}
+SEED0.update({"cairo": 3061, "mexicocity": 3161, "miami": 3261})
+NEG_CITY.update({
+ "cairo": ", niqab, burqa, face veil, turban, fez, pharaoh costume, headdress, galabeya, prayer beads, military uniform, flag, "
+          "badge, football jersey, club crest, taxi sign, roof sign, car",
+ "mexicocity": ", sombrero, poncho, serape, mariachi suit, wrestling mask, skull makeup, flower crown, football jersey, club "
+               "crest, flag, badge, taxi sign, roof sign, car",
+ "miami": ", bikini, swimwear, bare midriff, crop top, cigar, baseball jersey, basketball jersey, cap with logo, flag, badge, "
+          "taxi sign, roof sign, car",
+})
+# --- end of cairo, mexicocity, miami ---
+
 IDS = ["maya", "theo", "ray", "iris", "jules", "dana"]
 out = []
 

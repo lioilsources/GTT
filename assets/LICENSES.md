@@ -212,3 +212,13 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/mumbai/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4411, opravy s4412+ (`tools/art/make_cities4.py postcards mumbai`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/mumbai_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+## Káhira (styl V), Mexico City (styl R), Miami (styl S) – M30, várka 2
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `cities/{cairo,mexicocity,miami}/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_cairo_mexico_miami.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 3051–3053, 3151–3153, 3251–3253, 512² bezešvé, palety `color.city.<město>`; `surface/` z nich `tools/art/surface_detail.py` |
+| `postcards/cairo/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7: várka s3011 (3 karty bez LoRA), opravy s3012 (`tools/art/make_cairo_mexico_miami1.py postcards cairo`), výběr, ořez papírového okraje a ploché přebarvení falešných nápisů (`tools/art/cairo_pick.json`, `post_cities8.py`), 896×1120 zvětšeno na 1080×1350, 256 barev |
+| `postcards/mexicocity/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7: várka s3111, opravy s3112 (bez slova „volcanic“, model kreslil lávu), výběr (`tools/art/mexicocity_pick.json`, `post_cities8.py`), 896×1120 zvětšeno na 1080×1350, 256 barev |
+| `postcards/miami/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7: várka s3211, oprava Freedom Tower s3212, výběr a ploché přebarvení lístků na mostě (`tools/art/miami_pick.json`, `post_cities8.py`), 896×1120 zvětšeno na 1080×1350, 256 barev |
+| `npc/cairo/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7, seedy 3061–3066 (`tools/art/make_npc_cities.py all cairo`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/mexicocity/*.png` | Qwen-Image (fp8) + LoRA Qwen-Image-Lightning (8 kroků), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | 1. 1. 2027, dávka art7, seedy 3161–3166 (`tools/art/make_npc_cities.py all mexicocity`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
