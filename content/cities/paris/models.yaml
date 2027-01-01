@@ -1,7 +1,6 @@
 # Landmark models (specs/models.md v7 "Ruční modely", M30).
-# Paris publishes no open 3-D model of its monuments with a checked licence at this level, so the
-# landmarks are hand-built from parametric low-poly shapes (`source: manual`) like Moscow, Istanbul
-# and Rio. Footprints and heights follow the OSM building parts that Overture carries
+# The pipeline has no open 3-D city model of Paris with a checked licence, so the landmarks are
+# hand-built from parametric low-poly shapes (`source: manual`) like Moscow, Istanbul and Rio. Footprints and heights follow the OSM building parts that Overture carries
 # (building_part, ODbL, NOTICE), the rest the public dimensions of the monuments. No third-party
 # 3-D models, no signs, letters, flags or emblems (R10).
 # A `lathe` with the profile [[1, 0], [1, 1]] is a blank wall: masonry without the window texture.

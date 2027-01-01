@@ -1,5 +1,5 @@
 # Landmark models (specs/models.md v7 "Ruční modely", M30).
-# No open official 3-D city model of Rome with a checked licence, so the landmarks are hand-built
+# The pipeline has no open 3-D city model of Rome with a checked licence, so the landmarks are hand-built
 # from parametric low-poly shapes (`source: manual`) like Moscow, Istanbul and Rio. Footprints and
 # heights follow the OSM building parts that Overture carries (building_part, ODbL, NOTICE), the
 # rest the public dimensions of the monuments. Saint Peter's stays out: the Vatican is outside the
@@ -262,84 +262,84 @@ models:
             - {kind: lathe, from: 13ca9df4-364d-3082-ae22-6d391bad23ae, simplify: 0.3, h: 30, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 1557bcf3-54ee-3bdc-8c1b-95d12b25b0e5, simplify: 0.3, h: 3, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 15b3df96-cc33-37e1-8ba9-bcef919a45b5, simplify: 0.3, h: 16, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 1ba15393-af46-385e-8bcb-0f98a4a26951, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 1ba15393-af46-385e-8bcb-0f98a4a26951, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 28052b6f-a4ad-3786-877f-b8cfa7840b3b, simplify: 0.3, h: 16, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 2bf4e911-b016-3e16-bf54-313774e34dbe, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 2c3f664c-6f0a-335d-8f57-40919532c968, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 2bf4e911-b016-3e16-bf54-313774e34dbe, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 2c3f664c-6f0a-335d-8f57-40919532c968, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 2c8822af-f48b-3c12-b3d7-e09fecc34f05, simplify: 0.3, h: 19, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 2f0173fa-3d5b-3b3c-9a31-9c9b0655d3b3, simplify: 0.3, h: 30, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 3431e9b4-1ec4-3ac4-909a-a4d3315a38ae, simplify: 0.3, h: 4, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 395e1683-0762-3ebe-8077-dcd417c37793, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 395e1683-0762-3ebe-8077-dcd417c37793, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 41a7f803-b114-37d6-adb4-f509744cfa41, simplify: 0.3, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 450d744f-b6e8-3d48-bad4-715bc1bccb7f, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 450d744f-b6e8-3d48-bad4-715bc1bccb7f, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 48ecc0dd-556e-32fd-a959-44723e47410a, simplify: 0.3, h: 35, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 49c545b4-8579-3e4b-90c0-026b35ff0bc6, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 4cc36095-8ce2-3ea4-b892-4bdc2a2b75a8, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 49c545b4-8579-3e4b-90c0-026b35ff0bc6, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 4cc36095-8ce2-3ea4-b892-4bdc2a2b75a8, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 504fbf3e-cc86-39f3-9bbe-c1be462b9bc4, simplify: 0.3, h: 8, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 5111b935-45cf-3f3c-83b8-66d950fa8b3c, simplify: 0.3, h: 14, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 63092187-21ce-36a4-8fcd-dfeee81737d0, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 63092187-21ce-36a4-8fcd-dfeee81737d0, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 638be506-a52d-3887-b30a-65e71bf09ca6, simplify: 0.3, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 6654ad41-72c5-321a-bc15-9e5f2ffbaf88, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 6654ad41-72c5-321a-bc15-9e5f2ffbaf88, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 68811394-9d9d-31d3-b7e0-0f051a56db77, simplify: 0.3, h: 6, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 6ac19c93-52d2-3c8b-abb1-6155aa3cbbf1, simplify: 0.3, h: 35, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 6ba076df-a885-3f71-baff-922f9be27d0b, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 6bf3e6f6-ba56-3331-9bc7-abbd22591661, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 6f4021f7-9dc9-3225-816a-d2dfd4f0c2d8, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 6ba076df-a885-3f71-baff-922f9be27d0b, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 6bf3e6f6-ba56-3331-9bc7-abbd22591661, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 6f4021f7-9dc9-3225-816a-d2dfd4f0c2d8, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 768f428d-4a24-31c4-997b-d292ce9e76de, simplify: 0.3, h: 14, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 7a700036-7b54-3a91-8f05-87670c3101d6, simplify: 0.3, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 824b11c0-7191-37d8-9bf8-b9c0612ec65e, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 824b11c0-7191-37d8-9bf8-b9c0612ec65e, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 8d124ec5-bf4e-3943-acda-561ed92d6f89, simplify: 0.3, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 8f1e78db-390f-3bf1-a9c9-13df88be9046, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 9a9c68b2-b5dc-3a67-bd9c-be7a88c15201, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 8f1e78db-390f-3bf1-a9c9-13df88be9046, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 9a9c68b2-b5dc-3a67-bd9c-be7a88c15201, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 9ef0bd09-8e19-398c-b73f-0a31be938ff8, simplify: 0.3, h: 8, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 9f4f3ff2-74bb-3c78-b1c2-9d31198a28d3, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 9f4f3ff2-74bb-3c78-b1c2-9d31198a28d3, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: a0bc39cd-e65f-3f3f-9757-36a6d8807e2b, simplify: 0.3, h: 2, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: ade3e17b-2fef-3273-863f-fcc8ee642b2f, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: cc1af665-35cc-3680-9427-5385d4118ef8, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: ce3a057a-3bb3-37a8-a928-500bbfe98cdd, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: d48b3607-33b7-361f-899e-a1cf1076d7f6, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: d9f006c7-97fb-3c0f-ba2c-2d28c763967e, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: ade3e17b-2fef-3273-863f-fcc8ee642b2f, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: cc1af665-35cc-3680-9427-5385d4118ef8, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: ce3a057a-3bb3-37a8-a928-500bbfe98cdd, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: d48b3607-33b7-361f-899e-a1cf1076d7f6, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: d9f006c7-97fb-3c0f-ba2c-2d28c763967e, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: dffc30ab-a135-32c5-b4ee-df9454026e5f, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: e0fd6590-935f-3916-9cc3-3055eff10b82, simplify: 0.3, h: 1, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: e433f5ff-5c3d-3318-9320-c4efc3b82887, simplify: 0.3, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: f23f8511-13e9-3f87-b068-fb61243237d1, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: e433f5ff-5c3d-3318-9320-c4efc3b82887, simplify: 0.12, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: f23f8511-13e9-3f87-b068-fb61243237d1, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: f5212de9-a44c-3564-97b2-66a44a42c802, simplify: 0.3, h: 52, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: f895fc85-9b7e-3aad-9eee-a93b5c5d5ff1, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: fa121da6-9cd2-300f-a498-aef8160ab16d, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: fc95a4f2-f560-31bd-81c6-475b9e50d9bd, simplify: 0.3, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: f895fc85-9b7e-3aad-9eee-a93b5c5d5ff1, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: fa121da6-9cd2-300f-a498-aef8160ab16d, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: fc95a4f2-f560-31bd-81c6-475b9e50d9bd, simplify: 0.12, h: 55, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: c987a74b-f8b5-3bec-985d-cd629120a5a5, simplify: 0.3, z: 20, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 1f5e23ba-f9da-3fcc-ae35-e0bd92ce6229, simplify: 0.3, z: 25, h: 10, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: b393c0a8-af77-3ee2-ae78-8c9f06295858, simplify: 0.3, z: 25, h: 6, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: d0843602-df30-34ab-9d29-a30dd4360fe0, simplify: 0.3, z: 25, h: 10, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: e4df9988-63b5-3e31-9a39-87ff8e86bee8, simplify: 0.3, z: 25, h: 10, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 10e59662-84fe-31a1-ab10-bc25c57b343c, simplify: 0.3, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 2b9fb517-f85f-3bab-ae6a-769ec22fd6da, simplify: 0.3, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 67d111db-69b3-3a60-b73b-0324ee74d292, simplify: 0.3, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: a3accaa6-8636-353b-b150-f18aaab7fc7a, simplify: 0.3, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 028aa50d-0479-3b4b-b3b4-9fc528505ec0, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 15c2a81b-9ef6-315f-8b19-8f57872093c1, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 192dd0de-9557-3ee6-b510-85e3c795887a, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 23cab8ac-b3bb-3939-94f8-617d504fe931, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 3c8ab7d9-dddb-3117-8a92-59c81a6392a1, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 3d138052-c38b-3922-8ec0-1cf46d5e2f4e, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 43eb3ced-91e9-3677-b18b-a5b325b61c2f, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 44e99a08-42df-3282-8bc0-98f27ea06f37, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 485afbfc-2cac-36a0-a2ce-3800b87e4239, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 4bc07477-17ac-3d8c-9854-b9c902632a87, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 57c73754-1abe-349b-bc93-5fececda9417, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 592bc181-efd0-3f19-a0b7-04235955804f, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 639cf331-7c1c-3706-969c-f4bb0785cbe9, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 6fc10ce8-f5a6-3c22-b133-d96fda40c3bc, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 742560e6-4202-3d3e-9576-d769233921df, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 862c0d47-7afa-3b51-b862-e277346a39a4, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: a311b753-d953-3361-b1e2-26734c52a150, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: a883733e-1927-3907-ae6d-3e03b24f4e30, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: cc92bede-746c-368a-ae25-1a9701040acd, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: cfc4dba3-966d-3517-95d8-188b956265e7, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: de7f3ecc-27c2-39f5-8023-33ce1612ab2e, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: e2862962-2327-3bfa-b09d-a573be80d0e0, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: e5f4e272-17e3-3bd7-8ce5-566e34d8c97a, simplify: 0.3, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: fd095246-672c-3c03-8ccd-562ef2c848dc, simplify: 0.3, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 10e59662-84fe-31a1-ab10-bc25c57b343c, simplify: 0.12, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 2b9fb517-f85f-3bab-ae6a-769ec22fd6da, simplify: 0.12, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 67d111db-69b3-3a60-b73b-0324ee74d292, simplify: 0.12, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: a3accaa6-8636-353b-b150-f18aaab7fc7a, simplify: 0.12, z: 30, h: 5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 028aa50d-0479-3b4b-b3b4-9fc528505ec0, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 15c2a81b-9ef6-315f-8b19-8f57872093c1, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 192dd0de-9557-3ee6-b510-85e3c795887a, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 23cab8ac-b3bb-3939-94f8-617d504fe931, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 3c8ab7d9-dddb-3117-8a92-59c81a6392a1, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 3d138052-c38b-3922-8ec0-1cf46d5e2f4e, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 43eb3ced-91e9-3677-b18b-a5b325b61c2f, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 44e99a08-42df-3282-8bc0-98f27ea06f37, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 485afbfc-2cac-36a0-a2ce-3800b87e4239, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 4bc07477-17ac-3d8c-9854-b9c902632a87, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 57c73754-1abe-349b-bc93-5fececda9417, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 592bc181-efd0-3f19-a0b7-04235955804f, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 639cf331-7c1c-3706-969c-f4bb0785cbe9, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 6fc10ce8-f5a6-3c22-b133-d96fda40c3bc, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 742560e6-4202-3d3e-9576-d769233921df, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 862c0d47-7afa-3b51-b862-e277346a39a4, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: a311b753-d953-3361-b1e2-26734c52a150, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: a883733e-1927-3907-ae6d-3e03b24f4e30, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: cc92bede-746c-368a-ae25-1a9701040acd, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: cfc4dba3-966d-3517-95d8-188b956265e7, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: de7f3ecc-27c2-39f5-8023-33ce1612ab2e, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: e2862962-2327-3bfa-b09d-a573be80d0e0, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: e5f4e272-17e3-3bd7-8ce5-566e34d8c97a, simplify: 0.12, z: 35, h: 20, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: fd095246-672c-3c03-8ccd-562ef2c848dc, simplify: 0.12, z: 35, h: 17, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: de6a410c-62fd-3de1-bc4e-7d8f2972436b, simplify: 0.3, z: 52, h: 8, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [-54.04, -30.31], size: [17.89, 8.38], z: 54.7, h: 0.3, ridge: 5, walls: wall, roof: stone, rot: 16.92}
             - {kind: gable, at: [32.86, -2.89], size: [17.42, 8.68], z: 54.7, h: 0.3, ridge: 5, walls: wall, roof: stone, rot: 17.34}
@@ -475,10 +475,10 @@ models:
             - {kind: lathe, from: 6e247e17-4d74-327d-b671-0cd0aa5f3774, simplify: 0.4, h: 15, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 6f562624-15f4-348f-81fd-cf42bdb148e7, simplify: 0.4, h: 23, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [-11.18, -21.45], size: [22.51, 10.93], z: 22.7, h: 0.3, ridge: 2, walls: wall, roof: roof, rot: 48.82}
-            - {kind: lathe, from: 73899097-3efd-31fb-887c-0747115aa851, simplify: 0.4, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 73899097-3efd-31fb-887c-0747115aa851, simplify: 0.12, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [16.19, -33.77], size: [5.53, 7.32], z: 24.7, h: 0.3, ridge: 1, walls: wall, roof: roof, rot: 49.99}
-            - {kind: lathe, from: 889e0aec-9e6d-39fc-935b-069fee1dd454, simplify: 0.4, h: 16, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: 94f1141c-c73d-3619-9665-b7ea533efa35, simplify: 0.4, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 889e0aec-9e6d-39fc-935b-069fee1dd454, simplify: 0.12, h: 16, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: 94f1141c-c73d-3619-9665-b7ea533efa35, simplify: 0.12, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 9582ce69-b948-37d6-8c3e-0b9ea0b4f480, simplify: 0.4, h: 12, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: 988d993e-726e-39f5-865d-25eb2065d874, simplify: 0.4, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: pyramid, from: 988d993e-726e-39f5-865d-25eb2065d874, simplify: 0.4, z: 25, h: 2, roof: roof, top: 0.55}
@@ -490,16 +490,16 @@ models:
             - {kind: gable, at: [7.53, -1.66], size: [20.8, 73.11], z: 24.7, h: 0.3, ridge: 3, walls: wall, roof: roof, rot: 49.94}
             - {kind: lathe, from: b5ed9e32-f0a8-3475-8417-f4bd3c5a3380, simplify: 0.4, h: 23.5, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [-24.53, 25.56], size: [32.62, 11.18], z: 23.2, h: 0.3, ridge: 1.5, walls: wall, roof: roof, rot: 50.26}
-            - {kind: prism, from: c8a3eec9-0c53-35ff-98e5-339ec8f99805, simplify: 0.4, h: 64, roof: slate, walls: wall}
-            - {kind: pyramid, from: c8a3eec9-0c53-35ff-98e5-339ec8f99805, simplify: 0.4, z: 64, h: 11, roof: slate}
+            - {kind: prism, from: c8a3eec9-0c53-35ff-98e5-339ec8f99805, simplify: 0.12, h: 64, roof: slate, walls: wall}
+            - {kind: pyramid, from: c8a3eec9-0c53-35ff-98e5-339ec8f99805, simplify: 0.12, z: 64, h: 11, roof: slate}
             - {kind: lathe, from: c8c0e57c-7a56-3fb4-b5df-6db27c03bc60, simplify: 0.4, h: 15, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: lathe, from: cda8be18-ce4d-3734-84af-35e6c48fc492, simplify: 0.4, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: ce27d7e0-5e49-387f-89e9-94de1d52edf5, simplify: 0.4, h: 24, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: d09a37cd-f56d-3d44-b1b6-f925a94d148c, simplify: 0.4, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: ce27d7e0-5e49-387f-89e9-94de1d52edf5, simplify: 0.12, h: 24, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: d09a37cd-f56d-3d44-b1b6-f925a94d148c, simplify: 0.12, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: prism, from: d6266318-85ab-32e1-9785-cb9eed6a51e0, simplify: 0.4, h: 18, roof: roof, walls: wall}
-            - {kind: lathe, from: d8460c99-47fb-317b-bfdc-dc5a2515531f, simplify: 0.4, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: d8460c99-47fb-317b-bfdc-dc5a2515531f, simplify: 0.12, h: 25, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [21.02, -37.79], size: [5.46, 5.27], z: 24.7, h: 0.3, ridge: 1, walls: wall, roof: roof, rot: 49.92}
             - {kind: lathe, from: d889dd67-2d09-34b7-8c82-f53590c9bfb5, simplify: 0.4, h: 18, prof: [[1, 0], [1, 1]], roof: wall}
-            - {kind: lathe, from: ebd51091-9a4c-33f0-b86a-c786bc728315, simplify: 0.4, h: 10.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: ebd51091-9a4c-33f0-b86a-c786bc728315, simplify: 0.12, h: 10.5, prof: [[1, 0], [1, 1]], roof: wall}
             - {kind: gable, at: [28.81, 8.4], size: [9.58, 5.28], z: 10.2, h: 0.3, ridge: 1.5, walls: wall, roof: roof, rot: 50.88}
             - {kind: lathe, from: fee9bed7-719f-32b0-af91-bbf75852d15f, simplify: 0.4, h: 15, prof: [[1, 0], [1, 1]], roof: wall}
