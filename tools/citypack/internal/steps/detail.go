@@ -181,7 +181,8 @@ func (e *Env) markArteries(g *workGraph) {
 		if ed.link || !ed.kept || !fast {
 			continue
 		}
-		if ed.class != pb.RoadClass_MOTORWAY && !ed.tunnel && geo.PointInRing(ed.pts[len(ed.pts)/2], core) {
+		// A road named in fast_names is fast in the centre too (the Périphérique bounds the Paris centre).
+		if ed.class != pb.RoadClass_MOTORWAY && !ed.tunnel && !slices.Contains(a.FastNames, ed.name) && geo.PointInRing(ed.pts[len(ed.pts)/2], core) {
 			continue
 		}
 		ed.artery = true
