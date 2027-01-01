@@ -728,7 +728,8 @@ type Arteries struct {
 	LinkNames []string `yaml:"link_names"` // corridor only: roads joining an artery to the rest, city pace
 	// Lanes of a one-way fast road; 0 = roads.lanes_by_class.
 	Lanes               int      `yaml:"lanes"`
-	MedianM             float64  `yaml:"median_m"` // clear strip between the two directions
+	MedianM             float64  `yaml:"median_m"`     // clear strip between the two directions
+	TunnelsStay         bool     `yaml:"tunnels_stay"` // tunnels keep their line: a moved tube would run over its own ramps
 	CorridorM           float64  `yaml:"corridor_m"`
 	MinHoleKm2          float64  `yaml:"min_hole_km2"`
 	CorridorRoadClasses []string `yaml:"corridor_road_classes"`

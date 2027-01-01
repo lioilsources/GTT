@@ -636,6 +636,8 @@ func CheckRace(g *pb.Graph, r *pb.Race, t config.RaceTuning) []string {
 		layers[i] = r.Layers[i]
 	}
 	line := newTrackLine(pts, layers)
+	// length_dm is rounded: past the real length the line wraps to the first street after the start.
+	L = math.Min(L, line.length())
 	ref := line.at(L - 0.01).dir
 	for s := L - t.GridLenM; s < L; s += 1 {
 		if dt := math.Abs(angleDiff(line.at(s).dir, ref)); dt >= t.GridTurnRad {
