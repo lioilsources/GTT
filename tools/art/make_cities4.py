@@ -253,10 +253,10 @@ CITIES = {
         "trees and pale art deco apartment houses, strings of lamps at dusk, grey-green sea",
    "girgaum_chowpatty": "a wide sandy city beach at sunset with small adult walkers, food stalls with plain awnings, "
         "a few wooden boats on the sand, a curved bay with apartment towers in the haze",
-   "hanging_gardens_mumbai": "a terraced hilltop garden with hedges trimmed into the shapes of animals, an elephant and a "
-        "giraffe, flower beds, winding paths, a view over the bay",
-   "kamala_nehru_park": "a green hilltop park with a big whimsical old-lady's boot-shaped shoe house of painted stone with a small "
-        "balcony, lawns and flowers, a view down to a curved bay with a seaside boulevard",
+   "hanging_gardens_mumbai": "a terraced hilltop garden with topiary, dense dark green clipped leafy bushes in the outline of an "
+        "elephant and a giraffe made only of leaves, flower beds, winding paths, a view over the bay",
+   "kamala_nehru_park": "a green hilltop park with a big whimsical house shaped like a tall laced boot, painted stone with windows, a red "
+        "roof and a small empty balcony, lawns and flowers, a view down to a curved bay with a seaside boulevard",
    "banganga_tank": "an ancient rectangular sacred water tank with long stone steps on all sides, surrounded by small stone "
         "temples with pointed spires and old houses, tall lamp pillars, ducks on the still green water",
    "haji_ali_dargah": "a white mosque and tomb with a white dome and a tall slender minaret on a small rocky islet in the sea, a "

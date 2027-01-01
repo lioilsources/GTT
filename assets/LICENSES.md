@@ -205,3 +205,9 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `postcards/sydney/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4311, opravy s4312+ (`tools/art/make_cities4.py postcards sydney`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/sydney_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+
+## Bombaj (styl Q, gotika a monzun)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/mumbai/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4411, opravy s4412+ (`tools/art/make_cities4.py postcards mumbai`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/mumbai_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
