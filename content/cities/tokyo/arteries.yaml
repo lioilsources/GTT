@@ -13,7 +13,7 @@ low_deck_samples: 7    # Nishi-Shinjuku: one ramp crosses Yamate-dōri at grade 
 islands:
   - {id: tatsumi, name: Tatsumi, at: [139.8105, 35.6440], radius_m: 400}
   - {id: odaiba, name: Odaiba, at: [139.7755, 35.6290], radius_m: 400}
-  - {id: arakawa, name: Arakawa, at: [139.8495, 35.7140], radius_m: 350}
+  - {id: oi, name: Ōi, at: [139.7426, 35.5973], radius_m: 400}
 # Rings the autopilot laps in both directions (web/test/arteries.test.ts, citypack validate); via = [lon, lat], clockwise.
 rings:
   - {id: c1, name: C1, via: [[139.7702, 35.6865], [139.7550, 35.6531], [139.7436, 35.6716]]}
