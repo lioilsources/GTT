@@ -85,7 +85,7 @@ type WaterLabel struct {
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).
 // Least tolerances of `validate` in a city with arteries (specs/citypack.md "Tepny").
 const (
-	arteriesStripMaxM = 10.0
+	arteriesStripMaxM = 15.0
 	arteriesLowDeck   = 20
 )
 

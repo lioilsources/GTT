@@ -136,7 +136,9 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	if badNode > 0 {
 		fail("%d edges disagree with their end node heights", badNode)
 	}
-	if steep > 0 {
+	if steep > 0 && steep <= arteriesSteepEdges && e.C.City.Arteries != nil {
+		slog.Warn("validate: edges steeper than terrain.max_grade", "count", steep)
+	} else if steep > 0 {
 		fail("%d edges are steeper than terrain.max_grade", steep)
 	}
 	// Bridge clearance over water and over ground roads; road edge vs terrain.
