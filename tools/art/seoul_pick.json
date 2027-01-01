@@ -1,0 +1,78 @@
+{
+ "postcards": {
+  "bosingak": 4111,
+  "bukchon": 4111,
+  "changdeokgung": 4111,
+  "changgyeonggung": 4111,
+  "cheonggyecheon_source": 4111,
+  "ddp": 4113,
+  "deoksugung": 4111,
+  "folk_museum_seoul": 4111,
+  "gwanghwamun_gate": 4111,
+  "gwanghwamun_square": 4111,
+  "gwangjang_market": 4111,
+  "gyeongbokgung": 4111,
+  "heunginjimun": 4111,
+  "ikseondong": 4111,
+  "insadong": 4113,
+  "jogyesa": 4111,
+  "jongmyo": 4111,
+  "myeongdong_cathedral": 4111,
+  "naksan_wall": 4111,
+  "namdaemun_market": 4111,
+  "namsan_tower": 4111,
+  "old_seoul_station": 4111,
+  "seoullo_7017": 4111,
+  "sungnyemun": 4111,
+  "unhyeongung": 4111
+ },
+ "photos": {},
+ "souvenirs": {},
+ "_fix": {
+  "postcards/changdeokgung": [
+   [
+    392,
+    303,
+    437,
+    327,
+    [
+     "match",
+     [ 424, 313 ],
+     [ 426, 305 ],
+     330
+    ]
+   ]
+  ],
+  "postcards/jogyesa": [
+   [
+    466,
+    712,
+    576,
+    764,
+    [
+     "match",
+     [ 498, 749 ],
+     [ 494, 718 ],
+     300
+    ]
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/bosingak": [ 53, 66, 1035, 1294 ],
+  "postcards/ddp": [ 45, 56, 1044, 1305 ],
+  "postcards/deoksugung": [ 52, 65, 1036, 1295 ],
+  "postcards/gwanghwamun_gate": [ 49, 60, 1040, 1299 ],
+  "postcards/gwanghwamun_square": [ 55, 46, 1032, 1267 ],
+  "postcards/gyeongbokgung": [ 49, 54, 1039, 1292 ],
+  "postcards/heunginjimun": [ 59, 72, 1029, 1285 ],
+  "postcards/jogyesa": [ 49, 46, 1037, 1281 ],
+  "postcards/jongmyo": [ 62, 78, 1026, 1283 ],
+  "postcards/myeongdong_cathedral": [ 55, 68, 1033, 1291 ],
+  "postcards/namsan_tower": [ 46, 58, 1042, 1303 ],
+  "postcards/old_seoul_station": [ 49, 61, 1039, 1299 ],
+  "postcards/sungnyemun": [ 49, 61, 1039, 1299 ],
+  "postcards/unhyeongung": [ 65, 81, 1023, 1279 ],
+  "postcards/seoullo_7017": [ 0, 40, 990, 1277 ]
+ }
+}

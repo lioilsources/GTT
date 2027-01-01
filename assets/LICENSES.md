@@ -187,3 +187,9 @@ s omezující licencí (Illustrious-XL).
 | `souvenirs/souvenir_{carnaby,charing_cross_books,tower_hill}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | london, seedy 2341–2342 (`tools/art/make_london1.py souvenirs`): model dvoupatráku, svázané knihy, telefonní budka (koruna přebarvená); alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{checkpoint,hackescher,linden}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | berlin, seedy 2441–2442 (`tools/art/make_berlin1.py souvenirs`): úlomek pomalovaného betonu, model věže, plyšový medvěd; alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{coronari,margutta,porta_portese}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | rome, seedy 2541–2542 (`tools/art/make_rome1.py souvenirs`): mosazný klíč, akvarel střech, moka konvička bez značky; alfa přes BiRefNet, ořez 512² |
+
+## Soul (styl U, dančchong a sklo)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/seoul/*.png` | Qwen-Image (fp8) + Qwen-Image-Lightning 8 kroků (LoRA), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 1. 1. 2027, dávka gtt-art7, seed 4111, opravy s4112–4113 (`tools/art/make_cities4.py postcards seoul`), výběr, ořez okraje a ploché přebarvení nápisů (`tools/art/seoul_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
