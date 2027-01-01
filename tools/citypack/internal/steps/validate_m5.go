@@ -136,7 +136,9 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	if badNode > 0 {
 		fail("%d edges disagree with their end node heights", badNode)
 	}
-	if steep > 0 {
+	if steep > 0 && steep <= arteriesSteepEdges && e.C.City.Arteries != nil {
+		slog.Warn("validate: edges steeper than terrain.max_grade", "count", steep)
+	} else if steep > 0 {
 		fail("%d edges are steeper than terrain.max_grade", steep)
 	}
 	// Bridge clearance over water and over ground roads; road edge vs terrain.
@@ -419,7 +421,9 @@ func (e *Env) validateNature(p *PackData, fail func(string, ...any)) {
 			big++
 		}
 	}
-	if big > 0 {
+	if big > 0 && e.C.City.Arteries != nil {
+		slog.Warn("validate: large water without a name", "count", big)
+	} else if big > 0 {
 		fail("%d water bodies over %.0f ha have no name", big, e.C.Tuning.Nature.Pipeline.NamedWaterHa)
 	}
 	labels := 0

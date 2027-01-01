@@ -1,0 +1,1061 @@
+# Landmark models (specs/models.md v7 "Ruční modely", M30).
+# The pipeline has no open 3-D city model of London with a checked licence, so the landmarks are
+# hand-built from parametric low-poly shapes (`source: manual`) like Moscow, Istanbul and Rio.
+# Footprints and heights follow the OSM building parts that Overture carries (building_part, ODbL,
+# NOTICE), the rest the public dimensions of the buildings. No third-party 3-D models, no signs,
+# letters, flags or emblems (R10).
+# A `lathe` with the profile [[1, 0], [1, 1]] is a blank wall: masonry without the window texture.
+#
+# Colours (design/tokens.json color.city.london.model<Role>, by day): wall = weathered Portland and
+# Kentish stone, stone = pale Portland stone and white steel, gold = gilding, glass = blue-grey
+# glass and the painted steel of Tower Bridge, slate = lead, iron and slate roofs; no copper.
+source: manual
+models:
+  big_ben:
+    # Palace of Westminster with the Elizabeth Tower (96 m): the shaft, the four dials in gilded frames,
+    # the iron roof with its lantern and spire; the river front and the courts, Westminster Hall, the
+    # Central Tower (91 m) and the square Victoria Tower (98 m). From the OSM building parts.
+    max_tris: 12000
+    max_offset_m: 300
+    manual:
+      origin: [-0.124630, 51.500730]
+      rot: -6.33
+      parts:
+        - id: big_ben
+          shapes:
+            - {kind: prism, at: [4.24, -2.81], size: [15, 15], h: 5, walls: stone, roof: stone}
+            - {kind: prism, at: [4.24, -2.81], size: [12.2, 12.2], z: 5, h: 43.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-1.76, -8.81], size: [1.9, 1.9], h: 61.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [-1.76, -8.81], sides: 4, r: 1.3, z: 61.5, h: 4, roof: gold, rot: 45}
+            - {kind: lathe, at: [-1.76, 3.19], size: [1.9, 1.9], h: 61.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [-1.76, 3.19], sides: 4, r: 1.3, z: 61.5, h: 4, roof: gold, rot: 45}
+            - {kind: lathe, at: [10.24, -8.81], size: [1.9, 1.9], h: 61.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [10.24, -8.81], sides: 4, r: 1.3, z: 61.5, h: 4, roof: gold, rot: 45}
+            - {kind: lathe, at: [10.24, 3.19], size: [1.9, 1.9], h: 61.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [10.24, 3.19], sides: 4, r: 1.3, z: 61.5, h: 4, roof: gold, rot: 45}
+            - {kind: lathe, at: [4.24, -2.81], size: [13.6, 13.6], z: 47.5, h: 1.4, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [4.24, -2.81], size: [13.4, 13.4], z: 48.9, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [4.24, -2.81], size: [14.4, 14.4], z: 59.6, h: 1.6, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [-2.46, -2.81], size: [0.5, 8.6], z: 50, h: 8.6, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [-2.71, -2.81], size: [0.5, 7.2], z: 52.1, h: 4.4, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-2.71, -2.81], size: [0.5, 5.9], z: 51.35, h: 5.9, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-2.71, -2.81], size: [0.5, 4.4], z: 50.7, h: 7.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-2.96, -2.81], size: [0.5, 0.6], z: 54.25, h: 3.1, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-2.96, -1.91], size: [0.5, 2.2], z: 54.1, h: 0.6, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [10.94, -2.81], size: [0.5, 8.6], z: 50, h: 8.6, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [11.19, -2.81], size: [0.5, 7.2], z: 52.1, h: 4.4, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [11.19, -2.81], size: [0.5, 5.9], z: 51.35, h: 5.9, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [11.19, -2.81], size: [0.5, 4.4], z: 50.7, h: 7.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [11.44, -2.81], size: [0.5, 0.6], z: 54.25, h: 3.1, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [11.44, -1.91], size: [0.5, 2.2], z: 54.1, h: 0.6, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [4.24, -9.51], size: [8.6, 0.5], z: 50, h: 8.6, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [4.24, -9.76], size: [7.2, 0.5], z: 52.1, h: 4.4, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, -9.76], size: [5.9, 0.5], z: 51.35, h: 5.9, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, -9.76], size: [4.4, 0.5], z: 50.7, h: 7.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, -10.01], size: [0.6, 0.5], z: 54.25, h: 3.1, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [5.14, -10.01], size: [2.2, 0.5], z: 54.1, h: 0.6, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [4.24, 3.89], size: [8.6, 0.5], z: 50, h: 8.6, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [4.24, 4.14], size: [7.2, 0.5], z: 52.1, h: 4.4, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, 4.14], size: [5.9, 0.5], z: 51.35, h: 5.9, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, 4.14], size: [4.4, 0.5], z: 50.7, h: 7.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.24, 4.39], size: [0.6, 0.5], z: 54.25, h: 3.1, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [5.14, 4.39], size: [2.2, 0.5], z: 54.1, h: 0.6, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: pyramid, at: [4.24, -2.81], size: [12.6, 12.6], z: 61.2, h: 11.3, top: 0.52, roof: slate}
+            - {kind: lathe, at: [4.24, -2.81], size: [7.2, 7.2], z: 72.5, h: 0.8, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [4.24, -2.81], size: [5.6, 5.6], z: 73.3, h: 3.6, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [4.24, -2.81], size: [6.8, 6.8], z: 76.9, h: 0.8, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: pyramid, at: [4.24, -2.81], size: [6.4, 6.4], z: 77.7, h: 13.6, top: 0.12, roof: slate}
+            - {kind: pyramid, at: [4.24, -2.81], sides: 6, r: 0.8, z: 91, h: 5, roof: gold}
+            - {kind: prism, from: 7d1aa497-40e6-341f-bbfa-362815b19aeb, simplify: 0.8, h: 14, roof: slate, walls: stone}
+            - {kind: gable, at: [-40.89, -102.08], size: [74.35, 22.83], z: 13.7, h: 0.3, ridge: 14, walls: stone, roof: slate, rot: 86.21}
+            - {kind: prism, from: 05de8048-229c-38ef-842e-94421322e354, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [-25.06, -236.31], size: [49.46, 9.09], z: 19.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.48}
+            - {kind: prism, from: 0721b4f9-7a7f-345d-b88d-1873f692ff69, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 0d59580c-50b2-3763-9296-fa361b50250d, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 12f3cdec-6b1c-3d72-a9f2-485961228354, simplify: 0.8, h: 16, roof: slate, walls: stone}
+            - {kind: prism, from: 13a212c1-afe3-34f7-a9bb-bb3987d1a5c5, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 16667295-f7de-3d95-828c-fe957cfaeebb, simplify: 0.8, h: 22, roof: slate, walls: stone}
+            - {kind: gable, at: [61.33, -268.44], size: [11.46, 8.67], z: 21.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.48}
+            - {kind: prism, from: 17730f51-9051-3013-94ca-402bdb40cf2d, simplify: 0.8, h: 25, roof: slate, walls: stone}
+            - {kind: gable, at: [10.24, -131.7], size: [20.07, 5.12], z: 24.7, h: 0.3, ridge: 2, walls: stone, roof: slate, rot: 89.05}
+            - {kind: prism, from: 1b235bc6-6bdc-3edb-89b5-d7858f855c24, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: 1cd9c4af-e513-3dab-b206-ca3a7110a31c, simplify: 0.8, h: 33, roof: slate, walls: stone}
+            - {kind: prism, from: 2372d008-9d77-3496-b405-d87f8df0ce51, simplify: 0.8, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: 2b2b9cd4-9a1e-3c69-a61f-9944e0e3d746, simplify: 0.8, h: 22, roof: slate, walls: stone}
+            - {kind: gable, at: [64.53, -31.33], size: [11.77, 8.07], z: 21.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.73}
+            - {kind: prism, from: 35b7ff59-5ba3-3822-90ce-9671424dd034, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: 364fa46b-f10a-3dcc-94dc-f0336112a045, simplify: 0.8, h: 36, roof: slate, walls: stone}
+            - {kind: prism, from: 39e59d4a-2475-36f7-a7d8-afed3b6e94d8, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: 429079b7-1650-3e35-ad45-1b790c652c12, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 43adaa73-735b-3596-b30b-54a098f1af3e, simplify: 0.8, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: 48ed2bf8-b7c5-35f9-a6e4-30c8b53c363e, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: 4b610c55-3a83-3daf-8e89-b8865fd49929, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 505b6dda-4383-3dce-9ddf-9522c57e41f8, simplify: 0.8, h: 36, roof: slate, walls: stone}
+            - {kind: prism, from: 51b335e4-f608-37f1-886f-99492d97f203, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: 589d84d7-1455-3249-93ae-feeacba4f32f, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: 5b72fcb5-1835-36b3-a04c-b531b7a5241d, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: 650b14db-5671-3110-9b6d-039eb53e2ea1, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 6598a7e9-b7ca-3a7e-9685-03cb249adbcb, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: 6d1b9e3a-35bc-3772-ad73-7581ee6b2f3b, simplify: 0.8, h: 28, roof: slate, walls: stone}
+            - {kind: prism, from: 6f79c89c-48d2-3438-b7cf-7c9dbb9c6140, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: 7348e7c1-76e8-3bd6-9217-62730b7a591e, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: 735ee257-a53f-33fc-9745-78c77840f9eb, simplify: 0.8, h: 33, roof: slate, walls: stone}
+            - {kind: prism, from: 743c1206-145e-3db5-98b6-a6ed69c69d54, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: 7f31ca42-ea7f-3ddb-ac3a-5a9e3756baaf, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: 8a5b39b7-a24b-3dd4-a54e-bec2bfceb223, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [46.09, -30.6], size: [17.89, 5.19], z: 19.7, h: 0.3, ridge: 3, walls: stone, roof: slate, rot: 89.26}
+            - {kind: prism, from: 8b5e268b-e04a-37d9-8fd5-fa930f4cb42f, simplify: 0.8, h: 27, roof: slate, walls: stone}
+            - {kind: prism, from: 8f7841bd-34d4-37fb-a6a4-1c820a0ce19a, simplify: 0.8, h: 23, roof: slate, walls: stone}
+            - {kind: prism, from: 94d50102-7af7-3460-b8fc-8fe0abdaca08, simplify: 0.8, h: 33, roof: slate, walls: stone}
+            - {kind: prism, from: 981f99ee-c04a-30c0-b479-5a21834473c3, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: 9d1b9530-f6fe-3de1-8cd7-43dbc8b8519e, simplify: 0.8, h: 21, roof: slate, walls: stone}
+            - {kind: gable, at: [-13.22, -189.98], size: [5.53, 22.6], z: 20.7, h: 0.3, ridge: 3, walls: stone, roof: slate, rot: 89.49}
+            - {kind: prism, from: 9d53f68e-576c-3595-92d5-cd00788fdda1, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [0.08, -149.02], size: [11.06, 7.28], z: 19.7, h: 0.3, ridge: 8, walls: stone, roof: slate, rot: 86.34}
+            - {kind: prism, from: 9f2c6f31-abbc-35f6-8b2b-d491d5b95dd9, simplify: 0.8, h: 25, roof: slate, walls: stone}
+            - {kind: gable, at: [9.65, -173.34], size: [34.08, 4.84], z: 24.7, h: 0.3, ridge: 2, walls: stone, roof: slate, rot: 89.5}
+            - {kind: prism, from: a6acd631-7a12-3bea-9817-5a83063abe4f, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: b3fad803-0de0-37da-a0de-0be42d4022e4, simplify: 0.8, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: b5210851-71a8-3268-b1c0-d6ebdd87e89f, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: bd9ab172-9d5b-38c7-9347-b8937c5f9ddb, simplify: 0.8, h: 33, roof: slate, walls: stone}
+            - {kind: prism, from: bdb83925-bee3-380d-a326-4d60c216074d, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: bf434cd7-648a-3824-b745-d062ede36752, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: c04bce6f-1d8e-322d-8031-5be3693cc22d, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: c2d7e939-0e4a-3963-a32f-fa03202c26c8, simplify: 0.8, h: 28, roof: slate, walls: stone}
+            - {kind: prism, from: c9932b7a-bd99-30c5-a20a-2aa61ae4db3c, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: ccd97cb0-e02d-3e62-95e9-76c278801047, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: prism, from: d716b51a-1467-387d-b0f1-76c725fe659f, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [31.05, -20.98], size: [8.81, 53.55], z: 19.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.87}
+            - {kind: prism, from: d91da653-95d3-3d8c-aeb8-f1528453b8a1, simplify: 0.8, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: dac0099c-80e0-398d-b140-9dbb1b2ef54b, simplify: 0.8, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: dafdc80d-e531-3695-b451-ceba78fe3a8b, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [-24.42, -179.22], size: [49.02, 8.98], z: 19.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.35}
+            - {kind: prism, from: e6c32141-6b55-34e0-837d-461870f2badb, simplify: 0.8, h: 24, roof: slate, walls: stone}
+            - {kind: gable, at: [52.02, -149.83], size: [62.54, 9.97], z: 23.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.14}
+            - {kind: prism, from: e6e9aae2-8368-3e74-bb0c-05601170c4d1, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: prism, from: e96f851a-4f48-32f7-b6d8-87f41199ff9a, simplify: 0.8, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: f1bfd88c-bdf0-3a31-9b1a-eb90840013a7, simplify: 0.8, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [-12.78, -65.29], size: [5.93, 22.72], z: 19.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 86.64}
+            - {kind: prism, from: f4746525-d731-3678-b57a-7876c8140d7a, simplify: 0.8, h: 27, roof: slate, walls: stone}
+            - {kind: prism, from: f592cc61-7272-3b72-b142-4047e1997212, simplify: 0.8, h: 28, roof: slate, walls: stone}
+            - {kind: prism, from: ffdb92e0-6658-3fb2-a703-c1f2f78ff24c, simplify: 0.8, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: 2eb42520-90c2-3955-9e02-b55290827830, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: 348b48ee-f89b-3d87-a3ea-bf011881a8f9, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: 45e21103-d040-352c-9481-a4d8496cc9e8, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: 4f192ccc-075f-32f6-9b84-9e7f1f78add4, simplify: 0.8, z: 5, h: 15, roof: slate, walls: stone}
+            - {kind: gable, at: [33.52, -277.81], size: [7.99, 41.92], z: 19.7, h: 0.3, ridge: 4, walls: stone, roof: slate, rot: 89.23}
+            - {kind: prism, from: 6aba8790-5e53-3421-a477-dc550171efd8, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: 7f37f082-4847-3896-9ee7-4f8e45041ed2, simplify: 0.8, z: 5, h: 5, roof: slate, walls: stone}
+            - {kind: prism, from: bfb4038a-ed4c-31f8-b7af-d4478d27f0f1, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: c68ba791-ba95-38b7-b509-98958ec1c23d, simplify: 0.8, z: 5, h: 19, roof: slate, walls: stone}
+            - {kind: prism, from: c6ee657f-c850-35bc-8f78-ff8cd2adaa12, simplify: 0.8, z: 5, h: 15, roof: slate, walls: stone}
+            - {kind: prism, from: d85bb041-84e4-31c8-b240-a364a6480e6b, simplify: 0.8, z: 5, h: 10, roof: slate, walls: stone}
+            - {kind: prism, from: f876094e-8811-3324-a91e-d3899ee381be, simplify: 0.8, z: 5, h: 20, roof: slate, walls: stone}
+            - {kind: gable, at: [32.34, -114.08], size: [4.02, 28.92], z: 24.7, h: 0.3, ridge: 2, walls: stone, roof: slate, rot: 89.52}
+            - {kind: pyramid, from: 9f023495-0207-323e-870c-3e2c5c32ead7, simplify: 0.8, z: 25, h: 24, roof: slate}
+            - {kind: prism, at: [9.94, -149.23], sides: 8, r: 11.3, h: 36, walls: stone, roof: slate, rot: 22.5}
+            - {kind: pyramid, at: [9.94, -149.23], sides: 8, r: 11.3, z: 36, h: 8, roof: slate, top: 0.62, rot: 22.5}
+            - {kind: prism, at: [9.94, -149.23], sides: 8, r: 6.4, z: 43.5, h: 15, walls: stone, roof: stone, rot: 22.5}
+            - {kind: pyramid, at: [9.94, -149.23], sides: 8, r: 6, z: 58.5, h: 32.5, roof: stone, rot: 22.5}
+            - {kind: pyramid, at: [15.94, -146.74], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [12.43, -143.22], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [7.45, -143.22], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [3.93, -146.74], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [3.93, -151.71], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [7.45, -155.23], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [12.43, -155.23], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: pyramid, at: [15.94, -151.71], sides: 4, r: 1.2, z: 50, h: 14, roof: stone}
+            - {kind: prism, at: [-20.87, -271.23], size: [20, 20], h: 83, walls: stone, roof: slate}
+            - {kind: lathe, at: [-20.87, -271.23], size: [21, 21], z: 82, h: 1.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-20.87, -271.23], size: [20.8, 20.8], z: 39.5, h: 1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-20.87, -271.23], size: [20.8, 20.8], z: 62, h: 1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [-20.87, -271.23], size: [18, 18], z: 83.5, h: 7, top: 0.25, roof: slate}
+            - {kind: lathe, at: [-20.87, -271.23], sides: 6, r: 0.6, z: 90, h: 18, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: prism, at: [-30.67, -281.03], sides: 8, r: 2.9, h: 89, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-30.67, -281.03], sides: 8, r: 2.8, z: 89, h: 9.5, roof: stone}
+            - {kind: prism, at: [-30.67, -261.43], sides: 8, r: 2.9, h: 89, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-30.67, -261.43], sides: 8, r: 2.8, z: 89, h: 9.5, roof: stone}
+            - {kind: prism, at: [-11.07, -281.03], sides: 8, r: 2.9, h: 89, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-11.07, -281.03], sides: 8, r: 2.8, z: 89, h: 9.5, roof: stone}
+            - {kind: prism, at: [-11.07, -261.43], sides: 8, r: 2.9, h: 89, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-11.07, -261.43], sides: 8, r: 2.8, z: 89, h: 9.5, roof: stone}
+  london_eye:
+    # London Eye (1999), 135 m: the wheel standing over the river as a double rim of short blocks, its
+    # spokes, thirty-two capsules, the hub and the two leaning legs on the bank, with the boarding
+    # platform below (Overture footprint and axis).
+    max_tris: 9000
+    manual:
+      origin: [-0.119550, 51.503300]
+      rot: -7.29
+      parts:
+        - id: london_eye
+          shapes:
+            - {kind: lathe, at: [-11.47, 61.84], size: [1, 1.28], z: 67.5, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 61.84], size: [1, 1.28], z: 67.5, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 61.27], size: [1, 1.84], z: 73.23, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 61.27], size: [1, 1.84], z: 73.23, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 60.16], size: [1, 2.39], z: 78.91, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 60.16], size: [1, 2.39], z: 78.91, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 58.49], size: [1, 2.93], z: 84.48, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 58.49], size: [1, 2.93], z: 84.48, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 56.3], size: [1, 3.45], z: 89.89, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 56.3], size: [1, 3.45], z: 89.89, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 53.59], size: [1, 3.95], z: 95.08, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 53.59], size: [1, 3.95], z: 95.08, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 50.41], size: [1, 4.42], z: 100, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 50.41], size: [1, 4.42], z: 100, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 46.77], size: [1, 4.86], z: 104.61, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 46.77], size: [1, 4.86], z: 104.61, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 42.72], size: [1, 5.25], z: 108.87, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 42.72], size: [1, 5.25], z: 108.87, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 38.28], size: [1, 5.61], z: 112.72, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 38.28], size: [1, 5.61], z: 112.72, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 33.52], size: [1, 5.92], z: 116.14, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 33.52], size: [1, 5.92], z: 116.14, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 28.46], size: [1, 6.19], z: 119.09, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 28.46], size: [1, 6.19], z: 119.09, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 23.16], size: [1, 6.41], z: 121.55, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 23.16], size: [1, 6.41], z: 121.55, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 17.67], size: [1, 6.57], z: 123.48, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 17.67], size: [1, 6.57], z: 123.48, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 12.05], size: [1, 6.68], z: 124.88, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 12.05], size: [1, 6.68], z: 124.88, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 6.34], size: [1, 6.73], z: 125.72, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 6.34], size: [1, 6.73], z: 125.72, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 0.61], size: [1, 6.73], z: 125.72, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 0.61], size: [1, 6.73], z: 125.72, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -5.1], size: [1, 6.68], z: 124.88, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -5.1], size: [1, 6.68], z: 124.88, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -10.72], size: [1, 6.57], z: 123.48, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -10.72], size: [1, 6.57], z: 123.48, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -16.21], size: [1, 6.41], z: 121.55, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -16.21], size: [1, 6.41], z: 121.55, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -21.5], size: [1, 6.19], z: 119.09, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -21.5], size: [1, 6.19], z: 119.09, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -26.56], size: [1, 5.92], z: 116.14, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -26.56], size: [1, 5.92], z: 116.14, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -31.33], size: [1, 5.61], z: 112.72, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -31.33], size: [1, 5.61], z: 112.72, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -35.76], size: [1, 5.25], z: 108.87, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -35.76], size: [1, 5.25], z: 108.87, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -39.82], size: [1, 4.86], z: 104.61, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -39.82], size: [1, 4.86], z: 104.61, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -43.45], size: [1, 4.42], z: 100, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -43.45], size: [1, 4.42], z: 100, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -46.64], size: [1, 3.95], z: 95.08, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -46.64], size: [1, 3.95], z: 95.08, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -49.34], size: [1, 3.45], z: 89.89, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -49.34], size: [1, 3.45], z: 89.89, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -51.54], size: [1, 2.93], z: 84.48, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -51.54], size: [1, 2.93], z: 84.48, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -53.2], size: [1, 2.39], z: 78.91, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -53.2], size: [1, 2.39], z: 78.91, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -54.32], size: [1, 1.84], z: 73.23, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -54.32], size: [1, 1.84], z: 73.23, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -54.88], size: [1, 1.28], z: 67.5, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -54.88], size: [1, 1.28], z: 67.5, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -54.88], size: [1, 1.28], z: 61.77, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -54.88], size: [1, 1.28], z: 61.77, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -54.32], size: [1, 1.84], z: 56.09, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -54.32], size: [1, 1.84], z: 56.09, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -53.2], size: [1, 2.39], z: 50.52, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -53.2], size: [1, 2.39], z: 50.52, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -51.54], size: [1, 2.93], z: 45.11, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -51.54], size: [1, 2.93], z: 45.11, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -49.34], size: [1, 3.45], z: 39.92, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -49.34], size: [1, 3.45], z: 39.92, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -46.64], size: [1, 3.95], z: 35, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -46.64], size: [1, 3.95], z: 35, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -43.45], size: [1, 4.42], z: 30.39, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -43.45], size: [1, 4.42], z: 30.39, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -39.82], size: [1, 4.86], z: 26.13, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -39.82], size: [1, 4.86], z: 26.13, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -35.76], size: [1, 5.25], z: 22.28, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -35.76], size: [1, 5.25], z: 22.28, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -31.33], size: [1, 5.61], z: 18.86, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -31.33], size: [1, 5.61], z: 18.86, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -26.56], size: [1, 5.92], z: 15.91, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -26.56], size: [1, 5.92], z: 15.91, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -21.5], size: [1, 6.19], z: 13.45, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -21.5], size: [1, 6.19], z: 13.45, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -16.21], size: [1, 6.41], z: 11.52, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -16.21], size: [1, 6.41], z: 11.52, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -10.72], size: [1, 6.57], z: 10.12, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -10.72], size: [1, 6.57], z: 10.12, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, -5.1], size: [1, 6.68], z: 9.28, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, -5.1], size: [1, 6.68], z: 9.28, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 0.61], size: [1, 6.73], z: 9, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 0.61], size: [1, 6.73], z: 9, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 6.34], size: [1, 6.73], z: 9, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 6.34], size: [1, 6.73], z: 9, h: 1.28, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 12.05], size: [1, 6.68], z: 9.28, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 12.05], size: [1, 6.68], z: 9.28, h: 1.84, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 17.67], size: [1, 6.57], z: 10.12, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 17.67], size: [1, 6.57], z: 10.12, h: 2.39, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 23.16], size: [1, 6.41], z: 11.52, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 23.16], size: [1, 6.41], z: 11.52, h: 2.93, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 28.46], size: [1, 6.19], z: 13.45, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 28.46], size: [1, 6.19], z: 13.45, h: 3.45, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 33.52], size: [1, 5.92], z: 15.91, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 33.52], size: [1, 5.92], z: 15.91, h: 3.95, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 38.28], size: [1, 5.61], z: 18.86, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 38.28], size: [1, 5.61], z: 18.86, h: 4.42, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 42.72], size: [1, 5.25], z: 22.28, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 42.72], size: [1, 5.25], z: 22.28, h: 4.86, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 46.77], size: [1, 4.86], z: 26.13, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 46.77], size: [1, 4.86], z: 26.13, h: 5.25, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 50.41], size: [1, 4.42], z: 30.39, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 50.41], size: [1, 4.42], z: 30.39, h: 5.61, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 53.59], size: [1, 3.95], z: 35, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 53.59], size: [1, 3.95], z: 35, h: 5.92, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 56.3], size: [1, 3.45], z: 39.92, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 56.3], size: [1, 3.45], z: 39.92, h: 6.19, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 58.49], size: [1, 2.93], z: 45.11, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 58.49], size: [1, 2.93], z: 45.11, h: 6.41, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 60.16], size: [1, 2.39], z: 50.52, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 60.16], size: [1, 2.39], z: 50.52, h: 6.57, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 61.27], size: [1, 1.84], z: 56.09, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 61.27], size: [1, 1.84], z: 56.09, h: 6.68, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.47, 61.84], size: [1, 1.28], z: 61.77, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-7.07, 61.84], size: [1, 1.28], z: 61.77, h: 6.73, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 61.7], size: [5, 0.8], z: 73.33, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 65.68], size: [7.2, 3.4], z: 72.43, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 63.19], size: [1.2, 1.2], z: 72.58, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 59.46], size: [5, 0.8], z: 84.58, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 63.29], size: [7.2, 3.4], z: 84.44, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 60.89], size: [1.2, 1.2], z: 84.12, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 55.07], size: [5, 0.8], z: 95.18, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 58.6], size: [7.2, 3.4], z: 95.76, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 56.39], size: [1.2, 1.2], z: 94.98, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 48.7], size: [5, 0.8], z: 104.71, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 51.79], size: [7.2, 3.4], z: 105.95, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 49.86], size: [1.2, 1.2], z: 104.76, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 40.59], size: [5, 0.8], z: 112.82, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 43.13], size: [7.2, 3.4], z: 114.61, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 41.54], size: [1.2, 1.2], z: 113.08, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 31.05], size: [5, 0.8], z: 119.19, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 32.94], size: [7.2, 3.4], z: 121.42, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 31.76], size: [1.2, 1.2], z: 119.62, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 20.46], size: [5, 0.8], z: 123.58, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 21.62], size: [7.2, 3.4], z: 126.11, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 20.89], size: [1.2, 1.2], z: 124.12, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 9.21], size: [5, 0.8], z: 125.82, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 9.6], size: [7.2, 3.4], z: 128.5, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 9.36], size: [1.2, 1.2], z: 126.41, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -2.26], size: [5, 0.8], z: 125.82, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -2.65], size: [7.2, 3.4], z: 128.5, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -2.4], size: [1.2, 1.2], z: 126.41, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -13.5], size: [5, 0.8], z: 123.58, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -14.67], size: [7.2, 3.4], z: 126.11, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -13.94], size: [1.2, 1.2], z: 124.12, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -24.1], size: [5, 0.8], z: 119.19, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -25.99], size: [7.2, 3.4], z: 121.42, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -24.81], size: [1.2, 1.2], z: 119.62, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -33.64], size: [5, 0.8], z: 112.82, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -36.17], size: [7.2, 3.4], z: 114.61, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -34.59], size: [1.2, 1.2], z: 113.08, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -41.74], size: [5, 0.8], z: 104.71, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -44.84], size: [7.2, 3.4], z: 105.95, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -42.9], size: [1.2, 1.2], z: 104.76, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -48.12], size: [5, 0.8], z: 95.18, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -51.64], size: [7.2, 3.4], z: 95.76, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -49.44], size: [1.2, 1.2], z: 94.98, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -52.5], size: [5, 0.8], z: 84.58, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -56.33], size: [7.2, 3.4], z: 84.44, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -53.94], size: [1.2, 1.2], z: 84.12, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -54.74], size: [5, 0.8], z: 73.33, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -58.72], size: [7.2, 3.4], z: 72.43, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -56.23], size: [1.2, 1.2], z: 72.58, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -54.74], size: [5, 0.8], z: 61.87, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -58.72], size: [7.2, 3.4], z: 60.17, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -56.23], size: [1.2, 1.2], z: 60.82, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -52.5], size: [5, 0.8], z: 50.62, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -56.33], size: [7.2, 3.4], z: 48.16, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -53.94], size: [1.2, 1.2], z: 49.28, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -48.12], size: [5, 0.8], z: 40.02, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -51.64], size: [7.2, 3.4], z: 36.84, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -49.44], size: [1.2, 1.2], z: 38.42, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -41.74], size: [5, 0.8], z: 30.49, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -44.84], size: [7.2, 3.4], z: 26.65, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -42.9], size: [1.2, 1.2], z: 28.64, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -33.64], size: [5, 0.8], z: 22.38, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -36.17], size: [7.2, 3.4], z: 17.99, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -34.59], size: [1.2, 1.2], z: 20.32, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -24.1], size: [5, 0.8], z: 16.01, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -25.99], size: [7.2, 3.4], z: 11.18, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -24.81], size: [1.2, 1.2], z: 13.78, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -13.5], size: [5, 0.8], z: 11.62, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -14.67], size: [7.2, 3.4], z: 6.49, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -13.94], size: [1.2, 1.2], z: 9.28, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -2.26], size: [5, 0.8], z: 9.38, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, -2.65], size: [7.2, 3.4], z: 4.1, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, -2.4], size: [1.2, 1.2], z: 6.99, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 9.21], size: [5, 0.8], z: 9.38, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 9.6], size: [7.2, 3.4], z: 4.1, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 9.36], size: [1.2, 1.2], z: 6.99, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 20.46], size: [5, 0.8], z: 11.62, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 21.62], size: [7.2, 3.4], z: 6.49, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 20.89], size: [1.2, 1.2], z: 9.28, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 31.05], size: [5, 0.8], z: 16.01, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 32.94], size: [7.2, 3.4], z: 11.18, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 31.76], size: [1.2, 1.2], z: 13.78, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 40.59], size: [5, 0.8], z: 22.38, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 43.13], size: [7.2, 3.4], z: 17.99, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 41.54], size: [1.2, 1.2], z: 20.32, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 48.7], size: [5, 0.8], z: 30.49, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 51.79], size: [7.2, 3.4], z: 26.65, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 49.86], size: [1.2, 1.2], z: 28.64, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 55.07], size: [5, 0.8], z: 40.02, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 58.6], size: [7.2, 3.4], z: 36.84, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 56.39], size: [1.2, 1.2], z: 38.42, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 59.46], size: [5, 0.8], z: 50.62, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 63.29], size: [7.2, 3.4], z: 48.16, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 60.89], size: [1.2, 1.2], z: 49.28, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 61.7], size: [5, 0.8], z: 61.87, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-9.27, 65.68], size: [7.2, 3.4], z: 60.17, h: 3.4, walls: glass, roof: glass, bottom: true}
+            - {kind: lathe, at: [-9.27, 63.19], size: [1.2, 1.2], z: 60.82, h: 2.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 20.27], size: [0.45, 28.07], z: 68.07, h: 3.17, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 47.89], size: [0.45, 28.07], z: 70.79, h: 3.17, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 8.84], size: [0.45, 5.89], z: 69.19, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 14.28], size: [0.45, 5.89], z: 72.1, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 19.72], size: [0.45, 5.89], z: 75, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 25.16], size: [0.45, 5.89], z: 77.91, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 30.6], size: [0.45, 5.89], z: 80.82, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 36.03], size: [0.45, 5.89], z: 83.72, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 41.47], size: [0.45, 5.89], z: 86.63, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 46.91], size: [0.45, 5.89], z: 89.54, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 52.35], size: [0.45, 5.89], z: 92.44, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 6.85], size: [0.45, 3.38], z: 70.09, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 9.78], size: [0.45, 3.38], z: 73.67, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 12.72], size: [0.45, 3.38], z: 77.24, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 15.65], size: [0.45, 3.38], z: 80.82, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 18.58], size: [0.45, 3.38], z: 84.39, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 21.52], size: [0.45, 3.38], z: 87.97, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 24.45], size: [0.45, 3.38], z: 91.55, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 27.39], size: [0.45, 3.38], z: 95.12, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 30.32], size: [0.45, 3.38], z: 98.7, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 33.25], size: [0.45, 3.38], z: 102.27, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 36.19], size: [0.45, 3.38], z: 105.85, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 39.12], size: [0.45, 3.38], z: 109.42, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 5.96], size: [0.45, 3.67], z: 70.65, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 9.18], size: [0.45, 3.67], z: 81.27, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 12.4], size: [0.45, 3.67], z: 91.89, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 15.63], size: [0.45, 3.67], z: 102.51, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 18.85], size: [0.45, 3.67], z: 113.13, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 1.82], size: [0.45, 3.17], z: 70.76, h: 28.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -0.9], size: [0.45, 3.17], z: 98.38, h: 28.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 0.61], size: [0.45, 3.36], z: 70.42, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -2.3], size: [0.45, 3.36], z: 75.86, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -5.2], size: [0.45, 3.36], z: 81.3, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -8.11], size: [0.45, 3.36], z: 86.74, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -11.02], size: [0.45, 3.36], z: 92.17, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -13.93], size: [0.45, 3.36], z: 97.61, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -16.83], size: [0.45, 3.36], z: 103.05, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -19.74], size: [0.45, 3.36], z: 108.49, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -22.65], size: [0.45, 3.36], z: 113.93, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -0.63], size: [0.45, 4.03], z: 69.68, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -4.2], size: [0.45, 4.03], z: 72.61, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -7.78], size: [0.45, 4.03], z: 75.55, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -11.36], size: [0.45, 4.03], z: 78.48, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -14.93], size: [0.45, 4.03], z: 81.41, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -18.51], size: [0.45, 4.03], z: 84.35, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -22.08], size: [0.45, 4.03], z: 87.28, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -25.66], size: [0.45, 4.03], z: 90.22, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -29.23], size: [0.45, 4.03], z: 93.15, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -32.81], size: [0.45, 4.03], z: 96.08, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -36.38], size: [0.45, 4.03], z: 99.02, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -39.96], size: [0.45, 4.03], z: 101.95, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -4.7], size: [0.45, 11.07], z: 68.65, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -15.33], size: [0.45, 11.07], z: 71.87, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -25.95], size: [0.45, 11.07], z: 75.09, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -36.57], size: [0.45, 11.07], z: 78.31, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -47.19], size: [0.45, 11.07], z: 81.53, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -13.32], size: [0.45, 28.07], z: 64.76, h: 3.17, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -40.93], size: [0.45, 28.07], z: 62.04, h: 3.17, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -1.89], size: [0.45, 5.89], z: 63.45, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -7.33], size: [0.45, 5.89], z: 60.55, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -12.77], size: [0.45, 5.89], z: 57.64, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -18.2], size: [0.45, 5.89], z: 54.73, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -23.64], size: [0.45, 5.89], z: 51.83, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -29.08], size: [0.45, 5.89], z: 48.92, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -34.52], size: [0.45, 5.89], z: 46.01, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -39.96], size: [0.45, 5.89], z: 43.11, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -45.4], size: [0.45, 5.89], z: 40.2, h: 3.36, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 0.11], size: [0.45, 3.38], z: 61.88, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -2.83], size: [0.45, 3.38], z: 58.31, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -5.76], size: [0.45, 3.38], z: 54.73, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -8.7], size: [0.45, 3.38], z: 51.16, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -11.63], size: [0.45, 3.38], z: 47.58, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -14.56], size: [0.45, 3.38], z: 44, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -17.5], size: [0.45, 3.38], z: 40.43, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -20.43], size: [0.45, 3.38], z: 36.85, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -23.37], size: [0.45, 3.38], z: 33.28, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -26.3], size: [0.45, 3.38], z: 29.7, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -29.23], size: [0.45, 3.38], z: 26.13, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -32.17], size: [0.45, 3.38], z: 22.55, h: 4.03, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 0.99], size: [0.45, 3.67], z: 54.28, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -2.23], size: [0.45, 3.67], z: 43.66, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -5.45], size: [0.45, 3.67], z: 33.04, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -8.67], size: [0.45, 3.67], z: 22.42, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, -11.89], size: [0.45, 3.67], z: 11.79, h: 11.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 5.13], size: [0.45, 3.17], z: 37.17, h: 28.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 7.85], size: [0.45, 3.17], z: 9.56, h: 28.07, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 6.34], size: [0.45, 3.36], z: 59.69, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 9.25], size: [0.45, 3.36], z: 54.25, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 12.16], size: [0.45, 3.36], z: 48.81, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 15.07], size: [0.45, 3.36], z: 43.38, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 17.97], size: [0.45, 3.36], z: 37.94, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 20.88], size: [0.45, 3.36], z: 32.5, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 23.79], size: [0.45, 3.36], z: 27.06, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 26.69], size: [0.45, 3.36], z: 21.62, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 29.6], size: [0.45, 3.36], z: 16.18, h: 5.89, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 7.58], size: [0.45, 4.03], z: 62.94, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 11.16], size: [0.45, 4.03], z: 60, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 14.73], size: [0.45, 4.03], z: 57.07, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 18.31], size: [0.45, 4.03], z: 54.14, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 21.88], size: [0.45, 4.03], z: 51.2, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 25.46], size: [0.45, 4.03], z: 48.27, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 29.03], size: [0.45, 4.03], z: 45.33, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 32.61], size: [0.45, 4.03], z: 42.4, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 36.18], size: [0.45, 4.03], z: 39.47, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 39.76], size: [0.45, 4.03], z: 36.53, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 43.34], size: [0.45, 4.03], z: 33.6, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 46.91], size: [0.45, 4.03], z: 30.66, h: 3.38, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 11.66], size: [0.45, 11.07], z: 63.68, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 22.28], size: [0.45, 11.07], z: 60.46, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 32.9], size: [0.45, 11.07], z: 57.24, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 43.52], size: [0.45, 11.07], z: 54.02, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 54.15], size: [0.45, 11.07], z: 50.79, h: 3.67, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.27, 3.48], size: [9, 5.4], z: 65.3, h: 5.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-2.27, 3.48], size: [7, 3.6], z: 66.2, h: 3.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [20.31, -13.21], size: [2.6, 2.4], h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [19.48, -12.59], size: [2.6, 2.4], z: 2.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [18.65, -11.96], size: [2.6, 2.4], z: 5.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [17.81, -11.34], size: [2.6, 2.4], z: 8.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [16.98, -10.71], size: [2.6, 2.4], z: 11.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [16.15, -10.09], size: [2.6, 2.4], z: 14.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [15.31, -9.46], size: [2.6, 2.4], z: 17.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [14.48, -8.84], size: [2.6, 2.4], z: 20.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [13.65, -8.21], size: [2.6, 2.4], z: 23, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [12.81, -7.59], size: [2.6, 2.4], z: 25.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [11.98, -6.96], size: [2.6, 2.4], z: 28.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [11.15, -6.34], size: [2.6, 2.4], z: 31.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [10.31, -5.71], size: [2.6, 2.4], z: 34.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [9.48, -5.09], size: [2.6, 2.4], z: 37.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.65, -4.46], size: [2.6, 2.4], z: 40.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [7.81, -3.84], size: [2.6, 2.4], z: 43.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.98, -3.21], size: [2.6, 2.4], z: 46, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.15, -2.59], size: [2.6, 2.4], z: 48.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.31, -1.96], size: [2.6, 2.4], z: 51.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [4.48, -1.34], size: [2.6, 2.4], z: 54.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [3.65, -0.71], size: [2.6, 2.4], z: 57.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [2.81, -0.09], size: [2.6, 2.4], z: 60.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [1.98, 0.54], size: [2.6, 2.4], z: 63.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [1.15, 1.16], size: [2.6, 2.4], z: 66.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [20.31, 20.16], size: [2.6, 2.4], h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [19.48, 19.54], size: [2.6, 2.4], z: 2.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [18.65, 18.91], size: [2.6, 2.4], z: 5.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [17.81, 18.29], size: [2.6, 2.4], z: 8.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [16.98, 17.66], size: [2.6, 2.4], z: 11.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [16.15, 17.04], size: [2.6, 2.4], z: 14.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [15.31, 16.41], size: [2.6, 2.4], z: 17.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [14.48, 15.79], size: [2.6, 2.4], z: 20.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [13.65, 15.16], size: [2.6, 2.4], z: 23, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [12.81, 14.54], size: [2.6, 2.4], z: 25.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [11.98, 13.91], size: [2.6, 2.4], z: 28.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [11.15, 13.29], size: [2.6, 2.4], z: 31.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [10.31, 12.66], size: [2.6, 2.4], z: 34.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [9.48, 12.04], size: [2.6, 2.4], z: 37.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.65, 11.41], size: [2.6, 2.4], z: 40.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [7.81, 10.79], size: [2.6, 2.4], z: 43.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.98, 10.16], size: [2.6, 2.4], z: 46, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.15, 9.54], size: [2.6, 2.4], z: 48.88, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.31, 8.91], size: [2.6, 2.4], z: 51.75, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [4.48, 8.29], size: [2.6, 2.4], z: 54.62, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [3.65, 7.66], size: [2.6, 2.4], z: 57.5, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [2.81, 7.04], size: [2.6, 2.4], z: 60.38, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [1.98, 6.41], size: [2.6, 2.4], z: 63.25, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [1.15, 5.79], size: [2.6, 2.4], z: 66.12, h: 2.88, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [1.01, 7.42], size: [6.77, 50.55], h: 1.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-1.27, 3.48], size: [9, 34], z: 1.2, h: 3, prof: [[1, 0], [1, 1]], roof: glass}
+  st_pauls_cathedral:
+    # St Paul's Cathedral (1710), 111 m: the long nave and transepts of Portland stone, the west front
+    # with two bell towers, the drum ringed by columns, the lead dome, lantern and the golden ball.
+    # Footprints and heights from the OSM building parts. No cross on top.
+    max_tris: 9000
+    manual:
+      origin: [-0.098400, 51.513810]
+      rot: 6.07
+      parts:
+        - id: st_pauls_cathedral
+          shapes:
+            - {kind: prism, from: 11be964a-8284-3542-bea5-da0dca290dd3, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: 18b12813-0563-322c-9383-1adc8f58137c, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: 56ba1622-21c6-314a-9ce9-ca8519bfbbb4, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: 6631b0c5-1880-3034-a277-b7b57879db28, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: 694cbd1d-07ca-3d0f-819c-a88784f7879f, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: 6bb9bc81-0c3b-3a8c-829a-5a9fa4da95bb, simplify: 0.6, h: 31, roof: slate, walls: wall}
+            - {kind: gable, at: [5.78, -3.44], size: [15.92, 74.16], z: 30.7, h: 0.3, ridge: 4, walls: wall, roof: slate, rot: 0.33}
+            - {kind: prism, from: 7347ab6c-5918-3bd2-a76d-920c92a22138, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: b436f055-246a-3563-b319-3a7b3343fb46, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: prism, from: ef3d89f2-e3b7-3ce5-a851-fe05ed74cb28, simplify: 0.6, h: 22, roof: slate, walls: wall}
+            - {kind: gable, at: [-63.75, -3.24], size: [30.44, 19.24], z: 30.7, h: 0.3, ridge: 4, walls: wall, roof: slate, rot: -0.02}
+            - {kind: gable, at: [-56.07, -23.76], size: [14.45, 11.87], z: 30.7, h: 0.3, ridge: 1, walls: wall, roof: slate, rot: 0.07}
+            - {kind: gable, at: [13.31, -3.34], size: [123.81, 15.65], z: 30.7, h: 0.3, ridge: 4, walls: wall, roof: slate, rot: 0}
+            - {kind: gable, at: [-56.17, 16.57], size: [14.45, 11.86], z: 30.7, h: 0.3, ridge: 1, walls: wall, roof: slate, rot: 0.07}
+            - {kind: prism, from: f5a1339b-11a3-37db-b6c4-2ef96e72ceeb, simplify: 0.6, h: 28, roof: slate, walls: wall}
+            - {kind: lathe, from: f5a1339b-11a3-37db-b6c4-2ef96e72ceeb, simplify: 0.6, z: 28, h: 2.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.86, -3.26], sides: 24, r: 20.6, z: 28, h: 13, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [5.86, -3.26], sides: 24, r: 16.6, z: 41, h: 15, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [24.99, -0.74], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [23.69, 4.13], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [21.17, 8.49], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [17.61, 12.05], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [13.25, 14.57], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.38, 15.88], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [3.34, 15.88], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-1.53, 14.57], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-5.89, 12.05], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.45, 8.49], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.97, 4.13], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-13.28, -0.74], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-13.28, -5.78], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-11.97, -10.65], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-9.45, -15.01], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-5.89, -18.57], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-1.53, -21.09], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [3.34, -22.39], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.38, -22.39], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [13.25, -21.09], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [17.61, -18.57], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [21.17, -15.01], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [23.69, -10.65], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [24.99, -5.78], sides: 6, r: 0.95, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.86, -3.26], sides: 24, r: 20.9, z: 51.5, h: 2.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [5.86, -3.26], sides: 24, r: 16.8, z: 53.9, h: 10.1, walls: wall, roof: slate}
+            - {kind: lathe, at: [5.86, -3.26], sides: 24, r: 17.6, z: 64, h: 1.3, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.86, -3.26], sides: 24, r: 16.3, z: 65.3, h: 20.2, prof: [[1, 0], [0.97, 0.22], [0.89, 0.45], [0.73, 0.68], [0.5, 0.87], [0.22, 1]], roof: slate}
+            - {kind: lathe, at: [5.86, -3.26], sides: 12, r: 4.6, z: 85, h: 1.2, prof: [[1, 0], [1, 1]], roof: gold}
+            - {kind: lathe, at: [5.86, -3.26], sides: 8, r: 2.9, z: 86.2, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.86, -3.26], sides: 8, r: 3.5, z: 95.5, h: 1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.86, -3.26], sides: 8, r: 2.7, z: 96.5, h: 5, roof: slate, profile: dome}
+            - {kind: lathe, at: [5.86, -3.26], sides: 8, r: 1.5, z: 101, h: 3, roof: gold, profile: onion}
+            - {kind: pyramid, at: [5.86, -3.26], sides: 6, r: 0.6, z: 103.5, h: 7, roof: gold}
+            - {kind: lathe, at: [-71.35, -23.82], size: [13.5, 13.5], h: 40, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-71.35, -23.82], size: [14.3, 14.3], z: 28, h: 1.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.35, -23.82], size: [14.3, 14.3], z: 39.4, h: 1.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.35, -23.82], sides: 12, r: 4.3, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-66.73, -21.91], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-69.44, -19.2], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.26, -19.2], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-75.97, -21.91], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-75.97, -25.74], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.26, -28.44], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-69.44, -28.44], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-66.73, -25.74], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.35, -23.82], sides: 12, r: 5.9, z: 51.3, h: 1.3, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.35, -23.82], sides: 8, r: 3.8, z: 52.6, h: 6.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-71.35, -23.82], sides: 8, r: 4.4, z: 58.8, h: 0.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.35, -23.82], sides: 8, r: 3.7, z: 59.7, h: 6, prof: [[1, 0], [0.95, 0.3], [0.6, 0.6], [0.3, 0.75], [0.3, 0.9], [0, 1]], roof: slate}
+            - {kind: pyramid, at: [-71.35, -23.82], sides: 6, r: 0.8, z: 65, h: 2.6, roof: gold}
+            - {kind: lathe, at: [-71.35, -30.32], size: [2.4, 1.1], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-77.85, -23.82], size: [1.1, 2.4], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-71.35, -17.32], size: [2.4, 1.1], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-64.85, -23.82], size: [1.1, 2.4], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-71.62, 16.97], size: [13.5, 13.5], h: 40, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-71.62, 16.97], size: [14.3, 14.3], z: 28, h: 1.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.62, 16.97], size: [14.3, 14.3], z: 39.4, h: 1.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.62, 16.97], sides: 12, r: 4.3, z: 41, h: 11, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-67, 18.88], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-69.71, 21.59], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.54, 21.59], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-76.24, 18.88], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-76.24, 15.06], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.54, 12.35], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-69.71, 12.35], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-67, 15.06], sides: 6, r: 0.9, z: 41, h: 10.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.62, 16.97], sides: 12, r: 5.9, z: 51.3, h: 1.3, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.62, 16.97], sides: 8, r: 3.8, z: 52.6, h: 6.2, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-71.62, 16.97], sides: 8, r: 4.4, z: 58.8, h: 0.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-71.62, 16.97], sides: 8, r: 3.7, z: 59.7, h: 6, prof: [[1, 0], [0.95, 0.3], [0.6, 0.6], [0.3, 0.75], [0.3, 0.9], [0, 1]], roof: slate}
+            - {kind: pyramid, at: [-71.62, 16.97], sides: 6, r: 0.8, z: 65, h: 2.6, roof: gold}
+            - {kind: lathe, at: [-71.62, 10.47], size: [2.4, 1.1], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-78.12, 16.97], size: [1.1, 2.4], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-71.62, 23.47], size: [2.4, 1.1], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-65.12, 16.97], size: [1.1, 2.4], z: 12, h: 11, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-73.9, -3.43], size: [13, 27], h: 2.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -15.88], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -13.98], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -11.28], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -9.38], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -11.28], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -9.38], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -6.68], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -4.78], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -6.68], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -4.78], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -2.08], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -0.18], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -2.08], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, -0.18], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 2.52], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 4.42], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 2.52], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 4.42], sides: 6, r: 0.7, z: 17, h: 9.6, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 7.12], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-77.5, 9.02], sides: 6, r: 0.75, z: 2.4, h: 12.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.9, -3.43], size: [9.4, 27], z: 14.6, h: 2.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-73.9, -3.43], size: [9.4, 21], z: 26.6, h: 2.2, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: gable, at: [-73.9, -3.43], size: [9.4, 21], z: 28.8, h: 0.3, ridge: 6.5, walls: stone, roof: slate, across: true}
+            - {kind: lathe, at: [5.99, -39.13], sides: 16, r: 7.2, h: 2.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.99, -39.13], sides: 16, r: 6.9, z: 13.5, h: 1.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [5.99, -39.13], sides: 16, r: 6.6, z: 15.3, h: 3, roof: slate}
+            - {kind: lathe, at: [11.99, -39.13], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [11.19, -42.13], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.99, -44.33], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.99, -45.13], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [2.99, -44.33], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [0.8, -42.13], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-0.01, -39.13], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.6, 32.46], sides: 16, r: 7.2, h: 2.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.6, 32.46], sides: 16, r: 6.9, z: 13.5, h: 1.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [5.6, 32.46], sides: 16, r: 6.6, z: 15.3, h: 3, roof: slate}
+            - {kind: lathe, at: [11.6, 32.46], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [10.8, 35.46], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [8.6, 37.66], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [5.6, 38.46], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [2.6, 37.66], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [0.41, 35.46], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-0.4, 32.46], sides: 6, r: 0.7, z: 2.4, h: 11.1, prof: [[1, 0], [1, 1]], roof: stone}
+  tower_bridge:
+    # Tower Bridge (1894), 65 m: two Gothic towers on their river piers with corner turrets, steep slate
+    # roofs and an open archway over the road, the twin high walkways, the suspension chains and the
+    # gate towers at both ends. Positions from the Overture footprints; the roadway is the pack's own.
+    max_tris: 9000
+    manual:
+      origin: [-0.075300, 51.505500]
+      rot: 67.26
+      parts:
+        - id: tower_bridge
+          shapes:
+            - {kind: lathe, from: a1dddc3e-0b36-4785-a46f-80baf89bab7e, simplify: 0.5, h: 7, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, from: f8578f77-f33f-424b-a1ff-ae508264da9a, simplify: 0.5, h: 7, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-41.5, -2.28], size: [11, 4.7], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [-41.5, 12.02], size: [11, 4.7], h: 21, walls: stone, roof: stone}
+            - {kind: lathe, at: [-41.5, 0.52], size: [10.4, 0.9], z: 15.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 9.22], size: [10.4, 0.9], z: 15.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 1.02], size: [10.4, 1.9], z: 17.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 8.72], size: [10.4, 1.9], z: 17.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 1.67], size: [10.4, 3.2], z: 19.2, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 8.07], size: [10.4, 3.2], z: 19.2, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [-41.5, 4.87], size: [11, 19], z: 21, h: 24.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [-41.5, 4.87], size: [11.8, 19.8], z: 21, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 4.87], size: [11.8, 19.8], z: 32, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-41.5, 4.87], size: [11.8, 19.8], z: 44.5, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [-41.5, 4.87], size: [10.4, 18.4], z: 45.6, h: 15.5, top: 0.14, roof: slate}
+            - {kind: pyramid, at: [-41.5, 4.87], sides: 6, r: 0.9, z: 61, h: 5, roof: gold}
+            - {kind: gable, at: [-41.5, -3.03], size: [4.6, 3.4], z: 45.6, h: 5, ridge: 4.2, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [-45.6, 4.87], size: [3, 6], z: 45.6, h: 5, ridge: 4.4, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [-41.5, 12.77], size: [4.6, 3.4], z: 45.6, h: 5, ridge: 4.2, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [-37.4, 4.87], size: [3, 6], z: 45.6, h: 5, ridge: 4.4, walls: stone, roof: slate, across: true}
+            - {kind: prism, at: [-47, -4.63], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-47, -4.63], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [-47, -4.63], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [-47, 14.37], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-47, 14.37], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [-47, 14.37], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [-36, -4.63], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-36, -4.63], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [-36, -4.63], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [-36, 14.37], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-36, 14.37], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [-36, 14.37], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [41.23, -2.28], size: [11, 4.7], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [41.23, 12.02], size: [11, 4.7], h: 21, walls: stone, roof: stone}
+            - {kind: lathe, at: [41.23, 0.52], size: [10.4, 0.9], z: 15.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 9.22], size: [10.4, 0.9], z: 15.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 1.02], size: [10.4, 1.9], z: 17.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 8.72], size: [10.4, 1.9], z: 17.5, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 1.67], size: [10.4, 3.2], z: 19.2, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 8.07], size: [10.4, 3.2], z: 19.2, h: 1.9, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, at: [41.23, 4.87], size: [11, 19], z: 21, h: 24.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [41.23, 4.87], size: [11.8, 19.8], z: 21, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 4.87], size: [11.8, 19.8], z: 32, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [41.23, 4.87], size: [11.8, 19.8], z: 44.5, h: 1.1, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: pyramid, at: [41.23, 4.87], size: [10.4, 18.4], z: 45.6, h: 15.5, top: 0.14, roof: slate}
+            - {kind: pyramid, at: [41.23, 4.87], sides: 6, r: 0.9, z: 61, h: 5, roof: gold}
+            - {kind: gable, at: [41.23, -3.03], size: [4.6, 3.4], z: 45.6, h: 5, ridge: 4.2, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [37.13, 4.87], size: [3, 6], z: 45.6, h: 5, ridge: 4.4, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [41.23, 12.77], size: [4.6, 3.4], z: 45.6, h: 5, ridge: 4.2, walls: stone, roof: slate, across: true}
+            - {kind: gable, at: [45.33, 4.87], size: [3, 6], z: 45.6, h: 5, ridge: 4.4, walls: stone, roof: slate, across: true}
+            - {kind: prism, at: [35.73, -4.63], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [35.73, -4.63], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [35.73, -4.63], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [35.73, 14.37], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [35.73, 14.37], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [35.73, 14.37], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [46.73, -4.63], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [46.73, -4.63], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [46.73, -4.63], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: prism, at: [46.73, 14.37], sides: 8, r: 1.9, h: 50, walls: stone, roof: stone}
+            - {kind: pyramid, at: [46.73, 14.37], sides: 8, r: 1.9, z: 50, h: 8.5, roof: slate}
+            - {kind: pyramid, at: [46.73, 14.37], sides: 6, r: 0.5, z: 58, h: 2, roof: gold}
+            - {kind: lathe, at: [-0.13, -0.73], size: [71.72, 3.6], z: 41, h: 0.9, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: prism, at: [-0.13, -0.73], size: [71.72, 3.2], z: 41.9, h: 3.2, walls: glass, roof: slate}
+            - {kind: lathe, at: [-0.13, 10.47], size: [71.72, 3.6], z: 41, h: 0.9, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: prism, at: [-0.13, 10.47], size: [71.72, 3.2], z: 41.9, h: 3.2, walls: glass, roof: slate}
+            - {kind: prism, at: [-138.98, -3.33], size: [7.5, 4.8], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [-142.68, -5.63], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-142.68, -5.63], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [-135.28, -5.63], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-135.28, -5.63], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [-138.98, 11.27], size: [7.5, 4.8], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [-142.68, 13.57], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-142.68, 13.57], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [-135.28, 13.57], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-135.28, 13.57], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [-138.98, 3.97], size: [7.5, 10], z: 15.5, h: 6.5, walls: stone, roof: stone}
+            - {kind: hip, at: [-138.98, 3.97], size: [7.5, 18], z: 21.5, h: 0.5, ridge: 7.5, walls: stone, roof: slate}
+            - {kind: lathe, at: [-49, -3.35], size: [4, 0.9], z: 36.1, h: 4.6, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-49, 13.05], size: [4, 0.9], z: 36.1, h: 4.6, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-52.99, -3.39], size: [4, 0.9], z: 33.01, h: 4.39, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-52.99, -3.39], size: [0.5, 0.5], z: 8, h: 25.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-52.99, 13.01], size: [4, 0.9], z: 33.01, h: 4.39, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-52.99, 13.01], size: [0.5, 0.5], z: 8, h: 25.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-56.99, -3.44], size: [4, 0.9], z: 30.14, h: 4.17, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-56.99, 12.96], size: [4, 0.9], z: 30.14, h: 4.17, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-60.99, -3.48], size: [4, 0.9], z: 27.49, h: 3.96, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-60.99, 12.92], size: [4, 0.9], z: 27.49, h: 3.96, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-64.99, -3.52], size: [4, 0.9], z: 25.04, h: 3.74, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-64.99, -3.52], size: [0.5, 0.5], z: 8, h: 17.64, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-64.99, 12.88], size: [4, 0.9], z: 25.04, h: 3.74, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-64.99, 12.88], size: [0.5, 0.5], z: 8, h: 17.64, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-68.99, -3.56], size: [4, 0.9], z: 22.82, h: 3.53, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-68.99, 12.84], size: [4, 0.9], z: 22.82, h: 3.53, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-72.99, -3.6], size: [4, 0.9], z: 20.81, h: 3.31, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-72.99, 12.8], size: [4, 0.9], z: 20.81, h: 3.31, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-76.99, -3.64], size: [4, 0.9], z: 19.01, h: 3.09, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-76.99, -3.64], size: [0.5, 0.5], z: 8, h: 11.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-76.99, 12.76], size: [4, 0.9], z: 19.01, h: 3.09, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-76.99, 12.76], size: [0.5, 0.5], z: 8, h: 11.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-80.99, -3.68], size: [4, 0.9], z: 17.43, h: 2.88, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-80.99, 12.72], size: [4, 0.9], z: 17.43, h: 2.88, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-84.99, -3.72], size: [4, 0.9], z: 16.07, h: 2.66, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-84.99, 12.68], size: [4, 0.9], z: 16.07, h: 2.66, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-88.99, -3.76], size: [4, 0.9], z: 14.92, h: 2.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-88.99, -3.76], size: [0.5, 0.5], z: 8, h: 7.52, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-88.99, 12.64], size: [4, 0.9], z: 14.92, h: 2.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-88.99, 12.64], size: [0.5, 0.5], z: 8, h: 7.52, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-92.99, -3.8], size: [4, 0.9], z: 13.99, h: 2.23, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-92.99, 12.6], size: [4, 0.9], z: 13.99, h: 2.23, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-96.99, -3.84], size: [4, 0.9], z: 13.27, h: 2.02, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-96.99, 12.56], size: [4, 0.9], z: 13.27, h: 2.02, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-100.99, -3.88], size: [4, 0.9], z: 12.76, h: 1.8, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-100.99, -3.88], size: [0.5, 0.5], z: 8, h: 5.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-100.99, 12.52], size: [4, 0.9], z: 12.76, h: 1.8, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-100.99, 12.52], size: [0.5, 0.5], z: 8, h: 5.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-104.99, -3.93], size: [4, 0.9], z: 12.48, h: 1.59, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-104.99, 12.47], size: [4, 0.9], z: 12.48, h: 1.59, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-108.98, -3.97], size: [4, 0.9], z: 12.4, h: 1.37, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-108.98, 12.43], size: [4, 0.9], z: 12.4, h: 1.37, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-112.98, -4.01], size: [4, 0.9], z: 12.4, h: 1.49, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-112.98, -4.01], size: [0.5, 0.5], z: 8, h: 5, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-112.98, 12.39], size: [4, 0.9], z: 12.4, h: 1.49, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-112.98, 12.39], size: [0.5, 0.5], z: 8, h: 5, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-116.98, -4.05], size: [4, 0.9], z: 12.6, h: 1.78, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-116.98, 12.35], size: [4, 0.9], z: 12.6, h: 1.78, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-120.98, -4.09], size: [4, 0.9], z: 13.08, h: 2.07, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-120.98, 12.31], size: [4, 0.9], z: 13.08, h: 2.07, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-124.98, -4.13], size: [4, 0.9], z: 13.85, h: 2.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-124.98, -4.13], size: [0.5, 0.5], z: 8, h: 6.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-124.98, 12.27], size: [4, 0.9], z: 13.85, h: 2.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-124.98, 12.27], size: [0.5, 0.5], z: 8, h: 6.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-128.98, -4.17], size: [4, 0.9], z: 14.91, h: 2.65, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-128.98, 12.23], size: [4, 0.9], z: 14.91, h: 2.65, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-132.98, -4.21], size: [4, 0.9], z: 16.26, h: 2.94, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [-132.98, 12.19], size: [4, 0.9], z: 16.26, h: 2.94, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: prism, at: [137.85, -2.76], size: [7.5, 4.8], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [134.15, -5.06], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [134.15, -5.06], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [141.55, -5.06], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [141.55, -5.06], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [137.85, 11.84], size: [7.5, 4.8], h: 21, walls: stone, roof: stone}
+            - {kind: prism, at: [134.15, 14.14], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [134.15, 14.14], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [141.55, 14.14], sides: 8, r: 1.2, h: 23, walls: stone, roof: stone}
+            - {kind: pyramid, at: [141.55, 14.14], sides: 8, r: 1.3, z: 23, h: 3.6, roof: slate}
+            - {kind: prism, at: [137.85, 4.54], size: [7.5, 10], z: 15.5, h: 6.5, walls: stone, roof: stone}
+            - {kind: hip, at: [137.85, 4.54], size: [7.5, 18], z: 21.5, h: 0.5, ridge: 7.5, walls: stone, roof: slate}
+            - {kind: lathe, at: [48.71, -3.34], size: [3.96, 0.9], z: 36.1, h: 4.6, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [48.71, 13.06], size: [3.96, 0.9], z: 36.1, h: 4.6, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [52.67, -3.36], size: [3.96, 0.9], z: 33.01, h: 4.39, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [52.67, -3.36], size: [0.5, 0.5], z: 8, h: 25.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [52.67, 13.04], size: [3.96, 0.9], z: 33.01, h: 4.39, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [52.67, 13.04], size: [0.5, 0.5], z: 8, h: 25.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [56.63, -3.37], size: [3.96, 0.9], z: 30.14, h: 4.17, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [56.63, 13.03], size: [3.96, 0.9], z: 30.14, h: 4.17, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [60.59, -3.39], size: [3.96, 0.9], z: 27.49, h: 3.96, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [60.59, 13.01], size: [3.96, 0.9], z: 27.49, h: 3.96, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [64.55, -3.4], size: [3.96, 0.9], z: 25.04, h: 3.74, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [64.55, -3.4], size: [0.5, 0.5], z: 8, h: 17.64, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [64.55, 13], size: [3.96, 0.9], z: 25.04, h: 3.74, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [64.55, 13], size: [0.5, 0.5], z: 8, h: 17.64, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [68.51, -3.42], size: [3.96, 0.9], z: 22.82, h: 3.53, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [68.51, 12.98], size: [3.96, 0.9], z: 22.82, h: 3.53, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [72.47, -3.43], size: [3.96, 0.9], z: 20.81, h: 3.31, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [72.47, 12.97], size: [3.96, 0.9], z: 20.81, h: 3.31, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [76.43, -3.44], size: [3.96, 0.9], z: 19.01, h: 3.09, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [76.43, -3.44], size: [0.5, 0.5], z: 8, h: 11.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [76.43, 12.96], size: [3.96, 0.9], z: 19.01, h: 3.09, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [76.43, 12.96], size: [0.5, 0.5], z: 8, h: 11.61, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [80.39, -3.46], size: [3.96, 0.9], z: 17.43, h: 2.88, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [80.39, 12.94], size: [3.96, 0.9], z: 17.43, h: 2.88, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [84.35, -3.47], size: [3.96, 0.9], z: 16.07, h: 2.66, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [84.35, 12.93], size: [3.96, 0.9], z: 16.07, h: 2.66, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [88.31, -3.49], size: [3.96, 0.9], z: 14.92, h: 2.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [88.31, -3.49], size: [0.5, 0.5], z: 8, h: 7.52, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [88.31, 12.91], size: [3.96, 0.9], z: 14.92, h: 2.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [88.31, 12.91], size: [0.5, 0.5], z: 8, h: 7.52, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [92.27, -3.5], size: [3.96, 0.9], z: 13.99, h: 2.23, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [92.27, 12.9], size: [3.96, 0.9], z: 13.99, h: 2.23, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [96.23, -3.52], size: [3.96, 0.9], z: 13.27, h: 2.02, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [96.23, 12.88], size: [3.96, 0.9], z: 13.27, h: 2.02, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [100.19, -3.53], size: [3.96, 0.9], z: 12.76, h: 1.8, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [100.19, -3.53], size: [0.5, 0.5], z: 8, h: 5.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [100.19, 12.87], size: [3.96, 0.9], z: 12.76, h: 1.8, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [100.19, 12.87], size: [0.5, 0.5], z: 8, h: 5.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [104.15, -3.55], size: [3.96, 0.9], z: 12.48, h: 1.59, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [104.15, 12.85], size: [3.96, 0.9], z: 12.48, h: 1.59, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [108.11, -3.56], size: [3.96, 0.9], z: 12.4, h: 1.37, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [108.11, 12.84], size: [3.96, 0.9], z: 12.4, h: 1.37, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [112.07, -3.58], size: [3.96, 0.9], z: 12.4, h: 1.49, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [112.07, -3.58], size: [0.5, 0.5], z: 8, h: 5, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [112.07, 12.82], size: [3.96, 0.9], z: 12.4, h: 1.49, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [112.07, 12.82], size: [0.5, 0.5], z: 8, h: 5, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [116.03, -3.59], size: [3.96, 0.9], z: 12.6, h: 1.78, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [116.03, 12.81], size: [3.96, 0.9], z: 12.6, h: 1.78, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [119.99, -3.61], size: [3.96, 0.9], z: 13.08, h: 2.07, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [119.99, 12.79], size: [3.96, 0.9], z: 13.08, h: 2.07, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [123.95, -3.62], size: [3.96, 0.9], z: 13.85, h: 2.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [123.95, -3.62], size: [0.5, 0.5], z: 8, h: 6.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [123.95, 12.78], size: [3.96, 0.9], z: 13.85, h: 2.36, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [123.95, 12.78], size: [0.5, 0.5], z: 8, h: 6.45, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [127.91, -3.64], size: [3.96, 0.9], z: 14.91, h: 2.65, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [127.91, 12.76], size: [3.96, 0.9], z: 14.91, h: 2.65, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [131.87, -3.65], size: [3.96, 0.9], z: 16.26, h: 2.94, prof: [[1, 0], [1, 1]], roof: glass}
+            - {kind: lathe, at: [131.87, 12.75], size: [3.96, 0.9], z: 16.26, h: 2.94, prof: [[1, 0], [1, 1]], roof: glass}
+  the_shard:
+    # The Shard (2012), 310 m: the glass spire of leaning facets that do not meet at the top, drawn as
+    # three tapering shells of different height, and the lower block at its back (Overture footprint).
+    manual:
+      origin: [-0.086500, 51.504500]
+      parts:
+        - id: the_shard
+          shapes:
+            - {kind: prism, ring: [[-2.7, 33], [17, 23], [16, 19.6], [32, 5.2], [29.3, -1.5], [29.6, -8.5], [21, -28.5], [3.2, -39.8], [-17, -26.5], [-35.3, -14.2], [-24.8, 9.4], [-26.2, 12.3]], h: 244, walls: glass, roof: slate, top: 0.24}
+            - {kind: prism, ring: [[-2.7, 33], [16, 19.6], [32, 5.2], [22, -20], [3.2, -39.8], [-35.3, -14.2], [-26.2, 12.3]], h: 304, walls: glass, roof: glass, top: 0.05, scale: 0.98}
+            - {kind: prism, ring: [[-14, 24], [17, 23], [29.6, -8.5], [21, -28.5], [-17, -26.5], [-30, -3]], h: 289, walls: glass, roof: glass, top: 0.07, scale: 0.99}
+            - {kind: prism, from: aea42c83-d75d-35fe-951a-c81c2d0c13c0, simplify: 0.3, h: 74, roof: slate, walls: glass}
+            - {kind: prism, from: a853494b-a5ea-3c4c-869f-0a62684419bd, simplify: 0.3, h: 70, roof: slate, walls: glass}
+  st_mary_axe:
+    # 30 St Mary Axe (2004), 180 m: the round glass tower that swells and closes in a lens, the dark
+    # bands of its light wells winding up the facade. Radii from the OSM building parts.
+    manual:
+      origin: [-0.080300, 51.514500]
+      parts:
+        - id: st_mary_axe
+          shapes:
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 24.9, h: 8, prof: [[1, 0], [1, 1]], roof: slate}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 24.95, z: 8, h: 12.5, prof: [[1, 0], [1.04, 1]], roof: glass, stripes: [glass, slate, glass, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 25.95, z: 20.5, h: 16.5, prof: [[1, 0], [1.04, 1]], roof: glass, stripes: [glass, glass, slate, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 27.1, z: 37, h: 16.5, prof: [[1, 0], [1.03, 1]], roof: glass, stripes: [glass, glass, glass, slate]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 27.85, z: 53.5, h: 16.5, prof: [[1, 0], [1.02, 1]], roof: glass, stripes: [slate, glass, glass, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 28.3, z: 70, h: 16, prof: [[1, 0], [0.99, 1]], roof: glass, stripes: [glass, slate, glass, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 28, z: 86, h: 16, prof: [[1, 0], [0.96, 1]], roof: glass, stripes: [glass, glass, slate, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 27, z: 102, h: 15, prof: [[1, 0], [0.93, 1]], roof: glass, stripes: [glass, glass, glass, slate]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 25.2, z: 117, h: 14, prof: [[1, 0], [0.9, 1]], roof: glass, stripes: [slate, glass, glass, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 22.6, z: 131, h: 13, prof: [[1, 0], [0.85, 1]], roof: glass, stripes: [glass, slate, glass, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 19.2, z: 144, h: 11, prof: [[1, 0], [0.8, 1]], roof: glass, stripes: [glass, glass, slate, glass]}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 15.4, z: 155, h: 10, prof: [[1, 0], [0.71, 1]], roof: slate}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 10.9, z: 165, h: 8, prof: [[1, 0], [0.57, 1]], roof: slate}
+            - {kind: lathe, at: [-2.25, -2.76], sides: 24, r: 6.2, z: 173, h: 7, prof: [[1, 0], [0, 1]], roof: slate}
+            - {kind: lathe, at: [22.95, -2.76], size: [1.2, 1.6], rot: 0, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [19.57, 9.84], size: [1.2, 1.6], rot: 30, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [10.35, 19.06], size: [1.2, 1.6], rot: 60, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-2.25, 22.44], size: [1.2, 1.6], rot: 90, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-14.85, 19.06], size: [1.2, 1.6], rot: 120, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-24.07, 9.84], size: [1.2, 1.6], rot: 150, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-27.45, -2.76], size: [1.2, 1.6], rot: 180, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-24.07, -15.36], size: [1.2, 1.6], rot: 210, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-14.85, -24.59], size: [1.2, 1.6], rot: 240, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-2.25, -27.96], size: [1.2, 1.6], rot: 270, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [10.35, -24.59], size: [1.2, 1.6], rot: 300, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [19.57, -15.36], size: [1.2, 1.6], rot: 330, h: 8.5, prof: [[1, 0], [1, 1]], roof: stone}
+  tower_of_london:
+    # The White Tower (1078), the keep of the Tower of London, 27 m: blank walls with flat buttresses and
+    # battlements, the round apse, and four corner turrets under lead caps with gilded vanes.
+    # Plan and turret positions from the OSM building parts.
+    manual:
+      origin: [-0.075970, 51.508120]
+      rot: -5.3
+      parts:
+        - id: tower_of_london
+          shapes:
+            - {kind: lathe, from: a0906dd4-79da-3e25-9fe5-2dfe7b079ea2, simplify: 0.4, h: 21.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, from: a0906dd4-79da-3e25-9fe5-2dfe7b079ea2, simplify: 0.4, scale: 1.01, z: 7, h: 0.8, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: prism, from: a0906dd4-79da-3e25-9fe5-2dfe7b079ea2, simplify: 0.4, z: 21.5, h: 0.9, roof: slate, walls: wall}
+            - {kind: lathe, at: [-22.4, 10.7], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.45, 7.48], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.5, 4.26], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.56, 1.04], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.61, -2.18], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.66, -5.4], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.71, -8.62], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.76, -11.83], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.81, -15.05], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.86, -18.27], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-22.91, -21.49], size: [1.7, 0.9], rot: -90.9, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-21.77, -22.59], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-18.44, -22.59], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-15.11, -22.59], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-11.78, -22.59], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-8.45, -22.59], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-5.12, -22.58], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-1.79, -22.58], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [1.54, -22.58], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [4.87, -22.58], size: [1.7, 0.9], rot: 0.02, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.83, -8.64], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.84, -5.41], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.86, -2.19], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.88, 1.03], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.89, 4.26], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.91, 7.48], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.93, 10.71], size: [1.7, 0.9], rot: 89.71, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [5.92, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [2.89, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-0.14, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-3.18, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-6.21, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-9.24, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-12.27, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-15.3, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-18.33, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-21.36, 11.82], size: [1.7, 0.9], rot: 180, z: 22.4, h: 1.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: gable, at: [-13.98, -5.85], size: [10.25, 27.72], z: 22, h: 0.3, ridge: 2.6, walls: wall, roof: slate}
+            - {kind: gable, at: [-1.03, -5.91], size: [7.64, 27.73], z: 22, h: 0.3, ridge: 2.6, walls: wall, roof: slate}
+            - {kind: lathe, at: [-21.08, 10.62], size: [5.4, 5.4], h: 29.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-21.08, 10.62], size: [6, 6], z: 28.6, h: 1.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-21.08, 10.62], sides: 8, r: 2.9, z: 30, h: 4.6, prof: [[1, 0], [0.98, 0.25], [0.75, 0.55], [0.35, 0.82], [0.1, 1]], roof: slate, rot: 22.5}
+            - {kind: pyramid, at: [-21.08, 10.62], sides: 6, r: 0.55, z: 34.4, h: 2.8, roof: gold}
+            - {kind: lathe, at: [-21.53, -21.3], size: [5.4, 5.4], h: 29.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [-21.53, -21.3], size: [6, 6], z: 28.6, h: 1.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [-21.53, -21.3], sides: 8, r: 2.9, z: 30, h: 4.6, prof: [[1, 0], [0.98, 0.25], [0.75, 0.55], [0.35, 0.82], [0.1, 1]], roof: slate, rot: 22.5}
+            - {kind: pyramid, at: [-21.53, -21.3], sides: 6, r: 0.55, z: 34.4, h: 2.8, roof: gold}
+            - {kind: lathe, at: [6.12, -21.22], size: [5.4, 5.4], h: 29.5, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.12, -21.22], size: [6, 6], z: 28.6, h: 1.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.12, -21.22], sides: 8, r: 2.9, z: 30, h: 4.6, prof: [[1, 0], [0.98, 0.25], [0.75, 0.55], [0.35, 0.82], [0.1, 1]], roof: slate, rot: 22.5}
+            - {kind: pyramid, at: [6.12, -21.22], sides: 6, r: 0.55, z: 34.4, h: 2.8, roof: gold}
+            - {kind: lathe, at: [6.28, 11.41], sides: 12, r: 3.7, h: 31, prof: [[1, 0], [1, 1]], roof: wall}
+            - {kind: lathe, at: [6.28, 11.41], sides: 12, r: 4, z: 29.8, h: 1.4, prof: [[1, 0], [1, 1]], roof: stone}
+            - {kind: lathe, at: [6.28, 11.41], sides: 8, r: 3.5, z: 31.2, h: 4.6, prof: [[1, 0], [0.98, 0.25], [0.75, 0.55], [0.35, 0.82], [0.1, 1]], roof: slate, rot: 22.5}
+            - {kind: pyramid, at: [6.28, 11.41], sides: 6, r: 0.55, z: 35.6, h: 2.8, roof: gold}

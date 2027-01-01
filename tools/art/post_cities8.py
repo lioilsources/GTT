@@ -75,7 +75,9 @@ for kind in ("postcards", "photos"):
     out = os.path.join(assets, kind, CITY)
     os.makedirs(out, exist_ok=True)
     for k, s in PICK.get(kind, {}).items():
-        a = np.asarray(Image.open(f"{root}/png/{kind}/{CITY}/{k}_s{s}.png").convert("RGB")).copy()
+        im = Image.open(f"{root}/png/{kind}/{CITY}/{k}_s{s}.png").convert("RGB")
+        if im.size != (1088, 1360): im = im.resize((1088, 1360), Image.LANCZOS)  # smaller renders (M30 art 2)
+        a = np.asarray(im).copy()
         for b in FIX.get(f"{kind}/{k}", []): fill(a, *b)
         im = Image.fromarray(a); w, h = im.size; l, t = (w - 1080) // 2, (h - 1350) // 2
         c = CROP.get(f"{kind}/{k}") or (autocrop(a) if AUTOCROP else None)

@@ -30,9 +30,16 @@ SOURCES = {
     "berlin": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rome": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "tehran": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "cairo": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "mexicocity": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "miami": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "jakarta": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "buenosaires": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rio": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "seoul": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "bangkok": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "sydney": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "mumbai": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
 }
 
 

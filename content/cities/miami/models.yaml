@@ -1,0 +1,278 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M30).
+# Miami's open 3-D data (county building footprints) are extruded blocks without roof shapes, so the
+# landmarks are hand-built from parametric low-poly shapes (`source: manual`) like Rio, Moscow and
+# Istanbul. Footprints come from the OSM buildings and building parts that Overture carries (ODbL,
+# NOTICE); the setbacks, domes, canopies and heights follow public dimensions. No third-party 3-D
+# models, no signs, letters, hotel names or emblems (R10).
+#
+# Colours (design/tokens.json color.city.miami.model<Role>, by day): wall = white stucco,
+# stone = pale limestone and concrete, copper = flamingo pink stucco, gold = warm yellow stucco,
+# glass = turquoise glass and aqua stucco, slate = dark louvres and solar roofs, roof = clay tiles.
+source: manual
+models:
+  freedom_tower:
+    # Freedom Tower (1925), 84 m: the two-storey base, the hipped wing behind and the bay-side shaft
+    # with two balconied setbacks, corner pinnacles, the octagonal lantern and its cupola.
+    max_tris: 4000
+    manual:
+      origin: [-80.189710, 25.780290]
+      parts:
+        - id: freedom_tower
+          shapes:
+            - {kind: prism, from: 7c2797d4-1786-3646-a326-e31d2b5799d1, simplify: 0.5, h: 14.0, walls: gold, roof: stone}
+            - {kind: hip, at: [-10.5, -0.3], size: [33.0, 25.0], z: 14.0, h: 7.0, ridge: 4.5, walls: gold, roof: roof}
+            - {kind: prism, at: [20.0, 1.0], size: [14.0, 14.5], h: 47.0, walls: gold, roof: stone}
+            - {kind: prism, at: [20.0, 1.0], size: [15.6, 16.1], z: 45.5, h: 2.5, walls: stone, roof: stone}
+            - {kind: pyramid, at: [14.4, -4.8], size: [2.6, 2.6], z: 48.0, h: 5.5, roof: stone}
+            - {kind: pyramid, at: [14.4, 6.8], size: [2.6, 2.6], z: 48.0, h: 5.5, roof: stone}
+            - {kind: pyramid, at: [25.6, -4.8], size: [2.6, 2.6], z: 48.0, h: 5.5, roof: stone}
+            - {kind: pyramid, at: [25.6, 6.8], size: [2.6, 2.6], z: 48.0, h: 5.5, roof: stone}
+            - {kind: prism, at: [20.0, 1.0], size: [9.6, 9.6], z: 48.0, h: 11.0, walls: gold, roof: stone}
+            - {kind: prism, at: [20.0, 1.0], size: [11.0, 11.0], z: 58.0, h: 1.6, walls: stone, roof: stone}
+            - {kind: pyramid, at: [15.8, -3.2], size: [1.8, 1.8], z: 59.6, h: 4.0, roof: stone}
+            - {kind: pyramid, at: [15.8, 5.2], size: [1.8, 1.8], z: 59.6, h: 4.0, roof: stone}
+            - {kind: pyramid, at: [24.2, -3.2], size: [1.8, 1.8], z: 59.6, h: 4.0, roof: stone}
+            - {kind: pyramid, at: [24.2, 5.2], size: [1.8, 1.8], z: 59.6, h: 4.0, roof: stone}
+            - {kind: prism, at: [20.0, 1.0], sides: 8, r: 4.0, rot: 22.5, z: 59.6, h: 9.0, walls: gold, roof: stone}
+            - {kind: prism, at: [20.0, 1.0], sides: 8, r: 4.6, rot: 22.5, z: 68.0, h: 1.2, walls: stone, roof: stone}
+            - {kind: lathe, at: [20.0, 1.0], sides: 12, r: 3.8, z: 69.2, h: 5.0, profile: dome, roof: roof}
+            - {kind: prism, at: [20.0, 1.0], sides: 8, r: 1.4, z: 73.0, h: 4.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [20.0, 1.0], sides: 8, r: 1.6, z: 77.5, h: 6.5, profile: onion, roof: roof}
+  miami_tower:
+    # Miami Tower (1987), 191 m: three crescent setbacks of a glass quarter-cylinder curving to the
+    # south-east, with pale bands on the curved front and the drum on the roof.
+    max_tris: 4000
+    manual:
+      origin: [-80.191550, 25.772280]
+      parts:
+        - id: miami_tower
+          shapes:
+            - {kind: prism, from: 0ebfb6b8-fca0-3456-9776-96e01dab23fb, simplify: 0.3, h: 74.0, walls: glass, roof: stone}
+            - {kind: prism, from: 53abe6ca-e698-3da8-b0cd-a63ff9b3e02b, simplify: 0.3, h: 115.0, walls: glass, roof: stone}
+            - {kind: prism, from: 0c23c2c8-9972-3d23-9161-5609c2edf620, simplify: 0.3, h: 173.0, walls: glass, roof: stone}
+            - {kind: prism, from: d6fbea4b-7e0f-3b4a-8575-62958425cedc, simplify: 0.3, h: 180.0, walls: glass, roof: stone}
+            - {kind: prism, ring: [[-22.9, -29.7], [-10.8, -28.7], [4.3, -22.6], [10.5, -18.5], [17.5, -10.5], [22.6, -4.3], [25.7, 5.9], [28.7, 26.9], [27.2, 27.1], [24.2, 6.2], [21.3, -3.6], [16.4, -9.5], [9.5, -17.4], [3.7, -21.3], [-11.2, -27.2], [-23.1, -28.2]], z: 18.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-22.9, -29.7], [-10.8, -28.7], [4.3, -22.6], [10.5, -18.5], [17.5, -10.5], [22.6, -4.3], [25.7, 5.9], [28.7, 26.9], [27.2, 27.1], [24.2, 6.2], [21.3, -3.6], [16.4, -9.5], [9.5, -17.4], [3.7, -21.3], [-11.2, -27.2], [-23.1, -28.2]], z: 36.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-22.9, -29.7], [-10.8, -28.7], [4.3, -22.6], [10.5, -18.5], [17.5, -10.5], [22.6, -4.3], [25.7, 5.9], [28.7, 26.9], [27.2, 27.1], [24.2, 6.2], [21.3, -3.6], [16.4, -9.5], [9.5, -17.4], [3.7, -21.3], [-11.2, -27.2], [-23.1, -28.2]], z: 54.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-22.9, -29.7], [-10.8, -28.7], [4.3, -22.6], [10.5, -18.5], [17.5, -10.5], [22.6, -4.3], [25.7, 5.9], [28.7, 26.9], [27.2, 27.1], [24.2, 6.2], [21.3, -3.6], [16.4, -9.5], [9.5, -17.4], [3.7, -21.3], [-11.2, -27.2], [-23.1, -28.2]], z: 73.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -22.7], [-5.8, -19.7], [2.4, -16.6], [14.5, -7.5], [19.6, 1.7], [22.7, 9.9], [24.7, 25.9], [23.2, 26.1], [21.2, 10.2], [18.3, 2.3], [13.4, -6.5], [1.6, -15.3], [-6.2, -18.2], [-24.1, -21.2]], z: 93.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -22.7], [-5.8, -19.7], [2.4, -16.6], [14.5, -7.5], [19.6, 1.7], [22.7, 9.9], [24.7, 25.9], [23.2, 26.1], [21.2, 10.2], [18.3, 2.3], [13.4, -6.5], [1.6, -15.3], [-6.2, -18.2], [-24.1, -21.2]], z: 114.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -18.7], [-6.8, -15.7], [2.4, -10.6], [9.5, -4.5], [16.6, 4.7], [19.7, 14.9], [20.7, 25.9], [19.2, 26.1], [18.2, 15.1], [15.3, 5.4], [8.4, -3.5], [1.5, -9.3], [-7.2, -14.2], [-24.1, -17.2]], z: 133.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -18.7], [-6.8, -15.7], [2.4, -10.6], [9.5, -4.5], [16.6, 4.7], [19.7, 14.9], [20.7, 25.9], [19.2, 26.1], [18.2, 15.1], [15.3, 5.4], [8.4, -3.5], [1.5, -9.3], [-7.2, -14.2], [-24.1, -17.2]], z: 152.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -18.7], [-6.8, -15.7], [2.4, -10.6], [9.5, -4.5], [16.6, 4.7], [19.7, 14.9], [20.7, 25.9], [19.2, 26.1], [18.2, 15.1], [15.3, 5.4], [8.4, -3.5], [1.5, -9.3], [-7.2, -14.2], [-24.1, -17.2]], z: 172.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-23.9, -13.7], [-16.9, -12.7], [-3.7, -9.6], [6.5, -1.5], [13.7, 8.8], [15.7, 25.9], [14.2, 26.1], [12.2, 9.3], [5.4, -0.5], [-4.3, -8.3], [-17.2, -11.2], [-24.1, -12.2]], z: 179.0, h: 1.8, walls: stone, roof: stone}
+            - {kind: prism, from: 879b9b86-0d48-3755-9951-dda734a1e748, simplify: 0.3, z: 180.0, h: 7.0, walls: stone, roof: stone}
+  arsht_center:
+    # Arsht Center (2006): the ballet opera house and the concert hall facing each other across the
+    # boulevard, stepped granite masses with glass lobbies, and the art deco tower on the corner.
+    max_tris: 4000
+    manual:
+      origin: [-80.189700, 25.787300]
+      parts:
+        - id: opera_house
+          shapes:
+            - {kind: prism, from: 67a8fa2e-1998-4e89-a0b0-d9d0c2748ae4, simplify: 0.8, h: 15.0, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-66.0, -4.0], [16.0, -8.0], [-4.0, 24.0], [10.0, 50.0], [22.0, 76.0], [-64.0, 68.0]], z: 15.0, h: 11.0, walls: stone, roof: stone}
+            - {kind: prism, ring: [[-62.0, 2.0], [0.0, -1.0], [-12.0, 24.0], [0.0, 50.0], [6.0, 68.0], [-60.0, 62.0]], z: 26.0, h: 8.0, walls: stone, roof: stone}
+            - {kind: prism, at: [-42.0, 32.0], size: [34.0, 46.0], rot: 3, z: 34.0, h: 14.0, walls: stone, roof: slate}
+            - {kind: prism, ring: [[6.0, 18.0], [4.0, 24.0], [9.0, 34.0], [17.0, 45.0], [29.0, 56.0], [24.0, 62.0], [8.0, 48.0], [-3.0, 30.0], [-3.0, 18.0]], h: 21.0, walls: glass, roof: glass}
+            - {kind: prism, at: [31.0, 7.5], size: [14.0, 14.0], h: 21.0, walls: wall, roof: wall}
+            - {kind: prism, at: [31.0, 7.5], size: [10.5, 10.5], z: 21.0, h: 8.0, walls: wall, roof: wall}
+            - {kind: prism, at: [31.0, 7.5], size: [7.0, 7.0], z: 29.0, h: 5.0, walls: wall, roof: wall}
+        - id: concert_hall
+          shapes:
+            - {kind: prism, from: d0edd256-7bf3-4675-8488-337d8d26f56a, simplify: 0.8, h: 15.0, walls: stone, roof: stone}
+            - {kind: prism, ring: [[84.0, 2.0], [92.0, -8.0], [144.0, 8.0], [142.0, 68.0], [130.0, 82.0], [86.0, 80.0], [94.0, 48.0], [84.0, 28.0]], z: 15.0, h: 10.0, walls: stone, roof: stone}
+            - {kind: prism, ring: [[92.0, 8.0], [136.0, 14.0], [134.0, 62.0], [124.0, 74.0], [94.0, 72.0], [102.0, 48.0], [92.0, 28.0]], z: 25.0, h: 9.0, walls: stone, roof: stone}
+            - {kind: prism, at: [118.0, 40.0], size: [28.0, 44.0], rot: -4, z: 34.0, h: 12.0, walls: stone, roof: slate}
+            - {kind: prism, ring: [[70.0, 26.0], [80.0, 46.0], [72.0, 69.0], [82.0, 69.0], [92.0, 47.0], [82.0, 24.0]], h: 21.0, walls: glass, roof: glass}
+  perez_art_museum:
+    # Pérez Art Museum (2013): concrete and glass galleries on a raised deck under the wide slatted
+    # canopy on slender columns, with the hanging gardens on the bay side.
+    max_tris: 4000
+    manual:
+      origin: [-80.186200, 25.786000]
+      parts:
+        - id: perez_art_museum
+          shapes:
+            - {kind: prism, from: 2110c718-aa75-3268-9b18-45f9cef2efe1, simplify: 1.0, h: 3.0, walls: stone, roof: stone}
+            - {kind: prism, from: 02618f4d-4de8-3083-aa0b-9388b7444281, simplify: 0.5, z: 3.0, h: 5.0, walls: glass, roof: stone}
+            - {kind: prism, from: 02618f4d-4de8-3083-aa0b-9388b7444281, simplify: 0.5, scale: 1.12, z: 8.0, h: 5.0, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-41.1, -50.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-68.7, 9.8], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-28.9, -44.3], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-56.5, 15.5], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-16.6, -38.7], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-44.2, 21.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-4.4, -33.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-32.0, 26.8], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [7.8, -27.4], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-19.8, 32.4], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [20.0, -21.8], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-7.6, 38.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [32.2, -16.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [4.6, 43.7], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [44.5, -10.5], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [16.9, 49.3], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [56.7, -4.8], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [29.1, 55.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-48.0, -35.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [49.8, 10.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-54.9, -20.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [42.9, 25.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [-61.8, -5.1], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, at: [36.0, 40.0], size: [0.9, 0.9], rot: 25, z: 3.0, h: 13.0, walls: stone}
+            - {kind: prism, ring: [[-43.0, -54.0], [-38.0, -51.7], [-68.0, 13.3], [-73.0, 11.0]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[-34.0, -49.8], [-29.0, -47.6], [-59.0, 17.4], [-64.0, 15.2]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[-25.0, -45.7], [-20.0, -43.4], [-50.0, 21.6], [-55.0, 19.3]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[-16.0, -41.5], [-11.0, -39.2], [-41.0, 25.8], [-46.0, 23.5]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[-7.0, -37.4], [-2.0, -35.1], [-32.0, 29.9], [-37.0, 27.6]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[2.0, -33.2], [7.0, -30.9], [-23.0, 34.1], [-28.0, 31.8]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[11.0, -29.1], [16.0, -26.8], [-14.0, 38.2], [-19.0, 35.9]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[20.0, -24.9], [25.0, -22.6], [-5.0, 42.4], [-10.0, 40.1]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[29.0, -20.8], [34.0, -18.5], [4.0, 46.5], [-1.0, 44.2]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[38.0, -16.6], [43.0, -14.3], [13.0, 50.7], [8.0, 48.4]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[47.0, -12.4], [52.0, -10.2], [22.0, 54.8], [17.0, 52.6]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[56.0, -8.3], [61.0, -6.0], [31.0, 59.0], [26.0, 56.7]], z: 16.0, h: 1.5, walls: stone, roof: slate, bottom: true}
+            - {kind: prism, ring: [[-43, -54], [61, -6], [60.0, -3.7], [-44.0, -51.7]], z: 15.6, h: 2.0, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, ring: [[-57.4, -22.8], [46.6, 25.2], [45.5, 27.5], [-58.5, -20.5]], z: 15.6, h: 2.0, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, ring: [[-72.0, 8.7], [32.0, 56.7], [31.0, 59.0], [-73.0, 11.0]], z: 15.6, h: 2.0, walls: stone, roof: stone, bottom: true}
+            - {kind: prism, at: [-25.2, -37.9], sides: 6, r: 1.1, z: 6.0, h: 10.0, walls: slate, roof: slate, bottom: true}
+            - {kind: prism, at: [-4.4, -28.3], sides: 6, r: 1.1, z: 6.0, h: 10.0, walls: slate, roof: slate, bottom: true}
+            - {kind: prism, at: [16.4, -18.7], sides: 6, r: 1.1, z: 6.0, h: 10.0, walls: slate, roof: slate, bottom: true}
+            - {kind: prism, at: [37.2, -9.1], sides: 6, r: 1.1, z: 6.0, h: 10.0, walls: slate, roof: slate, bottom: true}
+  frost_science:
+    # Frost Museum of Science (2017): the white planetarium sphere between two long wings with solar
+    # roofs and the cone-shaped ocean tank. The landmark point is the plaza in front.
+    max_tris: 4000
+    manual:
+      origin: [-80.188500, 25.784800]
+      parts:
+        - id: frost_science
+          shapes:
+            - {kind: prism, from: d9b465d3-9b63-3d30-af88-45f9c71ae814, simplify: 1.0, h: 5.0, walls: stone, roof: stone}
+            - {kind: prism, from: d222c8e0-4338-3958-b60c-df4be3d32a41, simplify: 1.0, h: 18.0, walls: wall, roof: slate}
+            - {kind: prism, from: e288ea76-ef74-37a5-92bf-382c3e14e3c2, simplify: 1.0, h: 14.0, walls: glass, roof: stone}
+            - {kind: prism, at: [18.0, 64.6], sides: 12, r: 8.0, h: 5.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [18.0, 64.6], sides: 20, r: 13.5, z: 5.5, h: 24.3, prof: [[0.6, 0.0], [0.87, 0.17], [0.99, 0.37], [0.97, 0.58], [0.81, 0.77], [0.53, 0.92], [0.24, 0.98], [0.0, 1.0]], roof: wall}
+            - {kind: lathe, at: [72.0, 52.0], sides: 16, r: 13.0, z: 5.0, h: 17.0, prof: [[0.5, 0], [1, 0.85], [1, 1]], roof: glass}
+  gesu_church:
+    # Gesu Church (1925), 43 m: the pink nave under a tiled gable, the columned porch on the avenue
+    # and the stepped bell tower over it with its small dome.
+    max_tris: 4000
+    manual:
+      origin: [-80.191610, 25.775940]
+      parts:
+        - id: gesu_church
+          shapes:
+            - {kind: prism, from: e717f694-c5b5-33e8-ad5c-b418e62a1198, simplify: 0.5, h: 12.0, walls: copper, roof: stone}
+            - {kind: gable, at: [-1.0, 0.0], size: [46.0, 20.0], z: 12.0, h: 4.5, ridge: 6.0, walls: copper, roof: roof}
+            - {kind: prism, at: [-25.5, -0.5], size: [7.0, 23.0], h: 17.0, walls: copper, roof: stone}
+            - {kind: prism, at: [-29.6, -9.0], sides: 8, r: 0.9, h: 10.0, walls: wall, roof: wall}
+            - {kind: prism, at: [-29.6, -3.5], sides: 8, r: 0.9, h: 10.0, walls: wall, roof: wall}
+            - {kind: prism, at: [-29.6, 2.5], sides: 8, r: 0.9, h: 10.0, walls: wall, roof: wall}
+            - {kind: prism, at: [-29.6, 8.0], sides: 8, r: 0.9, h: 10.0, walls: wall, roof: wall}
+            - {kind: prism, at: [-29.6, -0.5], size: [2.6, 21.0], z: 10.0, h: 1.8, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-24.5, -0.5], size: [10.0, 10.0], h: 25.0, walls: copper, roof: stone}
+            - {kind: prism, at: [-24.5, -0.5], size: [11.0, 11.0], z: 24.0, h: 1.4, walls: wall, roof: wall}
+            - {kind: prism, at: [-24.5, -0.5], size: [7.6, 7.6], z: 25.4, h: 7.0, walls: copper, roof: wall}
+            - {kind: prism, at: [-24.5, -0.5], size: [8.6, 8.6], z: 31.6, h: 1.2, walls: wall, roof: wall}
+            - {kind: prism, at: [-24.5, -0.5], sides: 8, r: 3.0, rot: 22.5, z: 32.8, h: 4.0, walls: copper, roof: wall}
+            - {kind: lathe, at: [-24.5, -0.5], sides: 12, r: 3.3, z: 36.8, h: 4.0, profile: dome, roof: wall}
+            - {kind: pyramid, at: [-24.5, -0.5], sides: 6, r: 0.7, z: 40.2, h: 3.5, roof: wall}
+            - {kind: prism, at: [-25.5, -9.5], size: [4.5, 4.5], z: 17.0, h: 3.5, walls: copper, roof: wall}
+            - {kind: lathe, at: [-25.5, -9.5], sides: 8, r: 2.0, z: 20.5, h: 2.4, profile: dome, roof: wall}
+            - {kind: prism, at: [-25.5, 8.5], size: [4.5, 4.5], z: 17.0, h: 3.5, walls: copper, roof: wall}
+            - {kind: lathe, at: [-25.5, 8.5], sides: 8, r: 2.0, z: 20.5, h: 2.4, profile: dome, roof: wall}
+  tower_theater_miami:
+    # Tower Theater (1926, art deco front 1931): the low hall with its canopy and the slim ringed
+    # spire over the entrance on the south side.
+    max_tris: 2000
+    manual:
+      origin: [-80.219670, 25.765420]
+      parts:
+        - id: tower_theater_miami
+          shapes:
+            - {kind: prism, from: 399ff089-a7ee-4b33-9b1f-62c00189ad78, simplify: 0.5, h: 9.0, walls: wall, roof: stone}
+            - {kind: prism, at: [-0.5, -1.0], size: [13.0, 32.0], z: 9.0, h: 2.5, walls: wall, roof: stone}
+            - {kind: prism, at: [0.0, -18.4], size: [18.6, 3.6], h: 11.0, walls: wall, roof: wall}
+            - {kind: prism, at: [0.0, -20.4], size: [18.8, 0.8], z: 6.4, h: 0.7, walls: copper, roof: copper}
+            - {kind: prism, at: [0.0, -20.4], size: [18.8, 0.8], z: 8.4, h: 0.7, walls: copper, roof: copper}
+            - {kind: prism, at: [0.0, -21.4], size: [15.0, 3.6], z: 3.6, h: 1.3, walls: glass, roof: copper, bottom: true}
+            - {kind: prism, at: [0.0, -18.6], size: [6.0, 4.2], z: 9.0, h: 4.6, walls: wall, roof: copper}
+            - {kind: prism, at: [0.0, -18.6], size: [4.0, 3.4], z: 13.6, h: 2.6, walls: wall, roof: copper}
+            - {kind: prism, at: [0.0, -18.6], sides: 8, r: 1.3, z: 16.2, h: 8.0, walls: glass, roof: copper}
+            - {kind: prism, at: [0.0, -18.6], sides: 8, r: 1.8, z: 18.0, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [0.0, -18.6], sides: 8, r: 1.8, z: 20.0, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [0.0, -18.6], sides: 8, r: 1.8, z: 22.0, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: pyramid, at: [0.0, -18.6], sides: 8, r: 1.3, z: 24.2, h: 5.0, roof: wall}
+  ocean_drive_deco:
+    # Art deco row on Ocean Drive, unnamed (R10): six low pastel hotels on their footprints with
+    # eyebrow bands over the windows, stepped parapets, vertical fins and one rooftop lantern tower.
+    max_tris: 4000
+    manual:
+      origin: [-80.131000, 25.779000]
+      rot: -12.2
+      parts:
+        - id: deco_1
+          shapes:
+            - {kind: prism, from: 0bac73f7-1886-4ccf-a77c-0b2acfdf860c, simplify: 0.4, h: 15.0, walls: copper, roof: stone}
+            - {kind: prism, at: [-4.2, -56.85], size: [1.4, 12.5], z: 3.75, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-4.2, -56.85], size: [1.4, 12.5], z: 7.5, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-4.2, -56.85], size: [1.4, 12.5], z: 11.25, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-6.0, -56.85], size: [3.2, 8.25], z: 15.0, h: 1.6, walls: copper, roof: wall}
+            - {kind: prism, at: [-6.0, -56.85], size: [3.2, 4.52], z: 16.6, h: 1.5, walls: copper, roof: wall}
+            - {kind: prism, at: [-4.3, -56.85], size: [2.4, 2.0], h: 22.0, walls: wall, roof: wall}
+            - {kind: prism, at: [-4.5, -58.85], size: [1.8, 1.2], h: 19.8, walls: wall, roof: wall}
+            - {kind: prism, at: [-4.5, -54.85], size: [1.8, 1.2], h: 19.8, walls: wall, roof: wall}
+        - id: deco_2
+          shapes:
+            - {kind: prism, from: 4cdbca9d-82ae-4304-9338-916c1f136184, simplify: 0.4, h: 11.3, walls: wall, roof: stone}
+            - {kind: prism, at: [-8.1, -34.5], size: [1.4, 25.38], z: 3.77, h: 0.5, walls: glass, roof: glass, bottom: true}
+            - {kind: prism, at: [-8.1, -34.5], size: [1.4, 25.38], z: 7.53, h: 0.5, walls: glass, roof: glass, bottom: true}
+            - {kind: prism, at: [-9.9, -34.5], size: [3.2, 16.74], z: 11.3, h: 1.6, walls: wall, roof: glass}
+            - {kind: prism, at: [-9.9, -34.5], size: [3.2, 9.18], z: 12.9, h: 1.5, walls: wall, roof: glass}
+            - {kind: prism, at: [-8.2, -34.5], size: [2.4, 2.0], h: 15.8, walls: glass, roof: glass}
+            - {kind: prism, at: [-7.5, -34.5], size: [3.0, 25.38], h: 0.8, walls: glass, roof: stone}
+        - id: deco_3
+          shapes:
+            - {kind: prism, from: 990e444c-56ea-4863-99f8-9075e1477bac, simplify: 0.4, h: 13.2, walls: gold, roof: stone}
+            - {kind: prism, at: [-9.4, -11.35], size: [1.4, 11.37], z: 3.3, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-9.4, -11.35], size: [1.4, 11.37], z: 6.6, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-9.4, -11.35], size: [1.4, 11.37], z: 9.9, h: 0.5, walls: wall, roof: wall, bottom: true}
+            - {kind: prism, at: [-11.2, -11.35], size: [3.2, 7.5], z: 13.2, h: 1.6, walls: gold, roof: wall}
+            - {kind: prism, at: [-11.2, -11.35], size: [3.2, 4.11], z: 14.8, h: 1.5, walls: gold, roof: wall}
+            - {kind: prism, at: [-9.5, -11.35], size: [2.4, 2.0], h: 18.2, walls: wall, roof: wall}
+        - id: deco_4
+          shapes:
+            - {kind: prism, from: 1b136b74-937e-4421-84f8-63d1a85171c1, simplify: 0.4, h: 13.0, walls: wall, roof: stone}
+            - {kind: prism, at: [-6.4, 5.2], size: [1.4, 12.6], z: 3.25, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-6.4, 5.2], size: [1.4, 12.6], z: 6.5, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-6.4, 5.2], size: [1.4, 12.6], z: 9.75, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-8.2, 5.2], size: [3.2, 8.31], z: 13.0, h: 1.6, walls: wall, roof: copper}
+            - {kind: prism, at: [-8.2, 5.2], size: [3.2, 4.56], z: 14.6, h: 1.5, walls: wall, roof: copper}
+            - {kind: prism, at: [-6.5, 5.2], size: [2.4, 2.0], h: 15.0, walls: copper, roof: copper}
+            - {kind: prism, at: [-10.0, 8.5], sides: 12, r: 2.6, z: 13.0, h: 5.0, walls: wall, roof: copper}
+            - {kind: prism, at: [-10.0, 8.5], sides: 12, r: 3.1, z: 18.0, h: 0.6, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-10.0, 8.5], sides: 8, r: 1.7, z: 18.6, h: 2.2, walls: glass, roof: glass}
+            - {kind: lathe, at: [-10.0, 8.5], sides: 8, r: 2.1, z: 20.8, h: 1.8, profile: dome, roof: copper}
+        - id: deco_5
+          shapes:
+            - {kind: prism, from: 7be68feb-1b23-46e0-8e5f-544680777282, simplify: 0.4, h: 10.4, walls: glass, roof: stone}
+            - {kind: prism, at: [-6.6, 41.95], size: [1.4, 26.04], z: 3.47, h: 0.5, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, at: [-6.6, 41.95], size: [1.4, 26.04], z: 6.93, h: 0.5, walls: gold, roof: gold, bottom: true}
+            - {kind: prism, at: [-8.4, 41.95], size: [3.2, 17.17], z: 10.4, h: 1.6, walls: glass, roof: gold}
+            - {kind: prism, at: [-8.4, 41.95], size: [3.2, 9.42], z: 12.0, h: 1.5, walls: glass, roof: gold}
+            - {kind: prism, at: [-6.7, 41.95], size: [2.4, 2.0], h: 14.9, walls: gold, roof: gold}
+            - {kind: prism, at: [-6.0, 41.95], size: [3.0, 26.04], h: 0.8, walls: gold, roof: stone}
+        - id: deco_6
+          shapes:
+            - {kind: prism, from: 0095d622-10d3-4848-a9d3-280e03c240cd, simplify: 0.4, h: 13.5, walls: gold, roof: stone}
+            - {kind: prism, at: [-8.7, 65.55], size: [1.4, 11.37], z: 3.38, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-8.7, 65.55], size: [1.4, 11.37], z: 6.75, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-8.7, 65.55], size: [1.4, 11.37], z: 10.12, h: 0.5, walls: copper, roof: copper, bottom: true}
+            - {kind: prism, at: [-10.5, 65.55], size: [3.2, 7.5], z: 13.5, h: 1.6, walls: gold, roof: copper}
+            - {kind: prism, at: [-10.5, 65.55], size: [3.2, 4.11], z: 15.1, h: 1.5, walls: gold, roof: copper}
+            - {kind: prism, at: [-8.8, 65.55], size: [2.4, 2.0], h: 19.5, walls: copper, roof: copper}
+            - {kind: prism, at: [-9.0, 63.55], size: [1.8, 1.2], h: 17.3, walls: copper, roof: copper}
+            - {kind: prism, at: [-9.0, 67.55], size: [1.8, 1.2], h: 17.3, walls: copper, roof: copper}

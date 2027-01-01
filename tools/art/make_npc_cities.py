@@ -273,6 +273,145 @@ NPC = {
  },
 }
 SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401, "rio": 1501, "hongkong": 1701, "havana": 2161, "paris": 2261, "london": 2361, "berlin": 2461, "rome": 2561, "tehran": 2661, "jakarta": 2761, "buenosaires": 2861}
+# --- M30 art batch 1: Seoul, Bangkok, Sydney, Mumbai (seeds 4161-4466; 8 steps with the Lightning LoRA, see FAST) ---
+NPC.update({
+ "seoul": {
+  "maya": "Maya, a 24-year-old adult Korean woman from Seoul, lifestyle influencer, long straight dark brown hair with airy "
+          "see-through bangs, oversized cream knitted cardigan over a pale blue shirt, small silver earrings",
+  "theo": "Theo, a 27-year-old adult Korean man, specialty coffee barista, soft black two-block haircut, clean-shaven, thin "
+          "silver glasses, plain grey crew-neck sweatshirt under a dark olive canvas apron",
+  "ray":  "Ray, a 58-year-old Korean man, veteran Seoul taxi driver, short neatly combed grey hair, kind face with laugh "
+          "lines, light grey zip-up windbreaker over a pale yellow collared shirt",
+  "iris": "Iris, a 29-year-old adult Korean woman, bookworm, shoulder-length wavy black hair, round tortoiseshell glasses, "
+          "moss green knitted vest over a white blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Korean man, street musician, medium-length tousled dark hair, light stubble, rust "
+           "brown corduroy jacket over a black t-shirt, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Korean woman, busy corporate manager, sleek black chin-length bob, sand-coloured "
+          "tailored blazer over a black top, small pearl earrings, holding a smartphone",
+ },
+ "bangkok": {
+  "maya": "Maya, a 24-year-old adult Thai woman from Bangkok, lifestyle influencer, long wavy dark brown hair with a side part, "
+          "light tan skin, loose mango yellow linen shirt over a plain white t-shirt, small gold hoop earrings",
+  "theo": "Theo, a 27-year-old adult Thai man, specialty coffee barista, short black textured hair, thin moustache, tan skin, "
+          "plain white t-shirt under a denim apron",
+  "ray":  "Ray, a 58-year-old Thai man, veteran Bangkok taxi driver, short grey hair, clean-shaven warm tan face with laugh "
+          "lines, plain sky blue short-sleeved collared shirt, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult Thai woman, bookworm, long straight black hair in a low ponytail, tan skin, large round "
+          "thin-framed glasses, sage green cotton blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Thai man, street musician, black hair in a small bun, light goatee, tan skin, loose "
+           "indigo cotton shirt with rolled sleeves, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Thai woman, busy corporate manager, shoulder-length straight dark brown hair, light tan "
+          "skin, tailored emerald green blazer over a cream blouse, small gold stud earrings, holding a smartphone",
+ },
+ "sydney": {
+  "maya": "Maya, a 24-year-old adult Australian woman from Sydney, lifestyle influencer, long sun-bleached blonde wavy hair, "
+          "light freckles, oversized white linen shirt over a pale blue t-shirt, sunglasses pushed up on her head",
+  "theo": "Theo, a 27-year-old adult Australian man of Greek descent, specialty coffee barista, curly dark brown hair, short "
+          "trimmed beard, olive skin, plain charcoal t-shirt under a tan canvas apron",
+  "ray":  "Ray, a 58-year-old Australian man, veteran Sydney taxi driver, short white hair, short white beard, sun-weathered "
+          "friendly face, navy blue polo shirt without any print, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult Australian woman of Vietnamese descent, bookworm, straight black hair with a fringe in a "
+          "loose bun, round gold-framed glasses, mustard knitted jumper, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Australian man of Samoan descent, street musician, curly black hair tied back, short "
+           "beard, brown skin, open green flannel shirt over a white t-shirt, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Australian woman, busy corporate manager, auburn shoulder-length hair, fair skin, "
+          "tailored navy blazer over a white blouse, small silver earrings, holding a smartphone",
+ },
+ "mumbai": {
+  "maya": "Maya, a 24-year-old adult Indian woman from Mumbai, lifestyle influencer, long wavy black hair, warm brown skin, "
+          "short denim jacket over a plain coral kurta-style top, small silver jhumka earrings",
+  "theo": "Theo, a 27-year-old adult Indian man, specialty coffee barista, wavy black hair, neat short beard, brown skin, "
+          "plain off-white t-shirt under a dark teal canvas apron",
+  "ray":  "Ray, a 58-year-old Indian man, veteran Mumbai taxi driver, short grey hair, thick grey moustache, warm brown face "
+          "with laugh lines, plain khaki short-sleeved collared shirt, reading glasses in the chest pocket",
+  "iris": "Iris, a 29-year-old adult Indian woman, bookworm, long black hair in a loose side braid, brown skin, round "
+          "black-framed glasses, indigo block-print cotton kurta, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Indian man, street musician, shoulder-length curly black hair, light stubble, brown "
+           "skin, loose olive cotton shirt over a white t-shirt, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Indian woman, busy corporate manager, sleek straight black hair in a low bun, brown "
+          "skin, tailored maroon blazer over an ivory silk blouse, small gold stud earrings, holding a smartphone",
+ },
+})
+SEED0.update({"seoul": 4161, "bangkok": 4261, "sydney": 4361, "mumbai": 4461})
+NEG_CITY.update({
+ "seoul": ", hanbok, conical hat, school uniform, military uniform, idol stage costume, badge, pin, flag, taxi sign, roof sign, "
+          "car, frame, border, card",
+ "bangkok": ", conical hat, farmer hat, monk robe, dancer costume, military uniform, royal emblem, amulet, yellow royal shirt, "
+            "football jersey, badge, pin, flag, taxi sign, roof sign, car, frame, border, card",
+ "sydney": ", cork hat, akubra hat, slouch hat, rugby jersey, cricket cap, aboriginal body paint, dot painting, tribal tattoo, "
+           "surfer bare chest, badge, pin, flag, taxi sign, roof sign, car, frame, border, card",
+ "mumbai": ", turban, bindi, tilak, sadhu, sari dancer costume, bollywood costume, cricket jersey, saffron scarf, party scarf, "
+           "badge, pin, flag, taxi sign, roof sign, car, frame, border, card, crop top, bare midriff"})
+FAST = {"seoul", "bangkok", "sydney", "mumbai"}  # 8 steps, cfg 2.5 with Qwen-Image-Lightning (run_board.py keys)
+# --- end of M30 art batch 1 ---
+
+# --- M30 art 2: cairo, mexicocity, miami (L40S, batch art7) ---
+# Rendered with steps 8, cfg 2.5 and lora Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors added to each job.
+NPC["cairo"] = {
+ "maya": "Maya, a 24-year-old adult Egyptian woman from Cairo, lifestyle influencer, long curly dark brown hair worn "
+         "loose, warm light brown skin, dark eyes, oversized sand-coloured linen shirt over a plain white t-shirt, "
+         "small gold hoop earrings, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Egyptian man, specialty coffee barista, short black curly hair, neatly trimmed short "
+         "beard, light brown skin, thin round metal glasses, plain teal green t-shirt under a brown canvas apron",
+ "ray": "Ray, a 58-year-old Egyptian man, veteran Cairo taxi driver, short grey hair, neat grey moustache, warm weathered "
+        "brown face with laugh lines, short-sleeved checked shirt in beige and blue, a plain wristwatch",
+ "iris": "Iris, a 29-year-old adult Egyptian woman, bookworm, wearing a soft olive green hijab neatly wrapped, warm light "
+         "brown skin, large round tortoiseshell glasses, loose cream long-sleeved blouse, the strap of a plain canvas "
+         "tote bag on her shoulder",
+ "jules": "Jules, a 31-year-old adult Egyptian man, street musician, medium-length wavy black hair, light stubble, brown "
+          "skin, open dark ochre overshirt over a plain white t-shirt, the strap of an oud lute across the chest",
+ "dana": "Dana, a 38-year-old adult Egyptian woman, busy corporate manager, sleek shoulder-length straight black hair, "
+         "olive skin, tailored deep blue-green blazer over an ivory blouse, small gold stud earrings, holding a "
+         "smartphone",
+}
+NPC["mexicocity"] = {
+ "maya": "Maya, a 24-year-old adult Mexican woman from Mexico City, lifestyle influencer, long straight dark brown hair "
+         "with a middle part, warm brown skin, oversized vivid pink linen shirt over a plain white t-shirt, small silver "
+         "hoop earrings, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Mexican man, specialty coffee barista, thick wavy black hair pushed back, short neat "
+         "beard, light brown skin, thin black round glasses, plain mustard t-shirt under a dark grey canvas apron",
+ "ray": "Ray, a 58-year-old Mexican man, veteran Mexico City taxi driver, short grey hair combed back, grey moustache, "
+        "warm weathered brown face with laugh lines, light blue collared shirt under a maroon knitted vest, a plain "
+        "wristwatch",
+ "iris": "Iris, a 29-year-old adult Mexican woman, bookworm, shoulder-length wavy black hair with a fringe, medium brown "
+         "skin, large clear-framed glasses, soft marigold cardigan over a white blouse, the strap of a plain canvas tote "
+         "bag on her shoulder",
+ "jules": "Jules, a 31-year-old adult Mexican man, street musician, chin-length dark hair tucked behind the ears, light "
+          "stubble, light brown skin, faded denim jacket over a plain dark green t-shirt, the strap of an acoustic guitar "
+          "across the chest",
+ "dana": "Dana, a 38-year-old adult Mexican woman, busy corporate manager, dark brown hair in a sleek low bun, olive skin, "
+         "tailored burgundy blazer over a cream blouse, small pearl stud earrings, holding a smartphone",
+}
+NPC["miami"] = {
+ "maya": "Maya, a 24-year-old adult Cuban American woman from Miami, lifestyle influencer, long honey brown wavy hair, "
+         "tanned skin, oversized pastel aquamarine linen shirt buttoned over a plain white t-shirt, small gold hoop "
+         "earrings, sunglasses pushed up on her head, holding a smartphone",
+ "theo": "Theo, a 27-year-old adult Haitian American man from Miami, specialty coffee barista, short black twisted curls, "
+         "neat short beard, dark brown skin, plain coral t-shirt under a sand-coloured canvas apron",
+ "ray": "Ray, a 58-year-old adult American man from Miami, veteran taxi driver, short white hair, clean-shaven, tanned "
+        "weathered kind face with crow's feet, short-sleeved pale yellow button-up shirt with a simple palm leaf pattern, "
+        "a plain wristwatch",
+ "iris": "Iris, a 29-year-old adult Black American woman from Miami, bookworm, natural curly black hair in a high puff, "
+         "brown skin, round gold-framed glasses, loose mint green blouse, the strap of a plain canvas tote bag on her "
+         "shoulder",
+ "jules": "Jules, a 31-year-old adult Colombian American man from Miami, street musician, medium-length dark curly hair, "
+          "light stubble, tan skin, loose white linen shirt over a plain light grey t-shirt, the strap of an acoustic "
+          "guitar across the chest",
+ "dana": "Dana, a 38-year-old adult American woman of Latin descent from Miami, busy corporate manager, sleek straight "
+         "blonde-brown shoulder-length hair, tailored white blazer over a flamingo pink blouse, small gold stud earrings, "
+         "holding a smartphone",
+}
+SEED0.update({"cairo": 3061, "mexicocity": 3161, "miami": 3261})
+NEG_CITY.update({
+ "cairo": ", niqab, burqa, face veil, turban, fez, pharaoh costume, headdress, galabeya, prayer beads, military uniform, flag, "
+          "badge, football jersey, club crest, taxi sign, roof sign, car",
+ "mexicocity": ", sombrero, poncho, serape, mariachi suit, wrestling mask, skull makeup, flower crown, football jersey, club "
+               "crest, flag, badge, taxi sign, roof sign, car",
+ "miami": ", bikini, swimwear, bare midriff, crop top, cigar, baseball jersey, basketball jersey, cap with logo, flag, badge, "
+          "taxi sign, roof sign, car",
+})
+# --- end of cairo, mexicocity, miami ---
+
 IDS = ["maya", "theo", "ray", "iris", "jules", "dana"]
 out = []
 
@@ -293,6 +432,17 @@ def person(city, nid):
 
 
 mode = sys.argv[1]
+if mode == "fix-m30":  # Ray's bust in Sydney had a taxi roof sign with letters: no profession in the prompt, a new seed
+    d = NPC["sydney"]["ray"].replace("veteran Sydney taxi driver, ", "") + ", both hands in his pockets"
+    for s in (4376, 4386):
+        job(f"npc/sydney_fix/ray_bust_s{s}", 768, 1280, s,
+            f"waist-up character card of {d}, {EXPR['happy']}, confident pose, centered, nothing else in the picture, "
+            f"plain flat light grey background edge to edge. {STYLE}. {NOTXT}.",
+            NEG + NEG_CITY["sydney"] + ", taxi, yellow sign, steering wheel")
+    for j in out:
+        j.update(steps=8, cfg=2.5, lora="Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors")
+        print(json.dumps(j))
+    sys.exit()
 if mode == "fix-rio":  # rio-npc oprava (stejné seedy): bust Mayi s odhaleným břichem, cedule taxi s nápisem u Raye
     d = NPC["rio"]["maya"].replace("coral tank top", "long coral tank top tucked into high-waisted light trousers")
     job("npc/rio/maya_bust", 768, 1280, SEED0["rio"],
@@ -340,4 +490,6 @@ for city in sys.argv[2:] or NPC:
     for nid in (["maya"] if mode == "style" else IDS):
         person(city, nid)
 for j in out:
+    if j["name"].split("/")[1] in FAST:
+        j.update(steps=8, cfg=2.5, lora="Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors")
     print(json.dumps(j))

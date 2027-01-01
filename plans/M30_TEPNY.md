@@ -55,6 +55,47 @@ Pražský okruh trvá 24 min základním tempem a 14 min s boostem.
 - Server Spolu počítá s celým rámcem (`metro gen`, `frame.geojson`).
 - Neuděláno: zvuk rychlosti, odjezd kamery, měření na telefonech.
 
+## V7 a V8 – ostatních 20 měst
+
+Rámce nakreslil Ol1n; ořezané jsou Jakarta (868 → 617 km²), Káhira (735 → 557), New York (730 → 590),
+Bombaj (591 → 509), Havana (459 → 288) a Istanbul (450 → 397). Kontrola jízdy: automatický okruh přes
+nejvzdálenější tepny v osmi směrech, oběma směry, 100 km/h i boost (`web/test/arteries.test.ts`, `ARTERY_CITY`).
+
+| Město | Rámec km² | Detail km² | Tepny km | Balíček MB | Okruh km | Místa, kde auto uvázlo | 3D modely |
+|---|---|---|---|---|---|---|---|
+| Bangkok | 287 | 74 | 197 | 13,2 | 84,6 | 0 | 9 |
+| Berlin | 166 | 44 | 71 | 5,9 | 53,1 | 0 | 8 |
+| Buenos Aires | 323 | 75 | 188 | 12,4 | 73 | 0 | 8 |
+| Cairo | 559 | 118 | 259 | 16,5 | 158,2 | 0 | 3 |
+| La Habana | 290 | 73 | 148 | 8,3 | 114,6 | 0 | 8 |
+| Hong Kong | 391 | 98 | 313 | 10,4 | 119,7 | 1 (5167, 11237) | 10 |
+| Istanbul | 399 | 89 | 105 | 11,9 | 66,8 | 0 | 8 |
+| Jakarta | 619 | 131 | 343 | 30,5 | 145,4 | 1 (13728, -8930) | 8 |
+| London | 212 | 88 | 143 | 10,8 | 78,2 | 2 (430, -3804, 769, -4599) | 7 |
+| Mexico City | 309 | 89 | 266 | 12,1 | 141,1 | 0 | 8 |
+| Miami | 354 | 72 | 176 | 6,3 | 57,3 | 0 | 8 |
+| Moskva | 159 | 52 | 79 | 6,5 | 60 | 3 (-5207, -1817, -5333, -1447, -5404, -1278) | 6 |
+| Mumbai | 511 | 104 | 292 | 9,2 | 66,3 | 0 | 8 |
+| New York | 593 | 147 | 467 | 18,1 | 175,9 | 0 | 14 |
+| Paris | 168 | 50 | 94 | 8,5 | 35,2 | 0 | 8 |
+| Rio de Janeiro | 299 | 84 | 135 | 11,5 | 75,1 | 0 | 10 |
+| Roma | 139 | 43 | 74 | 6,1 | 48,1 | 1 (-2646, -6481) | 7 |
+| Seoul | 262 | 84 | 224 | 9,6 | 62,4 | 1 (-7217, -370) | 9 |
+| Sydney (nevydáno) | 180 | 57 | 171 | 6,7 | 73,7 | 2 (562, 3854, 873, -1052) | 7 |
+| Tehran | 110 | 75 | 136 | 7,7 | 56,3 | 2 (762, 5738, -6183, 5556) | 8 |
+
+- Okruh, kterého se centrum nedotýká (Périphérique, Třetí okruh), se připojí sám nejlevnější cestou tam
+  a zpět po větších ulicích (`connectors.go`).
+- Hlavní silnice se v rámci s tepnami nikdy nezmění ve schody (Gloucester Road, O-1 v Istanbulu).
+- Balíčky staví workflow `arteries-packs` na strojích GitHubu: domácí linka dvacet stahování neunese. Města
+  s výškami GHSL (Káhira, Bombaj, Mexiko, Bangkok, Soul) se staví doma, server GHSL stroje GitHubu odmítá.
+- **Sydney zůstává na dnešní mapě** (přibyly jen 3D modely): odsunutý tunel Eastern Distributor běží pod vlastním
+  výjezdem na William Street a auto v závodě `sydney_harbour_grand` tam uvázne. Užší odsun (`lanes: 1`, `2`)
+  zhoršil jiná místa. Oprava: neodsouvat tunel, který má v dosahu vlastní rampu.
+- **Známé:** místa v tabulce jsou nájezdy, kde se větev prvních pár desítek metrů překrývá s hlavní silnicí;
+  hra auto vyprostí. Mosty a podjezdy stejného druhu jsou v `KNOWN` v `web/test/bridges.test.ts`. V Paříži
+  prosvítají na nábřeží Seiny trojúhelníky terénu do okraje vozovky.
+
 ## Jak to spustit
 ```
 run/bin/citypack -arteries build prague      # → build/packs-arteries/prague

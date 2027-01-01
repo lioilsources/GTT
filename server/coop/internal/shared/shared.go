@@ -393,7 +393,7 @@ var RaceLenM = map[string][2]float64{
 var Cities = []City{
 	{
 		ID: "nyc", OriginLat: 40.758, OriginLon: -73.9855,
-		MinXDm: -31164, MinYDm: -70275, MaxXDm: 44219, MaxYDm: 55042,
+		MinXDm: -83806, MinYDm: -209047, MaxXDm: 135185, MaxYDm: 119868,
 		Landmarks: []Place{
 			{ID: "empire_state", XDm: -135, YDm: -10630},
 			{ID: "chrysler", XDm: 8465, YDm: -7094},
@@ -708,7 +708,7 @@ var Cities = []City{
 	},
 	{
 		ID: "moscow", OriginLat: 55.7539, OriginLon: 37.6208,
-		MinXDm: -38046, MinYDm: -36583, MaxXDm: 27032, MaxYDm: 29022,
+		MinXDm: -84539, MinYDm: -71276, MaxXDm: 62637, MaxYDm: 59934,
 		Landmarks: []Place{
 			{ID: "spasskaya_tower", XDm: 375, YDm: -1557},
 			{ID: "borovitskaya_tower", XDm: -5569, YDm: -4781},
@@ -796,7 +796,7 @@ var Cities = []City{
 	},
 	{
 		ID: "istanbul", OriginLat: 41.0175, OriginLon: 28.974,
-		MinXDm: -26847, MinYDm: -43922, MaxXDm: 70474, MaxYDm: 43922,
+		MinXDm: -112423, MinYDm: -75057, MaxXDm: 139270, MaxYDm: 111751,
 		Landmarks: []Place{
 			{ID: "hagia_sophia", XDm: 5202, YDm: -9919},
 			{ID: "blue_mosque", XDm: 2349, YDm: -13455},
@@ -891,7 +891,7 @@ var Cities = []City{
 	},
 	{
 		ID: "rio", OriginLat: -22.94, OriginLon: -43.19,
-		MinXDm: -40960, MinYDm: -59489, MaxXDm: 38912, MaxYDm: 53930,
+		MinXDm: -93492, MinYDm: -72499, MaxXDm: 159950, MaxYDm: 101188,
 		Landmarks: []Place{
 			{ID: "corcovado_summit", XDm: -21607, YDm: -13288},
 			{ID: "sugarloaf", XDm: 25498, YDm: -16679},
@@ -980,7 +980,7 @@ var Cities = []City{
 	},
 	{
 		ID: "hongkong", OriginLat: 22.286, OriginLon: 114.161,
-		MinXDm: -21607, MinYDm: -27799, MaxXDm: 38583, MaxYDm: 47258,
+		MinXDm: -141678, MinYDm: -104968, MaxXDm: 122541, MaxYDm: 114642,
 		Landmarks: []Place{
 			{ID: "central_ferry_pier", XDm: 103, YDm: 1112},
 			{ID: "tst_ferry_pier", XDm: 7511, YDm: 8896},
@@ -1072,7 +1072,7 @@ var Cities = []City{
 	},
 	{
 		ID: "havana", OriginLat: 23.138, OriginLon: -82.37,
-		MinXDm: -44990, MinYDm: -27799, MaxXDm: 36810, MaxYDm: 20571,
+		MinXDm: -107363, MinYDm: -120091, MaxXDm: 107363, MaxYDm: 52484,
 		Landmarks: []Place{
 			{ID: "capitolio", XDm: 10522, YDm: -3069},
 			{ID: "gran_teatro", XDm: 10655, YDm: -1223},
@@ -1149,7 +1149,7 @@ var Cities = []City{
 	},
 	{
 		ID: "paris", OriginLat: 48.8656, OriginLon: 2.3212,
-		MinXDm: -27942, MinYDm: -27910, MaxXDm: 38622, MaxYDm: 27688,
+		MinXDm: -100724, MinYDm: -63826, MaxXDm: 79584, MaxYDm: 63048,
 		Landmarks: []Place{
 			{ID: "tour_eiffel", XDm: -20042, YDm: -7561},
 			{ID: "trocadero", XDm: -24651, YDm: -3447},
@@ -1236,7 +1236,7 @@ var Cities = []City{
 	},
 	{
 		ID: "london", OriginLat: 51.5073, OriginLon: -0.1277,
-		MinXDm: -30660, MinYDm: -23685, MaxXDm: 46855, MaxYDm: 19126,
+		MinXDm: -88173, MinYDm: -63492, MaxXDm: 111220, MaxYDm: 67162,
 		Landmarks: []Place{
 			{ID: "big_ben", XDm: 2125, YDm: -7306},
 			{ID: "westminster_abbey", XDm: 270, YDm: -8907},
@@ -1328,7 +1328,7 @@ var Cities = []City{
 	},
 	{
 		ID: "berlin", OriginLat: 52.518, OriginLon: 13.4,
-		MinXDm: -37215, MinYDm: -24463, MaxXDm: 39245, MaxYDm: 24463,
+		MinXDm: -84850, MinYDm: -70275, MaxXDm: 81264, MaxYDm: 66272,
 		Landmarks: []Place{
 			{ID: "brandenburger_tor", XDm: -15089, YDm: -1924},
 			{ID: "reichstag", XDm: -16117, YDm: 689},
@@ -1415,7 +1415,7 @@ var Cities = []City{
 	},
 	{
 		ID: "rome", OriginLat: 41.896, OriginLon: 12.483,
-		MinXDm: -19865, MinYDm: -31135, MaxXDm: 26486, MaxYDm: 29467,
+		MinXDm: -58518, MinYDm: -69719, MaxXDm: 61580, MaxYDm: 76280,
 		Landmarks: []Place{
 			{ID: "colosseo", XDm: 7640, YDm: -6438},
 			{ID: "foro_romano", XDm: 1929, YDm: -3936},
@@ -1501,7 +1501,7 @@ var Cities = []City{
 	},
 	{
 		ID: "tehran", OriginLat: 35.7, OriginLon: 51.4,
-		MinXDm: -60501, MinYDm: -33359, MaxXDm: 32508, MaxYDm: 64493,
+		MinXDm: -65828, MinYDm: -48147, MaxXDm: 39912, MaxYDm: 66717,
 		Landmarks: []Place{
 			{ID: "azadi_tower", XDm: -55932, YDm: -311},
 			{ID: "university_tehran_gate", XDm: -3440, YDm: 1323},
@@ -1587,7 +1587,7 @@ var Cities = []City{
 	},
 	{
 		ID: "jakarta", OriginLat: -6.1754, OriginLon: 106.8272,
-		MinXDm: -34492, MinYDm: -56265, MaxXDm: 22994, MaxYDm: 66050,
+		MinXDm: -123263, MinYDm: -155228, MaxXDm: 141283, MaxYDm: 119201,
 		Landmarks: []Place{
 			{ID: "monas", XDm: -55, YDm: 11},
 			{ID: "istiqlal", XDm: 4124, YDm: 6071},
@@ -1674,7 +1674,7 @@ var Cities = []City{
 	},
 	{
 		ID: "buenosaires", OriginLat: -34.608, OriginLon: -58.378,
-		MinXDm: -29286, MinYDm: -41142, MaxXDm: 43930, MaxYDm: 40030,
+		MinXDm: -148811, MinYDm: -125317, MaxXDm: 72667, MaxYDm: 87622,
 		Landmarks: []Place{
 			{ID: "obelisco_ba", XDm: -3286, YDm: 4759},
 			{ID: "teatro_colon", XDm: -4631, YDm: 7672},
@@ -1693,7 +1693,7 @@ var Cities = []City{
 			{ID: "plaza_dorrego", XDm: 6132, YDm: -14122},
 			{ID: "plaza_san_martin_ba", XDm: 2196, YDm: 14122},
 			{ID: "torre_monumental", XDm: 3899, YDm: 17591},
-			{ID: "edificio_kavanagh", XDm: 3203, YDm: 13566},
+			{ID: "edificio_kavanagh", XDm: 3112, YDm: 14011},
 			{ID: "galerias_pacifico", XDm: 3112, YDm: 9896},
 			{ID: "cementerio_recoleta", XDm: -14003, YDm: 22795},
 			{ID: "basilica_del_pilar", XDm: -13060, YDm: 23640},
@@ -1761,7 +1761,7 @@ var Cities = []City{
 	},
 	{
 		ID: "mexicocity", OriginLat: 19.426, OriginLon: -99.158,
-		MinXDm: -36703, MinYDm: -28911, MaxXDm: 37751, MaxYDm: 24463,
+		MinXDm: -83682, MinYDm: -97740, MaxXDm: 138422, MaxYDm: 91180,
 		Landmarks: []Place{
 			{ID: "zocalo_mx", XDm: 26007, YDm: 7383},
 			{ID: "catedral_metropolitana_mx", XDm: 26111, YDm: 9340},
@@ -1848,7 +1848,7 @@ var Cities = []City{
 	},
 	{
 		ID: "bangkok", OriginLat: 13.742, OriginLon: 100.515,
-		MinXDm: -35644, MinYDm: -32247, MaxXDm: 36724, MaxYDm: 32247,
+		MinXDm: -98723, MinYDm: -90735, MaxXDm: 107256, MaxYDm: 106414,
 		Landmarks: []Place{
 			{ID: "wat_pho", XDm: -23460, YDm: 5048},
 			{ID: "wat_arun", XDm: -28191, YDm: 1890},
@@ -1941,11 +1941,11 @@ var Cities = []City{
 	},
 	{
 		ID: "mumbai", OriginLat: 18.945, OriginLon: 72.82,
-		MinXDm: -33655, MinYDm: -46702, MaxXDm: 25241, MaxYDm: 50038,
+		MinXDm: -35548, MinYDm: -72277, MaxXDm: 220861, MaxYDm: 152226,
 		Landmarks: []Place{
 			{ID: "gateway_of_india", XDm: 15313, YDm: -25619},
 			{ID: "csmt_mumbai", XDm: 17385, YDm: -5604},
-			{ID: "rajabai_clock_tower", XDm: 11390, YDm: -17380},
+			{ID: "rajabai_clock_tower", XDm: 10812, YDm: -17013},
 			{ID: "flora_fountain", XDm: 12347, YDm: -13766},
 			{ID: "marine_drive_mumbai", XDm: 3681, YDm: -3336},
 			{ID: "girgaum_chowpatty", XDm: -6310, YDm: 10564},
@@ -2028,7 +2028,7 @@ var Cities = []City{
 	},
 	{
 		ID: "sydney", OriginLat: -33.865, OriginLon: 151.208,
-		MinXDm: -33239, MinYDm: -34470, MaxXDm: 22159, MaxYDm: 38918,
+		MinXDm: -74696, MinYDm: -88511, MaxXDm: 71372, MaxYDm: 63381,
 		Landmarks: []Place{
 			{ID: "sydney_harbour_bridge", XDm: 2585, YDm: 14122},
 			{ID: "circular_quay", XDm: 2770, YDm: 4225},
@@ -2124,7 +2124,7 @@ var Cities = []City{
 	},
 	{
 		ID: "miami", OriginLat: 25.785, OriginLon: -80.17,
-		MinXDm: -56069, MinYDm: -33359, MaxXDm: 46558, MaxYDm: 35582,
+		MinXDm: -128559, MinYDm: -141551, MaxXDm: 57471, MaxYDm: 129542,
 		Landmarks: []Place{
 			{ID: "ocean_drive_deco", XDm: 39048, YDm: -6672},
 			{ID: "lummus_lifeguard_towers", XDm: 41251, YDm: -4448},
@@ -2211,7 +2211,7 @@ var Cities = []City{
 	},
 	{
 		ID: "cairo", OriginLat: 30.036, OriginLon: 31.242,
-		MinXDm: -118403, MinYDm: -79504, MaxXDm: 29841, MaxYDm: 40030,
+		MinXDm: -120329, MinYDm: -90068, MaxXDm: 176161, MaxYDm: 126762,
 		Landmarks: []Place{
 			{ID: "egyptian_museum", XDm: -8076, YDm: 13121},
 			{ID: "cairo_tower", XDm: -17029, YDm: 11153},
@@ -2307,7 +2307,7 @@ var Cities = []City{
 	},
 	{
 		ID: "seoul", OriginLat: 37.5665, OriginLon: 126.985,
-		MinXDm: -20272, MinYDm: -26687, MaxXDm: 30848, MaxYDm: 23907,
+		MinXDm: -107881, MinYDm: -97629, MaxXDm: 105678, MaxYDm: 70609,
 		Landmarks: []Place{
 			{ID: "gyeongbokgung", XDm: -7060, YDm: 13388},
 			{ID: "gwanghwamun_gate", XDm: -7148, YDm: 10530},

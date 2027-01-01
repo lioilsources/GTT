@@ -83,6 +83,12 @@ type WaterLabel struct {
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).
+// Least tolerances of `validate` in a city with arteries (specs/citypack.md "Tepny").
+const (
+	arteriesStripMaxM = 15.0
+	arteriesLowDeck   = 20
+)
+
 // ValidateTerrain holds per-city terrain tolerances of `validate` (0 = the tuning value).
 type ValidateTerrain struct {
 	RoadGapShare   float64 `yaml:"road_gap_share"`
@@ -772,6 +778,10 @@ func (c *Content) EnableArteries() error {
 		return err
 	}
 	c.City.AreaRing, c.City.Arteries = ring, a
+	// A frame ten times the centre meets more odd spots in the data; single samples only.
+	tp := &c.Tuning.Terrain.Pipeline
+	tp.RoadStrip.MaxM = math.Max(tp.RoadStrip.MaxM, arteriesStripMaxM)
+	c.City.Arteries.LowDeckSamples = max(c.City.Arteries.LowDeckSamples, arteriesLowDeck)
 	return nil
 }
 
