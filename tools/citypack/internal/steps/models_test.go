@@ -332,7 +332,7 @@ func TestDropPolys(t *testing.T) {
 	lon := func(x float64) float64 { lo, _ := e.Proj.Inverse(geo.Pt{X: x}); return lo }
 	lat := func(y float64) float64 { _, la := e.Proj.Inverse(geo.Pt{Y: y}); return la }
 	ring := [][2]float64{{lon(10.5), lat(-5)}, {lon(30), lat(-5)}, {lon(30), lat(15)}, {lon(10.5), lat(15)}}
-	out := e.dropPolys("x", []*srcBuilding{b}, [][][2]float64{ring})
+	out := e.dropPolys("x", []*srcBuilding{b}, [][][2]float64{ring}, false)
 	if got, want := len(out[0].Polys), len(tower.Polys)+1; got != want {
 		// the annex keeps only its west wall (x = 10, on the tower's east face)
 		t.Fatalf("polys = %d, want %d", got, want)

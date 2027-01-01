@@ -161,7 +161,8 @@ jako hranol od `base_z` do zobrazené výšky `height_m`, střecha v barvě `roo
    V6 `drop` (`models.yaml`, prstence lon, lat): polygon zdroje, jehož průměr vrcholů leží v prstenci,
    vypadne (před čištěním). Budova NYC je jeden objekt bez částí, takže `exclude` nestačí: One World
    Trade Center nese pod týmž BIN 10m stavební objekt ze snímkování 2014. Zeď sdílená s ponechanou
-   budovou leží na okraji prstence (průměr vrcholů mimo) a zůstává.
+   budovou leží na okraji prstence (průměr vrcholů mimo) a zůstává. U ručního modelu (`manual`) stačí
+   jediný vrchol v prstenci: prstence tam drží jen vzdálená protizávaží šikmých tvarů.
 3. Čištění: bez podlah a plochy na úrovni paty, svaření na `weld_m`, bez kolineárních vrcholů,
    skupiny (část, instalace) menší než `min_detail_m` pryč.
 4. Rozpočet: nad `max_tris` (`models.yaml` výjimka do `max_tris_exception`) zvedá `min_detail_m`
