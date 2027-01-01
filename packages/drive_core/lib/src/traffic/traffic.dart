@@ -254,7 +254,12 @@ class Traffic {
     _lastPX = px;
     _lastPY = py;
 
-    final d2 = t.despawnM * t.despawnM;
+    // A fast player meets new cars further away, and only ahead (specs/artery.md v2).
+    _spawnMin = math.max(t.spawnMinM, player.arteryMix * (player.speed + t.artery.speedMps) * t.artery.leadS);
+    final v = player.velocity;
+    _spawnDir = math.atan2(v.y, v.x);
+    final gone = math.max(t.despawnM, _spawnMin + t.despawnM - t.spawnMinM);
+    final d2 = gone * gone;
     for (var i = cars.length - 1; i >= 0; i--) {
       final c = cars[i];
       final dx = c.x - px, dy = c.y - py;
@@ -420,13 +425,18 @@ class Traffic {
     if (_spawnTimer < t.spawnIntervalS) return;
     _spawnTimer = 0;
     for (var i = 0; i < t.spawnTries && cars.length < target; i++) {
-      _trySpawn(px, py, t.spawnMinM);
+      _trySpawn(px, py, _spawnMin);
     }
   }
 
+  /// Inner radius of the spawn ring and the direction the player moves in (specs/artery.md v2).
+  double _spawnMin = 0, _spawnDir = 0;
+
   bool _trySpawn(double px, double py, double rMin) {
     final t = _t;
-    final a = _unit() * 2 * math.pi, r = rMin + _unit() * (t.spawnMaxM - rMin);
+    final far = rMin > t.spawnMinM;
+    final a = far ? _spawnDir + (_unit() - 0.5) * math.pi : _unit() * 2 * math.pi;
+    final r = rMin + _unit() * (far ? t.spawnMaxM - t.spawnMinM : t.spawnMaxM - rMin);
     final hit = graph.nearest(
       px + math.cos(a) * r,
       py + math.sin(a) * r,
@@ -446,7 +456,7 @@ class Traffic {
     final fwd = canLeave(e, e.from), back = canLeave(e, e.to);
     if (!fwd && !back) return false;
     final dir = fwd && back ? (_rng.nextInt(2) == 0 ? 1 : -1) : (fwd ? 1 : -1);
-    final lane = _rng.nextInt(lanesPerDir(e, tuning));
+    final lane = _rng.nextInt(trafficLanes(e, tuning));
     return addCar(e.index, dir, dir > 0 ? hit.t * e.length : (1 - hit.t) * e.length, lane) != null;
   }
 
@@ -468,7 +478,7 @@ class Traffic {
         filter: Filter(categoryBits: catTraffic, maskBits: catCar | catParked | catTram | catFlying),
       ),
     );
-    final ln = lane.clamp(0, lanesPerDir(e, tuning) - 1);
+    final ln = lane.clamp(0, trafficLanes(e, tuning) - 1);
     final c = TrafficCar(
       _nextId++,
       e,
@@ -559,6 +569,8 @@ class Traffic {
       final cls = c.edge.roadClass.value;
       var vmax = c.pursuing
           ? _pursuitSpeed(c)
+          : c.edge.artery
+          ? t.artery.speedMps
           : cls < t.classSpeedMps.length
           ? t.classSpeedMps[cls]
           : t.classSpeedMps[0];
@@ -581,7 +593,7 @@ class Traffic {
       final e = graph.edges[next];
       c.edge = e;
       c.dir = e.from == node ? 1 : -1;
-      c.lane = math.min(c.lane, lanesPerDir(e, tuning) - 1);
+      c.lane = math.min(c.lane, trafficLanes(e, tuning) - 1);
       c.seg = c.dir > 0 ? 0 : e.pointCount - 2;
       c.segStart = c.dir > 0 ? 0 : e.length - _segLen(e, c.seg);
     }

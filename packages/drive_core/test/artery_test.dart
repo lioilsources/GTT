@@ -84,4 +84,33 @@ void main() {
     expect(g.edgesIn(2, 0, 256), [0, 1]);
     expect(g.edgesIn(5, 0, 256), isEmpty);
   });
+
+  test('v2: no lights at a fast road, the passing lane of a one-way one stays free', () {
+    pb.Edge e(int from, int to, List<int> pts, {bool artery = false, int oneway = 0}) => pb.Edge(
+      from: from,
+      to: to,
+      points: pts,
+      class_4: pb.RoadClass.PRIMARY,
+      name: 0,
+      lanes: 4,
+      oneway: oneway,
+      kept: true,
+      widthM: 30,
+      artery: artery,
+    );
+    RoadGraph cross(bool artery) => RoadGraph.fromPb(pb.Graph(
+      nodes: [pb.Node(), pb.Node(x: 2000), pb.Node(x: -2000), pb.Node(y: 2000), pb.Node(y: -2000)],
+      edges: [
+        e(0, 1, [0, 0, 2000, 0], artery: artery, oneway: 1),
+        e(2, 0, [-2000, 0, 0, 0], artery: artery, oneway: 1),
+        e(0, 3, [0, 0, 0, 2000]),
+        e(0, 4, [0, 0, 0, -2000]),
+      ],
+      names: [''],
+    ));
+    expect(buildSignals(cross(false), tuning, leftHand: false).nodes, [0]);
+    expect(buildSignals(cross(true), tuning, leftHand: false).nodes, isEmpty);
+    expect(trafficLanes(cross(true).edges[0], tuning), trafficLanes(cross(false).edges[0], tuning) - 1);
+    expect(trafficLanes(cross(true).edges[2], tuning), lanesPerDir(cross(true).edges[2], tuning));
+  });
 }

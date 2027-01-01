@@ -11,6 +11,7 @@ import '../gamepad/pad_drive.dart' show PadAnalog;
 import '../gamepad/pad_overlay.dart';
 import 'map_nature.dart';
 import 'phone_controller.dart';
+import 'phone_sheet.dart' show phoneText;
 
 /// The Map app (specs/phone.md "Mapa"): north-up overview of kept roads, spots, player and route.
 class MapScreen extends StatefulWidget {
@@ -66,8 +67,61 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
     onTapUp: (d) => _tap(d.localPosition),
-    child: ClipRect(child: CustomPaint(painter: _painter, child: const SizedBox.expand())),
+    child: Stack(
+      children: [
+        ClipRect(child: CustomPaint(painter: _painter, child: const SizedBox.expand())),
+        if (_routes case final r?)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 12,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 8,
+              children: [
+                _routeButton(context, false, phoneText(context, MessageKey.routeFast, {'min': '${r.fast}'})),
+                _routeButton(context, true, phoneText(context, MessageKey.routeShort, {'min': '${r.short}'})),
+              ],
+            ),
+          ),
+      ],
+    ),
   );
+
+  /// The faster and the shorter way to the target (specs/artery.md v2); the game stands still under
+  /// the phone, so once per opening is enough.
+  late final ({int fast, int short})? _routes = () {
+    final p = widget.phone, d = p.game.drive;
+    return p.nav.choices(d.car.x, d.car.y, d.car.heading, d.layers.hit);
+  }();
+
+  Widget _routeButton(BuildContext context, bool shorter, String text) {
+    final nav = widget.phone.nav, on = nav.shorter == shorter;
+    return GestureDetector(
+      onTap: () {
+        final d = widget.phone.game.drive;
+        setState(() => nav.setShorter(shorter, d.car.x, d.car.y, d.car.heading, d.layers.hit));
+        _tick.value++;
+      },
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Color(on ? Tokens.colorPhoneMapArtery : Tokens.colorPhoneScreen),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Color(on ? Tokens.colorPhoneMapLand : Tokens.colorUiText),
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   /// A tap goes to the modules' map taps (a race start, specs/raceworld.md "Mapa") at its world point.
   void _tap(Offset o) {
@@ -86,6 +140,7 @@ class _MapPainter extends CustomPainter {
   final PhoneController phone;
   final MapCamera camera;
   Path? _roads;
+  Path? _arteries;
   Size _size = Size.zero;
 
   // Water and parks (specs/nature.md "mapa v telefonu"), rebuilt per layout and data version.
@@ -105,15 +160,17 @@ class _MapPainter extends CustomPainter {
     if (size != _size || _roads == null) {
       _size = size;
       _fit = _base = mapFit(city.area, size.width, size.height, t.mapPaddingPx);
-      final roads = Path();
+      final roads = Path(), arteries = Path();
       for (final e in city.graph.edges) {
         if (!e.kept) continue;
         for (var i = 0; i < e.pointCount; i++) {
           final p = _p(e.pts[2 * i], e.pts[2 * i + 1]);
-          i == 0 ? roads.moveTo(p.dx, p.dy) : roads.lineTo(p.dx, p.dy);
+          final to = e.artery ? arteries : roads;
+          i == 0 ? to.moveTo(p.dx, p.dy) : to.lineTo(p.dx, p.dy);
         }
       }
       _roads = roads;
+      _arteries = arteries;
       _fillVersion = -1;
     }
     canvas.drawRect(Offset.zero & size, Paint()..color = const Color(Tokens.colorPhoneMapLand));
@@ -138,6 +195,13 @@ class _MapPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1 / k
         ..color = const Color(Tokens.colorPhoneMapRoad),
+    );
+    canvas.drawPath(
+      _arteries!,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = t.mapArteryPx / k
+        ..color = const Color(Tokens.colorPhoneMapArtery),
     );
     canvas.restore();
     final route = phone.nav.ahead();

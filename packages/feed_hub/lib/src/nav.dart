@@ -148,12 +148,53 @@ enum NavEvent { arrived, rerouted }
 
 /// Follows the car along the active route: progress, reroute, arrival.
 class Navigator {
-  Navigator(this.g, this.rg, this.route, this.nav);
+  Navigator(this.g, this.rg, this.route, this.nav, {this.short});
 
   final RoadGraph g;
   final RouteGraph rg;
   final TuningRoute route;
   final TuningNav nav;
+
+  /// Costs of the shorter route in a city with fast roads (specs/artery.md v2); null = one route only.
+  final RouteGraph? short;
+
+  /// The driver wants the shorter way; holds for later targets and re-plans too.
+  bool shorter = false;
+
+  RouteGraph get _costs => shorter ? short ?? rg : rg;
+
+  /// Minutes of the faster and the shorter way from here to the target; null without fast roads, a
+  /// target or a road there, and when both ways are the same.
+  ({int fast, int short})? choices(double x, double y, double heading, EdgeHit? hit) {
+    final other = short, t = target;
+    if (other == null || t == null) return null;
+    final s = navStart(g, hit, x, y, heading, nav.searchM);
+    if (s == null) return null;
+    final goal = navGoal(g, t);
+    final a = findRoute(rg, s.node, goal.node), b = findRoute(other, s.node, goal.node);
+    if (a.cost < 0 || b.cost < 0) return null;
+    var same = a.edges.length == b.edges.length;
+    for (var i = 0; same && i < a.edges.length; i++) {
+      same = a.edges[i] == b.edges[i];
+    }
+    return same ? null : (fast: _minutes(a), short: _minutes(b));
+  }
+
+  int _minutes(GpsRoute r) {
+    var s = 0.0;
+    for (final i in r.edges) {
+      final e = g.edges[i];
+      s += e.length / (e.artery ? route.fast.arteryMps : route.fast.cityMps);
+    }
+    return math.max(1, (s / 60).ceil());
+  }
+
+  /// Switches between the two ways and plans again from (x, y).
+  void setShorter(bool v, double x, double y, double heading, EdgeHit? hit) {
+    if (v == shorter) return;
+    shorter = v;
+    if (target != null) _plan(x, y, heading, hit);
+  }
 
   NavTarget? target;
 
@@ -186,7 +227,7 @@ class Navigator {
     final t = target!;
     final s = navStart(g, hit, x, y, heading, nav.searchM);
     final goal = navGoal(g, t);
-    final r = s == null ? null : findRoute(rg, s.node, goal.node);
+    final r = s == null ? null : findRoute(_costs, s.node, goal.node);
     path = s != null && r != null && r.cost >= 0 ? navPath(g, s, r, goal, t.parkX / 10, t.parkY / 10) : const [];
     final cum = <double>[0];
     for (var i = 2; i < path.length; i += 2) {
