@@ -115,10 +115,10 @@ packs:
         sha256: 9badcf5c672cede1dde86317c3a04d8b6c5ca5506d07cf62b724fed0d0d50ae1
         overture_release: 2026-11-18.0
     sydney:
-        version: f63d05a06ee8
-        tag: pack-sydney-f63d05a06ee8
-        asset: sydney-f63d05a06ee8.tar.gz
-        sha256: f63d05a06ee8225a685cd22a1f113a39d8737780edf9d86688f3b981becdb5a2
+        version: a9dcf68dce64
+        tag: pack-sydney-a9dcf68dce64
+        asset: sydney-a9dcf68dce64.tar.gz
+        sha256: a9dcf68dce643179798297ebc309e8a3a592905c16de089963d3188eb5466a89
         overture_release: 2026-11-18.0
     tehran:
         version: 835b528fe3f2
