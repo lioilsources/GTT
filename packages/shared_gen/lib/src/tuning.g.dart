@@ -9645,7 +9645,9 @@ class TuningLook {
         night = TuningLookNight._(r.sub('night')),
         facade = TuningLookFacade._(r.sub('facade')),
         trees = TuningLookTrees._(r.sub('trees')),
-        roof = TuningLookRoof._(r.sub('roof'));
+        roof = TuningLookRoof._(r.sub('roof')),
+        life = TuningLookLife._(r.sub('life')),
+        details = TuningLookDetails._(r.sub('details'));
 
   /// off = the picture without the city look
   bool enabled;
@@ -9665,6 +9667,12 @@ class TuningLook {
   /// specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas
   final TuningLookRoof roof;
 
+  /// specs/citylook.md v6 "Život ve vzduchu"; only clear weather, not in a tunnel
+  final TuningLookLife life;
+
+  /// specs/citylook.md v7 "Detaily ulice"; a city missing in a map has none
+  final TuningLookDetails details;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'air': air.toJson(),
@@ -9672,6 +9680,8 @@ class TuningLook {
         'facade': facade.toJson(),
         'trees': trees.toJson(),
         'roof': roof.toJson(),
+        'life': life.toJson(),
+        'details': details.toJson(),
       };
 }
 
@@ -10715,6 +10725,848 @@ class TuningLookRoof {
       };
 }
 
+/// specs/citylook.md v6 "Život ve vzduchu"; only clear weather, not in a tunnel
+class TuningLookLife {
+  TuningLookLife._(_R r)
+      : enabled = r.b('enabled'),
+        max = r.i('max'),
+        radiusM = r.d('radius_m'),
+        clearMin = r.d('clear_min'),
+        birdCellM = r.d('bird_cell_m'),
+        gulls = TuningLookLifeGulls._(r.sub('gulls')),
+        kites = TuningLookLifeKites._(r.sub('kites')),
+        pigeons = TuningLookLifePigeons._(r.sub('pigeons')),
+        birdSpanM = TuningLookLifeBirdSpanM._(r.sub('bird_span_m')),
+        birdZM = TuningLookLifeBirdZM._(r.sub('bird_z_m')),
+        flock = r.i('flock'),
+        petals = TuningLookLifePetals._(r.sub('petals')),
+        petalRadiusM = r.d('petal_radius_m'),
+        petalFallS = r.d('petal_fall_s'),
+        steam = TuningLookLifeSteam._(r.sub('steam')),
+        steamPuffs = r.i('steam_puffs'),
+        steamHM = r.d('steam_h_m'),
+        spray = TuningLookLifeSpray._(r.sub('spray')),
+        sprayStepM = r.d('spray_step_m'),
+        sprayPeriodS = r.d('spray_period_s'),
+        sprayHM = r.d('spray_h_m'),
+        glitter = TuningLookLifeGlitter._(r.sub('glitter')),
+        glitterCellM = r.d('glitter_cell_m');
+
+  bool enabled;
+
+  /// drawn things at most (a flock counts every bird)
+  int max;
+
+  /// nothing farther from the car
+  double radiusM;
+
+  /// drawn while rain + fog cover at most this much, fading to nothing
+  double clearMin;
+
+  /// one group of birds per world square at most
+  double birdCellM;
+
+  /// Chance of a group in a square; a city missing here has no birds.
+  final TuningLookLifeGulls gulls;
+
+  final TuningLookLifeKites kites;
+
+  final TuningLookLifePigeons pigeons;
+
+  final TuningLookLifeBirdSpanM birdSpanM;
+
+  final TuningLookLifeBirdZM birdZM;
+
+  int flock;
+
+  /// falling per blossom tree
+  final TuningLookLifePetals petals;
+
+  double petalRadiusM;
+
+  double petalFallS;
+
+  /// share of the streets with a steaming manhole
+  final TuningLookLifeSteam steam;
+
+  int steamPuffs;
+
+  double steamHM;
+
+  /// share of the sea-front spots where waves break over the wall
+  final TuningLookLifeSpray spray;
+
+  double sprayStepM;
+
+  double sprayPeriodS;
+
+  double sprayHM;
+
+  /// share of the sparkling spots on the water
+  final TuningLookLifeGlitter glitter;
+
+  double glitterCellM;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'max': max,
+        'radius_m': radiusM,
+        'clear_min': clearMin,
+        'bird_cell_m': birdCellM,
+        'gulls': gulls.toJson(),
+        'kites': kites.toJson(),
+        'pigeons': pigeons.toJson(),
+        'bird_span_m': birdSpanM.toJson(),
+        'bird_z_m': birdZM.toJson(),
+        'flock': flock,
+        'petals': petals.toJson(),
+        'petal_radius_m': petalRadiusM,
+        'petal_fall_s': petalFallS,
+        'steam': steam.toJson(),
+        'steam_puffs': steamPuffs,
+        'steam_h_m': steamHM,
+        'spray': spray.toJson(),
+        'spray_step_m': sprayStepM,
+        'spray_period_s': sprayPeriodS,
+        'spray_h_m': sprayHM,
+        'glitter': glitter.toJson(),
+        'glitter_cell_m': glitterCellM,
+      };
+}
+
+/// Chance of a group in a square; a city missing here has no birds.
+class TuningLookLifeGulls {
+  TuningLookLifeGulls._(_R r)
+      : istanbul = r.d('istanbul'),
+        sydney = r.d('sydney'),
+        havana = r.d('havana'),
+        miami = r.d('miami'),
+        hongkong = r.d('hongkong');
+
+  double istanbul;
+
+  double sydney;
+
+  double havana;
+
+  double miami;
+
+  double hongkong;
+
+  Map<String, Object> toJson() => {
+        'istanbul': istanbul,
+        'sydney': sydney,
+        'havana': havana,
+        'miami': miami,
+        'hongkong': hongkong,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'istanbul' => istanbul,
+        'sydney' => sydney,
+        'havana' => havana,
+        'miami' => miami,
+        'hongkong' => hongkong,
+        _ => null,
+      };
+
+  static const keys = ['istanbul', 'sydney', 'havana', 'miami', 'hongkong'];
+}
+
+class TuningLookLifeKites {
+  TuningLookLifeKites._(_R r)
+      : mumbai = r.d('mumbai'),
+        rio = r.d('rio'),
+        tehran = r.d('tehran');
+
+  double mumbai;
+
+  double rio;
+
+  double tehran;
+
+  Map<String, Object> toJson() => {
+        'mumbai': mumbai,
+        'rio': rio,
+        'tehran': tehran,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'mumbai' => mumbai,
+        'rio' => rio,
+        'tehran' => tehran,
+        _ => null,
+      };
+
+  static const keys = ['mumbai', 'rio', 'tehran'];
+}
+
+class TuningLookLifePigeons {
+  TuningLookLifePigeons._(_R r)
+      : cairo = r.d('cairo'),
+        prague = r.d('prague'),
+        rome = r.d('rome'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        nyc = r.d('nyc');
+
+  double cairo;
+
+  double prague;
+
+  double rome;
+
+  double paris;
+
+  double london;
+
+  double nyc;
+
+  Map<String, Object> toJson() => {
+        'cairo': cairo,
+        'prague': prague,
+        'rome': rome,
+        'paris': paris,
+        'london': london,
+        'nyc': nyc,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'cairo' => cairo,
+        'prague' => prague,
+        'rome' => rome,
+        'paris' => paris,
+        'london' => london,
+        'nyc' => nyc,
+        _ => null,
+      };
+
+  static const keys = ['cairo', 'prague', 'rome', 'paris', 'london', 'nyc'];
+}
+
+class TuningLookLifeBirdSpanM {
+  TuningLookLifeBirdSpanM._(_R r)
+      : gulls = r.d('gulls'),
+        kites = r.d('kites'),
+        pigeons = r.d('pigeons');
+
+  double gulls;
+
+  double kites;
+
+  double pigeons;
+
+  Map<String, Object> toJson() => {
+        'gulls': gulls,
+        'kites': kites,
+        'pigeons': pigeons,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'gulls' => gulls,
+        'kites' => kites,
+        'pigeons' => pigeons,
+        _ => null,
+      };
+
+  static const keys = ['gulls', 'kites', 'pigeons'];
+}
+
+class TuningLookLifeBirdZM {
+  TuningLookLifeBirdZM._(_R r)
+      : gulls = r.d('gulls'),
+        kites = r.d('kites'),
+        pigeons = r.d('pigeons');
+
+  double gulls;
+
+  double kites;
+
+  double pigeons;
+
+  Map<String, Object> toJson() => {
+        'gulls': gulls,
+        'kites': kites,
+        'pigeons': pigeons,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'gulls' => gulls,
+        'kites' => kites,
+        'pigeons' => pigeons,
+        _ => null,
+      };
+
+  static const keys = ['gulls', 'kites', 'pigeons'];
+}
+
+/// falling per blossom tree
+class TuningLookLifePetals {
+  TuningLookLifePetals._(_R r)
+      : tokyo = r.i('tokyo'),
+        istanbul = r.i('istanbul'),
+        buenosaires = r.i('buenosaires'),
+        seoul = r.i('seoul'),
+        havana = r.i('havana'),
+        mumbai = r.i('mumbai'),
+        cairo = r.i('cairo'),
+        bangkok = r.i('bangkok'),
+        mexicocity = r.i('mexicocity');
+
+  int tokyo;
+
+  int istanbul;
+
+  int buenosaires;
+
+  int seoul;
+
+  int havana;
+
+  int mumbai;
+
+  int cairo;
+
+  int bangkok;
+
+  int mexicocity;
+
+  Map<String, Object> toJson() => {
+        'tokyo': tokyo,
+        'istanbul': istanbul,
+        'buenosaires': buenosaires,
+        'seoul': seoul,
+        'havana': havana,
+        'mumbai': mumbai,
+        'cairo': cairo,
+        'bangkok': bangkok,
+        'mexicocity': mexicocity,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'tokyo' => tokyo,
+        'istanbul' => istanbul,
+        'buenosaires' => buenosaires,
+        'seoul' => seoul,
+        'havana' => havana,
+        'mumbai' => mumbai,
+        'cairo' => cairo,
+        'bangkok' => bangkok,
+        'mexicocity' => mexicocity,
+        _ => null,
+      };
+
+  static const keys = ['tokyo', 'istanbul', 'buenosaires', 'seoul', 'havana', 'mumbai', 'cairo', 'bangkok', 'mexicocity'];
+}
+
+/// share of the streets with a steaming manhole
+class TuningLookLifeSteam {
+  TuningLookLifeSteam._(_R r)
+      : nyc = r.d('nyc'),
+        moscow = r.d('moscow');
+
+  double nyc;
+
+  double moscow;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'moscow': moscow,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'moscow' => moscow,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'moscow'];
+}
+
+/// share of the sea-front spots where waves break over the wall
+class TuningLookLifeSpray {
+  TuningLookLifeSpray._(_R r)
+      : havana = r.d('havana'),
+        mumbai = r.d('mumbai');
+
+  double havana;
+
+  double mumbai;
+
+  Map<String, Object> toJson() => {
+        'havana': havana,
+        'mumbai': mumbai,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'havana' => havana,
+        'mumbai' => mumbai,
+        _ => null,
+      };
+
+  static const keys = ['havana', 'mumbai'];
+}
+
+/// share of the sparkling spots on the water
+class TuningLookLifeGlitter {
+  TuningLookLifeGlitter._(_R r)
+      : sydney = r.d('sydney'),
+        miami = r.d('miami'),
+        rio = r.d('rio'),
+        havana = r.d('havana');
+
+  double sydney;
+
+  double miami;
+
+  double rio;
+
+  double havana;
+
+  Map<String, Object> toJson() => {
+        'sydney': sydney,
+        'miami': miami,
+        'rio': rio,
+        'havana': havana,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'sydney' => sydney,
+        'miami' => miami,
+        'rio' => rio,
+        'havana' => havana,
+        _ => null,
+      };
+
+  static const keys = ['sydney', 'miami', 'rio', 'havana'];
+}
+
+/// specs/citylook.md v7 "Detaily ulice"; a city missing in a map has none
+class TuningLookDetails {
+  TuningLookDetails._(_R r)
+      : enabled = r.b('enabled'),
+        clearM = r.d('clear_m'),
+        wires = TuningLookDetailsWires._(r.sub('wires')),
+        wireBundle = TuningLookDetailsWireBundle._(r.sub('wire_bundle')),
+        poleStepM = r.d('pole_step_m'),
+        poleHM = r.d('pole_h_m'),
+        flags = TuningLookDetailsFlags._(r.sub('flags')),
+        flagStepM = r.d('flag_step_m'),
+        flagHM = r.d('flag_h_m'),
+        signs = TuningLookDetailsSigns._(r.sub('signs')),
+        signOutM = TuningLookDetailsSignOutM._(r.sub('sign_out_m')),
+        signHM = TuningLookDetailsSignHM._(r.sub('sign_h_m')),
+        awnings = TuningLookDetailsAwnings._(r.sub('awnings')),
+        awningOutM = r.d('awning_out_m'),
+        awningZM = r.d('awning_z_m'),
+        umbrellas = TuningLookDetailsUmbrellas._(r.sub('umbrellas')),
+        umbrellaStepM = r.d('umbrella_step_m'),
+        umbrellaRM = r.d('umbrella_r_m'),
+        kerbLine = TuningLookDetailsKerbLine._(r.sub('kerb_line')),
+        canal = TuningLookDetailsCanal._(r.sub('canal')),
+        canalWM = r.d('canal_w_m'),
+        promenade = TuningLookDetailsPromenade._(r.sub('promenade')),
+        nightK = r.d('night_k'),
+        wallReachM = r.d('wall_reach_m');
+
+  bool enabled;
+
+  /// nothing this close to the end of a street
+  double clearM;
+
+  /// share of the narrow streets
+  final TuningLookDetailsWires wires;
+
+  /// thickness
+  final TuningLookDetailsWireBundle wireBundle;
+
+  double poleStepM;
+
+  double poleHM;
+
+  final TuningLookDetailsFlags flags;
+
+  double flagStepM;
+
+  double flagHM;
+
+  /// share of the buildings with a board without text
+  final TuningLookDetailsSigns signs;
+
+  /// how far it stands out
+  final TuningLookDetailsSignOutM signOutM;
+
+  final TuningLookDetailsSignHM signHM;
+
+  final TuningLookDetailsAwnings awnings;
+
+  double awningOutM;
+
+  double awningZM;
+
+  /// share of the 16 m steps on busier streets
+  final TuningLookDetailsUmbrellas umbrellas;
+
+  double umbrellaStepM;
+
+  double umbrellaRM;
+
+  /// share of the streets with a yellow line along the kerb
+  final TuningLookDetailsKerbLine kerbLine;
+
+  /// water channel between the sidewalk and the road on the main streets
+  final TuningLookDetailsCanal canal;
+
+  double canalWM;
+
+  /// wave pattern on the sidewalk along the sea or a beach
+  final TuningLookDetailsPromenade promenade;
+
+  /// colours at night × this (boards keep shining)
+  double nightK;
+
+  /// boards and awnings only on walls this close to the corridor of a street
+  double wallReachM;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'clear_m': clearM,
+        'wires': wires.toJson(),
+        'wire_bundle': wireBundle.toJson(),
+        'pole_step_m': poleStepM,
+        'pole_h_m': poleHM,
+        'flags': flags.toJson(),
+        'flag_step_m': flagStepM,
+        'flag_h_m': flagHM,
+        'signs': signs.toJson(),
+        'sign_out_m': signOutM.toJson(),
+        'sign_h_m': signHM.toJson(),
+        'awnings': awnings.toJson(),
+        'awning_out_m': awningOutM,
+        'awning_z_m': awningZM,
+        'umbrellas': umbrellas.toJson(),
+        'umbrella_step_m': umbrellaStepM,
+        'umbrella_r_m': umbrellaRM,
+        'kerb_line': kerbLine.toJson(),
+        'canal': canal.toJson(),
+        'canal_w_m': canalWM,
+        'promenade': promenade.toJson(),
+        'night_k': nightK,
+        'wall_reach_m': wallReachM,
+      };
+}
+
+/// share of the narrow streets
+class TuningLookDetailsWires {
+  TuningLookDetailsWires._(_R r)
+      : tokyo = r.d('tokyo'),
+        jakarta = r.d('jakarta'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai');
+
+  double tokyo;
+
+  double jakarta;
+
+  double bangkok;
+
+  double mumbai;
+
+  Map<String, Object> toJson() => {
+        'tokyo': tokyo,
+        'jakarta': jakarta,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'tokyo' => tokyo,
+        'jakarta' => jakarta,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        _ => null,
+      };
+
+  static const keys = ['tokyo', 'jakarta', 'bangkok', 'mumbai'];
+}
+
+/// thickness
+class TuningLookDetailsWireBundle {
+  TuningLookDetailsWireBundle._(_R r)
+      : tokyo = r.d('tokyo'),
+        jakarta = r.d('jakarta'),
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai');
+
+  double tokyo;
+
+  double jakarta;
+
+  double bangkok;
+
+  double mumbai;
+
+  Map<String, Object> toJson() => {
+        'tokyo': tokyo,
+        'jakarta': jakarta,
+        'bangkok': bangkok,
+        'mumbai': mumbai,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'tokyo' => tokyo,
+        'jakarta' => jakarta,
+        'bangkok' => bangkok,
+        'mumbai' => mumbai,
+        _ => null,
+      };
+
+  static const keys = ['tokyo', 'jakarta', 'bangkok', 'mumbai'];
+}
+
+class TuningLookDetailsFlags {
+  TuningLookDetailsFlags._(_R r)
+      : mexicocity = r.d('mexicocity');
+
+  double mexicocity;
+
+  Map<String, Object> toJson() => {
+        'mexicocity': mexicocity,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'mexicocity' => mexicocity,
+        _ => null,
+      };
+
+  static const keys = ['mexicocity'];
+}
+
+/// share of the buildings with a board without text
+class TuningLookDetailsSigns {
+  TuningLookDetailsSigns._(_R r)
+      : hongkong = r.d('hongkong'),
+        tokyo = r.d('tokyo'),
+        seoul = r.d('seoul');
+
+  double hongkong;
+
+  double tokyo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'hongkong': hongkong,
+        'tokyo': tokyo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'hongkong' => hongkong,
+        'tokyo' => tokyo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['hongkong', 'tokyo', 'seoul'];
+}
+
+/// how far it stands out
+class TuningLookDetailsSignOutM {
+  TuningLookDetailsSignOutM._(_R r)
+      : hongkong = r.d('hongkong'),
+        tokyo = r.d('tokyo'),
+        seoul = r.d('seoul');
+
+  double hongkong;
+
+  double tokyo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'hongkong': hongkong,
+        'tokyo': tokyo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'hongkong' => hongkong,
+        'tokyo' => tokyo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['hongkong', 'tokyo', 'seoul'];
+}
+
+class TuningLookDetailsSignHM {
+  TuningLookDetailsSignHM._(_R r)
+      : hongkong = r.d('hongkong'),
+        tokyo = r.d('tokyo'),
+        seoul = r.d('seoul');
+
+  double hongkong;
+
+  double tokyo;
+
+  double seoul;
+
+  Map<String, Object> toJson() => {
+        'hongkong': hongkong,
+        'tokyo': tokyo,
+        'seoul': seoul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'hongkong' => hongkong,
+        'tokyo' => tokyo,
+        'seoul' => seoul,
+        _ => null,
+      };
+
+  static const keys = ['hongkong', 'tokyo', 'seoul'];
+}
+
+class TuningLookDetailsAwnings {
+  TuningLookDetailsAwnings._(_R r)
+      : paris = r.d('paris'),
+        buenosaires = r.d('buenosaires'),
+        rome = r.d('rome');
+
+  double paris;
+
+  double buenosaires;
+
+  double rome;
+
+  Map<String, Object> toJson() => {
+        'paris': paris,
+        'buenosaires': buenosaires,
+        'rome': rome,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'paris' => paris,
+        'buenosaires' => buenosaires,
+        'rome' => rome,
+        _ => null,
+      };
+
+  static const keys = ['paris', 'buenosaires', 'rome'];
+}
+
+/// share of the 16 m steps on busier streets
+class TuningLookDetailsUmbrellas {
+  TuningLookDetailsUmbrellas._(_R r)
+      : bangkok = r.d('bangkok'),
+        jakarta = r.d('jakarta'),
+        mexicocity = r.d('mexicocity'),
+        rome = r.d('rome');
+
+  double bangkok;
+
+  double jakarta;
+
+  double mexicocity;
+
+  double rome;
+
+  Map<String, Object> toJson() => {
+        'bangkok': bangkok,
+        'jakarta': jakarta,
+        'mexicocity': mexicocity,
+        'rome': rome,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'bangkok' => bangkok,
+        'jakarta' => jakarta,
+        'mexicocity' => mexicocity,
+        'rome' => rome,
+        _ => null,
+      };
+
+  static const keys = ['bangkok', 'jakarta', 'mexicocity', 'rome'];
+}
+
+/// share of the streets with a yellow line along the kerb
+class TuningLookDetailsKerbLine {
+  TuningLookDetailsKerbLine._(_R r)
+      : london = r.d('london');
+
+  double london;
+
+  Map<String, Object> toJson() => {
+        'london': london,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'london' => london,
+        _ => null,
+      };
+
+  static const keys = ['london'];
+}
+
+/// water channel between the sidewalk and the road on the main streets
+class TuningLookDetailsCanal {
+  TuningLookDetailsCanal._(_R r)
+      : tehran = r.d('tehran');
+
+  double tehran;
+
+  Map<String, Object> toJson() => {
+        'tehran': tehran,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'tehran' => tehran,
+        _ => null,
+      };
+
+  static const keys = ['tehran'];
+}
+
+/// wave pattern on the sidewalk along the sea or a beach
+class TuningLookDetailsPromenade {
+  TuningLookDetailsPromenade._(_R r)
+      : rio = r.d('rio');
+
+  double rio;
+
+  Map<String, Object> toJson() => {
+        'rio': rio,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'rio' => rio,
+        _ => null,
+      };
+
+  static const keys = ['rio'];
+}
+
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
 class TuningDiag {
   TuningDiag._(_R r)
@@ -10814,6 +11666,8 @@ class TuningQualityGuard {
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
         haze = r.b('haze'),
+        life = r.b('life'),
+        details = r.b('details'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -10830,6 +11684,10 @@ class TuningQualityGuard {
   bool surface;
 
   bool haze;
+
+  bool life;
+
+  bool details;
 
   bool msaa;
 
@@ -10852,6 +11710,8 @@ class TuningQualityGuard {
         'cast_shadow': castShadow,
         'surface': surface,
         'haze': haze,
+        'life': life,
+        'details': details,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -10869,6 +11729,8 @@ class TuningQualityLow {
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
         haze = r.b('haze'),
+        life = r.b('life'),
+        details = r.b('details'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -10885,6 +11747,10 @@ class TuningQualityLow {
   bool surface;
 
   bool haze;
+
+  bool life;
+
+  bool details;
 
   bool msaa;
 
@@ -10907,6 +11773,8 @@ class TuningQualityLow {
         'cast_shadow': castShadow,
         'surface': surface,
         'haze': haze,
+        'life': life,
+        'details': details,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -10924,6 +11792,8 @@ class TuningQualityMedium {
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
         haze = r.b('haze'),
+        life = r.b('life'),
+        details = r.b('details'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -10940,6 +11810,10 @@ class TuningQualityMedium {
   bool surface;
 
   bool haze;
+
+  bool life;
+
+  bool details;
 
   bool msaa;
 
@@ -10962,6 +11836,8 @@ class TuningQualityMedium {
         'cast_shadow': castShadow,
         'surface': surface,
         'haze': haze,
+        'life': life,
+        'details': details,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,
@@ -10979,6 +11855,8 @@ class TuningQualityFull {
         castShadow = r.b('cast_shadow'),
         surface = r.b('surface'),
         haze = r.b('haze'),
+        life = r.b('life'),
+        details = r.b('details'),
         msaa = r.b('msaa'),
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
@@ -10995,6 +11873,10 @@ class TuningQualityFull {
   bool surface;
 
   bool haze;
+
+  bool life;
+
+  bool details;
 
   bool msaa;
 
@@ -11017,6 +11899,8 @@ class TuningQualityFull {
         'cast_shadow': castShadow,
         'surface': surface,
         'haze': haze,
+        'life': life,
+        'details': details,
         'msaa': msaa,
         'dpr_3d': dpr3d,
         'peds': peds,

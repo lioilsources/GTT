@@ -1,8 +1,9 @@
 # Tvář města: ovzduší a světlo
 
-**version: 5** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+**version: 7** · P2 (jen kreslení; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
 plán `Prompts/11-METROPOLE_CITYLOOK_PLAN.md` (T1–T15) · parita F-238 (ovzduší a světlo, v1),
-F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3), F-242 (zeleň, v4), F-243 (střechy, v5)
+F-239 (noc, v2), F-240 (podnebí, v2), F-241 (fasády, v3), F-242 (zeleň, v4), F-243 (střechy, v5),
+F-249 (život ve vzduchu, v6), F-250 (detaily ulice, v7)
 
 ## Účel
 Každé město má mít vlastní pocit, ne jen vlastní památky. Styly a palety `specs/style.md` zůstávají
@@ -145,6 +146,50 @@ Malované střechy, když se kreslí fasády města (atlas je načtený), `look.
   bez vybavení.
 - V noci noční atlas (ztmavené).
 
+## Život ve vzduchu (v6)
+Ptáci, plátky květů, pára z kanálů, sprška vln a třpyt na vodě. Jen kresba: nic nekoliduje, nic se neukládá.
+Platí, když `look.enabled`, `look.life.enabled`, auto není v tunelu a úroveň kvality má `life`. Čísla `look.life`,
+barvy `color.life`. Město, které v mapě druhu chybí, ho nemá.
+- **Jen za jasna:** síla `1 − (déšť + mlha) / clear_min`, omezená na 0–1, násobí krytí všeho. Při 0 se nic nepočítá.
+- **Strop** `max` kusů v okruhu `radius_m`, plní se v pořadí ptáci, pára, sprška, plátky, třpyt.
+- Poloha je **čistá funkce** času hry, místa a náhody z místa. Pauza tedy vše zastaví a nic se neukládá mezi snímky.
+  Klienti se v přesné poloze nemusí shodovat.
+- **Ptáci** (jen ve dne): svět je rozdělený na čtverce `bird_cell_m`; čtverec má skupinu s pravděpodobností města.
+  `gulls` (racci, bílí) plachtí po protáhlé osmičce, `kites` (káně, tmavé) krouží po kružnici s křídly v klidu,
+  `pigeons` (holubi) letí v hejnu `flock` kusů po elipse. Výška `bird_z_m` nad terénem, rozpětí `bird_span_m`.
+- **Plátky** padají z kvetoucích stromů („Zeleň“, tvar `blossom`) do `petal_radius_m` od auta: `petals` na strom,
+  od koruny k zemi za `petal_fall_s`, s kýváním do stran.
+- **Pára** stoupá z poklopů (v7 „Poklop“): `steam_puffs` měkkých obláčků do výšky `steam_h_m`, rostou a mizí. I v noci.
+- **Sprška:** místa po `spray_step_m` na hlavních a rušných ulicích, kde je `6 m` za okrajem koridoru moře
+  (`WATER_SEA`). Vlna se přes zeď přelije jednou za `spray_period_s`, vystříkne do `spray_h_m` a padá do vozovky. I v noci.
+- **Třpyt** (jen ve dne): body mřížky `glitter_cell_m` na moři, řece a jezeře blikají krátkými hvězdičkami.
+
+## Detaily ulice (v7)
+Dráty, praporky, tabule, markýzy, slunečníky, čára u obrubníku, kanálky, promenáda a oblečení chodců. Jen kresba,
+auto jimi projede. Platí, když `look.enabled`, `look.details.enabled` a úroveň kvality má `details`; přepnutí kvality
+geometrii nestaví znovu, jen ji skryje. Čísla `look.details`, barvy `color.details`. Vše je stálá geometrie chunku.
+- **Ulice:** jen `kept` hrany celé ve vrstvě 0, ne tunel, most, schody ani tepna. `half` = polovina koridoru,
+  `carr = half − sidewalk_width_m`. Úzká = `TERTIARY, RESIDENTIAL, SERVICE`; rušná = `PRIMARY, SECONDARY, TERTIARY`;
+  hlavní = `TRUNK, PRIMARY, SECONDARY`.
+- **Náhoda** (oba klienti stejně): `s₀ = (x · 73856093) xor (y · 19349663)` mod 2³² z prvního bodu hrany v decimetrech, dál
+  generátor střech. První čtyři čísla: dráty, praporky, čára, poklop; páté strana (`< 0,5` = vlevo). Budova začíná `wall_seed`:
+  tabule, markýza, barva, místo na stěně.
+- **Volno:** prvek se vynechá, když jeho střed leží v `carr` jiné ulice téhož chunku. Blíž než `clear_m` ke konci
+  ulice nic není. Prvek patří chunku, ve kterém leží jeho střed.
+- **Dráty** (úzké): sloupy po `pole_step_m` na kraji chodníku (`half − 0,7`), mezi nimi dva prověšené dráty tlusté podle
+  `wire_bundle`, od každého druhého sloupu drát přes ulici.
+- **Praporky** (úzké): po `flag_step_m` šňůra přes celý koridor ve výšce `flag_h_m`, na ní trojúhelníky v barvách `flags`,
+  nakloněné, aby byly vidět i shora.
+- **Slunečníky** (rušné): po `umbrella_step_m` na obou chodnících (`half − 2,2`), pod nimi pult stánku.
+- **Čára** (úzké i rušné) 0,3 m široká, 0,5 m od obrubníku. **Kanálek** (hlavní) `canal_w_m` široký hned za obrubníkem.
+- **Poklop** uprostřed délky ulice s podílem `look.life.steam`, kotouč 0,5 m ve čtvrtině vozovky.
+- **Promenáda:** strana ulice, kde je 6 m za okrajem koridoru moře nebo písek, má chodník se dvěma tmavými vlnami na světlém.
+- **Tabule a markýzy** na budovách bez památky, stojících na zemi, vysokých aspoň 6 m: stěna dlouhá aspoň 4 m, přivrácená
+  k ulici a nejblíž jejímu koridoru (nejvýš `wall_reach_m`). Tabule stojí kolmo ke stěně, **bez textu**, barva z `neon` města;
+  vyšší než 3 m začíná 4 m nad zemí, jinak 6,5 m. Markýza je pruhovaná, ve výšce `awning_z_m`.
+- **Chodci** mají barvy oblečení `color.city.<id>.clothes` (bez nich `color.pedestrians.shirts`). Nezávisí na kvalitě.
+- **Noc:** barvy × `night_k`, plocha tabule svítí naplno.
+
 ## Hraniční případy
 - Přepnutí města nebo den/noc: jako změna palety, geometrie se přestaví.
 - Risograf (Praha): počítá se z obrazu světa, závoj jde až přes něj jako počasí.
@@ -160,3 +205,5 @@ Malované střechy, když se kreslí fasády města (atlas je načtený), `look.
 - 3 – malované fasády: atlas města, druhy budov podle výšky, plochy a čtvrti, přízemí, patra a koruna.
 - 4 – zeleň: tvary korun, kvetoucí stromy a světlé kmeny po městech.
 - 5 – střechy: malované materiály, hřeben se stínováním, vybavení.
+- 6 – život ve vzduchu: ptáci, plátky, pára, sprška, třpyt.
+- 7 – detaily ulice: dráty, praporky, tabule, markýzy, slunečníky, čáry, kanálky, poklopy, promenáda, oblečení.
