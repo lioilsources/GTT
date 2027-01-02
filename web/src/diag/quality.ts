@@ -6,6 +6,9 @@ export interface QualityLevel {
   readonly castShadow: boolean;
   readonly surface: boolean;
   readonly haze: boolean;
+  /** Life in the air and street details (specs/citylook.md v6, v7). */
+  readonly life: boolean;
+  readonly details: boolean;
   /** Ignored by client W (specs/quality.md "Klient W"). */
   readonly msaa: boolean;
   readonly dpr3d: number;
@@ -20,7 +23,7 @@ export interface QualityLevel {
 /** The CPU guard (level −1), then levels 0–2. */
 export function qualityLevels(q: TuningQuality): QualityLevel[] {
   return [q.guard, q.low, q.medium, q.full].map((l) => ({
-    risograph: l.risograph, castShadow: l.castShadow, surface: l.surface, haze: l.haze, msaa: l.msaa, dpr3d: l.dpr3d,
+    risograph: l.risograph, castShadow: l.castShadow, surface: l.surface, haze: l.haze, life: l.life, details: l.details, msaa: l.msaa, dpr3d: l.dpr3d,
     peds: l.peds, traffic: l.traffic, trees: l.trees, maxSteps: l.maxSteps, substeps: l.substeps, pedsEvery: l.pedsEvery,
   }));
 }

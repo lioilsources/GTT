@@ -230,7 +230,7 @@ async function main(): Promise<void> {
   // Camera mode (specs/terrain.md "Upřesnění T2"): ?camera=, else the remembered choice, else top-down.
   view.setCameraMode(readCameraMode(params.get('camera')));
   const peds = new PedestrianWorld(city, tuning);
-  const pedView = new PedView(view.scene);
+  const pedView = new PedView(view.scene, cityId);
   const trafficView = drive.traffic ? new TrafficView(view.scene, drive.traffic, tuning) : null;
   // Trams (specs/trams.md): drive.trams exposes items, onHit and stops for police and dialogue.
   const tramView = drive.trams ? new TramView(view.scene, drive.trams, tuning, cityId) : null;

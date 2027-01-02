@@ -97,6 +97,7 @@ export function installWeather(env: WeatherEnv): WeatherFeature {
       drive.gripScale = world.grip;
       world.fade(dt);
       const b = world.blend;
+      view.life.setWeather(b.rain, b.fog);
       view.setWet(wetFactor(wt.rainSkins[climate.rain].wet, b.rain));
       draw(layer, b.rain, b.fog, dt);
       if (toastS > 0 && (toastS -= dt) <= 0) toast.hidden = true;

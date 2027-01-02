@@ -59,6 +59,8 @@ async function main(): Promise<void> {
         return document.getElementById('loading')?.hidden === true && !!m && m.timing().firstFrameMs > 0;
       }, undefined, { timeout: 90_000 });
       await page.addStyleTag({ content: 'body > *:not(canvas):not(:has(canvas)), #hud { visibility: hidden !important; }' });
+      // Full quality: the software renderer of the script would drop the level (specs/quality.md).
+      await page.evaluate(() => { ((window as unknown as M).metro as M).quality.forced = 2; });
       if (night) await page.evaluate(() => document.getElementById('btn-night')?.click());
       // --district: a street in the middle of the city's typical district instead of the start.
       if (process.argv.includes('--district')) {
