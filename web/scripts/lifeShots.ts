@@ -53,7 +53,7 @@ async function main(): Promise<void> {
       if (night) await page.evaluate(() => document.getElementById('btn-night')?.click());
       const at = await page.evaluate(async (w) => {
         const m = (window as unknown as M).metro as M, car = m.drive.car, x0 = car.x, y0 = car.y;
-        const list = m.city.graph.edges.filter((e: M) => e.kept && !e.bridge && !e.tunnel && !e.artery && e.layerFrom === 0 && e.layerTo === 0 && e.length > 90 && w.classes.includes(e.roadClass))
+        const list = m.city.graph.edges.filter((e: M) => e.kept && !e.bridge && !e.tunnel && !e.artery && e.layerFrom === 0 && e.layerTo === 0 && e.length > 110 && w.classes.includes(e.roadClass))
           .map((e: M) => ({ e, d: Math.hypot(e.pts[0] - x0, e.pts[1] - y0) })).sort((a: M, b: M) => a.d - b.d);
         const point = (e: M, s: number): { x: number; y: number; dx: number; dy: number } => {
           let left = s;
@@ -69,10 +69,9 @@ async function main(): Promise<void> {
           let s = (Math.imul(Math.round(e.pts[0] * 10), 73856093) ^ Math.imul(Math.round(e.pts[1] * 10), 19349663)) >>> 0, u = 0;
           for (let i = 0; i <= w.n; i++) u = (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
           if (u >= w.share) continue;
-          const p = point(e, e.length * 0.3), q = point(e, e.length / 2);
+          const p = point(e, e.length / 2 - 24), q = point(e, e.length / 2);
           if (w.shore || w.water) {
             // Chunks by the water have to be loaded before the class of the water is known.
-            if (!m.lifeSea) m.lifeSea = true;
             if (tries++ > 400) break;
             if (Math.hypot(car.x - q.x, car.y - q.y) > 300) await m.teleport(q.x, q.y, Math.atan2(q.dy, q.dx));
             const hit = [1, -1].some((d) => {
@@ -81,14 +80,18 @@ async function main(): Promise<void> {
             });
             if (!hit) continue;
           }
-          await m.teleport(p.x, p.y, Math.atan2(p.dy, p.dx));
+          m.shotAt = [p.x, p.y, Math.atan2(p.dy, p.dx)];
+          await m.teleport(...m.shotAt);
           return e.name || 'street';
         }
         return null;
       }, PLACES[city]!);
       for (const v of ['topdown', 'chase']) {
         await page.evaluate((c) => ((window as unknown as M).metro as M).setCamera(c), v);
-        await page.waitForTimeout(6000);
+        await page.waitForTimeout(4000);
+        // The car drives by itself: back to the place just before the picture.
+        await page.evaluate(() => { const m = (window as unknown as M).metro as M; return m.shotAt ? m.teleport(...m.shotAt) : null; });
+        await page.waitForTimeout(v === 'chase' ? 900 : 500);
         await page.screenshot({ path: join(out, `${city}_${v}${tag}.png`) });
       }
       const st = await page.evaluate(() => ((window as unknown as M).metro as M).view.life.stats);
