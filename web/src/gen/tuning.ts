@@ -8707,6 +8707,10 @@ export class TuningLook {
   readonly trees: TuningLookTrees;
   /** specs/citylook.md v5 "Střechy"; materials and items are in the facade atlas */
   readonly roof: TuningLookRoof;
+  /** specs/citylook.md v6 "Život ve vzduchu"; only clear weather, not in a tunnel */
+  readonly life: TuningLookLife;
+  /** specs/citylook.md v7 "Detaily ulice"; a city missing in a map has none */
+  readonly details: TuningLookDetails;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -8715,6 +8719,8 @@ export class TuningLook {
     this.facade = new TuningLookFacade(r.sub('facade'));
     this.trees = new TuningLookTrees(r.sub('trees'));
     this.roof = new TuningLookRoof(r.sub('roof'));
+    this.life = new TuningLookLife(r.sub('life'));
+    this.details = new TuningLookDetails(r.sub('details'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8725,6 +8731,8 @@ export class TuningLook {
       facade: this.facade.toJson(),
       trees: this.trees.toJson(),
       roof: this.roof.toJson(),
+      life: this.life.toJson(),
+      details: this.details.toJson(),
     };
   }
 }
@@ -9780,6 +9788,949 @@ export class TuningLookRoof {
   }
 }
 
+/** specs/citylook.md v6 "Život ve vzduchu"; only clear weather, not in a tunnel */
+export class TuningLookLife {
+  enabled: boolean;
+  /** drawn things at most (a flock counts every bird) */
+  max: number;
+  /** nothing farther from the car */
+  radiusM: number;
+  /** drawn while rain + fog cover at most this much, fading to nothing */
+  clearMin: number;
+  /** one group of birds per world square at most */
+  birdCellM: number;
+  /** Chance of a group in a square; a city missing here has no birds. */
+  readonly gulls: TuningLookLifeGulls;
+  readonly kites: TuningLookLifeKites;
+  readonly pigeons: TuningLookLifePigeons;
+  readonly birdSpanM: TuningLookLifeBirdSpanM;
+  readonly birdZM: TuningLookLifeBirdZM;
+  flock: number;
+  /** falling per blossom tree */
+  readonly petals: TuningLookLifePetals;
+  petalRadiusM: number;
+  petalFallS: number;
+  /** share of the streets with a steaming manhole */
+  readonly steam: TuningLookLifeSteam;
+  steamPuffs: number;
+  steamHM: number;
+  /** share of the sea-front spots where waves break over the wall */
+  readonly spray: TuningLookLifeSpray;
+  sprayStepM: number;
+  sprayPeriodS: number;
+  sprayHM: number;
+  /** share of the sparkling spots on the water */
+  readonly glitter: TuningLookLifeGlitter;
+  glitterCellM: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.max = r.i('max');
+    this.radiusM = r.d('radius_m');
+    this.clearMin = r.d('clear_min');
+    this.birdCellM = r.d('bird_cell_m');
+    this.gulls = new TuningLookLifeGulls(r.sub('gulls'));
+    this.kites = new TuningLookLifeKites(r.sub('kites'));
+    this.pigeons = new TuningLookLifePigeons(r.sub('pigeons'));
+    this.birdSpanM = new TuningLookLifeBirdSpanM(r.sub('bird_span_m'));
+    this.birdZM = new TuningLookLifeBirdZM(r.sub('bird_z_m'));
+    this.flock = r.i('flock');
+    this.petals = new TuningLookLifePetals(r.sub('petals'));
+    this.petalRadiusM = r.d('petal_radius_m');
+    this.petalFallS = r.d('petal_fall_s');
+    this.steam = new TuningLookLifeSteam(r.sub('steam'));
+    this.steamPuffs = r.i('steam_puffs');
+    this.steamHM = r.d('steam_h_m');
+    this.spray = new TuningLookLifeSpray(r.sub('spray'));
+    this.sprayStepM = r.d('spray_step_m');
+    this.sprayPeriodS = r.d('spray_period_s');
+    this.sprayHM = r.d('spray_h_m');
+    this.glitter = new TuningLookLifeGlitter(r.sub('glitter'));
+    this.glitterCellM = r.d('glitter_cell_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      max: this.max,
+      radius_m: this.radiusM,
+      clear_min: this.clearMin,
+      bird_cell_m: this.birdCellM,
+      gulls: this.gulls.toJson(),
+      kites: this.kites.toJson(),
+      pigeons: this.pigeons.toJson(),
+      bird_span_m: this.birdSpanM.toJson(),
+      bird_z_m: this.birdZM.toJson(),
+      flock: this.flock,
+      petals: this.petals.toJson(),
+      petal_radius_m: this.petalRadiusM,
+      petal_fall_s: this.petalFallS,
+      steam: this.steam.toJson(),
+      steam_puffs: this.steamPuffs,
+      steam_h_m: this.steamHM,
+      spray: this.spray.toJson(),
+      spray_step_m: this.sprayStepM,
+      spray_period_s: this.sprayPeriodS,
+      spray_h_m: this.sprayHM,
+      glitter: this.glitter.toJson(),
+      glitter_cell_m: this.glitterCellM,
+    };
+  }
+}
+
+/** Chance of a group in a square; a city missing here has no birds. */
+export class TuningLookLifeGulls {
+  istanbul: number;
+  sydney: number;
+  havana: number;
+  miami: number;
+  hongkong: number;
+
+  constructor(r: R) {
+    this.istanbul = r.d('istanbul');
+    this.sydney = r.d('sydney');
+    this.havana = r.d('havana');
+    this.miami = r.d('miami');
+    this.hongkong = r.d('hongkong');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      istanbul: this.istanbul,
+      sydney: this.sydney,
+      havana: this.havana,
+      miami: this.miami,
+      hongkong: this.hongkong,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'istanbul':
+        return this.istanbul;
+      case 'sydney':
+        return this.sydney;
+      case 'havana':
+        return this.havana;
+      case 'miami':
+        return this.miami;
+      case 'hongkong':
+        return this.hongkong;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['istanbul', 'sydney', 'havana', 'miami', 'hongkong'] as const;
+}
+
+export class TuningLookLifeKites {
+  mumbai: number;
+  rio: number;
+  tehran: number;
+
+  constructor(r: R) {
+    this.mumbai = r.d('mumbai');
+    this.rio = r.d('rio');
+    this.tehran = r.d('tehran');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      mumbai: this.mumbai,
+      rio: this.rio,
+      tehran: this.tehran,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'mumbai':
+        return this.mumbai;
+      case 'rio':
+        return this.rio;
+      case 'tehran':
+        return this.tehran;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['mumbai', 'rio', 'tehran'] as const;
+}
+
+export class TuningLookLifePigeons {
+  cairo: number;
+  prague: number;
+  rome: number;
+  paris: number;
+  london: number;
+  nyc: number;
+
+  constructor(r: R) {
+    this.cairo = r.d('cairo');
+    this.prague = r.d('prague');
+    this.rome = r.d('rome');
+    this.paris = r.d('paris');
+    this.london = r.d('london');
+    this.nyc = r.d('nyc');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      cairo: this.cairo,
+      prague: this.prague,
+      rome: this.rome,
+      paris: this.paris,
+      london: this.london,
+      nyc: this.nyc,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'cairo':
+        return this.cairo;
+      case 'prague':
+        return this.prague;
+      case 'rome':
+        return this.rome;
+      case 'paris':
+        return this.paris;
+      case 'london':
+        return this.london;
+      case 'nyc':
+        return this.nyc;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['cairo', 'prague', 'rome', 'paris', 'london', 'nyc'] as const;
+}
+
+export class TuningLookLifeBirdSpanM {
+  gulls: number;
+  kites: number;
+  pigeons: number;
+
+  constructor(r: R) {
+    this.gulls = r.d('gulls');
+    this.kites = r.d('kites');
+    this.pigeons = r.d('pigeons');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      gulls: this.gulls,
+      kites: this.kites,
+      pigeons: this.pigeons,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'gulls':
+        return this.gulls;
+      case 'kites':
+        return this.kites;
+      case 'pigeons':
+        return this.pigeons;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['gulls', 'kites', 'pigeons'] as const;
+}
+
+export class TuningLookLifeBirdZM {
+  gulls: number;
+  kites: number;
+  pigeons: number;
+
+  constructor(r: R) {
+    this.gulls = r.d('gulls');
+    this.kites = r.d('kites');
+    this.pigeons = r.d('pigeons');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      gulls: this.gulls,
+      kites: this.kites,
+      pigeons: this.pigeons,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'gulls':
+        return this.gulls;
+      case 'kites':
+        return this.kites;
+      case 'pigeons':
+        return this.pigeons;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['gulls', 'kites', 'pigeons'] as const;
+}
+
+/** falling per blossom tree */
+export class TuningLookLifePetals {
+  tokyo: number;
+  istanbul: number;
+  buenosaires: number;
+  seoul: number;
+  havana: number;
+  mumbai: number;
+  cairo: number;
+  bangkok: number;
+  mexicocity: number;
+
+  constructor(r: R) {
+    this.tokyo = r.i('tokyo');
+    this.istanbul = r.i('istanbul');
+    this.buenosaires = r.i('buenosaires');
+    this.seoul = r.i('seoul');
+    this.havana = r.i('havana');
+    this.mumbai = r.i('mumbai');
+    this.cairo = r.i('cairo');
+    this.bangkok = r.i('bangkok');
+    this.mexicocity = r.i('mexicocity');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      tokyo: this.tokyo,
+      istanbul: this.istanbul,
+      buenosaires: this.buenosaires,
+      seoul: this.seoul,
+      havana: this.havana,
+      mumbai: this.mumbai,
+      cairo: this.cairo,
+      bangkok: this.bangkok,
+      mexicocity: this.mexicocity,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'tokyo':
+        return this.tokyo;
+      case 'istanbul':
+        return this.istanbul;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'seoul':
+        return this.seoul;
+      case 'havana':
+        return this.havana;
+      case 'mumbai':
+        return this.mumbai;
+      case 'cairo':
+        return this.cairo;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mexicocity':
+        return this.mexicocity;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['tokyo', 'istanbul', 'buenosaires', 'seoul', 'havana', 'mumbai', 'cairo', 'bangkok', 'mexicocity'] as const;
+}
+
+/** share of the streets with a steaming manhole */
+export class TuningLookLifeSteam {
+  nyc: number;
+  moscow: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.moscow = r.d('moscow');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      moscow: this.moscow,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'moscow':
+        return this.moscow;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'moscow'] as const;
+}
+
+/** share of the sea-front spots where waves break over the wall */
+export class TuningLookLifeSpray {
+  havana: number;
+  mumbai: number;
+
+  constructor(r: R) {
+    this.havana = r.d('havana');
+    this.mumbai = r.d('mumbai');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      havana: this.havana,
+      mumbai: this.mumbai,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'havana':
+        return this.havana;
+      case 'mumbai':
+        return this.mumbai;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['havana', 'mumbai'] as const;
+}
+
+/** share of the sparkling spots on the water */
+export class TuningLookLifeGlitter {
+  sydney: number;
+  miami: number;
+  rio: number;
+  havana: number;
+
+  constructor(r: R) {
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
+    this.rio = r.d('rio');
+    this.havana = r.d('havana');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      sydney: this.sydney,
+      miami: this.miami,
+      rio: this.rio,
+      havana: this.havana,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
+      case 'rio':
+        return this.rio;
+      case 'havana':
+        return this.havana;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['sydney', 'miami', 'rio', 'havana'] as const;
+}
+
+/** specs/citylook.md v7 "Detaily ulice"; a city missing in a map has none */
+export class TuningLookDetails {
+  enabled: boolean;
+  /** nothing this close to the end of a street */
+  clearM: number;
+  /** share of the narrow streets */
+  readonly wires: TuningLookDetailsWires;
+  /** thickness */
+  readonly wireBundle: TuningLookDetailsWireBundle;
+  poleStepM: number;
+  poleHM: number;
+  readonly flags: TuningLookDetailsFlags;
+  flagStepM: number;
+  flagHM: number;
+  /** share of the buildings with a board without text */
+  readonly signs: TuningLookDetailsSigns;
+  /** how far it stands out */
+  readonly signOutM: TuningLookDetailsSignOutM;
+  readonly signHM: TuningLookDetailsSignHM;
+  readonly awnings: TuningLookDetailsAwnings;
+  awningOutM: number;
+  awningZM: number;
+  /** share of the 16 m steps on busier streets */
+  readonly umbrellas: TuningLookDetailsUmbrellas;
+  umbrellaStepM: number;
+  umbrellaRM: number;
+  /** share of the streets with a yellow line along the kerb */
+  readonly kerbLine: TuningLookDetailsKerbLine;
+  /** water channel between the sidewalk and the road on the main streets */
+  readonly canal: TuningLookDetailsCanal;
+  canalWM: number;
+  /** wave pattern on the sidewalk along the sea or a beach */
+  readonly promenade: TuningLookDetailsPromenade;
+  /** colours at night × this (boards keep shining) */
+  nightK: number;
+  /** boards and awnings only on walls this close to the corridor of a street */
+  wallReachM: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.clearM = r.d('clear_m');
+    this.wires = new TuningLookDetailsWires(r.sub('wires'));
+    this.wireBundle = new TuningLookDetailsWireBundle(r.sub('wire_bundle'));
+    this.poleStepM = r.d('pole_step_m');
+    this.poleHM = r.d('pole_h_m');
+    this.flags = new TuningLookDetailsFlags(r.sub('flags'));
+    this.flagStepM = r.d('flag_step_m');
+    this.flagHM = r.d('flag_h_m');
+    this.signs = new TuningLookDetailsSigns(r.sub('signs'));
+    this.signOutM = new TuningLookDetailsSignOutM(r.sub('sign_out_m'));
+    this.signHM = new TuningLookDetailsSignHM(r.sub('sign_h_m'));
+    this.awnings = new TuningLookDetailsAwnings(r.sub('awnings'));
+    this.awningOutM = r.d('awning_out_m');
+    this.awningZM = r.d('awning_z_m');
+    this.umbrellas = new TuningLookDetailsUmbrellas(r.sub('umbrellas'));
+    this.umbrellaStepM = r.d('umbrella_step_m');
+    this.umbrellaRM = r.d('umbrella_r_m');
+    this.kerbLine = new TuningLookDetailsKerbLine(r.sub('kerb_line'));
+    this.canal = new TuningLookDetailsCanal(r.sub('canal'));
+    this.canalWM = r.d('canal_w_m');
+    this.promenade = new TuningLookDetailsPromenade(r.sub('promenade'));
+    this.nightK = r.d('night_k');
+    this.wallReachM = r.d('wall_reach_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      clear_m: this.clearM,
+      wires: this.wires.toJson(),
+      wire_bundle: this.wireBundle.toJson(),
+      pole_step_m: this.poleStepM,
+      pole_h_m: this.poleHM,
+      flags: this.flags.toJson(),
+      flag_step_m: this.flagStepM,
+      flag_h_m: this.flagHM,
+      signs: this.signs.toJson(),
+      sign_out_m: this.signOutM.toJson(),
+      sign_h_m: this.signHM.toJson(),
+      awnings: this.awnings.toJson(),
+      awning_out_m: this.awningOutM,
+      awning_z_m: this.awningZM,
+      umbrellas: this.umbrellas.toJson(),
+      umbrella_step_m: this.umbrellaStepM,
+      umbrella_r_m: this.umbrellaRM,
+      kerb_line: this.kerbLine.toJson(),
+      canal: this.canal.toJson(),
+      canal_w_m: this.canalWM,
+      promenade: this.promenade.toJson(),
+      night_k: this.nightK,
+      wall_reach_m: this.wallReachM,
+    };
+  }
+}
+
+/** share of the narrow streets */
+export class TuningLookDetailsWires {
+  tokyo: number;
+  jakarta: number;
+  bangkok: number;
+  mumbai: number;
+
+  constructor(r: R) {
+    this.tokyo = r.d('tokyo');
+    this.jakarta = r.d('jakarta');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      tokyo: this.tokyo,
+      jakarta: this.jakarta,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'tokyo':
+        return this.tokyo;
+      case 'jakarta':
+        return this.jakarta;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['tokyo', 'jakarta', 'bangkok', 'mumbai'] as const;
+}
+
+/** thickness */
+export class TuningLookDetailsWireBundle {
+  tokyo: number;
+  jakarta: number;
+  bangkok: number;
+  mumbai: number;
+
+  constructor(r: R) {
+    this.tokyo = r.d('tokyo');
+    this.jakarta = r.d('jakarta');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      tokyo: this.tokyo,
+      jakarta: this.jakarta,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'tokyo':
+        return this.tokyo;
+      case 'jakarta':
+        return this.jakarta;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['tokyo', 'jakarta', 'bangkok', 'mumbai'] as const;
+}
+
+export class TuningLookDetailsFlags {
+  mexicocity: number;
+
+  constructor(r: R) {
+    this.mexicocity = r.d('mexicocity');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      mexicocity: this.mexicocity,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'mexicocity':
+        return this.mexicocity;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['mexicocity'] as const;
+}
+
+/** share of the buildings with a board without text */
+export class TuningLookDetailsSigns {
+  hongkong: number;
+  tokyo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.hongkong = r.d('hongkong');
+    this.tokyo = r.d('tokyo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hongkong: this.hongkong,
+      tokyo: this.tokyo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'hongkong':
+        return this.hongkong;
+      case 'tokyo':
+        return this.tokyo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['hongkong', 'tokyo', 'seoul'] as const;
+}
+
+/** how far it stands out */
+export class TuningLookDetailsSignOutM {
+  hongkong: number;
+  tokyo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.hongkong = r.d('hongkong');
+    this.tokyo = r.d('tokyo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hongkong: this.hongkong,
+      tokyo: this.tokyo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'hongkong':
+        return this.hongkong;
+      case 'tokyo':
+        return this.tokyo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['hongkong', 'tokyo', 'seoul'] as const;
+}
+
+export class TuningLookDetailsSignHM {
+  hongkong: number;
+  tokyo: number;
+  seoul: number;
+
+  constructor(r: R) {
+    this.hongkong = r.d('hongkong');
+    this.tokyo = r.d('tokyo');
+    this.seoul = r.d('seoul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hongkong: this.hongkong,
+      tokyo: this.tokyo,
+      seoul: this.seoul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'hongkong':
+        return this.hongkong;
+      case 'tokyo':
+        return this.tokyo;
+      case 'seoul':
+        return this.seoul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['hongkong', 'tokyo', 'seoul'] as const;
+}
+
+export class TuningLookDetailsAwnings {
+  paris: number;
+  buenosaires: number;
+  rome: number;
+
+  constructor(r: R) {
+    this.paris = r.d('paris');
+    this.buenosaires = r.d('buenosaires');
+    this.rome = r.d('rome');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      paris: this.paris,
+      buenosaires: this.buenosaires,
+      rome: this.rome,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'paris':
+        return this.paris;
+      case 'buenosaires':
+        return this.buenosaires;
+      case 'rome':
+        return this.rome;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['paris', 'buenosaires', 'rome'] as const;
+}
+
+/** share of the 16 m steps on busier streets */
+export class TuningLookDetailsUmbrellas {
+  bangkok: number;
+  jakarta: number;
+  mexicocity: number;
+  rome: number;
+
+  constructor(r: R) {
+    this.bangkok = r.d('bangkok');
+    this.jakarta = r.d('jakarta');
+    this.mexicocity = r.d('mexicocity');
+    this.rome = r.d('rome');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      bangkok: this.bangkok,
+      jakarta: this.jakarta,
+      mexicocity: this.mexicocity,
+      rome: this.rome,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'bangkok':
+        return this.bangkok;
+      case 'jakarta':
+        return this.jakarta;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'rome':
+        return this.rome;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['bangkok', 'jakarta', 'mexicocity', 'rome'] as const;
+}
+
+/** share of the streets with a yellow line along the kerb */
+export class TuningLookDetailsKerbLine {
+  london: number;
+
+  constructor(r: R) {
+    this.london = r.d('london');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      london: this.london,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'london':
+        return this.london;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['london'] as const;
+}
+
+/** water channel between the sidewalk and the road on the main streets */
+export class TuningLookDetailsCanal {
+  tehran: number;
+
+  constructor(r: R) {
+    this.tehran = r.d('tehran');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      tehran: this.tehran,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'tehran':
+        return this.tehran;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['tehran'] as const;
+}
+
+/** wave pattern on the sidewalk along the sea or a beach */
+export class TuningLookDetailsPromenade {
+  rio: number;
+
+  constructor(r: R) {
+    this.rio = r.d('rio');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rio: this.rio,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'rio':
+        return this.rio;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['rio'] as const;
+}
+
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */
 export class TuningDiag {
   /** EMA weight of a new frame */
@@ -9874,6 +10825,8 @@ export class TuningQualityGuard {
   castShadow: boolean;
   surface: boolean;
   haze: boolean;
+  life: boolean;
+  details: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -9888,6 +10841,8 @@ export class TuningQualityGuard {
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
     this.haze = r.b('haze');
+    this.life = r.b('life');
+    this.details = r.b('details');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -9904,6 +10859,8 @@ export class TuningQualityGuard {
       cast_shadow: this.castShadow,
       surface: this.surface,
       haze: this.haze,
+      life: this.life,
+      details: this.details,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -9921,6 +10878,8 @@ export class TuningQualityLow {
   castShadow: boolean;
   surface: boolean;
   haze: boolean;
+  life: boolean;
+  details: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -9935,6 +10894,8 @@ export class TuningQualityLow {
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
     this.haze = r.b('haze');
+    this.life = r.b('life');
+    this.details = r.b('details');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -9951,6 +10912,8 @@ export class TuningQualityLow {
       cast_shadow: this.castShadow,
       surface: this.surface,
       haze: this.haze,
+      life: this.life,
+      details: this.details,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -9968,6 +10931,8 @@ export class TuningQualityMedium {
   castShadow: boolean;
   surface: boolean;
   haze: boolean;
+  life: boolean;
+  details: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -9982,6 +10947,8 @@ export class TuningQualityMedium {
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
     this.haze = r.b('haze');
+    this.life = r.b('life');
+    this.details = r.b('details');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -9998,6 +10965,8 @@ export class TuningQualityMedium {
       cast_shadow: this.castShadow,
       surface: this.surface,
       haze: this.haze,
+      life: this.life,
+      details: this.details,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,
@@ -10015,6 +10984,8 @@ export class TuningQualityFull {
   castShadow: boolean;
   surface: boolean;
   haze: boolean;
+  life: boolean;
+  details: boolean;
   msaa: boolean;
   dpr3d: number;
   peds: number;
@@ -10029,6 +11000,8 @@ export class TuningQualityFull {
     this.castShadow = r.b('cast_shadow');
     this.surface = r.b('surface');
     this.haze = r.b('haze');
+    this.life = r.b('life');
+    this.details = r.b('details');
     this.msaa = r.b('msaa');
     this.dpr3d = r.d('dpr_3d');
     this.peds = r.d('peds');
@@ -10045,6 +11018,8 @@ export class TuningQualityFull {
       cast_shadow: this.castShadow,
       surface: this.surface,
       haze: this.haze,
+      life: this.life,
+      details: this.details,
       msaa: this.msaa,
       dpr_3d: this.dpr3d,
       peds: this.peds,

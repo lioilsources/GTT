@@ -1730,8 +1730,8 @@
   level: P2
   spec: specs/traffic.md@11
   lead: flutter
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 - id: F-245
   name: "Tepny: 100 km/h bez boostu, s boostem až 220 km/h, bez vybavení a zaparkovaných aut (prototyp V0)"
   level: P1
@@ -1760,3 +1760,17 @@
   lead: web
   flutter: done
   web: done
+- id: F-249
+  name: "Život ve vzduchu: ptáci, plátky květů, pára z kanálů, sprška vln, třpyt na vodě"
+  level: P2
+  spec: specs/citylook.md@6
+  lead: web
+  flutter: todo
+  web: todo
+- id: F-250
+  name: "Detaily ulice: dráty, praporky, tabule, markýzy, slunečníky, čáry, kanálky, promenáda, oblečení chodců"
+  level: P2
+  spec: specs/citylook.md@7
+  lead: web
+  flutter: todo
+  web: todo

@@ -783,7 +783,7 @@ items:
   - {id: M29-K6, milestone: M29, name: "zeleň a vzdušná vrstva po městech", size: M, status: wip, started: 2026-12-24T05:50}
   - {id: M29-K7, milestone: M29, name: "střechy a fasády zbylých 17 měst", size: L, status: "čeká na Ol1na", started: 2026-12-24T10:25, done: 2026-12-24T17:58,
      evidence: "content/looks.yaml (22 měst), assets/cities/*/facade, tabule web/scripts/lookBoard.ts --district; na Ol1novi: pohled na telefonu"}
-  - {id: M29-K8, milestone: M29, name: "detaily ulice", size: L, status: todo}
+  - {id: M29-K8, milestone: M29, name: "detaily ulice", size: L, status: wip, started: 2027-01-02T11:20}
   - {id: M29-K9, milestone: M29, name: "akceptace, srovnávací tabule, docs/citylook.md, build testerům", size: M, status: todo}
   # ---------- M30 – Tepny města (plans/M30_TEPNY.md, Prompts/12)
   - {id: M30-V0, milestone: M30, name: "prototyp: Městský okruh Prahy a tokijské okruhy napojené na centrum, měření, 220 km/h", size: L, status: hotovo, started: 2026-12-31T21:00, done: 2026-12-31T23:00,
