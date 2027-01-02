@@ -1000,7 +1000,7 @@ export const tokens = {
   colorLifeGull: "#FBFBF8",
   colorLifeKite: "#4A3A30",
   colorLifePigeon: "#7C8490",
-  colorLifeSteam: "#F2F4F680",
+  colorLifeSteam: "#F2F4F6C0",
   colorLifeSpray: "#FFFFFFB8",
   colorLifeGlitter: "#FFFFFFE0",
   colorLifeManhole: "#2E3034",

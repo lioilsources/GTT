@@ -1645,7 +1645,7 @@ look:
     gulls: {istanbul: 0.7, sydney: 0.5, havana: 0.35, miami: 0.35, hongkong: 0.25}
     kites: {mumbai: 0.7, rio: 0.3, tehran: 0.15}
     pigeons: {cairo: 0.6, prague: 0.2, rome: 0.25, paris: 0.2, london: 0.2, nyc: 0.15}
-    bird_span_m: {gulls: 2.4, kites: 3.0, pigeons: 1.3}
+    bird_span_m: {gulls: 2.8, kites: 4.2, pigeons: 1.6}
     bird_z_m: {gulls: 13.0, kites: 24.0, pigeons: 15.0}
     flock: 7
     petals: {tokyo: 3, istanbul: 2, buenosaires: 2, seoul: 2, havana: 1, mumbai: 1, cairo: 1, bangkok: 1, mexicocity: 1}   # falling per blossom tree
