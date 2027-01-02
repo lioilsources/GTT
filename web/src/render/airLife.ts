@@ -141,7 +141,7 @@ export class AirLife {
       if (this.count + l.steamPuffs > max) break;
       for (let i = 0; i < l.steamPuffs; i++) {
         const f = frac(time / 4 + i / l.steamPuffs + s.seed * 0.37), a = Math.sin(Math.PI * Math.min(1, f * 1.1));
-        puff(s.x + f * 1.2 * Math.sin(s.seed + i), s.y + f * 1.2 * Math.cos(s.seed * 1.7), s.z + 0.3 + f * l.steamHM, 0.6 + 1.6 * f, col(tokens.colorLifeSteam, Math.max(0, a)));
+        puff(s.x + f * 1.2 * Math.sin(s.seed + i), s.y + f * 1.2 * Math.cos(s.seed * 1.7), s.z + 0.3 + f * l.steamHM, 0.8 + 2.2 * f, col(tokens.colorLifeSteam, Math.max(0, a)));
         this.count++;
       }
     }
@@ -203,7 +203,7 @@ export class AirLife {
         const u = unitRng(cellSeed(i, j));
         if (u() >= share) continue;
         const px = (i + 0.2 + 0.6 * u()) * c, py = (j + 0.2 + 0.6 * u()) * c, ph = u() * TAU, dir = u() < 0.5 ? 1 : -1, tilt = u() * TAU;
-        const n = kind === 'pigeons' ? l.flock : kind === 'gulls' ? 2 : 1, ground = this.height(px, py);
+        const n = kind === 'pigeons' ? l.flock : kind === 'gulls' ? 2 : 1, ground = Math.max(this.height(px, py), this.height(x, y));
         for (let b = 0; b < n && this.count < l.max; b++) {
           const w = kind === 'pigeons' ? 0.42 : kind === 'gulls' ? 0.16 : 0.24, a0 = ph + dir * time * w + (kind === 'gulls' ? b * 2.4 : 0);
           // Position along the path and a moment later for the heading.
