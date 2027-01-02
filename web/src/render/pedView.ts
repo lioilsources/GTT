@@ -13,7 +13,7 @@ import type { Terrain } from '../world/terrain';
 import type { PedestrianWorld } from '../peds/pedestrians';
 import type { CameraRig } from './worldView';
 import { baseHeight, Tris, Z } from './geometry';
-import { rgba } from './palette';
+import { cityTokenPrefix, rgba } from './palette';
 
 /** Just above the props, below the car (draw order METROPOLE_PLAN 6.3 step 4). */
 const PED_Z = Z.props + 0.02;
@@ -25,7 +25,7 @@ const PED_Z = Z.props + 0.02;
 export class PedView {
   private readonly meshes: Mesh[];
 
-  constructor(scene: Scene) {
+  constructor(scene: Scene, cityId = '') {
     const mat = new StandardMaterial('peds', scene);
     mat.disableLighting = true;
     mat.emissiveColor = Color3.White();
@@ -33,7 +33,9 @@ export class PedView {
     mat.specularColor = Color3.Black();
     mat.backFaceCulling = true;
     mat.sideOrientation = Material.ClockWiseSideOrientation;
-    this.meshes = tokens.colorPedestriansShirts.map((shirt, i) => {
+    // Clothes of the city (specs/citylook.md v7).
+    const own = (tokens as unknown as Record<string, unknown>)[cityTokenPrefix(cityId) + 'Clothes'] as readonly string[] | undefined;
+    this.meshes = (own ?? tokens.colorPedestriansShirts).map((shirt, i) => {
       const t = figure(shirt);
       const m = new Mesh(`ped-${i}`, scene);
       const vd = new VertexData();

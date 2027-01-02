@@ -50,6 +50,7 @@ import type { GhostCar } from './coopView';
 import { CarSpriteView, LIGHTS_BRAKE, LIGHTS_FULL, LIGHTS_OFF } from './carSprites';
 import { lookPaint } from '../garage/looks';
 import { paintHex } from '../cars/shape';
+import { CityLife } from './cityLife';
 import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
 import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, chaseView, cockpitFov, cockpitPose, cockpitShift, lookPitch, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
@@ -354,6 +355,8 @@ export class WorldView {
   private riso: PostProcess | null = null;
   /** Water plane, trees and hit effects (specs/nature.md); idle for a pack without nature. */
   readonly nature: NatureView;
+  /** Street details and life in the air (specs/citylook.md v6, v7). */
+  readonly life: CityLife;
   private lastFrame = 0;
   /**
    * Camera mode (specs/terrain.md "Šikmý pohled", K1 = A: top-down by default). The chase view is
@@ -479,6 +482,7 @@ export class WorldView {
       world: (m) => this.world(m, false),
     }, this.palette);
     for (const m of this.nature.occluderMaterials) new OccluderFadePlugin(m, this.fade);
+    this.life = new CityLife(scene, city, tuning, drive, this.unlit('city-life'), (m) => this.world(m, true));
     this.ring = new FarRing({ scene, city, tuning, H: this.H, world: (m) => this.world(m, false) }, this.palette);
     this.applyClearColor();
     this.applyRisograph();
@@ -713,7 +717,8 @@ export class WorldView {
    * Applies a quality level: the risograph at once, surfaces from the next frame, cast shadows by
    * rebuilding the chunks (specs/quality.md "Klient W").
    */
-  setQuality(q: { risograph: boolean; castShadow: boolean; surface: boolean; haze: boolean }): void {
+  setQuality(q: { risograph: boolean; castShadow: boolean; surface: boolean; haze: boolean; life: boolean; details: boolean }): void {
+    this.life.setQuality(q);
     const shadows = q.castShadow !== this.allow.castShadow;
     this.allow = { risograph: q.risograph, castShadow: q.castShadow, surface: q.surface, haze: q.haze };
     this.applyHaze();
@@ -769,6 +774,7 @@ export class WorldView {
     this.bollardsDirty = true;
     this.parkedVersion = -1;
     this.nature.setPalette(this.palette);
+    this.life.setNight(night);
     this.ring.setPalette(this.palette);
     this.applyHaze();
   }
@@ -931,6 +937,7 @@ export class WorldView {
     this.chunks.set(key, { data: c, meshes: this.chunkMeshes(c, key), bollards, near: true });
     this.buildModels(key);
     this.ring.setChunk(c.x, c.y, true);
+    this.life.chunkAdded();
     if (bollards.length > 0) this.bollardsDirty = true;
   }
 
@@ -942,6 +949,7 @@ export class WorldView {
     this.disposeModels(key);
     this.chunks.delete(key);
     this.ring.setChunk(c.x, c.y, false);
+    this.life.chunkRemoved(key);
     if (e.bollards.length > 0) this.bollardsDirty = true;
   }
 
@@ -1671,6 +1679,10 @@ export class WorldView {
     const e = this.pose?.eye;
     this.ring.update(this.chaseOn, car.x, car.y, e?.x ?? 0, e?.y ?? 0, e?.z ?? 0, (t) => this.mesh('far-ring', t, this.flatMat));
     if (e) this.nature.setEye(e.x, e.y, e.z);
+    // Axes of a puff facing the eye: from above it lies flat, in the 3D views it stands.
+    const ex = e ? car.x - e.x : 0, ey = e ? car.y - e.y : 1, el = Math.hypot(ex, ey) || 1;
+    const up = this.chaseOn;
+    this.life.update(this.chunks, { rx: up ? ey / el : 1, ry: up ? -ex / el : 0, ux: 0, uy: up ? 0 : 1, uz: up ? 1 : 0 }, tunnel);
     this.updateShapes(car);
     this.sprites?.flush();
     if (this.surface) this.surface.u = this.surfaceFrame();
