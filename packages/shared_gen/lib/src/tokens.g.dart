@@ -1001,7 +1001,7 @@ abstract final class Tokens {
   static const int colorLifeGull = 0xFFFBFBF8;
   static const int colorLifeKite = 0xFF4A3A30;
   static const int colorLifePigeon = 0xFF7C8490;
-  static const int colorLifeSteam = 0x80F2F4F6;
+  static const int colorLifeSteam = 0xC0F2F4F6;
   static const int colorLifeSpray = 0xB8FFFFFF;
   static const int colorLifeGlitter = 0xE0FFFFFF;
   static const int colorLifeManhole = 0xFF2E3034;

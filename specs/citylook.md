@@ -156,7 +156,7 @@ barvy `color.life`. Město, které v mapě druhu chybí, ho nemá.
   Klienti se v přesné poloze nemusí shodovat.
 - **Ptáci** (jen ve dne): svět je rozdělený na čtverce `bird_cell_m`; čtverec má skupinu s pravděpodobností města.
   `gulls` (racci, bílí) plachtí po protáhlé osmičce, `kites` (káně, tmavé) krouží po kružnici s křídly v klidu,
-  `pigeons` (holubi) letí v hejnu `flock` kusů po elipse. Výška `bird_z_m` nad terénem, rozpětí `bird_span_m`.
+  `pigeons` (holubi) letí v hejnu `flock` kusů po elipse. Výška `bird_z_m` nad terénem i nad autem (mosty), rozpětí `bird_span_m`.
 - **Plátky** padají z kvetoucích stromů („Zeleň“, tvar `blossom`) do `petal_radius_m` od auta: `petals` na strom,
   od koruny k zemi za `petal_fall_s`, s kýváním do stran.
 - **Pára** stoupá z poklopů (v7 „Poklop“): `steam_puffs` měkkých obláčků do výšky `steam_h_m`, rostou a mizí. I v noci.
